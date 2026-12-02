@@ -100,6 +100,15 @@ verifier in its own sandbox. Each task's results, in its own units, are on the [
 <sub>On each task, every attempt of one agent is compared with every attempt of each other agent, and each task weighs the same. A Bradley–Terry model is fitted to these comparisons, on the Elo scale with mean 1000 (bar axis 700–1350). The 95% interval comes from refitting on 2,000 resamples of each agent's attempts on each task. Won–lost adds up the share of comparisons won against each opponent on each task, out of 18. [Leaderboard](https://agenticrl-bench.env-lab.ai/leaderboard)</sub>
 <!-- /leaderboard:open-ended -->
 
+## Changelog
+
+- **v1.1** (2026-12-02): Grading fixes in four tasks (Zero Signal Hill Climb, Slime TITO Session, SQL Eval Audit
+  Release, veRL Upgrade Gate) and two clarifications, all reported on GitHub
+  ([v1.1](https://github.com/eigent-ai/agenticrl-bench/milestone/1?closed=1)); no published score changes. Claude Fable 5.2
+  (Claude Code, max) runs are now in this repository. We gratefully acknowledge @PinkPig97 and @sorgfresser for
+  reporting these issues.
+- **v1** (2026-11-11): 22 tasks rebuilt from incidents in real RL runs: 19 verifiable and 3 open-ended.
+
 ## Repository layout
 
 ```
