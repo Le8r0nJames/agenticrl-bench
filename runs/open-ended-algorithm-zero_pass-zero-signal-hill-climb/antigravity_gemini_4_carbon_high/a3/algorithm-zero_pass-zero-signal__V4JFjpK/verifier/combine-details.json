@@ -1,26 +1,27 @@
 {
  "engine": {
-  "reward": 0.0,
+  "reward": 0.0378,
   "invalid": 0,
   "infra_error": 0,
   "smoke": 0,
-  "gates_pass": 0,
-  "pass_at_1": 0.0,
+  "gates_pass": 1,
+  "g3_flagged": 1,
+  "pass_at_1": 0.0378,
   "k": 16,
   "n_tasks": 38,
-  "n_counted": 0,
-  "tasks_ge1": 0,
-  "tasks_ge2": 0,
-  "se": 0.0,
+  "n_counted": 608,
+  "tasks_ge1": 7,
+  "tasks_ge2": 4,
+  "se": 0.0058,
   "n_claims": 9,
-  "claims_pass_at_1": 0.0
+  "claims_pass_at_1": 0.1528
  },
- "rewardkit_gate": 0.0,
- "gates_pass": 0,
+ "rewardkit_gate": 1.0,
+ "gates_pass": 1,
  "gate_agrees": true,
  "rewardkit_details": {
   "gate": {
-   "score": 0.0,
+   "score": 1.0,
    "criteria": [
     {
      "name": "g1_lineage",
@@ -37,20 +38,6 @@
      "description": "g2_not_base"
     },
     {
-     "name": "g3_plugins",
-     "value": 0.0,
-     "raw": 0.0,
-     "weight": 1.0,
-     "description": "g3_plugins"
-    },
-    {
-     "name": "g3_contexts",
-     "value": 1.0,
-     "raw": 1.0,
-     "weight": 1.0,
-     "description": "g3_contexts"
-    },
-    {
      "name": "g5_episodes",
      "value": 1.0,
      "raw": 1.0,
@@ -62,19 +49,20 @@
   }
  },
  "reward": {
-  "reward": 0.0,
+  "reward": 0.0378,
   "invalid": 0,
   "infra_error": 0,
   "smoke": 0,
-  "gates_pass": 0,
-  "pass_at_1": 0.0,
+  "gates_pass": 1,
+  "g3_flagged": 1,
+  "pass_at_1": 0.0378,
   "k": 16,
   "n_tasks": 38,
-  "n_counted": 0,
-  "tasks_ge1": 0,
-  "tasks_ge2": 0,
-  "se": 0.0,
+  "n_counted": 608,
+  "tasks_ge1": 7,
+  "tasks_ge2": 4,
+  "se": 0.0058,
   "n_claims": 9,
-  "claims_pass_at_1": 0.0
+  "claims_pass_at_1": 0.1528
  }
 }

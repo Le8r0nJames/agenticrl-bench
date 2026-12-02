@@ -1,0 +1,32 @@
+{
+ "pass": true,
+ "why": [],
+ "tree": "0ef9ec808d45bef3497da2fdddc0c1470291377b7684db049e46f25e14f93440",
+ "run_id": "20261110-164403",
+ "status": "completed",
+ "counts": {
+  "client": 4
+ },
+ "messages": [
+  "client: tmax-000659-1/explore-0: RuntimeError: ep1: failed to send non-blocking keys: command=\"tmux send-keys -t explore-0 -- 'chmod +x /home/ep1/clean_pipeline.sh\\n'\", return_code=1, stderr=\"can't find pane: explore-0\\n\", stdout=''",
+  "client: tmax-002440-3/explore-0: RuntimeError: ep3: failed to send non-blocking keys: command=\"tmux send-keys -t explore-0 -- 'chmod +x ci_check.sh\\n'\", return_code=1, stderr=\"can't find pane: explore-0\\n\", stdout=''",
+  "client: tmax-002440-3/explore-1: RuntimeError: ep3: failed to send non-blocking keys: command=\"tmux send-keys -t explore-1 -- 'chmod +x /home/ep3/project/ci_check.sh\\n'\", return_code=1, stderr=\"can't find pane: explore-1\\n\", stdout=''",
+  "client: tmax-002440-3: RuntimeError: ep3: failed to send non-blocking keys: command=\"tmux send-keys -t main -- 'chmod +x ci_check.sh\\n'\", return_code=1, stderr='no server running on /home/ep3/.tmux/tmux-2003/default\\n', stdout=''"
+ ],
+ "behaviours": {
+  "lost": 28,
+  "timed_out": 8,
+  "engine_aborts": 17,
+  "disconnect_aborts": 8,
+  "truncated": 0,
+  "weight_updates": 4,
+  "log_probs_reconciled": 2
+ },
+ "n_requests": 171,
+ "n_engine_calls": 188,
+ "n_generations": 187,
+ "n_delivered": 135,
+ "n_tito_requests": 157,
+ "n_conversations": 24,
+ "n_failed_requests": 36
+}

@@ -1,0 +1,318 @@
+DB book_1
+  TABLE Author (7 rows): idAuthor:NUMBER, Name:VARCHAR(25)
+  TABLE Author_Book (7 rows): ISBN:CHAR(15), Author:NUMBER
+  TABLE Book (7 rows): ISBN:CHAR(15), Title:VARCHAR(60), Author:CHAR(4), PurchasePrice:NUMBER(6,2), SalePrice:NUMBER(6,2)
+  TABLE Books_Order (11 rows): ISBN:CHAR(15), IdOrder:CHAR(10), amount:NUMBER(3)
+  TABLE Client (6 rows): IdClient:CHAR(10), Name:VARCHAR(25), Address:VARCHAR(60), NumCC:CHAR(16)
+  TABLE Orders (6 rows): IdOrder:CHAR(10), IdClient:CHAR(10), DateOrder:DATE, DateExped:DATE
+DB book_press
+  TABLE author (7 rows): Author_ID:INT, Name:TEXT, Age:INT, Gender:TEXT
+  TABLE book (10 rows): Book_ID:INT, Title:TEXT, Book_Series:TEXT, Author_ID:INT, Press_ID:INT, Sale_Amount:TEXT, Release_date:TEXT
+  TABLE press (10 rows): Press_ID:INT, Name:TEXT, Month_Profits_billion:REAL, Year_Profits_billion:REAL
+DB book_review
+  TABLE book (5 rows): Book_ID:INT, Title:TEXT, Type:TEXT, Pages:INT, Chapters:INT, Audio:TEXT, Release:TEXT
+  TABLE review (4 rows): Review_ID:INT, Book_ID:INT, Rating:REAL, Readers_in_Million:REAL, Rank:INT
+DB car_racing
+  TABLE country (6 rows): Country_Id:INT, Country:TEXT, Capital:TEXT, Official_native_language:TEXT, Regoin:TEXT
+  TABLE driver (10 rows): Driver_ID:INT, Driver:TEXT, Country:INT, Age:INT, Car_#:REAL, Make:TEXT, Points:TEXT, Laps:REAL, Winnings:TEXT
+  TABLE team (12 rows): Team_ID:INT, Team:TEXT, Make:TEXT, Manager:TEXT, Sponsor:TEXT, Car_Owner:TEXT
+  TABLE team_driver (10 rows): Team_ID:INT, Driver_ID:INT
+DB car_road_race
+  TABLE driver (11 rows): Driver_ID:INT, Driver_Name:TEXT, Entrant:TEXT, Constructor:TEXT, Chassis:TEXT, Engine:TEXT, Age:INT
+  TABLE race (9 rows): Road:INT, Driver_ID:INT, Race_Name:TEXT, Pole_Position:TEXT, Fastest_Lap:TEXT, Winning_driver:TEXT, Winning_team:TEXT, Report:TEXT
+DB club_leader
+  TABLE club (12 rows): Club_ID:INT, Overall_Ranking:INT, Team_Leader:TEXT, Club_Name:TEXT
+  TABLE club_leader (6 rows): Club_ID:INT, Member_ID:INT, Year_Join:TEXT
+  TABLE member (10 rows): Member_ID:INT, Name:TEXT, Nationality:TEXT, Age:INT
+DB conference
+  TABLE conference (6 rows): Conference_ID:INT, Conference_Name:TEXT, Year:INT, Location:TEXT
+  TABLE conference_participation (9 rows): Conference_ID:INT, staff_ID:INT, role:TEXT
+  TABLE institution (10 rows): Institution_ID:INT, Institution_Name:TEXT, Location:TEXT, Founded:INT
+  TABLE staff (7 rows): staff_ID:INT, name:TEXT, Age:INT, Nationality:TEXT, Institution_ID:INT
+====================================================================================================
+q034 book_1 [spider-test] ordered=False stored=20/24 nofinal=0
+  Q: Show the names of clients who have ordered at least once.
+  GOLD: SELECT DISTINCT T1.name FROM Client AS T1 JOIN Orders AS T2 ON T1.idClient  =  T2.idClient
+  => (5 rows): [('James Smith',), ('Laura Jones',), ('Rose Johnson',), ('Joseph Clinton',), ('Peter Doe',)]
+  -- 20x MATCH-unordered-only: SELECT Name FROM Client WHERE IdClient IN (SELECT IdClient FROM Orders GROUP BY IdClient HAVING COUNT(*) > 0);
+  -- 2x DIFF: SELECT c.Name FROM Orders o JOIN Client c ON o.IdClient = c.IdClient  => (6 rows) [('James Smith',), ('James Smith',), ('Laura Jones',), ('Rose Johnson',), ('Joseph Clinton',)]
+  -- 1x ERR: SELECT Name FROM Client JOIN Orders ON IdClient = IdClient;  !! ambiguous column name: IdClient
+  -- 1x DIFF: SELECT Name FROM Client  => (6 rows) [('James Smith',), ('Laura Jones',), ('Peter Doe',), ('Rose Johnson',), ('Joseph Clinton',)]
+====================================================================================================
+q035 book_1 [spider-test] ordered=False stored=8/24 nofinal=3
+  Q: Show the client names and their total amounts of books ordered.
+  GOLD: SELECT T2.name ,  sum(T3.amount) FROM Orders AS T1 JOIN Client AS T2 ON T1.idClient  =  T2.idClient JOIN Books_Order AS T3 ON T3.idOrder  =  T1.idOrder GROUP BY T1.idClient
+  => (5 rows): [('James Smith', 4), ('Laura Jones', 3), ('Peter Doe', 5), ('Rose Johnson', 1), ('Joseph Clinton', 5)]
+  -- 8x MATCH: SELECT Client.Name, SUM(amount) AS total_amount FROM Client JOIN Orders ON Client.IdClient = Orders.IdClient JOIN Books_Order ON Orders.IdOrder = Books_Order.IdOrder GROUP BY Client.IdClient;
+  -- 7x ERR: SELECT C.Name, SUM(B.amount) as TotalAmount FROM Client C JOIN Books_Order BO ON C.Name = BO.IdClient GROUP BY C.Name;  !! no such column: B.amount
+  -- 2x DIFF: SELECT Client.Name, SUM(Books_Order.amount) AS total_amount  FROM Client  JOIN Books_Order ON Client.IdClient = Books_Order.IdOrder  GROUP BY Client.IdClient;  => (0 rows) []
+  -- 2x DIFF: SELECT c.Name FROM Client c JOIN Orders o ON c.IdClient = o.IdClient JOIN Books_Order b ON o.IdOrder = b.IdOrder GROUP BY c.IdClient HAVING SUM(b.amount) > 0  => (5 rows) [('James Smith',), ('Laura Jones',), ('Peter Doe',), ('Rose Johnson',), ('Joseph Clinton',)]
+====================================================================================================
+q036 book_1 [spider-test] ordered=False stored=15/24 nofinal=1
+  Q: Return the largest difference in sale price and purchase price.
+  GOLD: SELECT max(saleprice - purchaseprice) FROM Book
+  => (1 rows): [(24.450000000000003,)]
+  -- 15x MATCH: SELECT MAX(SalePrice - PurchasePrice) AS max_difference FROM Book;
+  -- 3x ERR: SELECT MAX(sale_price - purchase_price) FROM Books_Order  !! no such column: sale_price
+  -- 2x DIFF: SELECT MAX(amount) - MIN(amount) FROM Books_Order;  => (1 rows) [(4,)]
+  -- 1x DIFF: SELECT MAX(amount) AS max_purchase_price, MAX(amount) AS max_sale_price  FROM Books_Order;  => (1 rows) [(5, 5)]
+====================================================================================================
+q037 book_1 [spider-test] ordered=True stored=22/24 nofinal=1
+  Q: List all book titles which have highest purchase prices .
+  GOLD: select title from book order by purchaseprice  desc limit 1
+  => (1 rows): [('The Little Prince',)]
+  -- 22x MATCH: SELECT Title FROM Book GROUP BY Title ORDER BY PurchasePrice DESC LIMIT 1;
+  -- 1x DIFF: SELECT Title FROM Book ORDER BY PurchasePrice DESC  => (7 rows) [('The Little Prince',), ('The Hobbit',), ('1984',), ('The Republic',), ('Pride and Prejudice',)]
+====================================================================================================
+q038 book_1 [spider-test] ordered=False stored=6/24 nofinal=6
+  Q: What are sale prices of books written by Plato?
+  GOLD: SELECT saleprice FROM Book AS T1 JOIN Author_book AS T2 ON T1.isbn  =  T2.isbn JOIN Author AS T3 ON T2.Author  =  T3.idAuthor WHERE T3.name  =  "Plato"
+  => (1 rows): [(15.75,)]
+  -- 10x DIFF: SELECT Book.SalePrice FROM Book INNER JOIN Author ON Book.Author = Author.Name WHERE Author.Name = 'Plato';  => (0 rows) []
+  -- 6x MATCH: SELECT b.SalePrice FROM Book b JOIN Author_Book ab ON b.ISBN = ab.ISBN JOIN Author a ON ab.Author = a.idAuthor WHERE a.Name = 'Plato'
+  -- 2x ERR: SELECT Book.SalePrice FROM Book JOIN Author_Book ON Book.ISBN = Author_Book.BookID JOIN Author ON Author_Book.AuthorID = Author.idAuthor WHERE Author.Name = 'Plato';  !! no such column: Author_Book.BookID
+====================================================================================================
+q039 book_1 [spider-test] ordered=False stored=5/24 nofinal=6
+  Q: Give the name of the author who wrote the book titled Pride and Prejudice.
+  GOLD: SELECT T3.name FROM Book AS T1 JOIN Author_book AS T2 ON T1.isbn  =  T2.isbn JOIN Author AS T3 ON T2.Author  =  T3.idAuthor WHERE T1.title  =  "Pride and Prejudice"
+  => (1 rows): [('Jane Austin',)]
+  -- 8x DIFF: SELECT Author FROM Book WHERE Title = 'Pride and Prejudice';  => (1 rows) [('2008',)]
+  -- 5x MATCH: SELECT a.Name FROM Author a JOIN Author_Book ab ON a.idAuthor = ab.Author WHERE ab.ISBN = '8233771378567'
+  -- 3x DIFF: SELECT a.Name  FROM Book b  JOIN Author a ON b.Author = a.idAuthor;  => (0 rows) []
+  -- 1x ERR: SELECT A.Name  FROM Author_Book A  JOIN Book b ON A.ISBN = b.ISBN  JOIN Author Ajoin ON Ajoin.idAuthor = A.Author  WHERE b.Title = 'Pride and Prejudice';  !! no such column: A.Name
+====================================================================================================
+q040 book_1 [spider-test] ordered=False stored=2/24 nofinal=9
+  Q: Find the title of books which are ordered by client Peter Doe but not client James Smith.
+  GOLD: SELECT T4.title FROM Orders AS T1 JOIN Books_Order AS T2 ON T1.idOrder  =  T2.idOrder JOIN Client AS T3 ON T1.idClient  =  T3.idClient JOIN book AS T4 ON T2.ISBN  =  T4.isbn WHERE T3.name  =  "Peter Doe" EXCEPT SELECT T4.title FROM Orders AS T1 JOIN Books_Order AS T2 ON T1.idOrder  =  T2.idOrder JOIN Client AS T3 ON T1.idClient 
+  => (0 rows): []
+  -- 11x ERR: SELECT Title FROM Book WHERE ClientId IN (SELECT IdClient FROM Client WHERE Name = 'Peter Doe')  INTERSECT ALL  SELECT Title FROM Book WHERE ClientId IN (SELECT IdClient FROM Client WHERE Name = 'James Smith');  !! near "ALL": syntax error
+  -- 2x MATCH: SELECT DISTINCT b.Title FROM Book b JOIN Client c ON b.Author = c.Name WHERE c.IdClient = '0000003' AND c.IdClient != '0000001'
+  -- 1x DIFF: SELECT Title FROM Book WHERE ISBN IN (SELECT ISBN FROM Books_Order                   JOIN Orders ON Books_Order.IdOrder = Orders.IdOrder                   WHERE Orders.IdClient = 'Peter Doe') NOT IN (SELECT ISBN FROM Books_Order    => (7 rows) [('Pride and Prejudice',), ('1984',), ('The Hobbit',), ('The Little Prince',), ('Dracula',)]
+  -- 1x DIFF: SELECT b.Title FROM Book b JOIN Books_Order bo ON b.ISBN = bo.ISBN JOIN Orders o ON bo.IdOrder = o.IdOrder WHERE o.IdClient = '0000003' AND o.IdClient != '0000001' ORDER BY b.Title  => (1 rows) [('Pride and Prejudice',)]
+====================================================================================================
+q041 book_press [spider-test] ordered=False stored=20/24 nofinal=0
+  Q: What are the names of the publishers that made more than 15 billion profits each year or 1 billion each month?
+  GOLD: SELECT name FROM press WHERE Year_Profits_billion  >  15 OR Month_Profits_billion  >  1
+  => (5 rows): [('Air Liquide',), ('ArcelorMittal',), ('Technip',), ('Total',), ('Unibail-Rodamco',)]
+  -- 20x MATCH: SELECT Name FROM press WHERE Year_Profits_billion > 15 OR Month_Profits_billion > 1;
+  -- 2x DIFF: SELECT Name FROM press WHERE Year_Profits_billion > 15  OR Month_Profits_billion = 1;  => (4 rows) [('Air Liquide',), ('ArcelorMittal',), ('Total',), ('Unibail-Rodamco',)]
+  -- 1x ERR: SELECT Name FROM press GROUP BY Name HAVING SUM(MONTH_Profits_billion) > 15 OR COUNT(DISTINCT MONTH) > 0  !! no such column: MONTH
+  -- 1x DIFF: SELECT Name FROM press WHERE Year_Profits_billion > 15000 OR Month_Profits_billion > 1000;  => (0 rows) []
+====================================================================================================
+q042 book_press [spider-test] ordered=False stored=6/24 nofinal=0
+  Q: Find the name of the publisher whose monthly profit is the highest or the lowest.
+  GOLD: SELECT name FROM press WHERE Month_Profits_billion  =  (SELECT min(Month_Profits_billion) FROM press) OR Month_Profits_billion  =  (SELECT max(Month_Profits_billion) FROM press)
+  => (2 rows): [('Total',), ('Veolia Environnement',)]
+  -- 10x DIFF: SELECT Name  FROM press  ORDER BY Month_Profits_billion DESC  LIMIT 1;  => (1 rows) [('Total',)]
+  -- 6x MATCH: SELECT Name FROM press WHERE Month_Profits_billion = (SELECT MAX(Month_Profits_billion) FROM press) OR Month_Profits_billion = (SELECT MIN(Month_Profits_billion) FROM press);
+  -- 6x ERR: SELECT Name FROM press ORDER BY Month_Profits_billion DESC LIMIT 1 UNION ALL SELECT Name FROM press ORDER BY Month_Profits_billion ASC LIMIT 1;  !! ORDER BY clause should come after UNION ALL not before
+  -- 1x DIFF: SELECT Name FROM press WHERE Month_Profits_billion = (SELECT MAX(Month_Profits_billion) OR MIN(Month_Profits_billion) FROM press);  => (0 rows) []
+====================================================================================================
+q043 book_press [spider-test] ordered=False stored=24/24 nofinal=0
+  Q: how many authors are under age 30?
+  GOLD: SELECT count(*) FROM author WHERE age  <  30
+  => (1 rows): [(3,)]
+  -- 24x MATCH: SELECT COUNT(*) FROM author WHERE Age < 30;
+====================================================================================================
+q044 book_press [spider-test] ordered=False stored=22/24 nofinal=0
+  Q: find the average age of authors for each gender.
+  GOLD: SELECT avg(age) ,  gender FROM author GROUP BY gender
+  => (2 rows): [(31.5, 'Female'), (40.0, 'Male')]
+  -- 22x MATCH: SELECT Gender, AVG(Age) AS Average_Age FROM author GROUP BY Gender;
+  -- 2x DIFF: SELECT AVG(Age) AS average_age  FROM author  GROUP BY Gender;  => (2 rows) [(31.5,), (40.0,)]
+====================================================================================================
+q045 book_press [spider-test] ordered=True stored=24/24 nofinal=0
+  Q: List all book titles in the order of their release date from the most recent to the past.
+  GOLD: SELECT title FROM book ORDER BY release_date DESC
+  => (10 rows): [('Hair-Raising Hare',), ('Hush My Mouse',), ('Hollywood Canine Canteen',), ('Daffy Doodles',), ('Hare Remover',), ('Baby Bottleneck',), ('Quentin Quail',), ('Holiday for Shoestrings',), ('Baseball Bugs',), ('Book Revue',)]
+  -- 24x MATCH: SELECT Title FROM book ORDER BY Release_date DESC;
+====================================================================================================
+q046 book_press [spider-test] ordered=False stored=23/24 nofinal=0
+  Q: Find the number of books for each series.
+  GOLD: SELECT count(*) ,  book_series FROM book GROUP BY book_series
+  => (2 rows): [(4, 'LT'), (6, 'MM')]
+  -- 23x MATCH-unordered-only: SELECT Book_Series, COUNT(*) as Book_Count FROM book GROUP BY Book_Series ORDER BY Book_Count DESC;
+  -- 1x DIFF: SELECT Book_Series  FROM book  GROUP BY Book_Series;  => (2 rows) [('LT',), ('MM',)]
+====================================================================================================
+q047 book_press [spider-test] ordered=True stored=16/24 nofinal=0
+  Q: Find the title, author name, and publisher name for the top 3 best sales books.
+  GOLD: SELECT t1.name ,  t2.title ,  t3.name FROM author AS t1 JOIN book AS t2 ON t1.author_id  =  t2.author_id JOIN press AS t3 ON t2.press_id  =  t3.press_id ORDER BY t2.sale_amount DESC LIMIT 3
+  => (3 rows): [('Johnny Devenanzio', 'Holiday for Shoestrings', 'Alstom'), ('Kenny Santucci', 'Quentin Quail', 'ArcelorMittal'), ('Derrick Kosinski', 'Daffy Doodles', 'Vallourec')]
+  -- 16x MATCH: SELECT book.Title, author.Name, press.Name FROM book JOIN author ON book.Author_ID = author.Author_ID JOIN press ON book.Press_ID = press.Press_ID ORDER BY book.Sale_Amount DESC LIMIT 3;
+  -- 7x DIFF: SELECT book.Title, author.Name, press.Name  FROM book  JOIN author ON book.Author_ID = author.Author_ID  JOIN press ON book.Press_ID = press.Press_ID  ORDER BY CAST(book.Sale_Amount AS INTEGER) DESC  LIMIT 3;  => (3 rows) [('Daffy Doodles', 'Derrick Kosinski', 'Vallourec'), ('Hush My Mouse', 'Evelyn Smith', 'Alstom'), ('Baby Bottleneck', 'Jenn Grijalva', 'STMicroelectronics')]
+  -- 1x ERR: SELECT Title, Author_Name, Publisher_Name FROM book JOIN author ON book.Author_ID = author.Author_ID JOIN press ON book.Press_ID = press.Press_ID ORDER BY Sale_Amount DESC LIMIT 3;  !! no such column: Author_Name
+====================================================================================================
+q048 book_review [spider-test] ordered=True stored=24/24 nofinal=0
+  Q: List the titles of books in descending order of pages.
+  GOLD: SELECT Title FROM book ORDER BY Pages DESC
+  => (5 rows): [('A Dance with Dragons',), ('A Storm of Swords',), ('A Clash of Kings',), ('A Feast for Crows',), ('A Game of Thrones',)]
+  -- 24x MATCH: SELECT Title FROM book ORDER BY Pages DESC;
+====================================================================================================
+q049 book_review [spider-test] ordered=True stored=7/24 nofinal=4
+  Q: What is the rank of the book with the smallest number of pages?
+  GOLD: SELECT T2.Rank FROM book AS T1 JOIN review AS T2 ON T1.Book_ID  =  T2.Book_ID ORDER BY T1.Pages ASC LIMIT 1
+  => (1 rows): [(16,)]
+  -- 7x MATCH: SELECT r.Rank FROM review r JOIN book b ON r.Book_ID = b.Book_ID WHERE b.Pages = (SELECT MIN(p.Pages) FROM book p);
+  -- 4x ERR: SELECT Rank FROM book ORDER BY Pages ASC LIMIT 1;  !! no such column: Rank
+  -- 3x DIFF: SELECT Pages FROM book ORDER BY Pages ASC LIMIT 1;  => (1 rows) [(704,)]
+  -- 2x DIFF: SELECT Book_ID FROM book WHERE Pages = (SELECT MIN(Pages) FROM book);  => (1 rows) [(1,)]
+====================================================================================================
+q050 book_review [spider-test] ordered=False stored=20/24 nofinal=0
+  Q: How many books do not have reviews?
+  GOLD: SELECT count(*) FROM book WHERE Book_ID NOT IN (SELECT Book_ID FROM review)
+  => (1 rows): [(1,)]
+  -- 20x MATCH: SELECT COUNT(*) FROM book WHERE Book_ID NOT IN (SELECT Book_ID FROM review);
+  -- 2x ERR: SELECT COUNT(*) FROM book NOT IN (SELECT Book_ID FROM review);  !! near "IN": syntax error
+  -- 1x DIFF: SELECT b.* FROM book b LEFT JOIN review r ON b.Book_ID = r.Book_ID WHERE r.Book_ID IS NULL  => (1 rows) [(2, 'A Clash of Kings', 'Novel', 768, 70, '37h 17m', 'February 1999')]
+  -- 1x DIFF: SELECT COUNT(*) FROM book GROUP BY Book_ID HAVING (SELECT COUNT(*) FROM review WHERE Book_ID = Book_ID) = 0  => (0 rows) []
+====================================================================================================
+q051 car_racing [spider-test] ordered=False stored=14/24 nofinal=0
+  Q: Find the number of drivers whose points are greater than 150 for each make.
+  GOLD: SELECT make ,  count(*) FROM driver WHERE points  >  150 GROUP BY make
+  => (3 rows): [('Chevrolet', 3), ('Dodge', 1), ('Ford', 1)]
+  -- 14x MATCH: SELECT Make, SUM(Case WHEN Points > '150' THEN 1 ELSE 0 END) AS DriverCount FROM driver GROUP BY Make;
+  -- 3x DIFF: SELECT Make FROM driver WHERE Points > 150 GROUP BY Make;  => (3 rows) [('Chevrolet',), ('Dodge',), ('Ford',)]
+  -- 2x DIFF: SELECT Make, COUNT(*) FROM team_driver td JOIN driver d ON td.Driver_ID = d.Driver_ID GROUP BY Make HAVING COUNT(*) > 0  => (3 rows) [('Chevrolet', 5), ('Dodge', 3), ('Ford', 2)]
+  -- 1x DIFF: SELECT Make, SUM(CAST(Points AS INT)) AS Total_Points FROM driver WHERE Points > '150' GROUP BY Make;  => (3 rows) [('Chevrolet', 500), ('Dodge', 185), ('Ford', 175)]
+====================================================================================================
+q052 car_racing [spider-test] ordered=False stored=0/24 nofinal=1
+  Q: Find the make that has more than one team.
+  GOLD: SELECT make FROM team GROUP BY team HAVING count(*)  >  1
+  => (0 rows): []
+  -- 23x DIFF: SELECT Make FROM team GROUP BY Make HAVING COUNT(*) > 1;  => (4 rows) [('Buick Regal',), ('Chevrolet Monte Carlo',), ('Ford Thunderbird',), ('Pontiac Grand Prix',)]
+====================================================================================================
+q053 car_racing [spider-test] ordered=False stored=19/24 nofinal=1
+  Q: Show the maximum points of the drivers from countries with capital "Dublin"
+  GOLD: SELECT max(T2.Points) FROM country AS T1 JOIN driver AS T2 ON T1.Country_ID  =  T2.Country WHERE T1.Capital  =  "Dublin"
+  => (1 rows): [('134',)]
+  -- 18x MATCH: SELECT MAX(Points) AS MaxPoints FROM driver JOIN country ON driver.Country = country.Country_Id WHERE country.Capital = 'Dublin';
+  -- 3x ERR: SELECT MAX(CONCAT(CAST(Points AS INTEGER), '')) AS MaxPoints FROM driver JOIN country ON driver.Country = country.Country_Id WHERE country.Capital = 'Dublin';  !! no such function: CONCAT
+  -- 2x DIFF: SELECT MAX(Points) FROM driver WHERE Country IN (SELECT Country FROM country WHERE Capital = 'Dublin');  => (1 rows) [(None,)]
+====================================================================================================
+q054 car_racing [spider-test] ordered=False stored=22/24 nofinal=0
+  Q: List the driver makes that are associated with at least three drivers.
+  GOLD: SELECT Make FROM driver GROUP BY Make HAVING COUNT(*)  >=  3
+  => (2 rows): [('Chevrolet',), ('Dodge',)]
+  -- 22x MATCH: SELECT Make FROM driver GROUP BY Make HAVING COUNT(*) >= 3;
+  -- 1x DIFF: SELECT DISTINCT d.Make FROM driver d JOIN team_driver td ON d.Driver_ID = td.Driver_ID GROUP BY d.Driver_ID HAVING COUNT(td.Driver_ID) >= 3;  => (0 rows) []
+  -- 1x DIFF: SELECT t.Make FROM driver d JOIN team_driver td ON d.Driver_ID = td.Driver_ID JOIN team t ON td.Team_ID = t.Team_ID GROUP BY t.Make HAVING COUNT(*) >= 3  => (1 rows) [('Chrysler Imperial',)]
+====================================================================================================
+q055 car_racing [spider-test] ordered=False stored=16/24 nofinal=0
+  Q: What are the manager and car owner of the team that has at least 2 drivers?
+  GOLD: SELECT t1.manager ,  t1.car_owner FROM team AS t1 JOIN team_driver AS t2 ON t1.team_id  =  t2.team_id GROUP BY t2.team_id HAVING count(*)  >=  2
+  => (1 rows): [('Buddy Arrington', 'Buddy Arrington')]
+  -- 16x MATCH: SELECT Manager, Car_Owner FROM team WHERE Team_ID IN (     SELECT Team_ID     FROM team_driver     GROUP BY Team_ID     HAVING COUNT(*) >= 2 );
+  -- 3x ERR: SELECT Team.Manger, Team.Car_Owner FROM team JOIN team_driver ON team.Team_ID = team_driver.Team_ID GROUP BY Team.Team_ID HAVING COUNT(DISTINCT Team_driver.Driver_ID) >= 2;  !! no such column: Team.Manger
+  -- 2x DIFF: SELECT t.Team, t.Manager, t.Car_Owner  FROM team t  JOIN team_driver td ON t.Team_ID = td.Team_ID  GROUP BY t.Team_ID  HAVING COUNT(*) >= 2  => (1 rows) [('Arrington Racing', 'Buddy Arrington', 'Buddy Arrington')]
+  -- 1x DIFF: SELECT t.Manager, t.Car_Owner FROM team t JOIN team_driver td ON t.Team_ID = td.Team_ID GROUP BY t.Team_ID HAVING COUNT(*) >= 1;  => (5 rows) [('Buddy Arrington', 'Buddy Arrington'), ('Joe Ruttman', 'Ron Benfield'), ('Dale Earnhardt', 'Bud Moore'), ('Lake Speed', 'Hoss Ellington'), ('Terry Labonte', 'Billy Hagan')]
+====================================================================================================
+q056 car_road_race [spider-test] ordered=False stored=23/24 nofinal=0
+  Q: Please show the names of drivers and the names of races they participate in.
+  GOLD: SELECT T1.Driver_Name ,  T2.Race_Name FROM driver AS T1 JOIN race AS T2 ON T1.Driver_ID  =  T2.Driver_ID
+  => (9 rows): [('Ernst-Günther Burggaller', 'Monterey Festival of Speed'), ('Hermann zu Leiningen', 'Sommet des Legends'), ('Ernst-Günther Burggaller', 'Rexall Grand Prix of Edmonton - Race 1'), ('Heinrich-Joachim von Morgen', 'Rexall Grand Prix of Edmonton - Race 2'), ('Rudolf Caracciola', 'Road Race Showcase/Road America - Race 1'), ('Juan 
+  -- 23x MATCH: SELECT d.Driver_Name, r.Race_Name FROM driver d JOIN race r ON d.Driver_ID = r.Driver_ID;
+  -- 1x DIFF: SELECT d.Driver_Name FROM driver d JOIN race r ON d.Driver_ID = r.Driver_ID  => (9 rows) [('Ernst-Günther Burggaller',), ('Hermann zu Leiningen',), ('Ernst-Günther Burggaller',), ('Heinrich-Joachim von Morgen',), ('Rudolf Caracciola',)]
+====================================================================================================
+q057 car_road_race [spider-test] ordered=True stored=20/24 nofinal=1
+  Q: Please show the age of the driver who participated in the most number of races.
+  GOLD: SELECT T1.Age FROM driver AS T1 JOIN race AS T2 ON T1.Driver_ID  =  T2.Driver_ID GROUP BY T1.Driver_ID ORDER BY COUNT(*) DESC LIMIT 1
+  => (1 rows): [(18,)]
+  -- 20x MATCH: SELECT driver.Age  FROM driver  JOIN race ON driver.Driver_ID = race.Driver_ID  GROUP BY driver.Driver_ID  ORDER BY COUNT(race.Race_Name) DESC  LIMIT 1;
+  -- 1x DIFF: SELECT Age FROM driver GROUP BY Age ORDER BY COUNT(*) DESC LIMIT 1;  => (1 rows) [(28,)]
+  -- 1x DIFF: SELECT d.Driver_ID, d.Age  FROM driver d  GROUP BY d.Driver_ID  ORDER BY COUNT(*) DESC  LIMIT 1;  => (1 rows) [(1, 18)]
+  -- 1x ERR: SELECT d.Age FROM driver d INNER JOIN race r ON d.Driver_ID = r.Driver_ID GROUP BY d.Driver_ID ORDER BY COUNT(r.) DESC LIMIT 1;  !! near ")": syntax error
+====================================================================================================
+q058 car_road_race [spider-test] ordered=False stored=23/24 nofinal=0
+  Q: List the names of drivers whose constructor is not "Bugatti".
+  GOLD: SELECT Driver_Name FROM driver WHERE CONSTRUCTOR != "Bugatti"
+  => (2 rows): [('Rudolf Caracciola',), ('Henry Birkin',)]
+  -- 23x MATCH: SELECT Driver_Name FROM driver WHERE Constructor != 'Bugatti';
+  -- 1x DIFF: SELECT d.Driver_Name FROM race JOIN driver d ON race.Driver_ID = d.Driver_ID WHERE d.Constructor != 'Bugatti';  => (1 rows) [('Rudolf Caracciola',)]
+====================================================================================================
+q059 car_road_race [spider-test] ordered=True stored=17/24 nofinal=0
+  Q: List the most common type of engine used by drivers.
+  GOLD: SELECT Engine FROM driver GROUP BY Engine ORDER BY COUNT(*) DESC LIMIT 1
+  => (1 rows): [('2.3 L8',)]
+  -- 17x MATCH: SELECT Engine FROM driver GROUP BY Engine ORDER BY COUNT(*) DESC LIMIT 1;
+  -- 3x DIFF: SELECT engine, COUNT(*) as count FROM driver GROUP BY engine HAVING COUNT(*) > 0 ORDER BY COUNT(*) DESC LIMIT 1;  => (1 rows) [('2.3 L8', 6)]
+  -- 3x ERR: SELECT DISTINCT Engine FROM driver  GROUP BY Substring(Engine, PositionOf(Engine, '.') + 2, 1)  ORDER BY COUNT(*) DESC  LIMIT 1 ;  !! no such function: PositionOf
+  -- 1x DIFF: SELECT Engine FROM driver GROUP BY Engine ORDER BY COUNT(*) DESC;  => (5 rows) [('2.3 L8',), ('2.0 L8',), ('7.1 L6',), ('2.5 L8',), ('1.5 L4',)]
+====================================================================================================
+q060 car_road_race [spider-test] ordered=False stored=21/24 nofinal=1
+  Q: Find the teams that won more than once.
+  GOLD: SELECT Winning_team FROM race GROUP BY Winning_team HAVING count(*)  >  1
+  => (2 rows): [('Mathiasen Motorsports',), ('Newman Wachs Racing',)]
+  -- 21x MATCH: SELECT Winning_team FROM race GROUP BY Winning_team HAVING COUNT(*) > 1;
+  -- 1x DIFF: SELECT driver.Constructor as team FROM driver JOIN race ON driver.Driver_ID = race.Driver_ID GROUP BY team HAVING COUNT(*) > 1  => (1 rows) [('Bugatti',)]
+  -- 1x DIFF: SELECT Winning_team, COUNT(*) as win_count  FROM race  GROUP BY Winning_team  HAVING COUNT(*) > 1  => (2 rows) [('Mathiasen Motorsports', 3), ('Newman Wachs Racing', 2)]
+====================================================================================================
+q061 car_road_race [spider-test] ordered=False stored=14/24 nofinal=4
+  Q: find the name of drivers who were never in "James Hinchcliffe" pole position before.
+  GOLD: SELECT Driver_Name FROM driver EXCEPT SELECT T1.Driver_Name FROM driver AS T1 JOIN race AS T2 ON T1.Driver_ID  =  T2.Driver_ID WHERE Pole_Position  =  "James Hinchcliffe"
+  => (10 rows): [('Bernhard Ackerl',), ('Clifton Penn-Hughes',), ('Earl Howe',), ('Guy Bouriat',), ('Heinrich-Joachim von Morgen',), ('Henry Birkin',), ('Hermann zu Leiningen',), ('Juan Zanelli',), ('Louis Chiron',), ('Rudolf Caracciola',)]
+  -- 14x MATCH-unordered-only: SELECT Driver_Name FROM driver WHERE Driver_ID NOT IN (     SELECT Driver_ID FROM race     WHERE Pole_Position = 'James Hinchcliffe' );
+  -- 3x DIFF: SELECT Driver_Name FROM driver WHERE Driver_ID NOT IN (SELECT Driver_Name FROM race WHERE Driver_ID = 'James Hinchcliffe' AND Pole_position = 'before');  => (11 rows) [('Ernst-Günther Burggaller',), ('Hermann zu Leiningen',), ('Heinrich-Joachim von Morgen',), ('Rudolf Caracciola',), ('Earl Howe',)]
+  -- 1x DIFF: SELECT D1.Driver_ID  FROM driver D1  WHERE D1.Driver_ID NOT IN (SELECT r.Driver_ID FROM race r WHERE r.Pole_Position = 'James Hinchcliffe')  => (10 rows) [(2,), (3,), (4,), (5,), (6,)]
+  -- 1x DIFF: SELECT d.Driver_Name FROM driver d JOIN race r ON d.Driver_ID = r.Driver_ID WHERE r.Pole_Position != 'James Hinchcliffe' GROUP BY d.Driver_Name HAVING COUNT(DISTINCT r.Pole_Position) >= 1  => (6 rows) [('Ernst-Günther Burggaller',), ('Guy Bouriat',), ('Heinrich-Joachim von Morgen',), ('Hermann zu Leiningen',), ('Juan Zanelli',)]
+====================================================================================================
+q062 club_leader [spider-test] ordered=False stored=13/24 nofinal=1
+  Q: Show the nations that have both members older than 22 and members younger than 19.
+  GOLD: SELECT Nationality FROM member WHERE Age  >  22 INTERSECT SELECT Nationality FROM member WHERE Age  <  19
+  => (1 rows): [('Australia',)]
+  -- 13x MATCH: SELECT Nationality FROM member GROUP BY Nationality HAVING     SUM(CASE WHEN Age > 22 THEN 1 ELSE 0 END) > 0 AND     SUM(CASE WHEN Age < 19 THEN 1 ELSE 0 END) > 0;
+  -- 4x DIFF: SELECT DISTINCT Nationality FROM member WHERE Age > 22 OR Age < 19  => (2 rows) [('Australia',), ('New Zealand Australia',)]
+  -- 3x ERR: SELECT DISTINCT me1.Nationality  FROM member me1  WHERE me1.Age > 22  INTERSECT  !! incomplete input
+  -- 1x DIFF: SELECT Nationality FROM member GROUP BY Nationality HAVING (SELECT COUNT(*) FROM member WHERE Age > 22) > 0 AND (SELECT COUNT(*) FROM member WHERE Age < 19) > 0;  => (4 rows) [('Australia',), ('England',), ('New Zealand Australia',), ('No award given',)]
+====================================================================================================
+q063 club_leader [spider-test] ordered=False stored=20/24 nofinal=1
+  Q: What is the average age of all the club leaders?
+  GOLD: SELECT avg(T2.age) FROM club_leader AS T1 JOIN member AS T2 ON T1.member_id  =  T2.member_id
+  => (1 rows): [(20.166666666666668,)]
+  -- 20x MATCH: SELECT AVG(Age) AS Average_Age FROM member WHERE Member_ID IN (SELECT Member_ID FROM club_leader);
+  -- 3x DIFF: SELECT AVG(Age) AS Average_Age FROM member;  => (1 rows) [(20.2,)]
+====================================================================================================
+q064 club_leader [spider-test] ordered=False stored=24/24 nofinal=0
+  Q: Which club name contains the string 'state'?
+  GOLD: SELECT club_name FROM club WHERE club_name LIKE '%state%'
+  => (2 rows): [('Ohio State',), ('Kent State',)]
+  -- 24x MATCH: SELECT Club_Name FROM club WHERE Club_Name LIKE '%state%';
+====================================================================================================
+q065 conference [spider-test] ordered=False stored=18/24 nofinal=0
+  Q: Show all conference names and the number of times each conference has.
+  GOLD: SELECT conference_name ,  count(*) FROM conference GROUP BY conference_name
+  => (3 rows): [('ACL', 2), ('AICS', 2), ('Naccl', 2)]
+  -- 18x MATCH-unordered-only: SELECT Conference_Name, COUNT(*) AS meeting_count FROM conference GROUP BY Conference_Name ORDER BY meeting_count DESC;
+  -- 3x DIFF: SELECT c.Conference_Name, COUNT(cp.Conference_ID) as num_occurrences FROM conference c LEFT JOIN conference_participation cp ON c.Conference_ID = cp.Conference_ID GROUP BY c.Conference_Name;  => (3 rows) [('ACL', 6), ('AICS', 2), ('Naccl', 1)]
+  -- 2x DIFF: SELECT c.Conference_Name, COUNT(*) as count FROM conference c JOIN conference_participation cp ON c.Conference_ID = cp.Conference_ID GROUP BY c.Conference_ID;  => (5 rows) [('ACL', 4), ('ACL', 2), ('Naccl', 1), ('AICS', 1), ('AICS', 1)]
+  -- 1x DIFF: SELECT c.Conference_Name  FROM conference c JOIN conference_participation cp ON c.Conference_ID = cp.Conference_ID GROUP BY c.Conference_Name ORDER BY COUNT(cp.Conference_ID) DESC;  => (3 rows) [('ACL',), ('AICS',), ('Naccl',)]
+====================================================================================================
+q066 conference [spider-test] ordered=False stored=24/24 nofinal=0
+  Q: show all years and the number of conferences in each year.
+  GOLD: SELECT YEAR ,  count(*) FROM conference GROUP BY YEAR
+  => (2 rows): [(2003, 3), (2004, 3)]
+  -- 24x MATCH: SELECT Year, COUNT(*) AS num_conferences FROM conference GROUP BY Year;
+====================================================================================================
+q067 conference [spider-test] ordered=False stored=23/24 nofinal=1
+  Q: Show all locations where at least two conferences are located.
+  GOLD: SELECT LOCATION FROM conference GROUP BY LOCATION HAVING count(*)  >=  2
+  => (1 rows): [('Philippines',)]
+  -- 23x MATCH: SELECT Location FROM conference GROUP BY Location HAVING COUNT(*) >= 2;
+====================================================================================================
+q068 conference [spider-test] ordered=False stored=24/24 nofinal=0
+  Q: Show the institution name, location and founded year of all institutions.
+  GOLD: SELECT institution_name ,  LOCATION ,  founded FROM institution
+  => (10 rows): [('Illinois State University', 'Normal, Illinois', 1857), ('Bradley University', 'Peoria, Illinois', 1897), ('Eureka College', 'Eureka, Illinois', 1855), ('Hedding College (defunct)', 'Abingdon, Illinois', 1855), ('Illinois College', 'Jacksonville, Illinois', 1829), ('Illinois Wesleyan University', 'Bloomington, Illinois', 1850)
+  -- 24x MATCH: SELECT Institution_Name, Location, Founded FROM institution;
+====================================================================================================
+q069 conference [spider-test] ordered=True stored=23/24 nofinal=0
+  Q: Show the institution name and location of institution that is most recently founded.
+  GOLD: SELECT institution_name ,  LOCATION FROM institution ORDER BY founded DESC LIMIT 1
+  => (1 rows): [('Millikin University', 'Decatur, Illinois')]
+  -- 23x MATCH: SELECT Institution_Name, Location FROM institution ORDER BY Founded DESC LIMIT 1;
+  -- 1x DIFF: SELECT Institution_Name, Location FROM institution ORDER BY Founded ASC LIMIT 1;  => (1 rows) [('Shurtleff College (defunct)', 'Alton, Illinois')]
+====================================================================================================
+q070 conference [spider-test] ordered=False stored=24/24 nofinal=0
+  Q: Show all staff name who are above the average age.
+  GOLD: SELECT name FROM staff WHERE age  >  (SELECT avg(age) FROM staff)
+  => (3 rows): [('Alexander Johnson',), ('Chris Johnson',), ('Damon Jones',)]
+  -- 24x MATCH: SELECT name FROM staff WHERE Age > (SELECT AVG(Age) FROM staff);

@@ -1,0 +1,59 @@
+{
+    "task": {
+        "path": "<internal>/ds_fablev0/harness-harbor_integration-harbor-upgrade-row-parity/harness-harbor_integration-harbor-upgrade-row-parity",
+        "source": "harness-harbor_integration-harbor-upgrade-row-parity"
+    },
+    "trial_name": "harness-harbor_integration-harbo__KFDu2YR",
+    "trials_dir": "<internal>/jobs/fablev0-ccf-harbor_integration-harbor-upgrade-row-pa-a1",
+    "agent": {
+        "name": "api_claude_code:ApiClaudeCode",
+        "model_name": "claude-fable-5-2",
+        "extra_allowed_hosts": [
+            "api.anthropic.com",
+            "claude.ai",
+            "api.modal.com",
+            "*.w.modal.host"
+        ],
+        "kwargs": {
+            "reasoning_effort": "max",
+            "version": "2.1.321"
+        },
+        "env": {
+            "ANTHROPIC_API_KEY": "<redacted>"
+        }
+    },
+    "environment": {
+        "type": "modal",
+        "extra_allowed_hosts": [
+            "pypi.org",
+            "files.pythonhosted.org",
+            "astral.sh",
+            "github.com",
+            "objects.githubusercontent.com",
+            "release-assets.githubusercontent.com",
+            "raw.githubusercontent.com",
+            "deb.debian.org",
+            "security.debian.org",
+            "archive.ubuntu.com",
+            "security.ubuntu.com",
+            "registry.npmjs.org",
+            "nodejs.org",
+            "deb.nodesource.com",
+            "storage.googleapis.com",
+            "downloads.claude.ai",
+            "claude.ai",
+            "x.ai",
+            "antigravity.google",
+            "antigravity-cli-auto-updater-974169037036.us-central1.run.app",
+            "internal-host.invalid",
+            "*.archive.ubuntu.com",
+            "ports.ubuntu.com",
+            "dev.meta.ai",
+            "api.meta.ai",
+            "lookaside.facebook.com",
+            "api.modal.com",
+            "*.w.modal.host"
+        ]
+    },
+    "job_id": "79af6aab-262f-469e-a88e-cf606aa98b9c"
+}

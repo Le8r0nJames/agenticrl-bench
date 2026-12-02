@@ -1,0 +1,56 @@
+{
+ "source": "release rollouts-fable52-raw, asset fablev0__harness-harbor_integration-client-stack-upgrade-gate__ccf__a1.tar.zst, jobs/fablev0-ccf-harbor_integration-client-stack-upgrade--a1",
+ "note": "files left out of git (size/binary/account); full copies are in the release asset",
+ "gzipped_text_files": [
+  "harness-harbor_integration-clien__4GMnwSW/agent/claude-code.txt",
+  "harness-harbor_integration-clien__4GMnwSW/agent/sessions/projects/-app/12ae385c-8450-4bd2-94dd-3fb7466778db.jsonl",
+  "harness-harbor_integration-clien__4GMnwSW/agent/trajectory.json"
+ ],
+ "excluded": [
+  {
+   "path": "harness-harbor_integration-clien__4GMnwSW/agent/sessions/.claude.json",
+   "bytes": 850,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "harness-harbor_integration-clien__4GMnwSW/agent/sessions/.last-cleanup",
+   "bytes": 24,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "harness-harbor_integration-clien__4GMnwSW/agent/sessions/backups/",
+   "bytes": 84,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "harness-harbor_integration-clien__4GMnwSW/agent/sessions/plugins/",
+   "bytes": 92,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "harness-harbor_integration-clien__4GMnwSW/agent/sessions/policy-limits.json",
+   "bytes": 914,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "harness-harbor_integration-clien__4GMnwSW/agent/sessions/policy-limits.json.signature.json",
+   "bytes": 2999,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "harness-harbor_integration-clien__4GMnwSW/agent/sessions/policy-limits.json.stamp.json",
+   "bytes": 223,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "harness-harbor_integration-clien__4GMnwSW/agent/sessions/remote-settings.json",
+   "bytes": 2,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "harness-harbor_integration-clien__4GMnwSW/agent/sessions/remote-settings.json.synced-at",
+   "bytes": 13,
+   "reason": "agent account/session data"
+  }
+ ]
+}

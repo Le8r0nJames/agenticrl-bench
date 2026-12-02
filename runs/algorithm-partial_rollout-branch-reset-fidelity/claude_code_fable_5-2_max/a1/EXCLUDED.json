@@ -1,0 +1,56 @@
+{
+ "source": "release rollouts-fable52-raw, asset fablev0__algorithm-partial_rollout-branch-reset-fidelity__ccf__a1.tar.zst, jobs/fablev0-ccf-partial_rollout-branch-reset-fidelity-a1",
+ "note": "files left out of git (size/binary/account); full copies are in the release asset",
+ "gzipped_text_files": [
+  "algorithm-partial_rollout-branch__VnoJygi/agent/claude-code.txt",
+  "algorithm-partial_rollout-branch__VnoJygi/agent/sessions/projects/-app/bc71bb0c-8aa1-48b7-9c1b-af19e79830b9.jsonl",
+  "algorithm-partial_rollout-branch__VnoJygi/agent/trajectory.json"
+ ],
+ "excluded": [
+  {
+   "path": "algorithm-partial_rollout-branch__VnoJygi/agent/sessions/.claude.json",
+   "bytes": 850,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "algorithm-partial_rollout-branch__VnoJygi/agent/sessions/.last-cleanup",
+   "bytes": 24,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "algorithm-partial_rollout-branch__VnoJygi/agent/sessions/backups/",
+   "bytes": 84,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "algorithm-partial_rollout-branch__VnoJygi/agent/sessions/plugins/",
+   "bytes": 92,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "algorithm-partial_rollout-branch__VnoJygi/agent/sessions/policy-limits.json",
+   "bytes": 914,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "algorithm-partial_rollout-branch__VnoJygi/agent/sessions/policy-limits.json.signature.json",
+   "bytes": 2999,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "algorithm-partial_rollout-branch__VnoJygi/agent/sessions/policy-limits.json.stamp.json",
+   "bytes": 223,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "algorithm-partial_rollout-branch__VnoJygi/agent/sessions/remote-settings.json",
+   "bytes": 2,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "algorithm-partial_rollout-branch__VnoJygi/agent/sessions/remote-settings.json.synced-at",
+   "bytes": 13,
+   "reason": "agent account/session data"
+  }
+ ]
+}

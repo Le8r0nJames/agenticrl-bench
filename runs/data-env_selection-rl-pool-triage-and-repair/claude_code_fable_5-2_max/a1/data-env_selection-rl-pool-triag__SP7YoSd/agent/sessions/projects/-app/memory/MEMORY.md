@@ -1,0 +1,1 @@
+- [Terminal-RL pool: sandbox facts & tooling](terminal-rl-pool-sandbox-facts.md) — measured limits of the sandbox service/harness on this box and where the validation tools for /app/pool live

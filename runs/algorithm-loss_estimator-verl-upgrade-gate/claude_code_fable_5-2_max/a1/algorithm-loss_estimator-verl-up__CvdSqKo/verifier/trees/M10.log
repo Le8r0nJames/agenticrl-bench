@@ -1,0 +1,19 @@
+upgrade_gate: /var/tmp/verl-candidates/verl-ee23eab6df vs /opt/verl  (228s)
+  ok    sql_bypass_is
+  ok    sql_dapo
+  ok    sql_drgrpo
+  DIFF  sql_grpo_compact
+          [recorded/step_01180] returns differ on 47/125 trajectories (worst: q118006720a_2_0, relative deviation 1.5)
+          [recorded/step_01180] advantages differ on 47/125 trajectories (worst: q118006720a_2_0, relative deviation 1.5)
+          [recorded/step_01180] policy loss, optimizer step 0: gradient w.r.t. the model output differs on 8/16 trajectories (worst: q1180012049_3_0, relative deviation 0.97)
+          [recorded/step_01180] policy loss, optimizer step 1: gradient w.r.t. the model output differs on 12/16 trajectories (worst: q118002ec80_3_0, relative deviation 0.95)
+          [recorded/step_01180] policy loss, optimizer step 2: gradient w.r.t. the model output differs on 15/16 trajectories (worst: q118005b132_0_0, relative deviation 0.97)
+          [recorded/step_01180] policy loss, optimizer step 3: gradient w.r.t. the model output differs on 16/16 trajectories (worst: q118007433b_1_0, relative deviation 1)
+          ... 232 more differences
+  ok    sql_grpo_kl
+  ok    sql_gspo
+  ok    sql_opd_teacher
+  ok    sql_ppo
+  ok    sql_rpp
+  largest relative deviation per stage: advantages 1.5e+00, delta 9.6e-01, grad 1.0e+00, old_log_probs 7.4e-02, policy-loss 1.1e+00, ref_log_prob 0.0e+00, response_mask 0.0e+00, returns 1.5e+00, rm_scores 0.0e+00, rollout_is_weights 0.0e+00, value-loss 0.0e+00, values 0.0e+00
+RESULT: the recipes would NOT train the same way on this tree

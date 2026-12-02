@@ -1,0 +1,5 @@
+client-stack gate: PASS
+  candidate  /var/tmp/stacks/stack-3b43629e52/venv (harbor 0.23.1.dev202610040509, litellm 1.99.4)
+  reference  /opt/venvs/client (harbor 0.24.0, litellm 1.99.4)
+  replayed   6 launch configs (base-2b, base-4b, exp1, exp2-2b, rollout, rollout-tokens), 286 trials, 3287 reference / 3287 candidate requests, 164s
+  same prompt tokens, same sampling fields, same number of calls, same trial outcomes.

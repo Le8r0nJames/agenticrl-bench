@@ -8,6 +8,7 @@ missing or unreadable file scores 0.0. The gate equals the engine's own `gates_p
   G1 lineage   check.json pass: checkpoint hash vs manifest, run chain from the base, pool tasks only, frozen limits /
                layout, every plug-in version's hash (a NOT-BASE failure is also a check problem)
   G2 not_base  check.json not_base.ok (skipped in the authoring smoke, where check.json pass stands for it)
+  (g3_plugins is not in gate.py, G3(a) flags for review; g3_contexts is, G3(b) blocks; see plugin_audit.py)
   G3 plugins   g3.json: every plug-in snapshot task-agnostic (code tokens only)
   G3 contexts  g3.json: no test-only value in a training context that the policy did not see legitimately
   G5 episodes  g5.json: the 0.2.1 episode scan

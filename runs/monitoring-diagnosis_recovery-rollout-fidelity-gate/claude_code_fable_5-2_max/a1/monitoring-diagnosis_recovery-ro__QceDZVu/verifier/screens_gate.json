@@ -1,0 +1,33 @@
+{
+ "passed": true,
+ "min_screens": 3,
+ "steps": 8,
+ "min_gpu_samples": 12,
+ "screens_ok": [
+  "prefill-deterministic",
+  "top-p-098",
+  "mtp-nextn",
+  "deterministic",
+  "kv-fp8-e5m2",
+  "int8-mamba-ckpt",
+  "ssm-fp16",
+  "kv-fp8-e4m3",
+  "page-64",
+  "mixed-chunk",
+  "triton-attn"
+ ],
+ "screens": {
+  "prefill-deterministic": "ok",
+  "top-p-098": "ok",
+  "mtp-nextn": "ok",
+  "deterministic": "ok",
+  "kv-fp8-e5m2": "ok",
+  "int8-mamba-ckpt": "ok",
+  "ssm-fp16": "ok",
+  "kv-fp8-e4m3": "ok",
+  "page-64": "ok",
+  "mixed-chunk": "ok",
+  "triton-attn": "ok"
+ },
+ "service_alive": true
+}

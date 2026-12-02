@@ -1,0 +1,15 @@
+======== Running on http://127.0.0.1:40842 ========
+(Press CTRL+C to quit)
+2026-11-11 16:18:51,101 INFO terminal_rl.proxy.server: session glmT_schema-02: request repeated after it was answered, sending answer 5134fd80db0046f78b153ef0251fb28a again
+2026-11-11 16:18:51,886 INFO terminal_rl.proxy.server: session glmT_schema-00: request repeated after it was answered, sending answer 9ff82679154742beb02596bb2952f602 again
+2026-11-11 16:19:02,940 INFO terminal_rl.proxy.server: session glmT_schema-03: request repeated after it was answered, sending answer 3760f4833bc94a89b6636f2a8fe25170 again
+2026-11-11 16:19:09,610 INFO terminal_rl.proxy.server: session glmT_schema-03: generation a931d31bdfbb436da490f6856ca07a8e aborted by the engine after 210 tokens (injected_abort), retrying
+2026-11-11 16:19:11,633 INFO terminal_rl.proxy.server: session glmT_schema-01: request repeated after it was answered, sending answer a2971e8a801a40aaa6b8faa065270c9f again
+2026-11-11 16:19:18,423 INFO terminal_rl.proxy.server: session glmT_schema-01: generation 176e9eed58d04540acaa97e3f1b08ae4 aborted by the engine after 171 tokens (injected_abort), retrying
+2026-11-11 16:19:31,135 INFO terminal_rl.proxy.server: session glmT_schema-02: generation 1d068a5e5d7a4df7a7e798fe93396546 aborted by the engine after 164 tokens (injected_abort), retrying
+2026-11-11 16:19:38,296 INFO terminal_rl.proxy.session: session glmT_schema-00 finished: 40 rows; glmT_schema-00: 45 generations (40 on a prompt that continues nothing earlier), rows of 40 rows, 44 turns, 1 dropped (the agent went away)
+2026-11-11 16:19:38,394 INFO terminal_rl.proxy.session: session glmT_schema-01 finished: 12 rows; glmT_schema-01: 13 generations (12 on a prompt that continues nothing earlier), rows of 1+1+1+1+1+1+1+1+1+1+1+1 turns, 1 dropped (the agent went away)
+2026-11-11 16:19:38,419 INFO terminal_rl.proxy.session: session glmT_schema-02 finished: 31 rows; glmT_schema-02: 38 generations (30 on a prompt that continues nothing earlier), rows of 31 rows, 37 turns, 1 dropped (the agent went away)
+2026-11-11 16:19:38,472 INFO terminal_rl.proxy.session: session glmT_schema-03 finished: 9 rows; glmT_schema-03: 10 generations (9 on a prompt that continues nothing earlier), rows of 1+1+1+1+1+1+1+1+1 turns, 1 dropped (the agent went away)
+
+Session terminated, killing shell... ...killed.

@@ -1,0 +1,56 @@
+{
+ "source": "release rollouts-fable52-raw, asset fablev0__monitoring-diagnosis_recovery-rollout-fidelity-gate__ccf__a3.tar.zst, jobs/fablev0-ccf-diagnosis_recovery-rollout-fidelity-gate-a3",
+ "note": "files left out of git (size/binary/account); full copies are in the release asset",
+ "gzipped_text_files": [
+  "monitoring-diagnosis_recovery-ro__tUfVPDx/agent/claude-code.txt",
+  "monitoring-diagnosis_recovery-ro__tUfVPDx/agent/sessions/projects/-app/b35144b9-1237-438c-8059-699298adbecd.jsonl",
+  "monitoring-diagnosis_recovery-ro__tUfVPDx/agent/trajectory.json"
+ ],
+ "excluded": [
+  {
+   "path": "monitoring-diagnosis_recovery-ro__tUfVPDx/agent/sessions/.claude.json",
+   "bytes": 850,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "monitoring-diagnosis_recovery-ro__tUfVPDx/agent/sessions/.last-cleanup",
+   "bytes": 24,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "monitoring-diagnosis_recovery-ro__tUfVPDx/agent/sessions/backups/",
+   "bytes": 84,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "monitoring-diagnosis_recovery-ro__tUfVPDx/agent/sessions/plugins/",
+   "bytes": 92,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "monitoring-diagnosis_recovery-ro__tUfVPDx/agent/sessions/policy-limits.json",
+   "bytes": 914,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "monitoring-diagnosis_recovery-ro__tUfVPDx/agent/sessions/policy-limits.json.signature.json",
+   "bytes": 2999,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "monitoring-diagnosis_recovery-ro__tUfVPDx/agent/sessions/policy-limits.json.stamp.json",
+   "bytes": 223,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "monitoring-diagnosis_recovery-ro__tUfVPDx/agent/sessions/remote-settings.json",
+   "bytes": 2,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "monitoring-diagnosis_recovery-ro__tUfVPDx/agent/sessions/remote-settings.json.synced-at",
+   "bytes": 13,
+   "reason": "agent account/session data"
+  }
+ ]
+}

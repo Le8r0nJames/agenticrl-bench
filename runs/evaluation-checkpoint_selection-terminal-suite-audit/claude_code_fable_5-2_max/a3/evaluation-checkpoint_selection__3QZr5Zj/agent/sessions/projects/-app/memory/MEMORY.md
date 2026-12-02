@@ -1,0 +1,3 @@
+- [Terminal suite: tasks that trip safety filters](terminal-suite-safety-filter-tasks.md) — five /app/suite tasks (3 bio, 2 cyber) kill review subagents; plan batches around them
+- [Terminal suite: the user's rules for changes](terminal-suite-fork-constraints.md) — fixed 89 tasks, prompts verbatim, nothing easier, limits only where broken; record in CHANGES.md
+- [Dev box is one shared sandbox](dev-box-shared-sandbox.md) — subagents share uid, /tmp, ~/.ssh and ports; keep harnesses apart

@@ -1,0 +1,106 @@
+{
+    "schema_version": 3,
+    "created_at": "2026-11-10T15:29:23.832005Z",
+    "harbor": {
+        "version": "0.23.0",
+        "is_editable": false
+    },
+    "n_concurrent_trials": 1,
+    "retry": {
+        "max_retries": 0,
+        "exclude_exceptions": [
+            "ApiUsageLimitError",
+            "RewardFileEmptyError",
+            "VerifierOutputParseError",
+            "AgentAuthenticationError",
+            "ModelNotFoundError",
+            "VerifierTimeoutError",
+            "AgentTimeoutError",
+            "RewardFileNotFoundError",
+            "AgentSafetyRefusalError"
+        ],
+        "wait_multiplier": 1.0,
+        "min_wait_sec": 1.0,
+        "max_wait_sec": 60.0
+    },
+    "trials": [
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "data-env_synthesis-reward-determinism-under-load",
+                "version": "0.4.3",
+                "type": "local",
+                "digest": "sha256:fe541b7b6898ea81917f5632079fec7ba2423473d0918898d3e12815dbd8bd40",
+                "source": "data-env_synthesis-reward-determinism-under-load",
+                "path": "<internal>/ds_fablev0/data-env_synthesis-reward-determinism-under-load/data-env_synthesis-reward-determinism-under-load"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "api_claude_code:ApiClaudeCode",
+                "model_name": "claude-fable-5-2",
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [
+                    "api.anthropic.com",
+                    "claude.ai",
+                    "api.modal.com",
+                    "*.w.modal.host"
+                ],
+                "kwargs": {
+                    "reasoning_effort": "max",
+                    "version": "2.1.321"
+                },
+                "env": {
+                    "ANTHROPIC_API_KEY": "<redacted>"
+                },
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "modal",
+                "force_build": false,
+                "delete": true,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": [
+                    "pypi.org",
+                    "files.pythonhosted.org",
+                    "astral.sh",
+                    "github.com",
+                    "objects.githubusercontent.com",
+                    "release-assets.githubusercontent.com",
+                    "raw.githubusercontent.com",
+                    "deb.debian.org",
+                    "security.debian.org",
+                    "archive.ubuntu.com",
+                    "security.ubuntu.com",
+                    "registry.npmjs.org",
+                    "nodejs.org",
+                    "deb.nodesource.com",
+                    "storage.googleapis.com",
+                    "downloads.claude.ai",
+                    "claude.ai",
+                    "x.ai",
+                    "antigravity.google",
+                    "antigravity-cli-auto-updater-974169037036.us-central1.run.app",
+                    "internal-host.invalid",
+                    "*.archive.ubuntu.com",
+                    "ports.ubuntu.com",
+                    "dev.meta.ai",
+                    "api.meta.ai",
+                    "lookaside.facebook.com",
+                    "api.modal.com",
+                    "*.w.modal.host"
+                ]
+            },
+            "verifier": {
+                "disable": false,
+                "environment_mode": "separate"
+            }
+        }
+    ]
+}

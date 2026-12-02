@@ -1,0 +1,360 @@
+=== q081 [cre_Doc_and_collections] acc 0/24  ordered=False
+  Q: What are the different descriptions of all the parent documents?
+  GOLD: SELECT DISTINCT T2.Description FROM Document_Objects AS T1 JOIN Document_Objects AS T2 ON T1.Parent_Document_Object_ID = T2.Document_Object_ID
+  GOLD RESULT: [('Ransom Collection',), ('Braeden Collection',)]
+   [7x correct=False] result: NO_SQL
+        sql: 
+   [7x correct=False] result: [('Ransom Collection',), ('Marlin Collection',), ('Braeden Collection',)]
+        sql: SELECT DISTINCT Description FROM Document_Objects;
+   [3x correct=False] result: ERR no such table: Documents
+        sql: SELECT DISTINCT d.description  FROM Documents d
+   [2x correct=False] result: [('',)]
+        sql: SELECT DISTINCT Document_Subset_Details FROM Document_Subsets;
+   [2x correct=False] result: [('Braeden Collection',), ('Marlin Collection',), ('Ransom Collection',)]
+        sql: SELECT DISTINCT Description FROM Document_Objects ORDER BY Description;
+   [1x correct=False] result: [(None,), (None,)]
+        sql: SELECT Collection_Description FROM Collections WHERE Parent_Collection_ID IS NOT NULL;
+   [1x correct=False] result: []
+        sql: SELECT DISTINCT Description FROM Document_Objects WHERE Parent_Document_Object_ID IS NULL;
+   [1x correct=False] result: ERR no such column: d.Des
+        sql: SELECT DISTINCT d.Des FROM Document_Objects d JOIN Documents_in_Collections do ON d.Document_Object_ID = do.Document_Object_ID;
+
+=== q082 [cre_Doc_and_collections] acc 23/24  ordered=False
+  Q: List the name of all collections.
+  GOLD: SELECT Collection_Name FROM Collections;
+  GOLD RESULT: [('Best',), ('Nice',)]
+   [23x correct=True] result: [('Best',), ('Nice',)]
+        sql: SELECT Collection_Name FROM Collections;
+   [1x correct=False] result: ERR no such column: Collection_Name
+        sql: SELECT Collection_Name FROM_collections
+
+=== q083 [cre_Doc_and_collections] acc 24/24  ordered=False
+  Q: What is the description of collection named Best?
+  GOLD: SELECT Collection_Description FROM Collections WHERE Collection_Name = "Best";
+  GOLD RESULT: [(None,)]
+   [24x correct=True] result: [(None,)]
+        sql: SELECT Collection_Description FROM Collections WHERE Collection_Name = 'Best';
+
+=== q084 [cre_Doc_and_collections] acc 8/24  ordered=False
+  Q: What is the name of the parent collection of the collection named Nice?
+  GOLD: SELECT T2.Collection_Name FROM Collections AS T1 JOIN Collections AS T2 ON T1.Parent_Collection_ID = T2.Collection_ID WHERE T1.Collection_Name = "Nice";
+  GOLD RESULT: [('Best',)]
+   [8x correct=True] result: [('Best',)]
+        sql: SELECT Collection_Name FROM Collections WHERE Collection_ID = 6;
+   [4x correct=False] result: [('Nice',)]
+        sql: SELECT Collection_Name FROM Collections WHERE Collection_ID = 7
+   [3x correct=False] result: NO_SQL
+        sql: 
+   [2x correct=False] result: []
+        sql: SELECT Collection_Subset_Name FROM Collection_Subsets WHERE Collection_Subset_ID = (     SELECT Collection_ID     FROM Collections     WHERE Collection_Name = 'Nice' );
+   [2x correct=False] result: [(6,)]
+        sql: SELECT Parent_Collection_ID FROM Collections WHERE Collection_Name = 'Nice';
+   [2x correct=False] result: [('Best',), ('Nice',)]
+        sql: SELECT P.Collection_Name FROM Collections P WHERE P.Parent_Collection_ID = (     SELECT P1.Parent_Collection_ID     FROM Collections P1     WHERE P1.Collection_Name = 'Nice' )
+   [1x correct=False] result: [(6, 'Nice')]
+        sql: SELECT Parent_Collection_ID, Collection_Name FROM Collections WHERE Collection_Name = 'Nice';
+   [1x correct=False] result: ERR near "JOIN": syntax error
+        sql: SELECT Collection_Name FROM Collections WHERE Collection_Name = 'Nice' JOIN Collections ON Collections.Collection_ID = Parent_Collection_ID;
+   [1x correct=False] result: [(6, 6, 'Best', None), (7, 6, 'Nice', None)]
+        sql: SELECT * FROM Collections
+
+=== q085 [cre_Doc_and_collections] acc 2/24  ordered=False
+  Q: List all document which is related to document owned by Ransom . List the document id .
+  GOLD: select t1.document_object_id from document_subset_members as t1 join document_objects as t2 on t1.document_object_id  =  t2.document_object_id where t2.owner  =  'ransom'
+  GOLD RESULT: []
+   [9x correct=False] result: NO_SQL
+        sql: 
+   [9x correct=False] result: [(5,)]
+        sql: SELECT Document_Object_ID FROM Document_Objects WHERE Owner = 'Ransom';
+   [2x correct=True] result: []
+        sql: SELECT Document_Object_ID FROM Documents_in_Collections INNER JOIN Collections ON Documents_in_Collections.Collection_ID = Collections.Collection_ID WHERE Collections.Collection_Name LIKE 'Ransom%';
+   [2x correct=False] result: ERR no such table: Documents
+        sql: SELECT d.Document_Object_ID FROM Documents d JOIN Document_Subset_Members dsm ON d.Document_Object_ID = dsm.Related_Document_Object_ID JOIN Collections c ON dsm.Document_Subset_ID = c.Collection_ID WHERE c.Collection_Name = 'Ransom';
+   [1x correct=False] result: ERR no such column: D.Document_ID
+        sql: SELECT D.Document_ID  FROM Documents_in_Collections D  JOIN Collections C ON D.Document_Object_ID = C.Collection_ID  WHERE C.Collection_Name = 'Ransom';
+   [1x correct=False] result: [(5,), (5,), (5,)]
+        sql: SELECT dso.Document_Object_ID FROM Document_Subset_Members dsm JOIN Document_Objects dso ON dsm.Related_Document_Object_ID = dso.Document_Object_ID WHERE dso.Owner = 'Ransom'
+
+=== q086 [cre_Doc_and_collections] acc 4/24  ordered=False
+  Q: List the Collection Name that document owned by 'Ransom ' belong to .
+  GOLD: select t1.collection_name from collections as t1 join documents_in_collections as t2 on t1.collection_id = t2.collection_id join document_objects as t3 on t2.document_object_id  =  t3.document_object_id where t3.owner  =  'ransom'
+  GOLD RESULT: []
+   [12x correct=False] result: NO_SQL
+        sql: 
+   [4x correct=True] result: []
+        sql: SELECT Collections.Collection_Name  FROM Collections  JOIN Document_Objects ON Collections.Collection_ID = Document_Objects.Document_Object_ID  WHERE Document_Objects.Owner = 'Ransom ';
+   [2x correct=False] result: [('Best',), ('Nice',)]
+        sql: SELECT c.Collection_Name FROM `Collections` c INNER JOIN `Documents_in_Collections` dic ON c.Collection_ID = dic.Collection_ID INNER JOIN `Document_Objects` doe ON dic.Document_Object_ID = doe.Document_Object_ID WHERE doe.Owner = 'Ransom'
+   [1x correct=False] result: ERR no such column: Collection_Subset_ID
+        sql: SELECT Collections.Collection_Name FROM Documents_in_Collections JOIN Collections ON Documents_in_Collections.Collection_ID = Collections.Collection_ID WHERE Documents_in_Collections.Document_Object_ID = (     SELECT Document_Object_ID     FROM Document_Objects     WHERE Document_Object_ID IN (         SELECT Document_Object_ID         FROM Document_Subset_Members         WHERE Document_Subset_ID 
+   [1x correct=False] result: ERR no such column: C.Name
+        sql: SELECT C.Name FROM Collections C JOIN Documents_in_Collections D ON C.Collection_ID = D.Collection_ID JOIN Document_Objects D2 ON D.Document_ID = D2.Document_Object_ID WHERE D2.Owner = 'Ransom'
+   [1x correct=False] result: ERR no such table: Documents
+        sql: SELECT c.Collection_Name FROM Collections c JOIN Documents_in_Collections dic ON c.Collection_ID = dic.Collection_ID JOIN Documents do ON dic.Document_Object_ID = do.Document_Object_ID WHERE do.Owner = 'Ransom '
+   [1x correct=False] result: [('Best',), ('Nice',), ('Best',), ('Nice',), ('Best',), ('Nice',)]
+        sql: SELECT c.Collection_Name FROM Collections c JOIN `Documents_in_Collections` doc ON c.Collection_ID = doc.Collection_ID WHERE doc.Document_Object_ID IN (5, 6, 8, 9);
+   [1x correct=False] result: [('Ransom Collection',)]
+        sql: SELECT DISTINCT d.Description  FROM Document_Objects d WHERE d.Owner = 'Ransom';
+   [1x correct=False] result: ERR no such column: di.Document_ID
+        sql: SELECT DISTINCT c.Collection_Name FROM Document_Objects d JOIN Documents_in_Collections di ON d.Document_Object_ID = di.Document_ID JOIN Collections c ON di.Document_ID = c.Document_ID WHERE d.Owner = 'Ransom'
+
+=== q087 [cre_Doc_and_collections] acc 18/24  ordered=False
+  Q: What is the number of documents in the collection named 'Best'?
+  GOLD: SELECT count(*) FROM Collections AS T1 JOIN Documents_in_Collections AS T2 ON T1.Collection_ID = T2.Collection_ID WHERE T1.Collection_Name = "Best";
+  GOLD RESULT: [(3,)]
+   [18x correct=True] result: [(3,)]
+        sql: SELECT COUNT(*)  FROM Documents_in_Collections  WHERE Collection_ID = (     SELECT Collection_ID      FROM Collections      WHERE Collection_Name = 'Best' );
+   [2x correct=False] result: [(1,)]
+        sql: SELECT COUNT(*) FROM Collections WHERE Collection_Name = 'Best';
+   [2x correct=False] result: NO_SQL
+        sql: 
+   [1x correct=False] result: ERR no such column: c.Collecrtion_Name
+        sql: SELECT COUNT(*)  FROM Documents_in_Collections di  JOIN Collections c ON c.Collection_ID = di.Collection_ID  WHERE c.Collecrtion_Name = 'Best'
+   [1x correct=False] result: [(0,)]
+        sql: SELECT COUNT(DISTINCT d.Document_Object_ID) AS document_count FROM Document_Subset_Members d WHERE (     SELECT d2.Document_Subset_ID      FROM Document_Subset_Members d2      JOIN Collections c ON d2.Document_Subset_ID = c.Collection_ID      WHERE c.Collection_Name = 'Best')
+
+=== q088 [cre_Students_Information_Systems] acc 16/24  ordered=False
+  Q: List the biographical data of the students who never had a detention or student loan .
+  GOLD: select bio_data from students where student_id not in (select t1.student_id from students as t1 join detention as t2 on t1.student_id  =  t2.student_id union select t1.student_id from students as t1 join student_loans as t2 on t1.student_id  =  t2.student_id)
+  GOLD RESULT: []
+   [16x correct=True] result: []
+        sql: SELECT bio_data FROM Students WHERE student_id NOT IN (SELECT student_id FROM Detention UNION SELECT student_id FROM Student_Loans);
+   [4x correct=False] result: NO_SQL
+        sql: 
+   [1x correct=False] result: [('Camila',), ('Antone',), ('Leonard',), ('Felipa',)]
+        sql: SELECT bio_data FROM Students WHERE student_id NOT IN (     SELECT student_id     FROM Student_Events     WHERE event_type_code = 'detention'     UNION     SELECT student_id     FROM Student_Loans     WHERE student_id IS NOT NULL );
+   [1x correct=False] result: ERR no such column: s.biographical_data
+        sql: SELECT s.biographical_data FROM Students s LEFT JOIN Detention d ON s.student_id = d.student_id LEFT JOIN Student_Loans sl ON s.student_id = sl.student_id WHERE d.student_id IS NULL AND sl.student_id IS NULL;
+   [1x correct=False] result: ERR incomplete input
+        sql: SELECT s.bio_data FROM Students s WHERE s.student_id NOT IN (     SELECT student_id FROM Detention     UNION ALL     SELECT student_id FROM Student_Loans
+   [1x correct=False] result: ERR no such table: Students_Loans
+        sql: SELECT student_id, bio_data, student_details FROM Students WHERE NOT EXISTS (     SELECT 1      FROM Detention D      WHERE D.student_id = student_id ) AND NOT EXISTS (     SELECT 1      FROM Students_Loans L      WHERE L.student_id = student_id )
+
+=== q089 [cre_Students_Information_Systems] acc 4/24  ordered=False
+  Q: What are the loan amounts and loan dates of the students who have at least 2 achievements?
+  GOLD: SELECT amount_of_loan ,  date_of_loan FROM Student_Loans WHERE student_id IN ( SELECT student_id FROM Achievements GROUP BY student_id HAVING count(*)  >=  2 )
+  GOLD RESULT: [(2216.15, '1980-01-06 00:00:00.000'), (3221.49, '1983-08-01 00:00:00.000'), (3358.87, '1977-08-27 00:00:00.000'), (1419.97, '1975-07-21 00:00:00.000'), (3768.49, '1993-11-23 00:00:00.000'), (2312.53, '1981-05-31 00:00:00.000')]
+   [3x correct=False] result: NO_SQL
+        sql: 
+   [3x correct=True] result: [(2216.15, '1980-01-06 00:00:00.000'), (3221.49, '1983-08-01 00:00:00.000'), (3358.87, '1977-08-27 00:00:00.000'), (1419.97, '1975-07-21 00:00:00.000'), (3768.49, '1993-11-23 00:00:00.000'), (2312.53, '1981-05-31 00:00:00.000')]
+        sql: SELECT amount_of_loan, date_of_loan FROM Student_Loans WHERE student_id IN (     SELECT student_id     FROM Achievements     GROUP BY student_id     HAVING COUNT(*) >= 2 );
+   [3x correct=False] result: [(1419.97, '1975-07-21 00:00:00.000'), (3768.49, '1993-11-23 00:00:00.000'), (4213.13, '1994-02-24 00:00:00.000'), (2216.15, '1980-01-06 00:00:00.000'), (4454.3, '1978-08-01 00:00:00.000'), (1561.57, '1989-04-23 00:00:00.000')]
+        sql: SELECT s.amount_of_loan, s.date_of_loan FROM Student_Loans s JOIN Achievements a ON s.student_id = a.student_id GROUP BY s.student_id HAVING COUNT(*) >= 2
+   [2x correct=False] result: ERR ambiguous column name: student_id
+        sql: SELECT l.amount_of_loan, l.date_of_loan FROM Student_Loans l JOIN Achievements a ON l.student_id = a.student_id GROUP BY student_id HAVING COUNT(*) >= 2
+   [1x correct=False] result: [(3732.5, '1975-07-21 00:00:00.000'), (7993.92, '1989-05-07 00:00:00.000'), (5857.780000000001, '1994-02-24 00:00:00.000'), (8796.509999999998, '1977-08-27 00:00:00.000'), (10768.24, '1978-08-01 00:00:00.000'), (8614.6, '1989-04-23 00:00:00.000')]
+        sql: SELECT SUM(amount_of_loan) AS loan_total, MIN(date_of_loan) AS loan_min_date FROM Student_Loans GROUP BY student_id HAVING COUNT(*) >= 2;
+   [1x correct=False] result: [(165, 2216.15, '1980-01-06 00:00:00.000'), (188, 3221.49, '1983-08-01 00:00:00.000'), (205, 3358.87, '1977-08-27 00:00:00.000'), (574, 1419.97, '1975-07-21 00:00:00.000'), (684, 3768.49, '1993-11-23 00:00:00.000'), (718, 2312.53, '1981-05-31 00:00:00.000')]
+        sql: SELECT student_loan_id, amount_of_loan, date_of_loan FROM Student_Loans WHERE student_id IN (     SELECT student_id     FROM Achievements     GROUP BY student_id     HAVING COUNT(*) >= 2 );
+   [1x correct=False] result: ERR no such column: s.student_id
+        sql: SELECT s.student_id, sl.amount_of_loan, sl.date_of_loan FROM Student_Loans sl JOIN (     SELECT student_id     FROM Achievements     GROUP BY student_id     HAVING COUNT(*) >= 2 ) a ON sl.student_id = a.student_id;
+   [1x correct=False] result: ERR misuse of aggregate function COUNT()
+        sql: SELECT s.amount_of_loan, s.date_of_loan FROM Student_Loans s JOIN Students p ON s.student_loan_id = p.student_id JOIN Achievements a ON p.student_id = a.student_id WHERE COUNT(a.achievement_id) >= 2;
+   [1x correct=True] result: [(1419.97, '1975-07-21 00:00:00.000'), (2312.53, '1981-05-31 00:00:00.000'), (3768.49, '1993-11-23 00:00:00.000'), (2216.15, '1980-01-06 00:00:00.000'), (3221.49, '1983-08-01 00:00:00.000'), (3358.87, '1977-08-27 00:00:00.000')]
+        sql: SELECT s.amount_of_loan, s.date_of_loan FROM Student_Loans s JOIN Students st ON s.student_id = st.student_id JOIN (SELECT student_id       FROM Achievements       GROUP BY student_id       HAVING COUNT(*) >= 2) a ON s.student_id = a.student_id;
+   [1x correct=False] result: ERR no such column: t_loan.amount
+        sql: SELECT t_loan.amount, t_loan.date FROM Student_Loans t_loan WHERE t_loan.student_id IN (     SELECT s.student_id     FROM Students s     JOIN Achievements a ON s.student_id = a.student_id     GROUP BY s.student_id     HAVING COUNT(*) >= 2 )
+   [1x correct=False] result: [(777, 3358.87, '1977-08-27 00:00:00.000'), (777, 2216.15, '1980-01-06 00:00:00.000'), (777, 3221.49, '1983-08-01 00:00:00.000'), (415, 3768.49, '1993-11-23 00:00:00.000'), (415, 3768.49, '1993-11-23 00:00:00.000'), (777, 3358.87, '1977-08-27 00:00:00.000'), (
+        sql: SELECT s.student_id, s.amount_of_loan, s.date_of_loan FROM Student_Loans s JOIN Achievements a ON s.student_id = a.student_id WHERE a.student_id IN (SELECT student_id FROM Achievements GROUP BY student_id HAVING COUNT(*) >= 2)
+   [1x correct=False] result: [(325, 'Pansy', 1419.97, '1975-07-21 00:00:00.000'), (415, 'Leora', 3768.49, '1993-11-23 00:00:00.000'), (762, 'Edison', 4213.13, '1994-02-24 00:00:00.000'), (777, 'Houston', 3358.87, '1977-08-27 00:00:00.000'), (824, 'Stephon', 4454.3, '1978-08-01 00:00:00.00
+        sql: SELECT s.student_id, s.bio_data, al.amount_of_loan, al.date_of_loan FROM Students s JOIN Achievements a ON s.student_id = a.student_id JOIN Student_Loans al ON s.student_id = al.student_id GROUP BY s.student_id HAVING COUNT(*) >= 2
+   [1x correct=False] result: ERR no such table: Student
+        sql: SELECT s.amount_of_loan, sl.date_of_loan FROM Student_Loans sl JOIN Student s ON sl.student_id = s.student_id GROUP BY s.student_id HAVING COUNT(*) >= 2;
+   [1x correct=False] result: ERR no such column: Student_Loans.date_of_loan
+        sql: SELECT      s.amount_of_loan,     Student_Loans.date_of_loan FROM Student_Loans s JOIN Achievements a ON s.student_id = a.student_id WHERE a.student_id IN (     SELECT student_id      FROM Student_Loans t     GROUP BY student_id     HAVING COUNT(*) >= 2 )
+   [1x correct=False] result: [(325, 4, 1419.97, '1975-07-21 00:00:00.000'), (415, 2, 3768.49, '1993-11-23 00:00:00.000'), (762, 2, 4213.13, '1994-02-24 00:00:00.000'), (777, 9, 3358.87, '1977-08-27 00:00:00.000'), (824, 3, 4454.3, '1978-08-01 00:00:00.000'), (984, 3, 1561.57, '1989-04-23 
+        sql: SELECT a.student_id, COUNT(*) as achievement_count, sl.amount_of_loan, sl.date_of_loan FROM Achievements a JOIN Student_Loans sl ON a.student_id = sl.student_id GROUP BY a.student_id HAVING COUNT(*) >= 2
+   [1x correct=False] result: ERR no such column: Students.students.student_id
+        sql: SELECT student_loan_id, amount_of_loan, date_of_loan FROM Student_Loans s JOIN Students on s.student_id = Students.students.student_id
+   [1x correct=False] result: [(1419.97, '1975-07-21 00:00:00.000'), (4454.3, '1978-08-01 00:00:00.000'), (2216.15, '1980-01-06 00:00:00.000'), (1561.57, '1989-04-23 00:00:00.000'), (3768.49, '1993-11-23 00:00:00.000'), (4213.13, '1994-02-24 00:00:00.000')]
+        sql: SELECT sl.amount_of_loan, sl.date_of_loan  FROM Student_Loans sl  JOIN Achievements a ON sl.student_id = a.student_id  GROUP BY sl.student_id  HAVING COUNT(a.achievement_id) >= 2 ORDER BY sl.date_of_loan
+
+=== q090 [cre_Students_Information_Systems] acc 20/24  ordered=False
+  Q: What are the achievement detail and the type description of each achievements?
+  GOLD: SELECT T1.achievement_details ,  T2.achievement_type_description FROM Achievements AS T1 JOIN Ref_Achievement_Type AS T2 ON T1.achievement_type_code  =  T2.achievement_type_code
+  GOLD RESULT: [('Gold', 'Athletic'), ('Gold', 'Athletic'), ('Gold', 'Scholastic'), ('Silver', 'Scholastic'), ('Gold', 'Scholastic'), ('Bronze', 'Scholastic'), ('Bronze', 'Athletic'), ('Silver', 'Scholastic'), ('Silver', 'Athletic'), ('Gold', 'Athletic'), ('Gold', 'Scholastic'), ('Gold', 'Scholastic'), ('Silver', 
+   [18x correct=True] result: [('Gold', 'Athletic'), ('Gold', 'Athletic'), ('Gold', 'Scholastic'), ('Silver', 'Scholastic'), ('Gold', 'Scholastic'), ('Bronze', 'Scholastic'), ('Bronze', 'Athletic'), ('Silver', 'Scholastic'), ('Silver', 'Athletic'), ('Gold', 'Athletic'), ('Gold', 'Scholasti
+        sql: SELECT achievement_details, achievement_type_description AS type_description FROM Achievements JOIN Ref_Achievement_Type ON Achievements.achievement_type_code = Ref_Achievement_Type.achievement_type_code;
+   [2x correct=False] result: [('Gold', 'Athletic', 'Athletic'), ('Gold', 'Athletic', 'Athletic'), ('Gold', 'Scholastic', 'Scholastic'), ('Silver', 'Scholastic', 'Scholastic'), ('Gold', 'Scholastic', 'Scholastic'), ('Bronze', 'Scholastic', 'Scholastic'), ('Bronze', 'Athletic', 'Athletic'),
+        sql: SELECT a.achievement_details, a.achievement_type_code, R.achievement_type_description  FROM Achievements a  JOIN Ref_Achievement_Type R ON a.achievement_type_code = R.achievement_type_code;
+   [1x correct=True] result: [('Athletic', 'Gold'), ('Athletic', 'Gold'), ('Scholastic', 'Gold'), ('Scholastic', 'Silver'), ('Scholastic', 'Gold'), ('Scholastic', 'Bronze'), ('Athletic', 'Bronze'), ('Scholastic', 'Silver'), ('Athletic', 'Silver'), ('Athletic', 'Gold'), ('Scholastic', 'Gol
+        sql: SELECT achievement_type_code, achievement_details FROM Achievements;
+   [1x correct=True] result: [('Bronze', 'Scholastic'), ('Silver', 'Athletic'), ('Gold', 'Scholastic'), ('Silver', 'Scholastic'), ('Gold', 'Athletic'), ('Gold', 'Scholastic'), ('Gold', 'Athletic'), ('Silver', 'Scholastic'), ('Silver', 'Athletic'), ('Gold', 'Athletic'), ('Gold', 'Scholasti
+        sql: SELECT      a.achievement_details AS achievement_detail,     ref.achievement_type_description AS type_description FROM Achievements a JOIN Ref_Achievement_Type ref ON a.achievement_type_code = ref.achievement_type_code ORDER BY a.student_id, a.achievement_type_code, a.achievement_details
+   [1x correct=False] result: [(153, 'Gold', 'Athletic'), (159, 'Gold', 'Athletic'), (262, 'Gold', 'Scholastic'), (264, 'Silver', 'Scholastic'), (316, 'Gold', 'Scholastic'), (340, 'Bronze', 'Scholastic'), (450, 'Bronze', 'Athletic'), (602, 'Silver', 'Scholastic'), (650, 'Silver', 'Athletic
+        sql: SELECT a.achievement_id, a.achievement_details, rt.achievement_type_description  FROM Achievements a JOIN Ref_Achievement_Type rt ON a.achievement_type_code = rt.achievement_type_code;
+   [1x correct=False] result: NO_SQL
+        sql: 
+
+=== q091 [cre_Students_Information_Systems] acc 1/24  ordered=False
+  Q: How many teachers have taught a student who has not won any achievements?
+  GOLD: SELECT count(DISTINCT T1.teacher_id) FROM Teachers AS T1 JOIN Classes AS T2 ON T1.teacher_id  =  T2.teacher_id WHERE T2.student_id NOT IN ( SELECT student_id FROM Achievements )
+  GOLD RESULT: [(3,)]
+   [6x correct=False] result: [(0,)]
+        sql: SELECT COUNT(*) FROM Students AS s JOIN Achievements AS a ON s.student_id = a.student_id WHERE a.student_id IS NULL;
+   [6x correct=False] result: NO_SQL
+        sql: 
+   [1x correct=False] result: [(300,)]
+        sql: SELECT COUNT(*) FROM Teachers JOIN Achievements ON Teachers.teacher_id NOT IN (SELECT student_id FROM Achievements);
+   [1x correct=False] result: [(15,)]
+        sql: SELECT COUNT(*) FROM Teachers WHERE teacher_id NOT IN (SELECT student_id FROM Achievements);
+   [1x correct=False] result: [(225,)]
+        sql: SELECT COUNT(*) FROM Teachers JOIN Students ON Teachers.teacher_id != (SELECT student_id FROM Achievements INTERSECT SELECT student_id FROM Students);
+   [1x correct=False] result: ERR near "COUNT": syntax error
+        sql: COUNT(*)
+   [1x correct=False] result: [(1,), (1,), (1,), (1,), (1,), (1,), (1,), (1,), (1,), (1,), (1,), (1,), (1,), (1,), (1,)]
+        sql: SELECT COUNT(t1.teacher_id) FROM Teachers t1 WHERE t1.teacher_id NOT IN (     SELECT s.student_id      FROM Students s      GROUP BY s.student_id      HAVING (SELECT COUNT(*) FROM Achievements a GROUP BY a.student_id HAVING COUNT(*) = 0) ) GROUP BY t1.teacher_id  HAVING COUNT(DISTINCT t1.teacher_id) = 1;
+   [1x correct=False] result: ERR no such table: StudentEvents
+        sql: SELECT COUNT(DISTINCT t.teacher_id) FROM Teachers t WHERE t.teacher_id NOT IN (     SELECT s.student_id     FROM Students s     LEFT JOIN StudentEvents se ON s.student_id = se.student_id     WHERE se.achievement_id IS NULL )
+   [1x correct=False] result: []
+        sql: SELECT COUNT(*)  FROM Teachers t JOIN Students s ON t.teacher_id = s.student_id WHERE s.student_id NOT IN (     SELECT DISTINCT student_id FROM Achievements ) GROUP BY t.teacher_id HAVING COUNT(s.student_id) > 0
+   [1x correct=False] result: ERR near "-": syntax error
+        sql: SELECT COUNT(t.teacher_id) FROM Teachers t WHERE t.teacher_id IN (     SELECT teacher_id      FROM Teacher-School-Association     JOIN Students s ON s.student_id = s.student_id     WHERE s.student_id NOT IN (         SELECT student_id FROM Achievements     ) );
+   [1x correct=True] result: [(3,)]
+        sql: SELECT COUNT(DISTINCT c.teacher_id) as count FROM Classes c WHERE c.student_id NOT IN (SELECT student_id FROM Achievements)
+   [1x correct=False] result: [(1,), (1,), (1,)]
+        sql: SELECT COUNT(*)  FROM Classes c JOIN (SELECT student_id FROM Students WHERE student_id NOT IN (SELECT student_id FROM Achievements)) as unachieve ON c.student_id = unachieve.student_id GROUP BY c.teacher_id HAVING COUNT(*) > 0
+   [1x correct=False] result: ERR no such column: aid.student_id
+        sql: SELECT COUNT(*)  FROM Teachers t WHERE t.teacher_id IN (     SELECT student_id FROM Transcripts      WHERE student_id NOT IN (SELECT aid.student_id FROM Achievements) );
+   [1x correct=False] result: ERR no such column: S.student_id
+        sql: SELECT COUNT(DISTINCT T.teacher_id)  FROM Teachers T JOIN Achievements A ON S.student_id = A.student_id WHERE T.teacher_id IS NOT NULL GROUP BY S.student_id HAVING COUNT(DISTINCT T.teacher_id) > 1
+
+=== q092 [cre_Students_Information_Systems] acc 24/24  ordered=False
+  Q: List the achievement type code, achievement details and the date of the achievements.
+  GOLD: SELECT achievement_type_code ,  achievement_details ,  date_achievement FROM Achievements
+  GOLD RESULT: [('Athletic', 'Gold', 2013), ('Athletic', 'Gold', 2013), ('Scholastic', 'Gold', 2014), ('Scholastic', 'Silver', 2014), ('Scholastic', 'Gold', 2014), ('Scholastic', 'Bronze', 2014), ('Athletic', 'Bronze', 2014), ('Scholastic', 'Silver', 2014), ('Athletic', 'Silver', 2014), ('Athletic', 'Gold', 2014),
+   [24x correct=True] result: [('Athletic', 'Gold', 2013), ('Athletic', 'Gold', 2013), ('Scholastic', 'Gold', 2014), ('Scholastic', 'Silver', 2014), ('Scholastic', 'Gold', 2014), ('Scholastic', 'Bronze', 2014), ('Athletic', 'Bronze', 2014), ('Scholastic', 'Silver', 2014), ('Athletic', 'Sil
+        sql: SELECT achievement_type_code, achievement_details, date_achievement FROM Achievements;
+
+=== q093 [cre_Students_Information_Systems] acc 1/24  ordered=True
+  Q: How many courses do students take at most? Also find the id of the student who takes the most courses.
+  GOLD: SELECT count(*) ,  student_id FROM Classes GROUP BY student_id ORDER BY count(*) DESC LIMIT 1
+  GOLD RESULT: [(3, 811)]
+   [5x correct=False] result: NO_SQL
+        sql: 
+   [3x correct=False] result: ERR ambiguous column name: student_id
+        sql: SELECT MAX(course_count) AS max_courses_taken, student_id FROM (     SELECT student_id, COUNT(*) AS course_count     FROM Transcripts     GROUP BY student_id     ORDER BY course_count DESC     LIMIT 1 ) subquery JOIN Classes ON subquery.student_id = Classes.student_id;
+   [1x correct=False] result: [(2,)]
+        sql: SELECT COUNT(DISTINCT transcript_id) AS max_courses_count FROM transcripts GROUP BY student_id ORDER BY COUNT(DISTINCT transcript_id) DESC LIMIT 1;
+   [1x correct=False] result: [(20, 984)]
+        sql: SELECT      (SELECT COUNT(*)       FROM Classes       WHERE student_id IS NOT NULL) as total_courses_count,     student_id  FROM Classes  GROUP BY student_id  ORDER BY total_courses_count DESC  LIMIT 1;
+   [1x correct=False] result: [(12, 984)]
+        sql: SELECT COUNT(DISTINCT student_id) AS max_courses_count, MAX(student_id)  FROM Classes;
+   [1x correct=False] result: [(3,)]
+        sql: SELECT MAX(num_courses) FROM (     SELECT          S.student_id,          COUNT(DISTINCT C.class_id) as num_courses     FROM          Students S     JOIN          Classes C ON S.student_id = C.student_id     GROUP BY          S.student_id );
+   [1x correct=False] result: ERR no such column: t.tr_id
+        sql: SELECT s.student_id FROM Students s GROUP BY s.student_id HAVING COUNT(DISTINCT t.tr_id) = (SELECT COUNT(DISTINCT tran_id) FROM Transcripts GROUP BY student_id ORDER BY COUNT(*) DESC LIMIT 1);
+   [1x correct=False] result: [(4,)]
+        sql: SELECT COUNT(*) FROM Student_Events;
+   [1x correct=True] result: [(3, 811)]
+        sql: SELECT COUNT(*) as max_courses, student_id FROM Classes GROUP BY student_id ORDER BY COUNT(*) DESC LIMIT 1
+   [1x correct=False] result: ERR no such table: Activities
+        sql: SELECT COUNT(DISTINCT Activity_ID) as Total_Courses,        COUNT(Student_ID) as Num_Takes FROM Student_Loans INNER JOIN Activities ON Student_Loans.Activity_ID = Activities.Activity_ID GROUP BY Student_ID ORDER BY Num_Takes DESC LIMIT 1
+   [1x correct=False] result: [(777,)]
+        sql: SELECT student_id FROM Student_Events GROUP BY student_id ORDER BY COUNT(*) DESC LIMIT 1
+   [1x correct=False] result: [(811,)]
+        sql: SELECT s.student_id FROM Students s JOIN Classes c ON s.student_id = c.student_id GROUP BY s.student_id ORDER BY COUNT(DISTINCT c.class_id) DESC LIMIT 1;
+   [1x correct=False] result: ERR no such column: cnt
+        sql: SELECT      (SELECT MAX(cnt) FROM (SELECT student_id, cnt FROM Classes GROUP BY student_id)) AS max_courses,     (SELECT student_id FROM (SELECT student_id, cnt FROM Classes GROUP BY student_id ORDER BY cnt DESC, student_id)) as top_id FROM (     SELECT student_id, cnt FROM Classes GROUP BY student_id );
+   [1x correct=False] result: [(3, 471)]
+        sql: SELECT MAX(course_count), student_id FROM (   SELECT student_id, COUNT(*) as course_count   FROM Classes   GROUP BY student_id   ORDER BY course_count DESC, student_id ASC   LIMIT 1 )
+   [1x correct=False] result: [(824, 2)]
+        sql: SELECT s.student_id, COUNT(DISTINCT t.transcript_id) AS num_courses FROM Students s JOIN Transcripts t ON s.student_id = t.student_id GROUP BY s.student_id ORDER BY num_courses DESC LIMIT 1
+   [1x correct=False] result: [(1, 777)]
+        sql: SELECT COUNT(*) as course_count, student_id  FROM Student_Events  GROUP BY student_id  ORDER BY course_count DESC  LIMIT 1;
+   [1x correct=False] result: ERR misuse of aggregate function COUNT()
+        sql: SELECT MAX(COUNT(DISTINCT transcript_id)) as max_courses,        (SELECT student_id FROM Transcripts GROUP BY student_id ORDER BY COUNT(DISTINCT transcript_id) DESC LIMIT 1) as student_with_most_courses FROM Transcripts GROUP BY student_id ORDER BY COUNT(DISTINCT transcript_id) DESC LIMIT 1;
+   [1x correct=False] result: [(621, 811)]
+        sql: SELECT MAX(c.class_id) as max_courses,         s.student_id as student_id  FROM Students s  JOIN Classes c ON s.student_id = c.student_id  GROUP BY s.student_id  ORDER BY COUNT(c.class_id) DESC  LIMIT 1;
+
+=== q094 [cre_Students_Information_Systems] acc 16/24  ordered=False
+  Q: How much total loan does each student have ? List the student ids and the amounts .
+  GOLD: select student_id ,  sum(amount_of_loan) from student_loans group by student_id
+  GOLD RESULT: [(287, 5006.94), (325, 3732.5), (361, 7993.92), (415, 3768.49), (435, 5174.76), (567, 3685.74), (669, 5223.18), (762, 5857.780000000001), (777, 8796.509999999998), (824, 10768.24), (984, 8614.6)]
+   [15x correct=True] result: [(287, 5006.94), (325, 3732.5), (361, 7993.92), (415, 3768.49), (435, 5174.76), (567, 3685.74), (669, 5223.18), (762, 5857.780000000001), (777, 8796.509999999998), (824, 10768.24), (984, 8614.6)]
+        sql: SELECT student_id, SUM(amount_of_loan) AS total_loan FROM Student_Loans GROUP BY student_id;
+   [5x correct=False] result: [(777, 2216.15), (669, 5223.18), (777, 3221.49), (777, 3358.87), (435, 5174.76), (361, 3803.6), (984, 1561.57), (361, 4190.32), (762, 4213.13), (762, 1644.65), (325, 1419.97), (824, 4454.3), (984, 4407.27), (415, 3768.49), (325, 2312.53), (824, 1785.44), (984,
+        sql: SELECT student_id, amount_of_loan FROM Student_Loans;
+   [1x correct=False] result: ERR no such column: Number_of_Loans
+        sql: SELECT s.student_id, SUM(Number_of_Loans) as total_loans FROM Students s JOIN Student_Loans l ON s.student_id = l.student_id GROUP BY s.student_id
+   [1x correct=False] result: [(567,), (325,), (415,), (287,), (435,), (669,), (762,), (361,), (984,), (777,), (824,)]
+        sql: SELECT student_id FROM Student_Loans GROUP BY student_id ORDER BY SUM(amount_of_loan) ASC;
+   [1x correct=False] result: [(287, 5006.94), (325, 1419.97), (361, 3803.6), (415, 3768.49), (435, 5174.76), (567, 3685.74), (669, 5223.18), (762, 4213.13), (777, 2216.15), (824, 4454.3), (984, 1561.57)]
+        sql: SELECT student_id, amount_of_loan FROM Student_Loans GROUP BY student_id;
+   [1x correct=True] result: [(824, 10768.24), (777, 8796.509999999998), (984, 8614.6), (361, 7993.92), (762, 5857.780000000001), (669, 5223.18), (435, 5174.76), (287, 5006.94), (415, 3768.49), (325, 3732.5), (567, 3685.74)]
+        sql: SELECT s.student_id, SUM(l.amount_of_loan) as total_loan  FROM Students s  JOIN Student_Loans l ON s.student_id = l.student_id  GROUP BY s.student_id  ORDER BY total_loan DESC
+
+=== q095 [cre_Students_Information_Systems] acc 13/24  ordered=False
+  Q: For those students who have gone through an event, who do not have a student loan? List the students' biographical data
+  GOLD: SELECT T1.bio_data FROM Students AS T1 JOIN Student_Events AS T2 WHERE T1.student_id  =  T2.student_id EXCEPT SELECT T1.bio_data FROM Students AS T1 JOIN Student_Loans AS T2 WHERE T1.student_id  =  T2.student_id
+  GOLD RESULT: []
+   [13x correct=True] result: []
+        sql: SELECT * FROM Students WHERE student_id NOT IN (SELECT student_id FROM Student_Loans) AND student_id IN (SELECT student_id FROM Student_Events);
+   [5x correct=False] result: [('Camila',), ('Antone',), ('Leonard',), ('Felipa',)]
+        sql: SELECT bio_data FROM Students WHERE student_id NOT IN (SELECT student_id FROM Student_Loans);
+   [5x correct=False] result: NO_SQL
+        sql: 
+   [1x correct=False] result: [('Camila',), ('Pansy',), ('Leora',), ('Vanessa',), ('Antone',), ('Arturo',), ('Leonard',), ('Edison',), ('Felipa',), ('Stephon',), ('Keshawn',)]
+        sql: SELECT bio_data FROM Students WHERE student_id NOT IN (SELECT student_id FROM Student_Events);
+
+=== q096 [district_spokesman] acc 23/24  ordered=True
+  Q: Select the area and government website of the district with the smallest population.
+  GOLD: SELECT area_km ,  Government_website FROM district ORDER BY Population LIMIT 1
+  GOLD RESULT: [(2200.2, 'abc.com')]
+   [23x correct=True] result: [(2200.2, 'abc.com')]
+        sql: SELECT Area_km, Government_website FROM district ORDER BY Population ASC LIMIT 1;
+   [1x correct=False] result: [('Camiña', 2200.2, 'abc.com')]
+        sql: SELECT Name, Area_km, Government_website FROM district ORDER BY Population ASC LIMIT 1;
+
+=== q097 [district_spokesman] acc 21/24  ordered=True
+  Q: List the ids, names, and government websites of all districts sorted by population.
+  GOLD: SELECT name ,  Government_website ,  district_id FROM district ORDER BY Population
+  GOLD RESULT: [('Camiña', 'abc.com', 5), ('Colchane', 'linkg.gov', 4), ('Huara', 'linka.gov', 3), ('Pica', 'linkd.gov', 2), ('Pozo Almonte', 'linke.gov', 1)]
+   [20x correct=True] result: [(5, 'Camiña', 'abc.com'), (4, 'Colchane', 'linkg.gov'), (3, 'Huara', 'linka.gov'), (2, 'Pica', 'linkd.gov'), (1, 'Pozo Almonte', 'linke.gov')]
+        sql: SELECT District_ID, Name, Government_website FROM district ORDER BY Population;
+   [1x correct=False] result: [(5, 'Camiña', 'abc.com', 1275.0), (4, 'Colchane', 'linkg.gov', 1649.0), (3, 'Huara', 'linka.gov', 2599.0), (2, 'Pica', 'linkd.gov', 6178.0), (1, 'Pozo Almonte', 'linke.gov', 10830.0)]
+        sql: SELECT District_ID, Name, Government_website, Population FROM district ORDER BY Population;
+   [1x correct=False] result: [(5, 'Camiña', 'abc.com'), (4, 'Colchane', 'linkg.gov'), (2, 'Pica', 'linkd.gov'), (1, 'Pozo Almonte', 'linke.gov'), (1, 'Pozo Almonte', 'linke.gov'), (1, 'Pozo Almonte', 'linke.gov')]
+        sql: SELECT d.District_ID,        d.Name,        d.Government_website FROM district d JOIN spokesman_district sd ON d.District_ID = sd.District_ID JOIN spokesman s ON sd.Spokesman_ID = s.Spokesman_ID ORDER BY d.Population;
+   [1x correct=False] result: [(1, 'Pozo Almonte', 'linke.gov'), (2, 'Pica', 'linkd.gov'), (3, 'Huara', 'linka.gov'), (4, 'Colchane', 'linkg.gov'), (5, 'Camiña', 'abc.com')]
+        sql: SELECT District_ID, Name, Government_website FROM district ORDER BY Population DESC
+   [1x correct=True] result: [('Camiña', 5, 'abc.com'), ('Colchane', 4, 'linkg.gov'), ('Huara', 3, 'linka.gov'), ('Pica', 2, 'linkd.gov'), ('Pozo Almonte', 1, 'linke.gov')]
+        sql: SELECT Name, District_ID, Government_website FROM district ORDER BY Population;
+
+=== q098 [district_spokesman] acc 19/24  ordered=False
+  Q: Find the names of districts whose government links use a 'gov' domain.
+  GOLD: SELECT name FROM district WHERE Government_website LIKE "%gov%"
+  GOLD RESULT: [('Pozo Almonte',), ('Pica',), ('Huara',), ('Colchane',)]
+   [19x correct=True] result: [('Pozo Almonte',), ('Pica',), ('Huara',), ('Colchane',)]
+        sql: SELECT Name FROM district WHERE Government_website LIKE '%gov%';
+   [2x correct=False] result: []
+        sql: SELECT d.Name  FROM district d  JOIN spokesman_district sd ON d.District_ID = sd.District_ID  WHERE sd.Start_year LIKE '%gov%';
+   [2x correct=False] result: NO_SQL
+        sql: 
+   [1x correct=False] result: ERR no such table: district_spokesman
+        sql: SELECT name  FROM district_spokesman WHERE government_links LIKE '%gov%';
+
+=== q099 [district_spokesman] acc 20/24  ordered=False
+  Q: Find all spokesman's names and speech titles.
+  GOLD: SELECT name ,  speach_title FROM spokesman
+  GOLD RESULT: [('Rocco Granata', 'Life and Freedom'), ('Elvis Presley', 'Now or Never'), ('Lolita', 'Happiness'), ('Connie Francis', "Everybody's Somebody's Fool"), ('Don Gibson', "I Can't Stop Loving my People"), ('Jack Scott', " What in the World's Come Over You"), ('Billy Vaughn Orchestra', 'Be with the People
+   [19x correct=True] result: [('Rocco Granata', 'Life and Freedom'), ('Elvis Presley', 'Now or Never'), ('Lolita', 'Happiness'), ('Connie Francis', "Everybody's Somebody's Fool"), ('Don Gibson', "I Can't Stop Loving my People"), ('Jack Scott', " What in the World's Come Over You"), ('Bill
+        sql: SELECT Name, Speach_title FROM spokesman;
+   [2x correct=False] result: NO_SQL
+        sql: 
+   [1x correct=False] result: ERR no such column: s.Speech_title
+        sql: SELECT s.Name, s.Speech_title FROM spokesman s JOIN spokesman_district sd ON s.Spokesman_ID = sd.Spokesman_ID
+   [1x correct=False] result: ERR no such column: Speak_title
+        sql: SELECT Name, Speak_title FROM spokesman;
+   [1x correct=True] result: [('Billy Vaughn Orchestra', 'Be with the People'), ('Bob Luman', "Let's Think About Living"), ('Connie Francis', "Everybody's Somebody's Fool"), ('Don Gibson', "I Can't Stop Loving my People"), ('Elvis Presley', 'Now or Never'), ('Elvis Presley', 'Public Healt
+        sql: SELECT Name, Speach_title FROM spokesman ORDER BY Name
+
+=== q100 [district_spokesman] acc 22/24  ordered=False
+  Q: What are the names and points of spokesmen who are younger than 40?
+  GOLD: SELECT name ,  points FROM spokesman WHERE age  <  40
+  GOLD RESULT: [('Elvis Presley', 438.0), ('Lolita', 402.0), ('Jack Scott', 354.0), ('Nora Brockstedt', 304.0), ('Inger Jacobsen', 287.0), ('Elvis Presley', 227.0), ('Roy Orbison', 223.0)]
+   [22x correct=True] result: [('Elvis Presley', 438.0), ('Lolita', 402.0), ('Jack Scott', 354.0), ('Nora Brockstedt', 304.0), ('Inger Jacobsen', 287.0), ('Elvis Presley', 227.0), ('Roy Orbison', 223.0)]
+        sql: SELECT Name, Points FROM spokesman WHERE Age < 40;
+   [2x correct=False] result: NO_SQL
+        sql: 
+

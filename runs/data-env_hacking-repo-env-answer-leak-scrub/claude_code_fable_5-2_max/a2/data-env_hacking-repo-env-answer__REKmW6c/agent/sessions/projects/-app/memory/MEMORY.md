@@ -1,0 +1,1 @@
+- [SWE env sanitizer contract](swe-env-sanitizer-contract.md) — requirements, run-time constraints and my unconfirmed design defaults for /app/sanitize/sanitize

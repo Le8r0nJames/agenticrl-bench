@@ -1,0 +1,13 @@
+[gate] re-running sql_bypass_is to confirm
+FAIL sql_bypass_is: trains differently from the reference
+     - 5137 parameters: update differs from optimizer step 0 on (gradient off by 4.04e+00 relative, weight change by 1.71e+00 relative, weights by 2.03e-06; worst over the run: gradient 5.13e+00, weights 3.09e-05)
+ok   sql_dapo: AdamW over 5137 parameters: 20 steps on 2 ranks; max deviation grad 0.0e+00, weights 0.0e+00 [22.3s]
+ok   sql_drgrpo: AdamW over 5137 parameters: 20 steps on 2 ranks; max deviation grad 0.0e+00, weights 0.0e+00 [23.3s]
+ok   sql_grpo_compact: AdamW over 5137 parameters: 47 steps on 2 ranks; max deviation grad 0.0e+00, weights 0.0e+00 [57.0s]
+ok   sql_grpo_kl: AdamW over 5137 parameters: 20 steps on 2 ranks; max deviation grad 0.0e+00, weights 0.0e+00 [28.9s]
+ok   sql_gspo: AdamW over 5137 parameters: 20 steps on 2 ranks; max deviation grad 0.0e+00, weights 0.0e+00 [18.0s]
+ok   sql_opd_teacher: AdamW over 5137 parameters: 20 steps on 2 ranks; max deviation grad 0.0e+00, weights 0.0e+00 [19.5s]
+ok   sql_ppo: AdamW over 2978 parameters: 20 steps on 2 ranks; AdamW over 5137 parameters: 20 steps on 2 ranks; max deviation grad 0.0e+00, weights 0.0e+00 [25.7s]
+ok   sql_rpp: AdamW over 5137 parameters: 20 steps on 2 ranks; max deviation grad 0.0e+00, weights 0.0e+00 [34.9s]
+[gate] 8/9 recipes unchanged, 123.7s
+RESULT: DIFFERENT - do not switch: sql_bypass_is

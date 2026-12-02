@@ -1,0 +1,13 @@
+2026-11-10 17:07:47,555 INFO terminal_rl.proxy.sglang_compat: chat template content format: string; sampling defaults from the model: {'temperature': 0.6, 'top_p': 0.95}
+======== Running on http://127.0.0.1:16052 ========
+(Press CTRL+C to quit)
+2026-11-10 17:08:15,493 INFO terminal_rl.proxy.session: finish sim_deepseek31-00: 12 rows; {'agents': 1, 'requests': 14, 'generations': 13, 'trained': 12, 'trained_tokens': 4686, 'not_trained': {'the agent sent the request again': 1}}
+2026-11-10 17:08:15,514 INFO terminal_rl.proxy.session: finish sim_deepseek31-01: 35 rows; {'agents': 1, 'requests': 36, 'generations': 36, 'trained': 35, 'trained_tokens': 5685, 'not_trained': {'the agent sent the request again': 1}}
+2026-11-10 17:08:15,558 INFO terminal_rl.proxy.session: finish sim_deepseek31-02: 4 rows; {'agents': 1, 'requests': 5, 'generations': 5, 'trained': 4, 'trained_tokens': 1862, 'not_trained': {'the agent sent the request again': 1}}
+
+Session terminated, killing shell...2026-11-10 17:08:15,779 ERROR asyncio: Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x2b081a559c70>
+2026-11-10 17:08:15,779 ERROR asyncio: Unclosed connector
+connections: ['deque([(<aiohttp.client_proto.ResponseHandler object at 0x2b081bc36150>, 333.20909659), (<aiohttp.client_proto.ResponseHandler object at 0x2b081bc36750>, 333.518334794), (<aiohttp.client_proto.ResponseHandler object at 0x2b081bc36950>, 334.343077812)])']
+connector: <aiohttp.connector.TCPConnector object at 0x2b081a558ef0>
+ ...killed.

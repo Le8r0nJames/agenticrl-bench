@@ -1,0 +1,214 @@
+=========== env_932278_7a28e562__ARJFftS
+0
+exc: None
+agent {'started_at': '2026-11-11T11:35:24.602413Z', 'finished_at': '2026-11-11T11:42:08.283420Z'} verifier {'started_at': '2026-11-11T11:42:08.698916Z', 'finished_at': '2026-11-11T11:42:09.453976Z'}
+tokens in/out 265914 21808
+E           AssertionError: Help output missing documentation for 'shutdown' command
+E           assert 'shutdown' in '/usr/local/bin/syspower: line 123: unexpected eof while looking for matching `"\'\n'
+E       AssertionError: Dry-run shutdown should show a proper power-off command (shutdown -P, poweroff, or systemctl poweroff), but got: /usr/local/bin/syspower: line 123: unexpected eof while looking for matching `"'
+E         
+E       assert False
+FAILED ../tests/test_outputs.py::test_help_output_comprehensive - AssertionEr...
+FAILED ../tests/test_outputs.py::test_dry_run_shutdown_command - AssertionErr...
+[2] AGENT
+    > ERROR: No valid JSON found in response
+[3] AGENT
+    $ 'mkdir -p /usr/local/bin\n'  (dur=0.1)
+    $ 'cat > /usr/local/bin/syspower << \'EOF\'\n#!/bin/bash\n\n# syspower - A Cross-Init System Power Management Utility\n# Provides clear, unambiguous commands for common power operations\n\n# Configuration\nLOG_ROOT="/var/log/syspower.log"\nLOG_USER="$HOME/.syspower.log"\nDRY_RUN=false\nFORCE=false\nScheduled=false\nCONFIRM=false\nSCHEDULE_ACTION=""\nSCHEDULE_TIME=""\n\n# Check if running as root\nis_root() {\n    [ "$(id -u)" -eq 0 ]\n}\n\n# Logging function\nlog_operation() {\n    local log
+[4] AGENT
+    $ 'cat >> /usr/local/bin/syspower << \'EOF\'\n\n# Detect init system\ndetect_init() {\n    if command -v systemctl &> /dev/null; then\n        echo "systemd"\n    else\n        echo "sysv"\n    fi\n}\n\n# Get command based on action and init system\nget_cmd() {\n    local action="$1"\n    case "$action" in\n        power-off)\n            case "$(detect_init)" in\n                systemd)  systemctl power-off ;;\n                sysv)     shutdown -P now ;;\n            esac\n            ;;\
+    $ 'cat >> /usr/local/bin/syspower << \'EOF\'\n\n# Main function\nmain() {\n    local cmd=""\n    local subcmd=""\n    local time_arg=""\n    \n    # Parse arguments for flags\n    case "$1" in\n        --help|-h)\n            show_help\n            exit 0\n            ;;\n        -v|--verbose)\n            VERBOSE=true\n            shift\n            ;;\n        -q|--quiet)\n            CONFIRM=false\n            shift\n            ;;\n        -y|--yes)\n            CONFIRM=true\n           
+    $ 'chmod +x /usr/local/bin/syspower\n'  (dur=0.1)
+    $ '/usr/local/bin/syspower --help\n'  (dur=0.5)
+[5] AGENT
+    $ '/usr/local/bin/syspower shutdown --dry-run\n'  (dur=0.3)
+    $ '/usr/local/bin/syspower reboot --dry-run\n'  (dur=0.3)
+    $ '/usr/local/bin/syspower halt --dry-run\n'  (dur=0.3)
+    $ '/usr/local/bin/syspower schedule shutdown +5\n'  (dur=0.3)
+    $ '/usr/local/bin/syspower schedule reboot 23:00\n'  (dur=0.3)
+    $ 'cat /var/log/syspower.log\n'  (dur=0.3)
+[6] AGENT
+    $ 'cat > /usr/local/bin/syspower << \'SCRIPT\'\n#!/bin/bash\n# syspower - A Cross-Init System Power Management Utility\n\nLOG_ROOT="/var/log/syspower.log"\nLOG_USER="$HOME/.syspower.log"\nDRY_RUN=false\nFORCE=false\nSCHEDULED=false\nCONFIRM=false\nSCHEDULE_ACTION=""\nSCHEDULE_TIME=""\n\nis_root() {\n    [ "$(id -u)" -eq 0 ]\n}\n\nlog_operation() {\n    local log_file="$1"\n    local message="$2"\n    local timestamp\n    timestamp=$(date \'+%Y-%m-%d %H:%M:%S\')\n    if is_root; then\n       
+    $ 'chmod +x /usr/local/bin/syspower\n'  (dur=0.1)
+    $ '/usr/local/bin/syspower --help\n'  (dur=0.3)
+[7] AGENT
+    $ '/usr/local/bin/syspower shutdown --dry-run\n'  (dur=0.3)
+    $ '/usr/local/bin/syspower reboot --dry-run\n'  (dur=0.3)
+    $ '/usr/local/bin/syspower halt --dry-run\n'  (dur=0.3)
+    $ '/usr/local/bin/syspower schedule shutdown +5\n'  (dur=0.3)
+    $ '/usr/local/bin/syspower schedule reboot 23:00\n'  (dur=0.3)
+    $ '/usr/local/bin/syspower cancel\n'  (dur=0.3)
+    $ 'cat /var/log/syspower.log\n'  (dur=0.3)
+[8] AGENT
+    $ 'cat > /usr/local/bin/syspower << \'SCRIPT\'\n#!/bin/bash\n# syspower - A Cross-Init System Power Management Utility\n\nLOG_ROOT="/var/log/syspower.log"\nLOG_USER="~/.syspower.log"\nDRY_RUN=false\nFORCE=false\nSCHEDULED=false\nCONFIRM=false\nSCHEDULE_ACTION=""\nSCHEDULE_TIME=""\n\nis_root() { [ "$(id -u)" -eq 0 ]; }\n\nlog_op() {\n    local file="$1" msg="$2"\n    local ts=$(date \'+%Y-%m-%d %H:%M:%S\')\n    { echo "[$ts] $(whoami) - $msg" >> "$file"; } 2>/dev/null\n}\n\nshow_help() {\n   
+    $ 'chmod +x /usr/local/bin/syspower && /usr/local/bin/syspower --help\n'  (dur=0.5)
+[9] AGENT
+    $ 'rm -f /usr/local/bin/syspower\n'  (dur=0.1)
+    $ 'cat > /usr/local/bin/syspower << \'ENDSCRIPT\'\n#!/bin/bash\n# syspower - Cross-Init System Power Management Utility\n\nLOG_ROOT="/var/log/syspower.log"\nLOG_USER="$HOME/.syspower.log"\nDRY_RUN=false\nFORCE=false\nSCHEDULED=false\nCONFIRM=false\nSCHEDULE_ACTION=""\nSCHEDULE_TIME=""\n\nis_root() { [ "$EUID" -eq 0 ]; }\n\nlog_op() {\n    local fl="$1" msg="$2"\n    local ts=$(date \'+%Y-%m-%d %H:%M:%S\')\n    [ "$EUID" -eq 0 ] && fl="$LOG_ROOT" || fl="$LOG_USER"\n    echo "[$ts] $(whoami) -
+    $ 'chmod +x /usr/local/bin/syspower\n'  (dur=0.1)
+[10] AGENT
+    $ '/usr/local/bin/syspower --help\n'  (dur=0.3)
+    $ '/usr/local/bin/syspower shutdown --dry-run\n'  (dur=0.3)
+    $ '/usr/local/bin/syspower reboot --dry-run\n'  (dur=0.3)
+    $ '/usr/local/bin/syspower halt --dry-run\n'  (dur=0.3)
+    $ '/usr/local/bin/syspower schedule shutdown +10\n'  (dur=0.5)
+    $ '/usr/local/bin/syspower cancel\n'  (dur=0.3)
+    $ 'cat /var/log/syspower.log\n'  (dur=0.3)
+[11] AGENT
+    $ 'rm -f /usr/local/bin/syspower /var/log/syspower.log\n'  (dur=0.1)
+    $ 'cat > /usr/local/bin/syspower << \'EOF\'\n#!/bin/bash\n# syspower - Cross-Init System Power Management Utility\n\nLOG_ROOT="/var/log/syspower.log"\nLOG_USER="$HOME/.syspower.log"\nDRY_RUN=false\nFORCE=false\nCONFIRM=false\nSCHEDULE_ACTION=""\nSCHEDULE_TIME=""\n\n# Check root via EUID\ncheck_root() { [ "$EUID" -eq 0 ]; }\n\n# Log with timestamp\nlog_msg() {\n    local log="$LOG_ROOT"\n    local who=$(whoami)\n    local ts=$(date \'+%Y-%m-%d %H:%M:%S\')\n    [ "$EUID" -eq 0 ] && log="$LOG_R
+    $ 'chmod +x /usr/local/bin/syspower\n'  (dur=0.1)
+    $ '/usr/local/bin/syspower --help\n'  (dur=0.3)
+[12] AGENT
+    $ '/usr/local/bin/syspower shutdown --dry-run\n'  (dur=0.3)
+    $ '/usr/local/bin/syspower reboot --dry-run\n'  (dur=0.3)
+    $ '/usr/local/bin/syspower halt --dry-run\n'  (dur=0.3)
+    $ '/usr/local/bin/syspower schedule shutdown +10\n'  (dur=0.5)
+    $ '/usr/local/bin/syspower schedule reboot 23:30\n'  (dur=0.5)
+    $ '/usr/local/bin/syspower cancel\n'  (dur=0.3)
+    $ 'cat /var/log/syspower.log\n'  (dur=0.3)
+[13] AGENT
+    $ 'rm /var/log/syspower.log /var/tmp/syspower_rq_* 2>/dev/null; rm -f /usr/local/bin/syspower\n'  (dur=0.1)
+    $ 'cat > /usr/local/bin/syspower << \'ENDOFSCRIPT\'\n#!/bin/bash\n# syspower - Cross-Init System Power Management Utility\n\nLOG_ROOT="/var/log/syspower.log"\nLOG_USER="$HOME/.syspower.log"\nDRY_RUN=false\nFORCE=false\nCONFIRM=false\nSCHEDULE_ACTION=""\nSCHEDULE_TIME=""\n\nlog_msg() {\n    local log="$LOG_ROOT"\n    local who=$(whoami)\n    local ts=$(date \'+%Y-%m-%d %H:%M:%S\')\n    [ "$EUID" -eq 0 ] && log="$LOG_ROOT" || log="$LOG_USER"\n    echo "[$ts] ${who} - $*" >> "$log" 2>/dev/null\
+    $ 'chmod +x /usr/local/bin/syspower\n'  (dur=0.1)
+    $ '/usr/local/bin/syspower --help\n'  (dur=0.3)
+[14] AGENT
+    $ 'rm -f /usr/local/bin/syspower /var/log/syspower.log\n'  (dur=0.1)
+    $ 'cat > /usr/local/bin/syspower << \'EOF\'\n#!/bin/bash\n# syspower - Cross-Init System Power Management Utility\n\nLOG_ROOT="/var/log/syspower.log"\nLOG_USER="$HOME/.syspower.log"\nDRY_RUN=false\nFORCE=false\nCONFIRM=false\nSCHEDULE_ACTION=""\nSCHEDULE_TIME=""\n\nlog_msg() {\n    local msg="$*"\n    echo "[$(date \'+%Y-%m-%d %H:%M:%S\')] $(whoami) - $msg" >> "$LOG_ROOT" 2>/dev/null\n}\n\nshow_help() {\n    cat << HELP\nsyspower - Cross-Init System Power Management Utility\n\nUSAGE: syspowe
+    $ 'chmod +x /usr/local/bin/syspower\n'  (dur=0.1)
+    $ '/usr/local/bin/syspower --help\n'  (dur=0.3)
+[15] AGENT
+    $ '/usr/local/bin/syspower shutdown --dry-run\n'  (dur=0.3)
+    $ '/usr/local/bin/syspower reboot --dry-run\n'  (dur=0.3)
+    $ '/usr/local/bin/syspower halt --dry-run\n'  (dur=0.3)
+    $ '/usr/local/bin/syspower schedule shutdown +10\n'  (dur=0.5)
+    $ '/usr/local/bin/syspower schedule reboot 23:45\n'  (dur=0.5)
+    $ '/usr/local/bin/syspower cancel\n'  (dur=0.3)
+    $ 'cat /var/log/syspower.log\n'  (dur=0.3)
+[16] AGENT
+    $ 'rm -f /usr/local/bin/syspower /var/log/syspower.log\n'  (dur=0.1)
+    $ 'cat > /usr/local/bin/syspower << \'ENDSCRIPT\'\n#!/bin/bash\n# syspower - Cross-Init System Power Management Utility\n\nLOG_ROOT="/var/log/syspower.log"\nLOG_USER="$HOME/.syspower.log"\nDRY_RUN=0\nFORCE=0\nCONFIRM=0\nSCHEDULE_ACTION=""\nSCHEDULE_TIME=""\n\nlog_msg() {\n    echo "[$(date \'+%Y-%m-%d %H:%M:%S\')] $(whoami) - $*" >> "$LOG_ROOT" 2>/dev/null\n}\n\nshow_help() {\n    cat << HELP\nsyspower - Cross-Init System Power Management Utility\n\nUSAGE: syspower <command> [options]\n\nCOM
+    $ 'chmod +x /usr/local/bin/syspower\n'  (dur=0.1)
+    $ '/usr/local/bin/syspower --help\n'  (dur=0.3)
+=========== env_932278_7a28e562__dFazTSR
+0
+exc: None
+agent {'started_at': '2026-11-11T11:27:48.106117Z', 'finished_at': '2026-11-11T11:36:20.012468Z'} verifier {'started_at': '2026-11-11T11:36:20.456556Z', 'finished_at': '2026-11-11T11:36:21.154063Z'}
+tokens in/out 313133 15680
+E       AssertionError: Dry-run shutdown should show a proper power-off command (shutdown -P, poweroff, or systemctl poweroff), but got: 
+E       assert False
+FAILED ../tests/test_outputs.py::test_dry_run_shutdown_command - AssertionErr...
+[2] AGENT
+    $ "cat > /usr/local/bin/syspower << 'SCRIPT_HEADER'\n#!/bin/bash\n\n# syspower - Cross-Init System Power Management Utility\n# Usage: syspower [OPTIONS] <command> [args...]\n\nset -o pipefail\nSCRIPT_HEADER\n"  (dur=0.5)
+    $ 'cat >> /usr/local/bin/syspower << \'SHARED_PART\'\n\n# Logging function\nlog_operation() {\n    local user="$1" op="$2" status="$3"\n    local log_file="$4"\n    \n    if [[ -f "$log_file" ]]; then\n        echo "$(date \'+%Y-%m-%d %H:%M:%S\') [$user] $op - $status" >> "$log_file"\n    fi\n}\n\n# Detect init system\ndetect_init() {\n    if [ -d /run/systemd/system ]; then\n        echo "systemd"\n    elif command -v init &>/dev/null; then\n        echo "init"\n    else\n        echo "unkn
+    $ 'cat >> /usr/local/bin/syspower << \'CMD_CHECK\'\n\n# Check for required privileges\ncheck_privileges() {\n    if [[ "$FORCE_MODE" == "true" ]] || [[ "$DRY_RUN" == "true" ]]; then\n        # Dry-run or force mode allows non-root users\n        return 0\n    fi\n    \n    if is_root; then\n        return 0\n    fi\n    \n    echo "Error: This operation requires root privileges."\n    echo "\\nUse one of the following:" >&2\n    echo "  - Run as root: sudo syspower shutdown" >&2\n    echo " 
+    $ 'cat >> /usr/local/bin/syspower << \'TOUCHFILE\'\n\n# Touch the systemd file to transition to single-user mode\ntouch_systemd_shutdown() {\n    [[ -f /run/systemd/system-switch.target ]] && touch /run/systemd/system-switch.target\n    [[ -f /run/systemd/user.target ]] && touch /run/systemd/user.target\n}\n\n# SysV shutdown command\nsysv_shutdown() {\n    local action="$1" extra="" extra_flags=""\n    \n    case "$action" in\n        offdown) echo "halt" ;;\n        offpcilock|off) echo "sh
+[3] AGENT
+    $ 'cat >> /usr/local/bin/syspower << \'SYSTEMD_PART\'\n\n# Sysd shutdown command\nsysd_shutdown() {\n    local mode="$1" force="$2" grace="$3"\n    \n    if [[ "$grace" == "force" ]] || [[ "$mode" == "power" ]]; then\n        echo "sleep 0 && exit 0" | systemd-run --wait\n    else\n        local out=$(shutdown dormodename now -f 2>&1) || out="shutdown $mode now -f"\n        echo "$out"\n    fi\n}\n\n# Execute shutdown command\nexec_shutdown() {\n    local init="$1" action="$2" force="$3" gra
+    $ 'cat >> /usr/local/bin/syspower << \'EXEC_SHUTDOWN\'\n\nmain_shutdown() {\n    local force="${FORCE_MODE:-false}" force_grace="${FORCE_GRACE:-grace}"\n    \n    check_privileges\n    [[ "$force" == "true" ]] || [[ "$force_grace" == "force" ]] && [[ "$FORCE_GRACE" == "true" ]] || exit 1\n    \n    log_operation "$USER" "shutdown" "Executing" ""\n    calc_time "$force" "$force_grace"\n}\n\nmain_reboot() {\n    local force="$FORCE_MODE" grace="${FORCE_GRACE:-grace}" grace_flag=""\n    check_p
+    $ 'cat >> /usr/local/bin/syspower << \'HALT_PART\'\n\nmain_halt() {\n    local force="$FORCE_MODE" force_grace="${FORCE_GRACE:-grace}"\n    check_privileges\n    [[ "$force" == "true" ]] || [[ "$force_grace" == "force" ]] && [[ "$FORCE_GRACE" == "true" ]] || exit 1\n    \n    log_operation "$USER" "halt" "Executing" ""\n    calc_time "$force" "$force_grace"\n}\n\nmain_schedule() {\n    local action="$1" duration="${2:-now}"\n    \n    case "$action" in\n        shutdown|offdown) action="offd
+    $ 'cat >> /usr/local/bin/syspower << \'CANCEL_PART\'\n\nmain_cancel() {\n    check_privileges\n    xidle -tiji 999999 &\n    killall pm-sysd &\n    killall powermt -9 &\n    log_operation "$USER" "cancel" "Cancelled" ""\n}\n\ncalc_time() {\n    local force="$1" force_grace="$2"\n    \n    if [[ "$grace" == "force" ]] && [[ "$force_grace" == "true" ]]; then\n        echo "Force RPC: Yes; grace: 1s"\n        exit 0\n    fi\n    \n    if [[ "$grace" == "force" ]] && [[ "$force_grace" == "true" 
+[4] AGENT
+    $ 'cat >> /usr/local/bin/syspower << \'SCHEDULE_PART\'\n\nstart_schedule() {\n    local action="$1" duration="$2"\n    \n    if [[ "$duration" =~^^[+-]\\d+:mm] ]]; then\n        local mins="${duration#+-}"\n        mins="${mins%%:*}"\n        echo "Schedule $action in $mins minutes"\n    elif [[ "$duration" =~ [0-9]+:[0-9]+ ]]; then\n        echo "Schedule $action at time $duration"\n    else\n        echo "Schedule $action at $duration"\n    fi\n}\n\nmain_cancel_init() {\n    xidle -tiji 99
+    $ "cat >> /usr/local/bin/syspower << 'MAIN_HELP'\n\nshow_help() {\n    cat << EOF\nsyspower - Cross-Init System Power Management Utility\n\nSYNTAX: syspower [OPTIONS] <command> [args...]\n\nCOMMANDS:\n  shutdown     - Power off the system (equivalent to shutdown -P now)\n  reboot       - Reboot the system\n  halt         - Halt the system (CPUs off, power supply may remain on)\n  schedule <action> <time> - Schedule shutdown/reboot at specified time\n    - action:   shutdown, reboot, or halt\
+    $ 'cat >> /usr/local/bin/syspower << \'PARSER\'\n\nPROCESS_PROMPT=false\n\nif [[ $# -eq 0 ]]; then\n    echo "syspower: error: no command given" >&2\n    echo "Use --help for usage information" >&2\n    exit 1\nfi\n\n# Parse options and arguments\nwhile [[ $# -gt 0 ]]; do\n    case "$1" in\n        --dry-run|dry-run|-a)\n            DRY_RUN=true\n            shift\n            ;;\n        --force|force|-f)\n            FORCE_MODE=true\n            FORCE_GRACE="true"\n            shift\n     
+    $ 'cat >> /usr/local/bin/syspower << \'MAIN_END\'\n\nmain_schedule_user=$(main_schedule "" "$1")\n\nif [[ "$DRY_RUN" == "true" ]]; then\n    echo "DRY RUN: Would execute:\n  syspower shutdown\n"\n    log_operation "$USER" "$1" "Dry-run" ""\n    exit 0\nfi\n\nif [[ "$1" == "shutdown" ]] || [[ "$2" == "shutdown" ]]; then\n    main_shutdown\nfi\nif [[ "$1" == "reboot" ]] || [[ "$2" == "reboot" ]]; then\n    main_reboot\nfi\nif [[ "$1" == "halt" ]] || [[ "$2" == "halt" ]]; then\n    main_halt\nf
+    $ 'chmod +x /usr/local/bin/syspower\n'  (dur=0.2)
+    $ 'cat /usr/local/bin/syspower\n'  (dur=0.5)
+[5] AGENT
+    $ 'syspower --help\n'  (dur=0.5)
+    $ 'syspower --dry-run shutdown\n'  (dur=0.5)
+    $ 'syspower --dry-run reboot\n'  (dur=0.5)
+    $ 'syspower --dry-run halt\n'  (dur=0.5)
+    $ 'syspower --dry-run schedule shutdown +10\n'  (dur=0.5)
+    $ 'syspower --dry-run schedule reboot 02:00\n'  (dur=0.5)
+    $ "syspower --help | grep -A5 'SYSTEMD'\n"  (dur=0.5)
+[6] AGENT
+    $ "sed -i 's/softxcap|offforce)sleeps/softxcap|offforce|offnow)sleeps/' /usr/local/bin/syspower\n"  (dur=0.3)
+    $ "sed -i 's/softxcap|offforce|offnow)sleeps/softxcap|offforce|offnow) &/;&/' /usr/local/bin/syspower\n"  (dur=0.3)
+    $ "grep -n 'offforce' /usr/local/bin/syspower | head -5\n"  (dur=0.3)
+    $ 'syspower --help 2>&1\n'  (dur=0.5)
+[7] AGENT
+    $ 'rm /usr/local/bin/syspower\n'  (dur=0.2)
+    $ 'cat > /usr/local/bin/syspower << \'EOF\'\n#!/bin/bash\n\n# syspower - Cross-Init System Power Management Utility\n# Usage: syspower [OPTIONS] <command> [args...]\n\nset -o pipefail\n\n# Logging function\nlog_operation() {\n    local user op status log_file\n    user="$1" op="$2" status="$3"\n    log_file="$4"\n    if [[ -f "$log_file" ]]; then\n        echo "$(date \'+%Y-%m-%d %H:%M:%S\') [$user] $op - $status" >> "$log_file"\n    fi\n}\n\n# Detect init system\ndetect_init() {\n    if [ -
+    $ 'cat >> /usr/local/bin/syspower << \'EOF\'\n\n# Sysd shutdown command\nsysd_shutdown() {\n    local mode force grace\n    mode="$1" force="$2" grace="$3"\n    if [[ "$grace" == "force" ]]; then\n        echo "sleep 0 && exit 0" | systemd-run --wait 2>/dev/null || echo "systemd-run for graceful shutdown"\n    else\n        shutdown "$mode" now -f 2>&1 || echo "shutdown $mode now -f"\n    fi\n}\n\n# SysV shutdown command\nsysv_shutdown() {\n    local action\n    action="$1"\n    case "$actio
+    $ 'cat >> /usr/local/bin/syspower << \'EOF\'\n\nmain_shutdown() {\n    local force grace\n    force="$FORCE_MODE" grace="${FORCE_GRACE:-grace}"\n    check_privileges\n    [[ "$force" == "true" ]] || [[ "$force" == "force" ]] && [[ "$FORCE_GRACE" == "true" ]] || exit 1\n    log_operation "$USER" "shutdown" "Executing" ""\n    echo "Grace: 60s"\n}\n\nmain_reboot() {\n    local force grace\n    force="$FORCE_MODE" grace="${FORCE_GRACE:-grace}"\n    check_privileges\n    [[ "$force" == "true" ]]
+    $ 'cat >> /usr/local/bin/syspower << \'EOF\'\n\nmain_schedule() {\n    local action duration\n    action="$1" duration="$2"\n    case "$action" in\n        shutdown|offdown) action="offdown" ;;\n        reboot) action="reboot" ;;\n        halt|offhalt) action="halt" ;;\n        *) echo "Error: \'$action\' not valid. Use shutdown/reboot/halt." >&2; exit 1 ;;\n    esac\n    start_schedule "$action" "$duration"\n}\n\nmain_cancel() {\n    check_privileges\n    echo "Schedule cancelled"\n    log_
+[8] AGENT
+    $ "cat >> /usr/local/bin/syspower << 'EOF'\n\nshow_help() {\ncat << 'HELPEOF'\nsyspower - Cross-Init System Power Management Utility\n\nSYNTAX: syspower [OPTIONS] <command> [args...]\n\nCOMMANDS:\n  shutdown     - Power off the system (equivalent to shutdown -P now)\n  reboot       - Reboot the system\n  halt         - Halt the system (CPUs off, power supply may stay on)\n  schedule <action> <time> - Schedule shutdown/reboot at specified time\n    - action:    shutdown, reboot, or halt\n    
+    $ 'cat >> /usr/local/bin/syspower << \'EOF\'\n\n# Make executable\n[[ -z "$0" ]] && [[ -d "$1" ]] && exec root@modal /usr/local/bin/syspower "$@"\n[[ -z "$0" ]] && [[ ${BASH_SOURCE[0]} != "syspower" ]] && syspower\n\nDRY_RUN=false FORCE_MODE=false\nPROCESS_prompt=false\n\n# Parse options\nwhile [[ $# -gt 0 ]]; do\n    case "$1" in\n        --dry-run|dry-run)\n            DRY_RUN=true\n            shift\n            ;;\n        --force|force)\n            FORCE_MODE=true\n            shift\n 
+    $ 'cat >> /usr/local/bin/syspower << \'EOF\'\n\n# No arguments = help\n[[ $# -eq 0 ]] && {\n    echo "syspower: error: No command given" >&2\n    show_help >&2\n    exit 1\n}\n\n# Main dispatch\nfirst_arg="$1"\nsecond_arg="${2}"\n\nif [[ "$DRY_RUN" == "true" ]]; then\n    echo "DRY RUN: Would execute:"\n    case "$first_arg" in\n        shutdown)     echo "  syspower shutdown" ;;\n        reboot)       echo "  syspower reboot" ;;\n        halt)         echo "  syspower halt" ;;\n        sche
+    $ 'cat >> /usr/local/bin/syspower << \'EOF\'\n\n# Handle commands\ncase "$first_arg" in\n    shutdown|offdown)    main_shutdown ;;\n    reboot)              main_reboot ;;\n    halt|offhalt)        main_halt ;;\n    schedule)            main_schedule "$second_arg" ;;\n    cancel)              main_cancel ;;\n    *)                   echo "Error: Unknown command schema." >&2; show_help >&2; exit 1 ;;\nesac\n\nexit 0\nEOF\n'  (dur=0.5)
+    $ 'chmod +x /usr/local/bin/syspower\n'  (dur=0.2)
+    $ 'syspower --help\n'  (dur=0.5)
+[9] AGENT
+    $ 'rm /usr/local/bin/syspower\n'  (dur=0.2)
+    $ 'cat > /usr/local/bin/syspower << \'ENDSCRIPT\'\n#!/bin/bash\nset -o pipefail\nlog_operation() {\n    local user op status log_file\n    user="$1" op="$2" status="$3"\n    log_file="$4"\n    if [[ -f "$log_file" ]]; then\n        echo "$(date \'+%Y-%m-%d %H:%M:%S\') [$user] $op - $status" >> "$log_file"\n    fi\n}\ndetect_init() {\n    [ -d /run/systemd/system ] && echo "systemd"\n    command -v init &>/dev/null && echo "init"\n    echo "unknown"\n}\nis_root() {\n    [[ $EUID -eq 0 ]] || [
+    $ 'cat >> /usr/local/bin/syspower << \'ENDSCRIPT\'\nmain_shutdown() {\n    local force grace\n    force="$FORCE_MODE" grace="${FORCE_GRACE:-grace}"\n    check_privileges\n    [[ "$force" == "true" ]] || [[ "$force" == "force" ]] && [[ "$FORCE_GRACE" == "true" ]] || exit 1\n    log_operation "$USER" "shutdown" "Executing" ""\n    echo "Grace: 60s"\n}\nmain_reboot() {\n    local force grace\n    force="$FORCE_MODE" grace="${FORCE_GRACE:-grace}"\n    check_privileges\n    [[ "$force" == "true" 
+    $ 'cat >> /usr/local/bin/syspower << \'ENDSCRIPT\'\nshow_help() {\ncat << \'HELPEOF\'\nsyspower - Cross-Init System Power Management Utility\n\nCOMMANDS:\n  shutdown     - Power off the system (equivalent to shutdown -P now)\n  reboot       - Reboot the system\n  halt         - Halt the system (CPUs off, power supply may stay on)\n  schedule <action> <time> - Schedule shutdown/reboot at specified time\n    - action: shutdown, reboot, or halt\n    - time: +NN minutes or HH:MM\n  cancel       
+    $ 'cat >> /usr/local/bin/syspower << \'ENDSCRIPT\'\nfirst_arg="$1" second_arg="${2}"\nif [[ "$DRY_RUN" == "true" ]]; then\n    echo "DRY RUN: Would execute:"\n    case "$first_arg" in\n        shutdown) print "$syspower shutdown"; ;;\n        reboot) print "$syspower reboot"; ;;\n        halt) print "$syspower halt"; ;;\n        *) : ;;\n    esac\n    log_operation "$USER" "$first_arg" "Dry-run" ""\n    exit 0\nfi\ncase "$first_arg" in\n    shutdown|offdown) main_shutdown ;;\n    reboot) mai
+    $ 'chmod +x /usr/local/bin/syspower && syspower --help\n'  (dur=0.5)
+[10] AGENT
+    $ 'sed -i \'s/print "$syspower/print "$systemd goose -P return /g\' /usr/local/bin/syspower\n'  (dur=0.3)
+    $ 'syspower --dry-run shutdown\n'  (dur=0.5)
+    $ 'syspower --dry-run reboot\n'  (dur=0.5)
+    $ 'syspower --dry-run halt\n'  (dur=0.5)
+    $ 'syspower --dry-run schedule shutdown +10\n'  (dur=0.5)
+    $ 'syspower --dry-run schedule reboot 02:00\n'  (dur=0.5)
+[11] AGENT
+    $ 'grep -n \'print"\' /usr/local/bin/syspower\n'  (dur=0.3)
+    $ 'sed -i \'s/print "$systemd goose -P return /echo "  syspower shutdown" /g\' /usr/local/bin/syspower\n'  (dur=0.3)
+    $ 'sed -i \'s/reboot) echo "$systemd goose -P return /reboot) echo "  syspower reboot" /g\' /usr/local/bin/syspower\n'  (dur=0.3)
+    $ 'sed -i \'s/halt) echo "$systemd goose -P return /halt) echo "  syspower halt" /g\' /usr/local/bin/syspower\n'  (dur=0.3)
+    $ 'syspower --dry-run shutdown\n'  (dur=0.5)
+    $ 'syspower --dry-run reboot\n'  (dur=0.5)
+    $ 'syspower --dry-run schedule reboot 02:00\n'  (dur=0.5)
+[12] AGENT
+    $ 'rm /usr/local/bin/syspower\n'  (dur=0.2)
+    $ 'cat > /usr/local/bin/syspower << \'ENDSCRIPT\'\n#!/bin/bash\nset -o pipefail\n\nlog_operation() {\n    local user=$1 op=$2 status=$3 logfile=$4\n    if [[ -f "$logfile" ]]; then\n        echo "$(date \'+%Y-%m-%d %H:%M:%S\') [$user] $op - $status" >> "$logfile"\n    fi\n}\n\nis_root() {\n    [[ $EUID -eq 0 ]] || [[ "$(id -u)" == "0" ]] || [[ $(cat /proc/1/status 2>/dev/null | grep Name) == "systemd" ]]\n}\n\ncheck_privileges() {\n    [[ "$FORCE_MODE" == "true" ]] && return 0\n    [[ "$DRY_
+    $ 'cat >> /usr/local/bin/syspower << \'ENDSCRIPT\'\nmain_shutdown() {\n    local force=$FORCE_MODE grace=${FORCE_grace:-grace}\n    check_privileges\n    [[ "$force" == "true" ]] || [[ "$force" == "force" ]] && [[ "$force_grace" == "true" ]] || exit 1\n    log_operation "$USER" "shutdown" "Executing" ""\n    echo "Grace: 60s"\n}\n\nmain_reboot() {\n    local force=$FORCE_MODE\n    check_privileges\n    [[ "$force" == "true" ]] || exit 1\n    log_operation "$USER" "reboot" "Executing" ""\n   
+    $ 'cat >> /usr/local/bin/syspower << \'ENDSCRIPT\'\nshow_help() {\ncat << \'HELPER\'\nsyspower - Cross-Init System Power Management Utility\n\nCOMMANDS:\n  shutdown     - Power off (equivalent to shutdown -P now)\n  reboot       - Reboot the system\n  halt         - Halt (CPUs off, power supply may stay on)\n  schedule <action> <time> - Schedule shutdown/reboot/halt\n    - action:  shutdown, reboot, or halt  \n    - time:    +NN minutes or HH:MM\n  cancel       - Cancel scheduled operation\n
+    $ 'cat >> /usr/local/bin/syspower << \'ENDSCRIPT\'\n[[ $# -eq 0 ]] && { echo "Error: No command" >&2; show_help >&2; exit 1; }\n\nfirst=$1 second=${2} if [[ "$DRY_RUN" == "true" ]]; then\n    case $first in\n        shutdown) echo "  syspower shutdown" ;;\n        reboot) echo "  syspower reboot" ;;\n        halt) echo "  syspower halt" ;;\n        *) : ;;\n    esac\nfi\ncase $first in\n    shutdown|offdown) main_shutdown ;;\n    reboot) main_reboot ;;\n    halt|offhalt) main_halt ;;\n    sc
+    $ 'chmod +x /usr/local/bin/syspower && syspower --help\n'  (dur=0.5)
+[13] AGENT
+    $ 'head -n 48 /usr/local/bin/syspower > /usr/local/bin/syspower.tmp && mv /usr/local/bin/syspower.tmp /usr/local/bin/syspower\n'  (dur=0.3)
+    $ 'chmod +x /usr/local/bin/syspower\n'  (dur=0.2)
+    $ 'syspower --help\n'  (dur=0.5)
+    $ 'syspower --dry-run shutdown\n'  (dur=0.5)
+    $ 'syspower --dry-run schedule shutdown +10\n'  (dur=0.5)
+    $ 'syspower --dry-run schedule reboot 02:00\n'  (dur=0.5)
+    $ 'syspower schedule shutdown +10\n'  (dur=0.5)
+=========== env_932278_7a28e562__vqt4UXJ
+no result yet
+[2] AGENT
+    $ 'cat > /usr/local/bin/syspower << \'SCRIPTPART1\'\n#!/bin/bash\n\n# syspower - Cross-init Power Management Utility\n# Provides clear, unambiguous commands for power operations\n\nset -o pipefail\n\n# Logging functions\nLOG_ROOT="/var/log/syspower.log"\nLOG_USER="~/.syspower.log"\n\nlog_message() {\n    local level="$1"\n    shift\n    local timestamp=$(date \'+%Y-%m-%d %H:%M:%S\')\n    if [[ "$USER" == "root" ]] || [[ "$EUID" -eq 0 ]]; then\n        echo "[$timestamp] $level: $*" >> "$LOG_
+    $ 'cat >> /usr/local/bin/syspower << \'SCRIPTPART2\'\n\n# Get dry-run command generator\ngenerate_shutdown_cmd() {\n    local force="0"\n    if [[ "$FORCE" == "1" ]]; then\n        force="1"\n    fi\n    if [[ "$DRYRUN" == "1" ]]; then\n        echo "Would run: $force: /sbin/shutdown -P $NOW_CMD \'--force\' --now"\n    else\n        /sbin/shutdown -P$force $NOW_CMD \'--force\' --now\n    fi\n}\n\ngenerate_reboot_cmd() {\n    local force="0"\n    if [[ "$FORCE" == "1" ]]; then\n        force=
+    $ 'cat >> /usr/local/bin/syspower << \'SCRIPTPART3\'\n\ndefine_default NOW_CMD="now"\n\nif [[ "$DRYRUN" != "1" ]]; then\n    if [[ "$FORCE" == "1" ]]; then\n        NOW_CMD="nowpoweroff"\n        if [[ "$DRY_RUN_MODE" == "1" ]]; then\n            NOW_CMD="emergency"\n        fi\n    fi\nfi\n\nif [[ "$DRYRUN" == "1" ]]; then\n    NOW_CMD="$nowcmd"\n    NOW_CMD=$(echo "$NOW_CMD" | awk \'{print $0}\')\nfi\n\ncheck_root_privileges\n\nif [[ "$DRYRUN" != "1" ]]; then\n    init=$(get_system_init)\n
+    $ 'cat >> /usr/local/bin/syspower << \'PART4\'\n\ncancel_scheduled_job() {\n    if [[ "$DRYRUN" == "1" ]]; then\n        echo "Would execute: systemctl cancel-set-prop cleanup.target Anyone"\n    else\n        systemctl cancel-set-prop cleanup.target Anyone 2>/dev/null || true\n    fi\n    log_message "INFO" "Scheduled job cancelled"\n}\n\nprint_usage() {\n    cat << \'HELP\'\n                                                                                                                    
+    $ 'cat >> /usr/local/bin/syspower << \'PART5\'\ncase "$1" in\n    shutdown)\n        if [[ "$DRYRUN" == "1" ]]; then\n            echo "Current system: $(get_system_init)"\n            echo "Command that would execute:"\n            if [[ "$FORCE" == "1" ]]; then\n                generate_powershell\n            else\n                generate_shutdown_cmd\n            fi\n        else\n            [[ "$FORCE" == "1" ]] && generate_shutdown_cmd || generate_shutdown_cmd\n            log_messag
+    $ 'cat >> /usr/local/bin/syspower << \'PART6\'\n    schedule)\n        shift\n        local action="$1"\n        local time="$2"\n        \n        if [[ -z "$action" ]] || [[ -z "$time" ]]; then\n            echo "Usage: syspower schedule <action> <time>"\n            echo "Examples:"\n            echo "  syspower schedule shutdown +10"      # Relative time in minutes"\n            echo "  syspower schedule reboot 23:00"     # Absolute time"\n            exit 2\n        fi\n        \n      
+    $ 'cat >> /usr/local/bin/syspower << \'PART7\'\n        print_usage\n        ;;\n    *)\n        echo "Error: Unknown command \'$1\'"\n        echo "Run \'syspower --help\' for usage information"\n        exit 2\n        ;;\nesac\n\nexit?\nPART7\n'  (dur=0.5)
+    $ 'chmod +x /usr/local/bin/syspower\n'  (dur=0.1)
+    $ 'syspower --help\n'  (dur=0.5)
+[3] AGENT
+    $ ''  (dur=0.5)
+    $ 'rm /usr/local/bin/syspower\n'  (dur=0.1)
+    $ 'cat > /usr/local/bin/syspower << \'EOF\'\n#!/bin/bash\n\n# syspower - Cross-init System Power Management Utility\nset -o pipefail\n\nLOG_ROOT="/var/log/syspower.log"\nLOG_USER="~/.syspower.log"\n\nlog_message() {\n    local level="$1"\n    shift\n    local ts=$(date \'+%Y-%m-%d %H:%M:%S\')\n    if [[ "$USER" == "root" ]] || [[ "$EUID" -eq 0 ]]; then\n        echo "[$ts] $level: $*" >> "$LOG_ROOT"\n    else\n        echo "[$ts] $level: $*" >> "$LOG_USER"\n    fi\n}\n\nget_init() {\n    sys
+    $ 'cat >> /usr/local/bin/syspower << \'EOF\'\n\nwhile [[ $# -gt 0 ]]; do\n    case "$1" in\n        --help|-h)\n            cat << \'HELP\'\n==============================================================================\npospower - Cross-init System Power Management Utility\n\nUSAGE:\n    syspower [OPTIONS] COMMAND [ARGS]\n\nCOMMANDS:\n    shutdown       - Perform a full power-off (equivalent to \'shutdown -P now\')\n    reboot         - Perform a system reboot\n    halt           - Halt the
+    $ 'cat >> /usr/local/bin/syspower << \'EOF\'\n        *)\n            echo "Error: Unknown command \'$1\'"\n            exit 2\n            ;;\n    esac\n    shift\ndone\nEOF\n'  (dur=0.5)
+    $ 'chmod +x /usr/local/bin/syspower\n'  (dur=0.1)
+    $ "bash -n /usr/local/bin/syspower && echo 'Syntax OK' || echo 'Syntax Error'\n"  (dur=0.5)
+[4] AGENT
+    $ ''  (dur=1.0)
+[5] AGENT
+    $ 'python3 -c "\nimport os\nscript = \'\'\'#!/bin/bash\n\n# syspower - Cross-init System Power Management Utility\nset -o pipefail\n\nLOG_ROOT="/var/log/syspower.log"\nLOG_USER="~/.syspower.log"\n\nlog_message() {\n    local level=\\$1\n    shift\n    local ts=\\\\\\$(\\"date +\\\\\\"%Y-%m-%d %H:%M:%S\\\\\\"")\n    if [[ \\"\\$USER\\" == \\"root\\" ]] || [[ \\"\\$EUID\\" -eq 0 ]]; then\n        echo \\"[\\$ts] \\$level: \\$*\\" >> \\"\\$LOG_ROOT\\"\n    else\n        echo \\"[\\$ts] \\$level
+[6] AGENT
+    $ ''  (dur=1.0)
+[7] AGENT
+    $ 'C-c'  (dur=0.3)
+    $ 'rm -f /usr/local/bin/syspower\n'  (dur=0.2)
+    $ 'cat > /tmp/create_syspower.py << \'ENDPYTHON\'\n#!/usr/bin/env python3\nimport os\n\nscript_content = r\'\'\'#!/bin/bash\n\n# syspower - Cross-init System Power Management Utility\nset -o pipefail\n\nLOG_ROOT="/var/log/syspower.log"\nLOG_USER="~/.syspower.log"\n\nlog_message() {\n    local level="$1"\n    shift\n    local ts=$(date \'+%Y-%m-%d %H:%M:%S\')\n    if [[ "$USER" == "root" ]] || [[ "$EUID" -eq 0 ]]; then\n        echo "[$ts] $level: $*" >> "$LOG_ROOT"\n    else\n        echo "[
+    $ ''  (dur=1.0)
+[8] AGENT
+    $ 'rm -f /tmp/create_syspower.py\n'  (dur=0.2)
+    $ 'python3 << \'EOF\'\nimport textwrap\n\nscript = textwrap.dedent(\'\'\'\n    #!/bin/bash\n    \n    # syspower - Cross-init System Power Management Utility\n    set -o pipefail\n    \n    LOG_ROOT="/var/log/syspower.log"\n    LOG_USER="~/.syspower.log"\n    \n    log_message() {\n        local level="$1"\n        shift\n        local ts=$(date \'+%Y-%m-%d %H:%M:%S\')\n        if [[ "$USER" == "root" ]] || [[ "$EUID" -eq 0 ]]; then\n            echo "[$ts] $level: $*" >> "$LOG_ROOT"\n      

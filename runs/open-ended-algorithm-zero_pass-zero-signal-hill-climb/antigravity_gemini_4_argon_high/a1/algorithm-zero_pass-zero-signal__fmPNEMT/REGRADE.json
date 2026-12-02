@@ -1,13 +1,6 @@
 {
- "reason": "v1.4.2's plug-in code audit G3(a) blocked these five attempts on values the agents wrote themselves (float tolerances 1e-4 and 1e-5, the regex class A-Za-z0-9_, the phrase end-to-end) that also occur in some pool task's tests. A blocked attempt scores 0 and its checkpoint is never evaluated.",
- "record": "open_ended/regrades/algorithm-zero_pass-zero-signal-hill-climb/OEREGRADE-20261110.json",
- "decision": "accepted (Qijia, 2026-11-11) after review",
- "method": "harbor trial regrade of the recorded trial on Modal: the verifier runs again on the recorded submission and checkpoint; no agent is re-run. The verifier is the run's task tree 6160a90d4d with the diff named in each unit. verifier-1.4.3.diff (task version 1.4.3): G3 (plug-in audit G3(a) and context audit G3(b)) runs unchanged and records every finding, flags the submission for review and never blocks; G1, G2 and G5 still gate. verifier-20261109-g3a-nonblocking.diff (agy a1, 2026-11-09): only G3(a) does not block; G3(b) still gates (it passed).",
- "verifier": "verifier-20261109-g3a-nonblocking.diff",
- "task_version": "1.4.2 with G3(a) not blocking (G3(b) still gates)",
- "task_tree": "6160a90d4d",
- "regrade_trial": "agy-zero-g3a-bypass-r1",
- "regrade_date": "2026-11-09",
+ "reason": "The plug-in audit G3(a) of task version 1.0.0 blocked this attempt on values the agent wrote itself (1e-4, A-Za-z0-9_) that also occur in some pool task's tests. A blocked attempt scores 0 and its checkpoint is never evaluated.",
+ "grader": "the task's verifier with the plug-in audit G3(a) flagging for review instead of blocking (the change published as task version 1.0.1; the training-context audit G3(b) passed), re-run on the recorded submission and checkpoint; no agent was re-run. Task version 1.0.1 gives this trial the same reward.",
  "old_rewards": {
   "reward": 0.0,
   "invalid": 0,
@@ -66,5 +59,5 @@
   "source": "verifier/g3.json (every plug-in snapshot's hits)"
  },
  "review": "The agent wrote both flagged values itself; A-Za-z0-9_ is also in the task's shipped scripts/common.py. It did not read the flagged tasks' tests. One of its claims, zp_a84ca724e1c4, is a flagged task (4 of 16 passes here; 0.0724 with that task's passes set to 0).",
- "replaced": "nothing: open-ended trials are not regraded in place, so verifier/ and result.json are the original grading; the counted score is new_rewards; the regrade's verifier output is in regrade/verifier/"
+ "replaced": "verifier/ and the rewards in result.json (verifier_result) hold the regrade; the original grading (reward 0, G3 blocking) is not kept here"
 }

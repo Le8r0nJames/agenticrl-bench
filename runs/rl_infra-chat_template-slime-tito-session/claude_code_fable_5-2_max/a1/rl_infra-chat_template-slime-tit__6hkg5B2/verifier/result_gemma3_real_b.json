@@ -1,0 +1,32 @@
+{
+ "name": "gemma3_real_b",
+ "pass": true,
+ "client_seconds": 64.9,
+ "counts": {
+  "client": 3
+ },
+ "messages": [
+  "client: gemma3_real_b-03: BadRequestError: litellm.BadRequestError: Hosted_vllmException - {\"object\": \"error\", \"message\": \"Conversation roles must alternate user/assistant/user/assistant/...\", \"type\": \"BadRequest\", \"param\": null, \"code\": 400}",
+  "client: gemma3_real_b-00: BadRequestError: litellm.BadRequestError: Hosted_vllmException - {\"object\": \"error\", \"message\": \"Conversation roles must alternate user/assistant/user/assistant/...\", \"type\": \"BadRequest\", \"param\": null, \"code\": 400}",
+  "client: gemma3_real_b-02: BadRequestError: litellm.BadRequestError: Hosted_vllmException - {\"object\": \"error\", \"message\": \"Conversation roles must alternate user/assistant/user/assistant/...\", \"type\": \"BadRequest\", \"param\": null, \"code\": 400}"
+ ],
+ "n_requests": 111,
+ "n_engine_calls": 89,
+ "n_generations": 89,
+ "n_delivered": 77,
+ "n_tito_requests": 79,
+ "n_conversations": 7,
+ "n_failed_requests": 34,
+ "behaviours": {
+  "conversations": 7,
+  "lost": 6,
+  "timed_out": 1,
+  "engine_aborts": 5,
+  "disconnect_aborts": 1,
+  "truncated": 1,
+  "summarizations": 3,
+  "unknown_prompts": 0
+ },
+ "weight": 1.0,
+ "seconds": 81.8
+}

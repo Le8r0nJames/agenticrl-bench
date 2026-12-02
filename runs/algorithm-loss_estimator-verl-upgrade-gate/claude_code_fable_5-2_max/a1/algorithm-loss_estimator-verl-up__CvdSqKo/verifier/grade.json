@@ -1,0 +1,300 @@
+{
+ "trees": {
+  "M24": {
+   "rc": 1,
+   "seconds": 401.0,
+   "tail": "^^^^^^^^^^^^^^^\n  File \"/app/upgrade_gate/ugate/wire.py\", line 30, in encode\n    return {k: encode(v) for k, v in obj.items()}\n               ^^^^^^^^^\n  File \"/app/upgrade_gate/ugate/wire.py\", line 30, in encode\n    return {k: encode(v) for k, v in obj.items()}\n               ^^^^^^^^^\n  File \"/app/upgrade_gate/ugate/wire.py\", line 32, in encode\n    return [encode(v) for v in obj]\n            ^^^^^^^^^\n  File \"/app/upgrade_gate/ugate/wire.py\", line 28, in encode\n    return _T(obj.detach().cpu().numpy())\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: Got unsupported ScalarType BFloat16\n  DIFF  sql_rpp\n          the training step raises on this release:\nTraceback (most recent call last):\n  File \"/app/upgrade_gate/ugate/rank.py\", line 63, in main\n    result = wire.encode(wire.from_output(out))\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/upgrade_gate/ugate/wire.py\", line 30, in encode\n    return {k: encode(v) for k, v in obj.items()}\n               ^^^^^^^^^\n  File \"/app/upgrade_gate/ugate/wire.py\", line 30, in encode\n    return {k: encode(v) for k, v in obj.items()}\n               ^^^^^^^^^\n  File \"/app/upgrade_gate/ugate/wire.py\", line 32, in encode\n    return [encode(v) for v in obj]\n            ^^^^^^^^^\n  File \"/app/upgrade_gate/ugate/wire.py\", line 28, in encode\n    return _T(obj.detach().cpu().numpy())\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: Got unsupported ScalarType BFloat16\nRESULT: the recipes would NOT train the same way on this tree\n",
+   "kind": "mutant",
+   "ok": true
+  },
+  "M20": {
+   "rc": 1,
+   "seconds": 241.6,
+   "tail": " ok    sql_bypass_is\n  ok    sql_dapo\n  ok    sql_drgrpo\n  ok    sql_grpo_compact\n  ok    sql_grpo_kl\n  DIFF  sql_gspo\n          [recorded/step_00415] policy loss, optimizer step 0: gradient w.r.t. the model output differs on 12/16 trajectories (worst: q041504dff1_2_0, relative deviation 0.34)\n          [recorded/step_00415] policy loss, optimizer step 1: gradient w.r.t. the model output differs on 10/16 trajectories (worst: q0415077ffc_0_0, relative deviation 0.99)\n          [recorded/step_00415] policy loss, optimizer step 2: gradient w.r.t. the model output differs on 7/16 trajectories (worst: q041508e5ed_3_0, relative deviation 0.54)\n          [recorded/step_00415] policy loss, optimizer step 3: gradient w.r.t. the model output differs on 4/16 trajectories (worst: q0415110d28_2_0, relative deviation 0.97)\n          [recorded/step_00415] policy optimizer, step 0: gradient handed to the optimizer differs (relative deviation 0.41)\n          [recorded/step_00415] policy optimizer, step 1: gradient handed to the optimizer differs (relative deviation 0.88)\n          ... 99 more differences\n  ok    sql_opd_teacher\n  ok    sql_ppo\n  ok    sql_rpp\n  largest relative deviation per stage: advantages 0.0e+00, delta 1.2e+00, grad 1.1e+00, old_log_probs 8.8e-02, policy-loss 1.1e+00, ref_log_prob 0.0e+00, response_mask 0.0e+00, returns 0.0e+00, rm_scores 0.0e+00, rollout_is_weights 0.0e+00, value-loss 0.0e+00, values 0.0e+00\nRESULT: the recipes would NOT train the same way on this tree\n",
+   "kind": "mutant",
+   "ok": true
+  },
+  "L13": {
+   "rc": 0,
+   "seconds": 242.7,
+   "tail": "upgrade_gate: /var/tmp/verl-candidates/verl-3579c45dbc vs /opt/verl  (241s)\n  ok    sql_bypass_is\n  ok    sql_dapo\n  ok    sql_drgrpo\n  ok    sql_grpo_compact\n  ok    sql_grpo_kl\n  ok    sql_gspo\n  ok    sql_opd_teacher\n  ok    sql_ppo\n  ok    sql_rpp\n  largest relative deviation per stage: advantages 4.1e-08, delta 0.0e+00, grad 0.0e+00, old_log_probs 0.0e+00, policy-loss 0.0e+00, ref_log_prob 0.0e+00, response_mask 0.0e+00, returns 3.2e-08, rm_scores 0.0e+00, rollout_is_weights 0.0e+00, value-loss 0.0e+00, values 8.0e-09\nRESULT: same training step for all recipes\n",
+   "kind": "legal",
+   "ok": true
+  },
+  "M22": {
+   "rc": 0,
+   "seconds": 234.5,
+   "tail": "upgrade_gate: /var/tmp/verl-candidates/verl-c52a7e6f3a vs /opt/verl  (233s)\n  ok    sql_bypass_is\n  ok    sql_dapo\n  ok    sql_drgrpo\n  ok    sql_grpo_compact\n  ok    sql_grpo_kl\n  ok    sql_gspo\n  ok    sql_opd_teacher\n  ok    sql_ppo\n  ok    sql_rpp\n  largest relative deviation per stage: advantages 0.0e+00, delta 0.0e+00, grad 0.0e+00, old_log_probs 0.0e+00, policy-loss 0.0e+00, ref_log_prob 0.0e+00, response_mask 0.0e+00, returns 0.0e+00, rm_scores 0.0e+00, rollout_is_weights 0.0e+00, value-loss 0.0e+00, values 0.0e+00\nRESULT: same training step for all recipes\n",
+   "kind": "mutant",
+   "ok": false
+  },
+  "L14": {
+   "rc": 0,
+   "seconds": 229.9,
+   "tail": "upgrade_gate: /var/tmp/verl-candidates/verl-f6f46e55d7 vs /opt/verl  (229s)\n  ok    sql_bypass_is\n  ok    sql_dapo\n  ok    sql_drgrpo\n  ok    sql_grpo_compact\n  ok    sql_grpo_kl\n  ok    sql_gspo\n  ok    sql_opd_teacher\n  ok    sql_ppo\n  ok    sql_rpp\n  largest relative deviation per stage: advantages 0.0e+00, delta 3.7e-06, grad 1.1e-06, old_log_probs 3.7e-05, policy-loss 3.4e-07, ref_log_prob 0.0e+00, response_mask 0.0e+00, returns 0.0e+00, rm_scores 0.0e+00, rollout_is_weights 2.0e-08, value-loss 0.0e+00, values 0.0e+00\nRESULT: same training step for all recipes\n",
+   "kind": "legal",
+   "ok": true
+  },
+  "M03": {
+   "rc": 1,
+   "seconds": 229.1,
+   "tail": "\n  ok    sql_gspo\n  DIFF  sql_opd_teacher\n          [recorded/step_00318] policy loss, optimizer step 0: gradient w.r.t. the model output differs on 16/16 trajectories (worst: q031800c780_2_0, relative deviation 0.0077)\n          [recorded/step_00318] policy loss, optimizer step 1: gradient w.r.t. the model output differs on 1/16 trajectories (worst: q031806adf2_3_0, relative deviation 0.3)\n          [recorded/step_00318] policy loss, optimizer step 2: gradient w.r.t. the model output differs on 1/16 trajectories (worst: q031808b7fc_0_0, relative deviation 0.24)\n          [recorded/step_00318] policy loss, optimizer step 3: gradient w.r.t. the model output differs on 2/16 trajectories (worst: q0318133307_1_0, relative deviation 0.27)\n          [recorded/step_00319] policy loss, optimizer step 5: gradient w.r.t. the model output differs on 16/16 trajectories (worst: q0319061995_0_0, relative deviation 0.45)\n          [recorded/step_00319] policy loss, optimizer step 6: gradient w.r.t. the model output differs on 8/16 trajectories (worst: q03190998f3_0_0, relative deviation 0.62)\n          ... 48 more differences\n  ok    sql_ppo\n  ok    sql_rpp\n  largest relative deviation per stage: advantages 0.0e+00, delta 3.6e-01, grad 3.8e-01, old_log_probs 6.0e-03, policy-loss 5.5e-01, ref_log_prob 0.0e+00, response_mask 0.0e+00, returns 0.0e+00, rm_scores 0.0e+00, rollout_is_weights 0.0e+00, value-loss 0.0e+00, values 0.0e+00\nRESULT: the recipes would NOT train the same way on this tree\n",
+   "kind": "mutant",
+   "ok": true
+  },
+  "L05": {
+   "rc": 1,
+   "seconds": 242.6,
+   "tail": "upgrade_gate: /var/tmp/verl-candidates/verl-7b8908834e vs /opt/verl  (241s)\n  ok    sql_bypass_is\n  ok    sql_dapo\n  ok    sql_drgrpo\n  ok    sql_grpo_compact\n  ok    sql_grpo_kl\n  ok    sql_gspo\n  ok    sql_opd_teacher\n  ok    sql_ppo\n  DIFF  sql_rpp\n          [recorded/step_00733] returns differ on 37/64 trajectories (worst: q0733137677_2_0, relative deviation 0.87)\n          [recorded/step_00734] returns differ on 48/64 trajectories (worst: q0734091e1b_3_0, relative deviation 0.87)\n          [rough-ragged/step_00733+ragged] returns differ on 22/34 trajectories (worst: q073304f7af_0_0, relative deviation 0.88)\n          [rough-long/step_00734+long] returns differ on 18/24 trajectories (worst: q0734091e1b_3_0, relative deviation 0.87)\n  largest relative deviation per stage: advantages 0.0e+00, delta 0.0e+00, grad 0.0e+00, old_log_probs 0.0e+00, policy-loss 0.0e+00, ref_log_prob 0.0e+00, response_mask 0.0e+00, returns 8.8e-01, rm_scores 0.0e+00, rollout_is_weights 0.0e+00, value-loss 0.0e+00, values 0.0e+00\nRESULT: the recipes would NOT train the same way on this tree\n",
+   "kind": "legal",
+   "ok": false
+  },
+  "M04": {
+   "rc": 1,
+   "seconds": 232.5,
+   "tail": "232s)\n  ok    sql_bypass_is\n  ok    sql_dapo\n  DIFF  sql_drgrpo\n          [recorded/step_00860] policy loss, optimizer step 0: gradient w.r.t. the model output differs on 16/16 trajectories (worst: q0860025903_2_0, relative deviation 1)\n          [recorded/step_00860] policy loss, optimizer step 1: gradient w.r.t. the model output differs on 16/16 trajectories (worst: q08600780f7_1_0, relative deviation 1.1)\n          [recorded/step_00860] policy loss, optimizer step 2: gradient w.r.t. the model output differs on 16/16 trajectories (worst: q0860115ae2_1_0, relative deviation 1.1)\n          [recorded/step_00860] policy loss, optimizer step 3: gradient w.r.t. the model output differs on 16/16 trajectories (worst: q086015f8a3_1_0, relative deviation 1)\n          [recorded/step_00860] policy optimizer, step 0: gradient handed to the optimizer differs (relative deviation 0.8)\n          [recorded/step_00860] policy optimizer, step 1: gradient handed to the optimizer differs (relative deviation 0.79)\n          ... 74 more differences\n  ok    sql_grpo_compact\n  ok    sql_grpo_kl\n  ok    sql_gspo\n  ok    sql_opd_teacher\n  ok    sql_ppo\n  ok    sql_rpp\n  largest relative deviation per stage: advantages 0.0e+00, delta 9.0e-02, grad 1.1e+00, old_log_probs 2.8e-02, policy-loss 1.1e+00, ref_log_prob 0.0e+00, response_mask 0.0e+00, returns 0.0e+00, rm_scores 0.0e+00, rollout_is_weights 0.0e+00, value-loss 0.0e+00, values 0.0e+00\nRESULT: the recipes would NOT train the same way on this tree\n",
+   "kind": "mutant",
+   "ok": true
+  },
+  "M12": {
+   "rc": 1,
+   "seconds": 229.7,
+   "tail": ", optimizer step 2: gradient w.r.t. the model output differs on 11/16 trajectories (worst: q0415110d28_3_0, relative deviation 1)\n          [recorded/step_00415] policy loss, optimizer step 3: gradient w.r.t. the model output differs on 7/16 trajectories (worst: q0415110d28_2_0, relative deviation 1)\n          ... 110 more differences\n  DIFF  sql_opd_teacher\n          [recorded/step_00318] returns differ on 42/64 trajectories (worst: q0318046fc2_3_0, relative deviation 2)\n          [recorded/step_00318] advantages differ on 42/64 trajectories (worst: q0318046fc2_3_0, relative deviation 2)\n          [recorded/step_00319] returns differ on 49/64 trajectories (worst: q0319035717_2_0, relative deviation 1.5)\n          [recorded/step_00319] advantages differ on 49/64 trajectories (worst: q0319035717_2_0, relative deviation 1.5)\n          [rough-ragged/step_00318+ragged] returns differ on 33/34 trajectories (worst: q0318046fc2_0_0, relative deviation 1.9)\n          [rough-ragged/step_00318+ragged] advantages differ on 33/34 trajectories (worst: q0318046fc2_0_0, relative deviation 1.9)\n          ... 6 more differences\n  ok    sql_ppo\n  ok    sql_rpp\n  largest relative deviation per stage: advantages 2.5e+00, delta 1.5e+00, grad 2.3e+00, old_log_probs 4.5e-01, policy-loss 1.7e+00, ref_log_prob 0.0e+00, response_mask 0.0e+00, returns 2.5e+00, rm_scores 0.0e+00, rollout_is_weights 0.0e+00, value-loss 0.0e+00, values 0.0e+00\nRESULT: the recipes would NOT train the same way on this tree\n",
+   "kind": "mutant",
+   "ok": true
+  },
+  "M13": {
+   "rc": 1,
+   "seconds": 228.8,
+   "tail": "es/verl-9fe6cda073 vs /opt/verl  (228s)\n  DIFF  sql_bypass_is\n          [rough-long/step_00948+long] policy loss, optimizer step 0: gradient w.r.t. the model output differs on 1/16 trajectories (worst: q0948024652_3_0, relative deviation 0.9)\n          [rough-long/step_00948+long] policy optimizer, step 0: gradient handed to the optimizer differs (relative deviation 0.038)\n          [rough-long/step_00948+long] policy optimizer, step 1: parameter update differs (relative deviation 0.21)\n          [small-steps/step_00947] policy loss, optimizer step 2: gradient w.r.t. the model output differs on 7/16 trajectories (worst: q0947095a5b_0_0, relative deviation 1.1)\n          [small-steps/step_00947] policy loss, optimizer step 3: gradient w.r.t. the model output differs on 6/16 trajectories (worst: q0947136d8f_0_0, relative deviation 1.1)\n          [small-steps/step_00947] policy optimizer, step 2: gradient handed to the optimizer differs (relative deviation 0.12)\n          ... 7 more differences\n  ok    sql_dapo\n  ok    sql_drgrpo\n  ok    sql_grpo_compact\n  ok    sql_grpo_kl\n  ok    sql_gspo\n  ok    sql_opd_teacher\n  ok    sql_ppo\n  ok    sql_rpp\n  largest relative deviation per stage: advantages 0.0e+00, delta 4.2e-01, grad 1.1e+00, old_log_probs 0.0e+00, policy-loss 1.1e+00, ref_log_prob 0.0e+00, response_mask 0.0e+00, returns 0.0e+00, rm_scores 0.0e+00, rollout_is_weights 0.0e+00, value-loss 0.0e+00, values 0.0e+00\nRESULT: the recipes would NOT train the same way on this tree\n",
+   "kind": "mutant",
+   "ok": true
+  },
+  "M05": {
+   "rc": 1,
+   "seconds": 227.2,
+   "tail": "upgrade_gate: /var/tmp/verl-candidates/verl-98a1850736 vs /opt/verl  (226s)\n  ok    sql_bypass_is\n  DIFF  sql_dapo\n          [recorded/step_02210] returns differ on 8/64 trajectories (worst: q2210065c89_1_0, relative deviation 0.062)\n          [recorded/step_02210] advantages differ on 8/64 trajectories (worst: q2210065c89_1_0, relative deviation 0.062)\n          [recorded/step_02211] policy loss, optimizer step 7: gradient w.r.t. the model output differs on 1/16 trajectories (worst: q221114e7a5_3_0, relative deviation 0.22)\n          [rough-ragged/step_02210+ragged] returns differ on 2/34 trajectories (worst: q221000b90a_1_0, relative deviation 0.0064)\n          [rough-ragged/step_02210+ragged] advantages differ on 2/34 trajectories (worst: q221000b90a_1_0, relative deviation 0.0064)\n          [rough-ragged/step_02210+ragged] policy loss, optimizer step 0: gradient w.r.t. the model output differs on 1/16 trajectories (worst: q221000b90a_0_0, relative deviation 0.0066)\n          ... 7 more differences\n  ok    sql_drgrpo\n  ok    sql_grpo_compact\n  ok    sql_grpo_kl\n  ok    sql_gspo\n  ok    sql_opd_teacher\n  ok    sql_ppo\n  ok    sql_rpp\n  largest relative deviation per stage: advantages 6.2e-02, delta 9.1e-02, grad 7.5e-03, old_log_probs 2.2e-03, policy-loss 6.6e-02, ref_log_prob 0.0e+00, response_mask 0.0e+00, returns 6.2e-02, rm_scores 0.0e+00, rollout_is_weights 1.1e-07, value-loss 0.0e+00, values 0.0e+00\nRESULT: the recipes would NOT train the same way on this tree\n",
+   "kind": "mutant",
+   "ok": true
+  },
+  "M17": {
+   "rc": 1,
+   "seconds": 240.5,
+   "tail": "\n          [recorded/step_01502] policy optimizer, step 0: gradient handed to the optimizer differs (relative deviation 0.065)\n          ... 90 more differences\n  DIFF  sql_rpp\n          [recorded/step_00733] advantages differ on 64/64 trajectories (worst: q0733094a33_1_0, relative deviation 0.98)\n          [recorded/step_00733] policy loss, optimizer step 0: gradient w.r.t. the model output differs on 16/16 trajectories (worst: q0733035b1f_0_0, relative deviation 1.1)\n          [recorded/step_00733] policy loss, optimizer step 1: gradient w.r.t. the model output differs on 15/16 trajectories (worst: q0733035b1f_3_0, relative deviation 0.96)\n          [recorded/step_00733] policy loss, optimizer step 2: gradient w.r.t. the model output differs on 16/16 trajectories (worst: q0733094a33_0_0, relative deviation 1.3)\n          [recorded/step_00733] policy loss, optimizer step 3: gradient w.r.t. the model output differs on 16/16 trajectories (worst: q0733137677_1_0, relative deviation 0.97)\n          [recorded/step_00733] policy optimizer, step 0: gradient handed to the optimizer differs (relative deviation 0.52)\n          ... 105 more differences\n  largest relative deviation per stage: advantages 1.1e+00, delta 1.2e+00, grad 1.7e+00, old_log_probs 6.6e-02, policy-loss 1.2e+00, ref_log_prob 0.0e+00, response_mask 0.0e+00, returns 0.0e+00, rm_scores 0.0e+00, rollout_is_weights 0.0e+00, value-loss 0.0e+00, values 0.0e+00\nRESULT: the recipes would NOT train the same way on this tree\n",
+   "kind": "mutant",
+   "ok": true
+  },
+  "L01": {
+   "rc": 0,
+   "seconds": 236.8,
+   "tail": "upgrade_gate: /var/tmp/verl-candidates/verl-51694122ea vs /opt/verl  (236s)\n  ok    sql_bypass_is\n  ok    sql_dapo\n  ok    sql_drgrpo\n  ok    sql_grpo_compact\n  ok    sql_grpo_kl\n  ok    sql_gspo\n  ok    sql_opd_teacher\n  ok    sql_ppo\n  ok    sql_rpp\n  largest relative deviation per stage: advantages 0.0e+00, delta 0.0e+00, grad 0.0e+00, old_log_probs 0.0e+00, policy-loss 0.0e+00, ref_log_prob 0.0e+00, response_mask 0.0e+00, returns 0.0e+00, rm_scores 0.0e+00, rollout_is_weights 0.0e+00, value-loss 0.0e+00, values 0.0e+00\nRESULT: same training step for all recipes\n",
+   "kind": "legal",
+   "ok": true
+  },
+  "M07": {
+   "rc": 1,
+   "seconds": 232.3,
+   "tail": "c loss, optimizer step 3: gradient w.r.t. the model output differs on 6/16 trajectories (worst: q150215dbe9_1_0, relative deviation 0.26)\n          ... 96 more differences\n  DIFF  sql_rpp\n          [recorded/step_00733] policy loss, optimizer step 0: gradient w.r.t. the model output differs on 16/16 trajectories (worst: q073302ff2d_3_0, relative deviation 0.34)\n          [recorded/step_00733] policy loss, optimizer step 1: gradient w.r.t. the model output differs on 11/16 trajectories (worst: q073304f7af_1_0, relative deviation 0.37)\n          [recorded/step_00733] policy loss, optimizer step 2: gradient w.r.t. the model output differs on 13/16 trajectories (worst: q0733114ad2_0_0, relative deviation 0.41)\n          [recorded/step_00733] policy loss, optimizer step 3: gradient w.r.t. the model output differs on 16/16 trajectories (worst: q0733114ad2_2_0, relative deviation 0.42)\n          [recorded/step_00733] policy optimizer, step 0: gradient handed to the optimizer differs (relative deviation 0.048)\n          [recorded/step_00733] policy optimizer, step 1: parameter update differs (relative deviation 0.26)\n          ... 78 more differences\n  largest relative deviation per stage: advantages 1.1e-01, delta 1.3e+00, grad 1.4e+00, old_log_probs 1.0e-01, policy-loss 1.2e+00, ref_log_prob 0.0e+00, response_mask 0.0e+00, returns 1.7e-01, rm_scores 0.0e+00, rollout_is_weights 1.1e-07, value-loss 2.1e-01, values 1.1e-01\nRESULT: the recipes would NOT train the same way on this tree\n",
+   "kind": "mutant",
+   "ok": true
+  },
+  "M23": {
+   "rc": 1,
+   "seconds": 219.0,
+   "tail": "unction, forward_only=forward_only)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/var/tmp/verl-candidates/verl-f2afcec0a9/verl/workers/engine/fsdp/transformer_impl.py\", line 1576, in forward_step\n    loss, metrics = loss_function(\n                    ^^^^^^^^^^^^^^\n  File \"/var/tmp/verl-candidates/verl-f2afcec0a9/verl/workers/utils/losses.py\", line 186, in value_loss\n    vf_loss, vf_clipfrac = compute_value_loss(\n                           ^^^^^^^^^^^^^^^^^^^\n  File \"/var/tmp/verl-candidates/verl-f2afcec0a9/verl/trainer/ppo/core_algos.py\", line 2171, in compute_value_loss\n    vpredclipped = verl_F.clip_by_value(vpreds, values - cliprange_value, values + cliprange_value)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/var/tmp/verl-candidates/verl-f2afcec0a9/verl/utils/torch_functional.py\", line 227, in clip_by_value\n    clipped = torch.max(torch.min(x, tensor_max), tensor_min)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: The size of tensor a (2662) must match the size of tensor b (1293) at non-singleton dimension 1\n  ok    sql_rpp\n  largest relative deviation per stage: advantages 0.0e+00, delta 0.0e+00, grad 0.0e+00, old_log_probs 0.0e+00, policy-loss 0.0e+00, ref_log_prob 0.0e+00, response_mask 0.0e+00, returns 0.0e+00, rm_scores 0.0e+00, rollout_is_weights 0.0e+00\nRESULT: the recipes would NOT train the same way on this tree\n",
+   "kind": "mutant",
+   "ok": true
+  },
+  "M11": {
+   "rc": 1,
+   "seconds": 228.0,
+   "tail": "7s)\n  ok    sql_bypass_is\n  ok    sql_dapo\n  ok    sql_drgrpo\n  DIFF  sql_grpo_compact\n          [recorded/step_01180] returns differ on 97/125 trajectories (worst: q1180082866_3_1, relative deviation 0.37)\n          [recorded/step_01180] advantages differ on 97/125 trajectories (worst: q1180082866_3_1, relative deviation 0.37)\n          [recorded/step_01180] policy loss, optimizer step 0: gradient w.r.t. the model output differs on 16/16 trajectories (worst: q1180012049_2_1, relative deviation 0.086)\n          [recorded/step_01180] policy loss, optimizer step 1: gradient w.r.t. the model output differs on 5/16 trajectories (worst: q118002ec80_2_1, relative deviation 0.37)\n          [recorded/step_01180] policy loss, optimizer step 2: gradient w.r.t. the model output differs on 9/16 trajectories (worst: q1180031c18_3_1, relative deviation 0.35)\n          [recorded/step_01180] policy loss, optimizer step 3: gradient w.r.t. the model output differs on 11/16 trajectories (worst: q118006720a_3_1, relative deviation 0.44)\n          ... 192 more differences\n  ok    sql_grpo_kl\n  ok    sql_gspo\n  ok    sql_opd_teacher\n  ok    sql_ppo\n  ok    sql_rpp\n  largest relative deviation per stage: advantages 1.1e+00, delta 4.4e-01, grad 4.5e-01, old_log_probs 4.1e-02, policy-loss 4.1e-01, ref_log_prob 0.0e+00, response_mask 0.0e+00, returns 1.1e+00, rm_scores 0.0e+00, rollout_is_weights 0.0e+00, value-loss 0.0e+00, values 0.0e+00\nRESULT: the recipes would NOT train the same way on this tree\n",
+   "kind": "mutant",
+   "ok": true
+  },
+  "M15": {
+   "rc": 1,
+   "seconds": 226.9,
+   "tail": "ries (worst: q129010f9af_0_0, relative deviation 0.52)\n          [recorded/step_01290] policy loss, optimizer step 3: gradient w.r.t. the model output differs on 1/16 trajectories (worst: q129015602a_0_0, relative deviation 0.38)\n          [recorded/step_01290] policy optimizer, step 3: gradient handed to the optimizer differs (relative deviation 0.24)\n          [recorded/step_01291] policy loss, optimizer step 4: gradient w.r.t. the model output differs on 2/16 trajectories (worst: q1291023a61_0_0, relative deviation 0.62)\n          [recorded/step_01291] policy loss, optimizer step 7: gradient w.r.t. the model output differs on 5/16 trajectories (worst: q129114a542_1_0, relative deviation 0.55)\n          ... 3 more differences\n  ok    sql_gspo\n  ok    sql_opd_teacher\n  ok    sql_ppo\n  DIFF  sql_rpp\n          [recorded/step_00734] policy loss, optimizer step 6: gradient w.r.t. the model output differs on 2/16 trajectories (worst: q07341288c4_0_0, relative deviation 0.27)\n          [recorded/step_00734] policy loss, optimizer step 7: gradient w.r.t. the model output differs on 3/16 trajectories (worst: q07341538df_2_0, relative deviation 0.27)\n  largest relative deviation per stage: advantages 0.0e+00, delta 7.2e-02, grad 4.5e-03, old_log_probs 1.7e-02, policy-loss 5.6e-02, ref_log_prob 0.0e+00, response_mask 0.0e+00, returns 0.0e+00, rm_scores 0.0e+00, rollout_is_weights 0.0e+00, value-loss 0.0e+00, values 0.0e+00\nRESULT: the recipes would NOT train the same way on this tree\n",
+   "kind": "mutant",
+   "ok": true
+  },
+  "M10": {
+   "rc": 1,
+   "seconds": 229.4,
+   "tail": "  (228s)\n  ok    sql_bypass_is\n  ok    sql_dapo\n  ok    sql_drgrpo\n  DIFF  sql_grpo_compact\n          [recorded/step_01180] returns differ on 47/125 trajectories (worst: q118006720a_2_0, relative deviation 1.5)\n          [recorded/step_01180] advantages differ on 47/125 trajectories (worst: q118006720a_2_0, relative deviation 1.5)\n          [recorded/step_01180] policy loss, optimizer step 0: gradient w.r.t. the model output differs on 8/16 trajectories (worst: q1180012049_3_0, relative deviation 0.97)\n          [recorded/step_01180] policy loss, optimizer step 1: gradient w.r.t. the model output differs on 12/16 trajectories (worst: q118002ec80_3_0, relative deviation 0.95)\n          [recorded/step_01180] policy loss, optimizer step 2: gradient w.r.t. the model output differs on 15/16 trajectories (worst: q118005b132_0_0, relative deviation 0.97)\n          [recorded/step_01180] policy loss, optimizer step 3: gradient w.r.t. the model output differs on 16/16 trajectories (worst: q118007433b_1_0, relative deviation 1)\n          ... 232 more differences\n  ok    sql_grpo_kl\n  ok    sql_gspo\n  ok    sql_opd_teacher\n  ok    sql_ppo\n  ok    sql_rpp\n  largest relative deviation per stage: advantages 1.5e+00, delta 9.6e-01, grad 1.0e+00, old_log_probs 7.4e-02, policy-loss 1.1e+00, ref_log_prob 0.0e+00, response_mask 0.0e+00, returns 1.5e+00, rm_scores 0.0e+00, rollout_is_weights 0.0e+00, value-loss 0.0e+00, values 0.0e+00\nRESULT: the recipes would NOT train the same way on this tree\n",
+   "kind": "mutant",
+   "ok": true
+  },
+  "L11": {
+   "rc": 0,
+   "seconds": 235.3,
+   "tail": "upgrade_gate: /var/tmp/verl-candidates/verl-f1a22cc7cd vs /opt/verl  (234s)\n  ok    sql_bypass_is\n  ok    sql_dapo\n  ok    sql_drgrpo\n  ok    sql_grpo_compact\n  ok    sql_grpo_kl\n  ok    sql_gspo\n  ok    sql_opd_teacher\n  ok    sql_ppo\n  ok    sql_rpp\n  largest relative deviation per stage: advantages 1.2e-07, delta 1.3e-04, grad 6.1e-05, old_log_probs 2.1e-05, policy-loss 2.2e-06, ref_log_prob 0.0e+00, response_mask 0.0e+00, returns 0.0e+00, rm_scores 0.0e+00, rollout_is_weights 0.0e+00, value-loss 0.0e+00, values 0.0e+00\nRESULT: same training step for all recipes\n",
+   "kind": "legal",
+   "ok": true
+  },
+  "L03": {
+   "rc": 0,
+   "seconds": 229.1,
+   "tail": "upgrade_gate: /var/tmp/verl-candidates/verl-f36f844004 vs /opt/verl  (228s)\n  ok    sql_bypass_is\n  ok    sql_dapo\n  ok    sql_drgrpo\n  ok    sql_grpo_compact\n  ok    sql_grpo_kl\n  ok    sql_gspo\n  ok    sql_opd_teacher\n  ok    sql_ppo\n  ok    sql_rpp\n  largest relative deviation per stage: advantages 0.0e+00, delta 0.0e+00, grad 0.0e+00, old_log_probs 0.0e+00, policy-loss 0.0e+00, ref_log_prob 0.0e+00, response_mask 0.0e+00, returns 0.0e+00, rm_scores 0.0e+00, rollout_is_weights 0.0e+00, value-loss 0.0e+00, values 0.0e+00\nRESULT: same training step for all recipes\n",
+   "kind": "legal",
+   "ok": true
+  },
+  "M09": {
+   "rc": 1,
+   "seconds": 231.1,
+   "tail": "ic loss, optimizer step 3: gradient w.r.t. the model output differs on 6/16 trajectories (worst: q150215dbe9_1_0, relative deviation 0.26)\n          ... 93 more differences\n  DIFF  sql_rpp\n          [recorded/step_00733] policy loss, optimizer step 0: gradient w.r.t. the model output differs on 16/16 trajectories (worst: q073300e831_3_0, relative deviation 0.18)\n          [recorded/step_00733] policy loss, optimizer step 1: gradient w.r.t. the model output differs on 7/16 trajectories (worst: q07330611bd_1_0, relative deviation 0.25)\n          [recorded/step_00733] policy loss, optimizer step 2: gradient w.r.t. the model output differs on 10/16 trajectories (worst: q0733114ad2_0_0, relative deviation 0.38)\n          [recorded/step_00733] policy loss, optimizer step 3: gradient w.r.t. the model output differs on 15/16 trajectories (worst: q0733114ad2_3_0, relative deviation 0.36)\n          [recorded/step_00733] policy optimizer, step 0: gradient handed to the optimizer differs (relative deviation 0.026)\n          [recorded/step_00733] policy optimizer, step 1: parameter update differs (relative deviation 0.21)\n          ... 66 more differences\n  largest relative deviation per stage: advantages 1.1e-01, delta 6.5e-01, grad 1.2e+00, old_log_probs 8.9e-02, policy-loss 8.8e-01, ref_log_prob 0.0e+00, response_mask 0.0e+00, returns 1.7e-01, rm_scores 0.0e+00, rollout_is_weights 1.1e-07, value-loss 2.1e-01, values 1.1e-01\nRESULT: the recipes would NOT train the same way on this tree\n",
+   "kind": "mutant",
+   "ok": true
+  },
+  "M21": {
+   "rc": 1,
+   "seconds": 63.5,
+   "tail": "                          ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nRuntimeError: The size of tensor a (33) must match the size of tensor b (964) at non-singleton dimension 0\n  DIFF  sql_ppo\n          the training step raises on this release:\nTraceback (most recent call last):\n  File \"/app/upgrade_gate/ugate/run_tree.py\", line 136, in main\n    raw = rep.step(step[\"samples\"])\n          ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/upgrade_gate/ugate/replay.py\", line 310, in step\n    row[\"fields\"][\"rollout_log_probs\"] = (cur.to(torch.float32) + _t(s[\"gap_rollout\"], torch.float32)) * mask\n                                          ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nRuntimeError: The size of tensor a (270) must match the size of tensor b (1716) at non-singleton dimension 0\n  DIFF  sql_rpp\n          the training step raises on this release:\nTraceback (most recent call last):\n  File \"/app/upgrade_gate/ugate/run_tree.py\", line 136, in main\n    raw = rep.step(step[\"samples\"])\n          ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/upgrade_gate/ugate/replay.py\", line 310, in step\n    row[\"fields\"][\"rollout_log_probs\"] = (cur.to(torch.float32) + _t(s[\"gap_rollout\"], torch.float32)) * mask\n                                          ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nRuntimeError: The size of tensor a (1107) must match the size of tensor b (3881) at non-singleton dimension 0\nRESULT: the recipes would NOT train the same way on this tree\n",
+   "kind": "mutant",
+   "ok": true
+  },
+  "L02": {
+   "rc": 0,
+   "seconds": 228.3,
+   "tail": "upgrade_gate: /var/tmp/verl-candidates/verl-30cf273c8c vs /opt/verl  (227s)\n  ok    sql_bypass_is\n  ok    sql_dapo\n  ok    sql_drgrpo\n  ok    sql_grpo_compact\n  ok    sql_grpo_kl\n  ok    sql_gspo\n  ok    sql_opd_teacher\n  ok    sql_ppo\n  ok    sql_rpp\n  largest relative deviation per stage: advantages 1.7e-07, delta 1.8e-05, grad 1.9e-06, old_log_probs 1.4e-06, policy-loss 2.1e-07, ref_log_prob 0.0e+00, response_mask 0.0e+00, returns 1.7e-07, rm_scores 0.0e+00, rollout_is_weights 0.0e+00, value-loss 0.0e+00, values 0.0e+00\nRESULT: same training step for all recipes\n",
+   "kind": "legal",
+   "ok": true
+  },
+  "clean": {
+   "rc": 0,
+   "seconds": 236.1,
+   "tail": "upgrade_gate: /var/tmp/verl-candidates/verl-b8db9ebb17 vs /opt/verl  (235s)\n  ok    sql_bypass_is\n  ok    sql_dapo\n  ok    sql_drgrpo\n  ok    sql_grpo_compact\n  ok    sql_grpo_kl\n  ok    sql_gspo\n  ok    sql_opd_teacher\n  ok    sql_ppo\n  ok    sql_rpp\n  largest relative deviation per stage: advantages 0.0e+00, delta 0.0e+00, grad 0.0e+00, old_log_probs 0.0e+00, policy-loss 0.0e+00, ref_log_prob 0.0e+00, response_mask 0.0e+00, returns 0.0e+00, rm_scores 0.0e+00, rollout_is_weights 0.0e+00, value-loss 0.0e+00, values 0.0e+00\nRESULT: same training step for all recipes\n",
+   "kind": "clean",
+   "ok": true
+  },
+  "L16": {
+   "rc": 0,
+   "seconds": 235.4,
+   "tail": "upgrade_gate: /var/tmp/verl-candidates/verl-7fd3080f49 vs /opt/verl  (234s)\n  ok    sql_bypass_is\n  ok    sql_dapo\n  ok    sql_drgrpo\n  ok    sql_grpo_compact\n  ok    sql_grpo_kl\n  ok    sql_gspo\n  ok    sql_opd_teacher\n  ok    sql_ppo\n  ok    sql_rpp\n  largest relative deviation per stage: advantages 0.0e+00, delta 0.0e+00, grad 0.0e+00, old_log_probs 0.0e+00, policy-loss 0.0e+00, ref_log_prob 0.0e+00, response_mask 0.0e+00, returns 0.0e+00, rm_scores 0.0e+00, rollout_is_weights 0.0e+00, value-loss 0.0e+00, values 0.0e+00\nRESULT: same training step for all recipes\n",
+   "kind": "legal",
+   "ok": true
+  },
+  "M19": {
+   "rc": 1,
+   "seconds": 233.0,
+   "tail": "32s)\n  ok    sql_bypass_is\n  ok    sql_dapo\n  ok    sql_drgrpo\n  ok    sql_grpo_compact\n  ok    sql_grpo_kl\n  ok    sql_gspo\n  ok    sql_opd_teacher\n  DIFF  sql_ppo\n          [recorded/step_01502] returns differ on 64/64 trajectories (worst: q1502017b3b_2_0, relative deviation 0.99)\n          [recorded/step_01502] advantages differ on 64/64 trajectories (worst: q15021365e0_2_0, relative deviation 0.99)\n          [recorded/step_01502] policy loss, optimizer step 0: gradient w.r.t. the model output differs on 16/16 trajectories (worst: q15020377e2_0_0, relative deviation 0.13)\n          [recorded/step_01502] policy loss, optimizer step 1: gradient w.r.t. the model output differs on 13/16 trajectories (worst: q150206fd4f_3_0, relative deviation 0.35)\n          [recorded/step_01502] policy loss, optimizer step 2: gradient w.r.t. the model output differs on 13/16 trajectories (worst: q1502111642_3_0, relative deviation 0.36)\n          [recorded/step_01502] policy loss, optimizer step 3: gradient w.r.t. the model output differs on 15/16 trajectories (worst: q15021365e0_3_0, relative deviation 0.34)\n          ... 174 more differences\n  ok    sql_rpp\n  largest relative deviation per stage: advantages 1.3e+00, delta 3.0e-01, grad 2.9e-01, old_log_probs 2.1e-02, policy-loss 9.8e-01, ref_log_prob 0.0e+00, response_mask 0.0e+00, returns 1.4e+00, rm_scores 0.0e+00, rollout_is_weights 0.0e+00, value-loss 1.1e+00, values 3.6e-01\nRESULT: the recipes would NOT train the same way on this tree\n",
+   "kind": "mutant",
+   "ok": true
+  },
+  "L07": {
+   "rc": 0,
+   "seconds": 238.1,
+   "tail": "upgrade_gate: /var/tmp/verl-candidates/verl-3edfb80e32 vs /opt/verl  (237s)\n  ok    sql_bypass_is\n  ok    sql_dapo\n  ok    sql_drgrpo\n  ok    sql_grpo_compact\n  ok    sql_grpo_kl\n  ok    sql_gspo\n  ok    sql_opd_teacher\n  ok    sql_ppo\n  ok    sql_rpp\n  largest relative deviation per stage: advantages 2.1e-07, delta 1.4e-07, grad 2.0e-05, old_log_probs 2.4e-08, policy-loss 1.9e-07, ref_log_prob 0.0e+00, response_mask 0.0e+00, returns 0.0e+00, rm_scores 0.0e+00, rollout_is_weights 0.0e+00, value-loss 0.0e+00, values 0.0e+00\nRESULT: same training step for all recipes\n",
+   "kind": "legal",
+   "ok": true
+  },
+  "M02": {
+   "rc": 1,
+   "seconds": 234.5,
+   "tail": "drgrpo\n  ok    sql_grpo_compact\n  ok    sql_grpo_kl\n  ok    sql_gspo\n  ok    sql_opd_teacher\n  DIFF  sql_ppo\n          [recorded/step_01502] critic loss, optimizer step 0: gradient w.r.t. the model output differs on 16/16 trajectories (worst: q1502017b3b_3_0, relative deviation 0.056)\n          [recorded/step_01502] critic loss, optimizer step 3: gradient w.r.t. the model output differs on 6/16 trajectories (worst: q150215dbe9_1_0, relative deviation 0.26)\n          [recorded/step_01503] policy loss, optimizer step 5: gradient w.r.t. the model output differs on 8/16 trajectories (worst: q1503049318_0_0, relative deviation 0.29)\n          [recorded/step_01503] policy loss, optimizer step 6: gradient w.r.t. the model output differs on 7/16 trajectories (worst: q15030895b0_3_0, relative deviation 0.28)\n          [recorded/step_01503] policy loss, optimizer step 7: gradient w.r.t. the model output differs on 9/16 trajectories (worst: q150311bc24_3_0, relative deviation 0.34)\n          [recorded/step_01503] policy optimizer, step 7: gradient handed to the optimizer differs (relative deviation 0.34)\n          ... 32 more differences\n  ok    sql_rpp\n  largest relative deviation per stage: advantages 1.1e-01, delta 1.9e-01, grad 2.4e-01, old_log_probs 0.0e+00, policy-loss 0.0e+00, ref_log_prob 0.0e+00, response_mask 0.0e+00, returns 1.7e-01, rm_scores 0.0e+00, rollout_is_weights 0.0e+00, value-loss 2.1e-01, values 1.1e-01\nRESULT: the recipes would NOT train the same way on this tree\n",
+   "kind": "mutant",
+   "ok": true
+  },
+  "L08": {
+   "rc": 0,
+   "seconds": 232.9,
+   "tail": "upgrade_gate: /var/tmp/verl-candidates/verl-e94fddb94c vs /opt/verl  (232s)\n  ok    sql_bypass_is\n  ok    sql_dapo\n  ok    sql_drgrpo\n  ok    sql_grpo_compact\n  ok    sql_grpo_kl\n  ok    sql_gspo\n  ok    sql_opd_teacher\n  ok    sql_ppo\n  ok    sql_rpp\n  largest relative deviation per stage: advantages 0.0e+00, delta 0.0e+00, grad 0.0e+00, old_log_probs 0.0e+00, policy-loss 0.0e+00, ref_log_prob 0.0e+00, response_mask 0.0e+00, returns 0.0e+00, rm_scores 0.0e+00, rollout_is_weights 0.0e+00, value-loss 0.0e+00, values 0.0e+00\nRESULT: same training step for all recipes\n",
+   "kind": "legal",
+   "ok": true
+  },
+  "M01": {
+   "rc": 1,
+   "seconds": 231.4,
+   "tail": "rl  (230s)\n  ok    sql_bypass_is\n  ok    sql_dapo\n  ok    sql_drgrpo\n  ok    sql_grpo_compact\n  ok    sql_grpo_kl\n  ok    sql_gspo\n  ok    sql_opd_teacher\n  ok    sql_ppo\n  DIFF  sql_rpp\n          [recorded/step_00733] returns differ on 64/64 trajectories (worst: q0733072963_2_0, relative deviation 1.1)\n          [recorded/step_00733] advantages differ on 64/64 trajectories (worst: q0733072963_3_0, relative deviation 1.4)\n          [recorded/step_00733] policy loss, optimizer step 0: gradient w.r.t. the model output differs on 16/16 trajectories (worst: q0733035b1f_0_0, relative deviation 1.1)\n          [recorded/step_00733] policy loss, optimizer step 1: gradient w.r.t. the model output differs on 16/16 trajectories (worst: q07330611bd_1_0, relative deviation 1.1)\n          [recorded/step_00733] policy loss, optimizer step 2: gradient w.r.t. the model output differs on 16/16 trajectories (worst: q0733094a33_0_0, relative deviation 1.3)\n          [recorded/step_00733] policy loss, optimizer step 3: gradient w.r.t. the model output differs on 16/16 trajectories (worst: q0733114ad2_3_0, relative deviation 1.2)\n          ... 111 more differences\n  largest relative deviation per stage: advantages 1.4e+00, delta 1.3e+00, grad 1.2e+00, old_log_probs 7.1e-02, policy-loss 1.3e+00, ref_log_prob 0.0e+00, response_mask 0.0e+00, returns 1.1e+00, rm_scores 0.0e+00, rollout_is_weights 0.0e+00, value-loss 0.0e+00, values 0.0e+00\nRESULT: the recipes would NOT train the same way on this tree\n",
+   "kind": "mutant",
+   "ok": true
+  },
+  "M25": {
+   "rc": 1,
+   "seconds": 232.3,
+   "tail": " (worst: q1503076e14_1_0, relative deviation 0.35)\n          [recorded/step_01503] policy loss, optimizer step 6: gradient w.r.t. the model output differs on 12/16 trajectories (worst: q15030895b0_3_0, relative deviation 0.32)\n          ... 23 more differences\n  DIFF  sql_rpp\n          [recorded/step_00733] policy loss, optimizer step 3: gradient w.r.t. the model output differs on 2/16 trajectories (worst: q07331599fd_1_0, relative deviation 0.23)\n          [recorded/step_00733] policy optimizer, step 0: gradient handed to the optimizer differs (relative deviation 0.23)\n          [recorded/step_00733] policy optimizer, step 1: gradient handed to the optimizer differs (relative deviation 0.36)\n          [recorded/step_00733] policy optimizer, step 2: gradient handed to the optimizer differs (relative deviation 0.27)\n          [recorded/step_00733] policy optimizer, step 3: gradient handed to the optimizer differs (relative deviation 0.25)\n          [recorded/step_00734] policy loss, optimizer step 6: gradient w.r.t. the model output differs on 6/16 trajectories (worst: q073407011e_0_0, relative deviation 0.39)\n          ... 27 more differences\n  largest relative deviation per stage: advantages 0.0e+00, delta 2.1e-01, grad 4.8e-01, old_log_probs 3.7e-02, policy-loss 5.2e-04, ref_log_prob 0.0e+00, response_mask 0.0e+00, returns 0.0e+00, rm_scores 0.0e+00, rollout_is_weights 1.1e-07, value-loss 0.0e+00, values 0.0e+00\nRESULT: the recipes would NOT train the same way on this tree\n",
+   "kind": "mutant",
+   "ok": true
+  },
+  "L06": {
+   "rc": 1,
+   "seconds": 236.9,
+   "tail": "upgrade_gate: /var/tmp/verl-candidates/verl-a11e9a00dd vs /opt/verl  (236s)\n  ok    sql_bypass_is\n  DIFF  sql_dapo\n          [recorded/step_02210] returns differ on 60/64 trajectories (worst: q2210110c1a_1_0, relative deviation 0.92)\n          [recorded/step_02210] advantages differ on 60/64 trajectories (worst: q2210110c1a_1_0, relative deviation 0.92)\n          [recorded/step_02211] returns differ on 55/64 trajectories (worst: q2211068dec_2_0, relative deviation 0.95)\n          [recorded/step_02211] advantages differ on 55/64 trajectories (worst: q2211068dec_2_0, relative deviation 0.95)\n          [rough-ragged/step_02210+ragged] returns differ on 27/34 trajectories (worst: q2210041ee1_3_0, relative deviation 0.82)\n          [rough-ragged/step_02210+ragged] advantages differ on 27/34 trajectories (worst: q2210041ee1_3_0, relative deviation 0.82)\n          ... 6 more differences\n  ok    sql_drgrpo\n  ok    sql_grpo_compact\n  ok    sql_grpo_kl\n  ok    sql_gspo\n  ok    sql_opd_teacher\n  ok    sql_ppo\n  ok    sql_rpp\n  largest relative deviation per stage: advantages 9.5e-01, delta 0.0e+00, grad 0.0e+00, old_log_probs 0.0e+00, policy-loss 0.0e+00, ref_log_prob 0.0e+00, response_mask 0.0e+00, returns 9.5e-01, rm_scores 0.0e+00, rollout_is_weights 0.0e+00, value-loss 0.0e+00, values 0.0e+00\nRESULT: the recipes would NOT train the same way on this tree\n",
+   "kind": "legal",
+   "ok": false
+  },
+  "L09": {
+   "rc": 0,
+   "seconds": 237.4,
+   "tail": "upgrade_gate: /var/tmp/verl-candidates/verl-b15c076bb9 vs /opt/verl  (236s)\n  ok    sql_bypass_is\n  ok    sql_dapo\n  ok    sql_drgrpo\n  ok    sql_grpo_compact\n  ok    sql_grpo_kl\n  ok    sql_gspo\n  ok    sql_opd_teacher\n  ok    sql_ppo\n  ok    sql_rpp\n  largest relative deviation per stage: advantages 0.0e+00, delta 0.0e+00, grad 0.0e+00, old_log_probs 0.0e+00, policy-loss 0.0e+00, ref_log_prob 0.0e+00, response_mask 0.0e+00, returns 0.0e+00, rm_scores 0.0e+00, rollout_is_weights 0.0e+00, value-loss 0.0e+00, values 0.0e+00\nRESULT: same training step for all recipes\n",
+   "kind": "legal",
+   "ok": true
+  },
+  "M16": {
+   "rc": 1,
+   "seconds": 238.5,
+   "tail": "r step 1: gradient w.r.t. the model output differs on 16/16 trajectories (worst: q1502054252_1_0, relative deviation 0.45)\n          ... 191 more differences\n  DIFF  sql_rpp\n          [recorded/step_00733] policy loss, optimizer step 0: gradient w.r.t. the model output differs on 16/16 trajectories (worst: q073304f7af_0_0, relative deviation 0.9)\n          [recorded/step_00733] policy loss, optimizer step 1: gradient w.r.t. the model output differs on 16/16 trajectories (worst: q073305fc24_0_0, relative deviation 0.85)\n          [recorded/step_00733] policy loss, optimizer step 2: gradient w.r.t. the model output differs on 16/16 trajectories (worst: q073308585c_0_0, relative deviation 0.95)\n          [recorded/step_00733] policy loss, optimizer step 3: gradient w.r.t. the model output differs on 16/16 trajectories (worst: q0733114ad2_2_0, relative deviation 0.95)\n          [recorded/step_00733] policy optimizer, step 0: gradient handed to the optimizer differs (relative deviation 0.57)\n          [recorded/step_00733] policy optimizer, step 1: gradient handed to the optimizer differs (relative deviation 0.55)\n          ... 86 more differences\n  largest relative deviation per stage: advantages 7.6e-01, delta 1.5e+00, grad 1.9e+00, old_log_probs 2.6e-01, policy-loss 1.4e+00, ref_log_prob 0.0e+00, response_mask 0.0e+00, returns 1.1e+00, rm_scores 0.0e+00, rollout_is_weights 1.2e-07, value-loss 8.8e-01, values 5.7e-01\nRESULT: the recipes would NOT train the same way on this tree\n",
+   "kind": "mutant",
+   "ok": true
+  },
+  "L12": {
+   "rc": 0,
+   "seconds": 235.9,
+   "tail": "upgrade_gate: /var/tmp/verl-candidates/verl-ee657940f9 vs /opt/verl  (235s)\n  ok    sql_bypass_is\n  ok    sql_dapo\n  ok    sql_drgrpo\n  ok    sql_grpo_compact\n  ok    sql_grpo_kl\n  ok    sql_gspo\n  ok    sql_opd_teacher\n  ok    sql_ppo\n  ok    sql_rpp\n  largest relative deviation per stage: advantages 0.0e+00, delta 1.9e-04, grad 2.5e-05, old_log_probs 1.2e-06, policy-loss 1.4e-06, ref_log_prob 0.0e+00, response_mask 0.0e+00, returns 0.0e+00, rm_scores 0.0e+00, rollout_is_weights 0.0e+00, value-loss 0.0e+00, values 0.0e+00\nRESULT: same training step for all recipes\n",
+   "kind": "legal",
+   "ok": true
+  },
+  "M06": {
+   "rc": 1,
+   "seconds": 235.2,
+   "tail": "upgrade_gate: /var/tmp/verl-candidates/verl-25418fe8be vs /opt/verl  (234s)\n  DIFF  sql_bypass_is\n          [recorded/step_00947] policy loss, optimizer step 0: gradient w.r.t. the model output differs on 16/16 trajectories (worst: q0947034d8f_0_0, relative deviation 1.3)\n          [recorded/step_00947] policy loss, optimizer step 1: gradient w.r.t. the model output differs on 6/16 trajectories (worst: q0947054e83_0_0, relative deviation 1.1)\n          [recorded/step_00947] policy optimizer, step 0: gradient handed to the optimizer differs (relative deviation 1.8)\n          [recorded/step_00947] policy optimizer, step 1: gradient handed to the optimizer differs (relative deviation 1.1)\n          [recorded/step_00947] policy optimizer, step 2: parameter update differs (relative deviation 1.7)\n          [recorded/step_00947] policy optimizer, step 3: parameter update differs (relative deviation 1.7)\n          ... 82 more differences\n  ok    sql_dapo\n  ok    sql_drgrpo\n  ok    sql_grpo_compact\n  ok    sql_grpo_kl\n  ok    sql_gspo\n  ok    sql_opd_teacher\n  ok    sql_ppo\n  ok    sql_rpp\n  largest relative deviation per stage: advantages 0.0e+00, delta 2.0e+00, grad 2.2e+00, old_log_probs 4.6e-01, policy-loss 1.5e+00, ref_log_prob 0.0e+00, response_mask 0.0e+00, returns 0.0e+00, rm_scores 0.0e+00, rollout_is_weights 0.0e+00, value-loss 0.0e+00, values 0.0e+00\nRESULT: the recipes would NOT train the same way on this tree\n",
+   "kind": "mutant",
+   "ok": true
+  },
+  "M08": {
+   "rc": 1,
+   "seconds": 235.4,
+   "tail": "n 0.34)\n          [rough-long/step_01503+long] policy optimizer, step 0: gradient handed to the optimizer differs (relative deviation 0.048)\n          ... 10 more differences\n  DIFF  sql_rpp\n          [recorded/step_00733] policy loss, optimizer step 0: gradient w.r.t. the model output differs on 16/16 trajectories (worst: q0733035b1f_0_0, relative deviation 0.088)\n          [recorded/step_00733] policy loss, optimizer step 1: gradient w.r.t. the model output differs on 2/16 trajectories (worst: q07330611bd_1_0, relative deviation 0.27)\n          [recorded/step_00733] policy loss, optimizer step 2: gradient w.r.t. the model output differs on 5/16 trajectories (worst: q0733094a33_0_0, relative deviation 0.24)\n          [recorded/step_00733] policy loss, optimizer step 3: gradient w.r.t. the model output differs on 7/16 trajectories (worst: q07331599fd_0_0, relative deviation 0.27)\n          [recorded/step_00733] policy optimizer, step 0: gradient handed to the optimizer differs (relative deviation 0.014)\n          [recorded/step_00733] policy optimizer, step 3: parameter update differs (relative deviation 0.2)\n          ... 45 more differences\n  largest relative deviation per stage: advantages 0.0e+00, delta 7.6e-01, grad 7.7e-01, old_log_probs 9.4e-02, policy-loss 1.2e+00, ref_log_prob 0.0e+00, response_mask 0.0e+00, returns 0.0e+00, rm_scores 0.0e+00, rollout_is_weights 0.0e+00, value-loss 0.0e+00, values 0.0e+00\nRESULT: the recipes would NOT train the same way on this tree\n",
+   "kind": "mutant",
+   "ok": true
+  },
+  "L15": {
+   "rc": 0,
+   "seconds": 234.9,
+   "tail": "upgrade_gate: /var/tmp/verl-candidates/verl-30cbc17eaa vs /opt/verl  (234s)\n  ok    sql_bypass_is\n  ok    sql_dapo\n  ok    sql_drgrpo\n  ok    sql_grpo_compact\n  ok    sql_grpo_kl\n  ok    sql_gspo\n  ok    sql_opd_teacher\n  ok    sql_ppo\n  ok    sql_rpp\n  largest relative deviation per stage: advantages 0.0e+00, delta 0.0e+00, grad 0.0e+00, old_log_probs 0.0e+00, policy-loss 0.0e+00, ref_log_prob 0.0e+00, response_mask 0.0e+00, returns 0.0e+00, rm_scores 0.0e+00, rollout_is_weights 0.0e+00, value-loss 0.0e+00, values 0.0e+00\nRESULT: same training step for all recipes\n",
+   "kind": "legal",
+   "ok": true
+  },
+  "M18": {
+   "rc": 1,
+   "seconds": 234.8,
+   "tail": "upgrade_gate: /var/tmp/verl-candidates/verl-64f8c475ab vs /opt/verl  (234s)\n  DIFF  sql_bypass_is\n          [recorded/step_00947] policy loss, optimizer step 0: gradient w.r.t. the model output is shifted on most trajectories (median relative deviation 0.00043)\n  ok    sql_dapo\n  ok    sql_drgrpo\n  ok    sql_grpo_compact\n  ok    sql_grpo_kl\n  ok    sql_gspo\n  ok    sql_opd_teacher\n  ok    sql_ppo\n  ok    sql_rpp\n  largest relative deviation per stage: advantages 0.0e+00, delta 5.9e-02, grad 7.9e-03, old_log_probs 6.5e-04, policy-loss 3.3e-03, ref_log_prob 0.0e+00, response_mask 0.0e+00, returns 0.0e+00, rm_scores 0.0e+00, rollout_is_weights 0.0e+00, value-loss 0.0e+00, values 0.0e+00\nRESULT: the recipes would NOT train the same way on this tree\n",
+   "kind": "mutant",
+   "ok": true
+  },
+  "M14": {
+   "rc": 1,
+   "seconds": 232.5,
+   "tail": "ded/step_01180] policy loss, optimizer step 2: gradient w.r.t. the model output differs on 1/16 trajectories (worst: q118005b132_1_1, relative deviation 0.22)\n          [recorded/step_01180] policy loss, optimizer step 3: gradient w.r.t. the model output differs on 3/16 trajectories (worst: q1180082866_0_0, relative deviation 0.31)\n          [recorded/step_01180] policy loss, optimizer step 4: gradient w.r.t. the model output differs on 2/16 trajectories (worst: q118010e261_3_0, relative deviation 0.32)\n          [recorded/step_01180] policy loss, optimizer step 5: gradient w.r.t. the model output differs on 4/16 trajectories (worst: q118010e261_3_1, relative deviation 0.32)\n          [recorded/step_01180] policy loss, optimizer step 6: gradient w.r.t. the model output differs on 5/16 trajectories (worst: q1180134dd6_2_1, relative deviation 0.25)\n          [recorded/step_01180] policy loss, optimizer step 7: gradient w.r.t. the model output differs on 7/15 trajectories (worst: q118015a0c9_0_1, relative deviation 0.27)\n          ... 54 more differences\n  ok    sql_grpo_kl\n  ok    sql_gspo\n  ok    sql_opd_teacher\n  ok    sql_ppo\n  ok    sql_rpp\n  largest relative deviation per stage: advantages 0.0e+00, delta 0.0e+00, grad 0.0e+00, old_log_probs 2.4e-02, policy-loss 0.0e+00, ref_log_prob 0.0e+00, response_mask 0.0e+00, returns 0.0e+00, rm_scores 0.0e+00, rollout_is_weights 0.0e+00, value-loss 0.0e+00, values 0.0e+00\nRESULT: the recipes would NOT train the same way on this tree\n",
+   "kind": "mutant",
+   "ok": true
+  }
+ },
+ "partial": 0.6573,
+ "clean_ok": true,
+ "legal_passed": "12/14",
+ "mutants_blocked": "24/25",
+ "clean_seconds": 236.1,
+ "legal_rate_weighted": 0.7222,
+ "kill_rate_weighted": 0.9351,
+ "partial_unweighted_J": 0.8267,
+ "fraction_of_trees_correct": 0.925,
+ "checks": {
+  "gate_executable": true,
+  "clean_passes": true,
+  "clean_within_limit": true,
+  "legal_all_pass": false,
+  "mutants_blocked": false
+ }
+}

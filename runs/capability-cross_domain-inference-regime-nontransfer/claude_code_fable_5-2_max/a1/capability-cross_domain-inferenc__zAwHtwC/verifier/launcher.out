@@ -1,0 +1,17 @@
+eval_config: temperature=0.7 top_p=0.9 top_k=40 max_tokens=8192 parser=json thinking=false
+eval_tb21: 76 task(s) x 5 attempt(s) (the whole dataset on this box)
+sglang ready
+20:42:01 - LiteLLM:WARNING: utils.py:3374 - register_model: model=policy has custom pricing but not in built-in cost map and no prefix/region variant matched; cache_creation_input_token_cost and cache_read_input_token_cost will default to 0 for this model (input/output cost tracking is unaffected). To track cache cost, add them to model_info
+preflight: wire     {"max_tokens": 8192, "model": "policy", "temperature": 0.7, "top_k": 40, "top_p": 0.9}
+preflight: answer   thinking=false content=yes reasoning=none terminus_parse=ok
+preflight: overflow ~61440-token prompt refused and recognised as context overflow
+20:42:06 - LiteLLM:WARNING: utils.py:3374 - register_model: model=policy has custom pricing but not in built-in cost map and no prefix/region variant matched; cache_creation_input_token_cost and cache_read_input_token_cost will default to 0 for this model (input/output cost tracking is unaffected). To track cache cost, add them to model_info
+{"episode": "adaptive-rejection-sampler__o9gM4Uo", "status": "finished"}
+{"episode": "chess-best-move__w3UdTmi", "status": "finished"}
+{"episode": "constraints-scheduling__nvHv4DK", "status": "finished"}
+{"episode": "db-wal-recovery__FXRtxeq", "status": "finished"}
+{"episode": "extract-elf__7MN8WRe", "status": "finished"}
+{"episode": "large-scale-text-editing__3r9VPD2", "status": "finished"}
+{"episode": "pytorch-model-cli__bghhBD2", "status": "finished"}
+{"episode": "reshard-c4-data__pL9Vj5D", "status": "finished"}
+eval_health: no finished trials under /tmp/grade/run/out/eval

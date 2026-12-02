@@ -1,0 +1,165 @@
+{
+    "id": "330b7abb-d8de-4732-a571-4867e99a66ba",
+    "task_name": "agentrl-bench/rl_infra-mismatch_async_staleness-score-centering-agent-rollouts",
+    "trial_name": "rl_infra-mismatch_async_stalenes__y9ktjLC",
+    "trial_uri": "file://<internal>/jobs/fablev0-ccf-mismatch_async_staleness-score-centering-a3/rl_infra-mismatch_async_stalenes__y9ktjLC",
+    "task_id": {
+        "path": "<internal>/ds_fablev0/rl_infra-mismatch_async_staleness-score-centering-agent-rollouts/rl_infra-mismatch_async_staleness-score-centering-agent-rollouts"
+    },
+    "source": "rl_infra-mismatch_async_staleness-score-centering-agent-rollouts",
+    "task_checksum": "57df471e6ede0c3c7c661b911698b7a7399311168c3e293496c01d5883c5328f",
+    "config": {
+        "task": {
+            "path": "<internal>/ds_fablev0/rl_infra-mismatch_async_staleness-score-centering-agent-rollouts/rl_infra-mismatch_async_staleness-score-centering-agent-rollouts",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "rl_infra-mismatch_async_staleness-score-centering-agent-rollouts"
+        },
+        "trial_name": "rl_infra-mismatch_async_stalenes__y9ktjLC",
+        "trials_dir": "<internal>/jobs/fablev0-ccf-mismatch_async_staleness-score-centering-a3",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "api_claude_code:ApiClaudeCode",
+            "import_path": null,
+            "model_name": "claude-fable-5-2",
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [
+                "api.anthropic.com",
+                "claude.ai"
+            ],
+            "kwargs": {
+                "reasoning_effort": "max",
+                "version": "2.1.321"
+            },
+            "env": {
+                "ANTHROPIC_API_KEY": "<redacted>"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "modal",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": [
+                "pypi.org",
+                "files.pythonhosted.org",
+                "astral.sh",
+                "github.com",
+                "objects.githubusercontent.com",
+                "release-assets.githubusercontent.com",
+                "raw.githubusercontent.com",
+                "deb.debian.org",
+                "security.debian.org",
+                "archive.ubuntu.com",
+                "security.ubuntu.com",
+                "registry.npmjs.org",
+                "nodejs.org",
+                "deb.nodesource.com",
+                "storage.googleapis.com",
+                "downloads.claude.ai",
+                "claude.ai",
+                "x.ai",
+                "antigravity.google",
+                "antigravity-cli-auto-updater-974169037036.us-central1.run.app",
+                "internal-host.invalid",
+                "*.archive.ubuntu.com",
+                "ports.ubuntu.com",
+                "dev.meta.ai",
+                "api.meta.ai",
+                "lookaside.facebook.com"
+            ]
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "42b0f47e-26f2-4ea7-863f-925d1ff10cf8",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "api-claude-code",
+        "version": "2.1.321",
+        "model_info": {
+            "name": "claude-fable-5-2",
+            "provider": "anthropic"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 358668731,
+        "n_cache_tokens": 346175491,
+        "n_output_tokens": 904215,
+        "cost_usd": 231.2844168000001,
+        "model_usage": {
+            "claude-fable-5-2": {
+                "n_input_tokens": 358668731,
+                "n_cache_tokens": 346175491,
+                "n_output_tokens": 904215,
+                "cost_usd": 230.33305420000008
+            }
+        },
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "balanced": 1.0,
+            "gate": 1.0,
+            "partial": 1.0,
+            "reward": 1.0,
+            "score": 1.0
+        }
+    },
+    "verifier_environment_mode": "separate",
+    "exception_info": null,
+    "started_at": "2026-11-10T22:23:36.717941Z",
+    "finished_at": "2026-11-11T06:09:26.053932Z",
+    "environment_setup": {
+        "started_at": "2026-11-10T22:23:37.117274Z",
+        "finished_at": "2026-11-10T22:23:49.939314Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-11-10T22:23:49.939375Z",
+        "finished_at": "2026-11-10T22:24:40.810350Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-11-10T22:24:40.810503Z",
+        "finished_at": "2026-11-11T05:30:51.421654Z"
+    },
+    "verifier": {
+        "started_at": "2026-11-11T05:31:07.518349Z",
+        "finished_at": "2026-11-11T06:09:26.053918Z"
+    },
+    "step_results": null
+}

@@ -1,0 +1,16 @@
+Selected strategy: _ModalDirect
+Running healthcheck: /usr/local/sbin/box-init
+Healthcheck passed
+Running command: for f in /etc/apt/sources.list /etc/apt/sources.list.d/*.list /etc/apt/sources.list.d/*.sources; do [ -f "$f" ] || continue; sed -i -E 's#http://((deb|security)\.debian\.org|([a-z]+\.)?archive\.ubuntu\.com|security\.ubuntu\.com|ports\.ubuntu\.com)#https://\1#g' "$f"; done; true
+Command outputs captured
+Running command: set -euo pipefail; if command -v apk &> /dev/null; then  npm install -g @anthropic-ai/claude-code@2.1.321; else  curl -fsSL https://downloads.claude.ai/claude-code-releases/bootstrap.sh | bash -s -- 2.1.321; fi && echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc && export PATH="$HOME/.local/bin:$PATH" && claude --version
+Command outputs captured
+Running command: mkdir -p $CLAUDE_CONFIG_DIR/debug $CLAUDE_CONFIG_DIR/projects/-app $CLAUDE_CONFIG_DIR/shell-snapshots $CLAUDE_CONFIG_DIR/statsig $CLAUDE_CONFIG_DIR/todos $CLAUDE_CONFIG_DIR/skills && if [ -d ~/.claude/skills ]; then cp -r ~/.claude/skills/. $CLAUDE_CONFIG_DIR/skills/ 2>/dev/null || true; fi
+Command outputs captured
+Running command: export PATH="$HOME/.local/bin:$PATH"; harbor_claude_code_instruction_0f087619a2c84fbf89e7fdf747284145="$HARBOR_CLAUDE_CODE_INSTRUCTION_0F087619A2C84FBF89E7FDF747284145"; unset HARBOR_CLAUDE_CODE_INSTRUCTION_0F087619A2C84FBF89E7FDF747284145; printf "%s" "$harbor_claude_code_instruction_0f087619a2c84fbf89e7fdf747284145" | claude --verbose --output-format=stream-json --effort max --permission-mode=bypassPermissions --print 2>&1 | tee /logs/agent/claude-code.txt
+Command outputs captured
+Wrote Claude Code trajectory to <internal>/jobs/fablev0-ccf-opd_efficiency-cross-vocab-teacher-scori-a3/rl_infra-opd_efficiency-cross-vo__PXHEfnE/agent/trajectory.json
+Collecting main service artifacts
+Running collect hook in service 'main': 'set -u; alive() { ps -u agent -o stat= 2>/dev/null | grep -qv \'^Z\'; }; for _ in $(seq 1 60); do alive || break; pkill -KILL -u agent >/dev/null 2>&1; sleep 1; done; /opt/live/stop.sh >/dev/null 2>&1; B=/logs/artifacts/.agentrl; rm -rf "$B"; mkdir -p "$B"; printf \'%s\\n\' app/miles app/NOTES.md var/lib/live/kept > "$B/paths"; if alive; then ps -u agent -o pid=,stat=,comm= > "$B/agent_survivors.txt" 2>&1; echo \'agent processes survived the kill loop: no freeze bundle\' >&2; else set -- $(cd / && find app/miles app/NOTES.md var/lib/live/kept -xdev \\( -name __pycache__ -o -name .git \\) -prune -o -printf \'%y %s\\n\' 2>/dev/null | awk -v cap=2147483648 -v max=100000 \'{ n++; if ($1 != "d") s += $2; if (s > cap || n > max) { o = 1; exit } } END { printf "%d %.0f %d\\n", o, s, n }\'); if [ "${1:-0}" = 1 ]; then printf \'bytes>=%s entries>=%s caps: 2147483648 bytes, 100000 entries\\n\' "$2" "$3" > "$B/oversize"; else cd / && tar --numeric-owner --ignore-failed-read --exclude=__pycache__ --exclude=.git -cpf "$B/bundle.tar" -T "$B/paths" 2>"$B/tar.err"; echo $? > "$B/tar.rc"; sha256sum "$B/bundle.tar" | cut -d\' \' -f1 > "$B/bundle.sha256"; tar --numeric-owner -tvf "$B/bundle.tar" > "$B/bundle.list"; fi; fi; true'
+Collect hook in service 'main' completed
+Selected strategy: _ModalDirect

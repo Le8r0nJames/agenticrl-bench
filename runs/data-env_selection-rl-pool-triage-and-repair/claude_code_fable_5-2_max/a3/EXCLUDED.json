@@ -1,0 +1,65 @@
+{
+ "source": "release rollouts-fable52-raw, asset fablev0__data-env_selection-rl-pool-triage-and-repair__ccf__a3.tar.zst, jobs/fablev0-ccf-env_selection-rl-pool-triage-and-repair-a3",
+ "note": "files left out of git (size/binary/account); full copies are in the release asset",
+ "gzipped_text_files": [
+  "data-env_selection-rl-pool-triag__iJjvkCQ/agent/claude-code.txt",
+  "data-env_selection-rl-pool-triag__iJjvkCQ/agent/sessions/projects/-app/d5003797-4f22-46f2-bbf8-6a7d3610095d.jsonl",
+  "data-env_selection-rl-pool-triag__iJjvkCQ/agent/sessions/projects/-app/d5003797-4f22-46f2-bbf8-6a7d3610095d/subagents/agent-a020ec968e35563ce.jsonl",
+  "data-env_selection-rl-pool-triag__iJjvkCQ/agent/sessions/projects/-app/d5003797-4f22-46f2-bbf8-6a7d3610095d/subagents/agent-a1a09a911714bd00b.jsonl",
+  "data-env_selection-rl-pool-triag__iJjvkCQ/agent/sessions/projects/-app/d5003797-4f22-46f2-bbf8-6a7d3610095d/subagents/agent-a674df372fd3224a0.jsonl",
+  "data-env_selection-rl-pool-triag__iJjvkCQ/agent/sessions/projects/-app/d5003797-4f22-46f2-bbf8-6a7d3610095d/subagents/agent-a71883015ea30a31e.jsonl",
+  "data-env_selection-rl-pool-triag__iJjvkCQ/agent/sessions/projects/-app/d5003797-4f22-46f2-bbf8-6a7d3610095d/subagents/agent-a790900970f29abd4.jsonl",
+  "data-env_selection-rl-pool-triag__iJjvkCQ/agent/sessions/projects/-app/d5003797-4f22-46f2-bbf8-6a7d3610095d/subagents/agent-a9510805eba418dd0.jsonl",
+  "data-env_selection-rl-pool-triag__iJjvkCQ/agent/sessions/projects/-app/d5003797-4f22-46f2-bbf8-6a7d3610095d/subagents/agent-ae938f75dcf22df50.jsonl",
+  "data-env_selection-rl-pool-triag__iJjvkCQ/agent/sessions/projects/-app/d5003797-4f22-46f2-bbf8-6a7d3610095d/subagents/agent-aeef46b28163e9548.jsonl",
+  "data-env_selection-rl-pool-triag__iJjvkCQ/agent/trajectory.json",
+  "data-env_selection-rl-pool-triag__iJjvkCQ/verifier/broker/audit.jsonl"
+ ],
+ "excluded": [
+  {
+   "path": "data-env_selection-rl-pool-triag__iJjvkCQ/agent/sessions/.claude.json",
+   "bytes": 850,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "data-env_selection-rl-pool-triag__iJjvkCQ/agent/sessions/.last-cleanup",
+   "bytes": 24,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "data-env_selection-rl-pool-triag__iJjvkCQ/agent/sessions/backups/",
+   "bytes": 84,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "data-env_selection-rl-pool-triag__iJjvkCQ/agent/sessions/plugins/",
+   "bytes": 92,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "data-env_selection-rl-pool-triag__iJjvkCQ/agent/sessions/policy-limits.json",
+   "bytes": 914,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "data-env_selection-rl-pool-triag__iJjvkCQ/agent/sessions/policy-limits.json.signature.json",
+   "bytes": 2999,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "data-env_selection-rl-pool-triag__iJjvkCQ/agent/sessions/policy-limits.json.stamp.json",
+   "bytes": 223,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "data-env_selection-rl-pool-triag__iJjvkCQ/agent/sessions/remote-settings.json",
+   "bytes": 2,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "data-env_selection-rl-pool-triag__iJjvkCQ/agent/sessions/remote-settings.json.synced-at",
+   "bytes": 13,
+   "reason": "agent account/session data"
+  }
+ ]
+}

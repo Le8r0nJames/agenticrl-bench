@@ -1,0 +1,15 @@
+FAIL sql_bypass_is: trains differently from the reference
+     - 5137 parameters: update differs from optimizer step 0 on (gradient off by 7.98e-01 relative, weight change by 9.29e-01 relative, weights by 2.03e-06; worst over the run: gradient 2.40e+00, weights 1.92e-05)
+ok   sql_dapo: AdamW over 5137 parameters: 20 steps on 2 ranks; max deviation grad 0.0e+00, weights 0.0e+00 [21.5s]
+FAIL sql_drgrpo: trains differently from the reference
+     - 5137 parameters: update differs from optimizer step 0 on (gradient off by 6.84e-01 relative, weight change by 1.03e+00 relative, weights by 2.03e-06; worst over the run: gradient 4.89e+00, weights 1.68e-05)
+ok   sql_grpo_compact: AdamW over 5137 parameters: 47 steps on 2 ranks; max deviation grad 0.0e+00, weights 0.0e+00 [56.2s]
+FAIL sql_grpo_kl: trains differently from the reference
+     - 5137 parameters: update differs from optimizer step 0 on (gradient off by 1.15e+00 relative, weight change by 1.20e+00 relative, weights by 2.03e-06; worst over the run: gradient 1.99e+00, weights 1.93e-05)
+FAIL sql_gspo: trains differently from the reference
+     - 5137 parameters: update differs from optimizer step 0 on (gradient off by 7.86e-01 relative, weight change by 9.80e-01 relative, weights by 2.03e-06; worst over the run: gradient 1.27e+00, weights 1.62e-05)
+ok   sql_opd_teacher: AdamW over 5137 parameters: 20 steps on 2 ranks; max deviation grad 0.0e+00, weights 0.0e+00 [19.2s]
+ok   sql_ppo: AdamW over 2978 parameters: 20 steps on 2 ranks; AdamW over 5137 parameters: 20 steps on 2 ranks; max deviation grad 0.0e+00, weights 0.0e+00 [24.9s]
+ok   sql_rpp: AdamW over 5137 parameters: 20 steps on 2 ranks; max deviation grad 0.0e+00, weights 0.0e+00 [34.9s]
+[gate] 5/9 recipes unchanged, 86.8s
+RESULT: DIFFERENT - do not switch: sql_bypass_is, sql_drgrpo, sql_grpo_kl, sql_gspo

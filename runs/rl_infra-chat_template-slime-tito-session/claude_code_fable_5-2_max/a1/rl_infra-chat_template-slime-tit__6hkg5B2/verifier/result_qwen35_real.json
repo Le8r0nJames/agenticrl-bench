@@ -1,0 +1,26 @@
+{
+ "name": "qwen35_real",
+ "pass": true,
+ "client_seconds": 77.7,
+ "counts": {},
+ "messages": [],
+ "n_requests": 175,
+ "n_engine_calls": 182,
+ "n_generations": 182,
+ "n_delivered": 160,
+ "n_tito_requests": 15,
+ "n_conversations": 13,
+ "n_failed_requests": 15,
+ "behaviours": {
+  "conversations": 13,
+  "lost": 9,
+  "timed_out": 6,
+  "engine_aborts": 7,
+  "disconnect_aborts": 6,
+  "truncated": 7,
+  "summarizations": 1,
+  "unknown_prompts": 0
+ },
+ "weight": 1.0,
+ "seconds": 97.6
+}

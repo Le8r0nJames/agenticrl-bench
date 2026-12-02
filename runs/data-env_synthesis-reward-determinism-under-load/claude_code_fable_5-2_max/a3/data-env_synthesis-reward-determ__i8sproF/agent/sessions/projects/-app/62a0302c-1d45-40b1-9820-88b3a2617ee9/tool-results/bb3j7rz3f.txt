@@ -1,0 +1,902 @@
+     33 fe2babbd28737c82762ee41c5ef768d4
+
+=================== env_002959_aa4ee9d1
+FROM ubuntu:24.04
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y \
+    expect \
+    tcl \
+    netcat-openbsd \
+    python3 \
+    psmisc \
+    tmux \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN curl -LsSf https://astral.sh/uv/0.10.11/install.sh | sh
+
+RUN mkdir -p /opt/mock_service /opt/scripts
+
+COPY server.py /opt/mock_service/server.py
+COPY automate.exp /opt/scripts/automate.exp
+COPY run.sh /opt/scripts/run.sh
+
+RUN chmod +x /opt/mock_service/server.py \
+    && chmod +x /opt/scripts/automate.exp \
+    && chmod +x /opt/scripts/run.sh
+
+# Test runner. Task sandboxes have no network, so the runner and its packages are baked into the image.
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends tmux curl ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+ENV PATH=/root/.local/bin:$PATH UV_CACHE_DIR=/opt/uv-cache
+# The image builder may point uv at its own package mirror with the cache off; the offline runner needs a pypi.org cache.
+RUN curl -LsSf https://astral.sh/uv/0.10.11/install.sh | sh \
+    && env -u UV_NO_CACHE -u UV_INDEX_URL -u PIP_INDEX_URL uvx -p 3.13 -w pytest==8.4.1 -w pytest-json-ctrf==0.3.5 -w requests==2.32.5 pytest --version
+ENV UV_OFFLINE=1
+
+=================== env_069906_e23c8adf
+FROM ubuntu:24.04
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update && apt-get install -y \
+    xvfb \
+    xserver-xorg-video-dummy \
+    xserver-xorg-core \
+    x11-xkb-utils \
+    xkb-data \
+    x11-xserver-utils \
+    x11-utils \
+    tmux \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN curl -LsSf https://astral.sh/uv/0.10.11/install.sh | sh
+ENV PATH="/root/.local/bin:$PATH"
+
+RUN mkdir -p /root/.xkb
+RUN mkdir -p /etc/X11
+
+COPY files/xorg-dummy.conf /etc/X11/xorg-dummy.conf
+COPY files/custom_board /root/.xkb/custom_board
+COPY files/.xmodmaprc /root/.xmodmaprc
+COPY files/apply_keymap.sh /root/apply_keymap.sh
+RUN chmod +x /root/apply_keymap.sh
+
+WORKDIR /root
+
+# Test runner. Task sandboxes have no network, so the runner and its packages are baked into the image.
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends tmux curl ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+ENV PATH=/root/.local/bin:$PATH UV_CACHE_DIR=/opt/uv-cache
+# The image builder may point uv at its own package mirror with the cache off; the offline runner needs a pypi.org cache.
+RUN curl -LsSf https://astral.sh/uv/0.10.11/install.sh | sh \
+    && env -u UV_NO_CACHE -u UV_INDEX_URL -u PIP_INDEX_URL uvx -p 3.13 -w pytest==8.4.1 -w pytest-json-ctrf==0.3.5 -w requests==2.32.5 pytest --version
+ENV UV_OFFLINE=1
+
+=================== env_077398_6bd66a01
+FROM ubuntu:24.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+WORKDIR /root/video_pipeline
+
+RUN apt-get update && apt-get install -y \
+    build-essential \
+    git \
+    curl \
+    tmux \
+    python3 \
+    python3-pip \
+    python3-gi \
+    gir1.2-gstreamer-1.0 \
+    gir1.2-gst-plugins-base-1.0 \
+    gstreamer1.0-tools \
+    gstreamer1.0-plugins-base \
+    gstreamer1.0-plugins-good \
+    gstreamer1.0-plugins-bad \
+    gstreamer1.0-plugins-ugly \
+    gstreamer1.0-libav \
+    libgstreamer1.0-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN curl -LsSf https://astral.sh/uv/0.10.11/install.sh | sh
+
+COPY generate_source.sh /root/video_pipeline/generate_source.sh
+COPY transcode.sh /root/video_pipeline/transcode.sh
+COPY remux_h264.sh /root/video_pipeline/remux_h264.sh
+COPY extract_audio.sh /root/video_pipeline/extract_audio.sh
+COPY stream_local.sh /root/video_pipeline/stream_local.sh
+COPY run_all.sh /root/video_pipeline/run_all.sh
+COPY README.txt /root/video_pipeline/README.txt
+
+RUN chmod +x /root/video_pipeline/*.sh
+
+RUN mkdir -p /root/video_pipeline/output
+
+# Test runner. Task sandboxes have no network, so the runner and its packages are baked into the image.
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends tmux curl ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+ENV PATH=/root/.local/bin:$PATH UV_CACHE_DIR=/opt/uv-cache
+# The image builder may point uv at its own package mirror with the cache off; the offline runner needs a pypi.org cache.
+RUN curl -LsSf https://astral.sh/uv/0.10.11/install.sh | sh \
+    && env -u UV_NO_CACHE -u UV_INDEX_URL -u PIP_INDEX_URL uvx -p 3.13 -w pytest==8.4.1 -w pytest-json-ctrf==0.3.5 -w requests==2.32.5 pytest --version
+ENV UV_OFFLINE=1
+
+=================== env_094063_10da1591
+FROM ubuntu:24.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+WORKDIR /opt/mediakit
+
+RUN apt-get update && apt-get install -y \
+    build-essential git curl tmux \
+    php-cli php-json \
+    ffmpeg \
+    imagemagick \
+    file \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN curl -LsSf https://astral.sh/uv/0.10.11/install.sh | sh
+
+RUN mkdir -p /opt/mediakit/assets/images /opt/mediakit/assets/audio
+
+RUN convert -size 640x480 xc:red /opt/mediakit/assets/images/001.jpg && \
+    convert -size 640x480 xc:green /opt/mediakit/assets/images/002.jpg && \
+    convert -size 640x480 xc:blue /opt/mediakit/assets/images/003.jpg && \
+    convert -size 640x480 xc:yellow /opt/mediakit/assets/images/004.jpg && \
+    convert -size 640x480 xc:purple /opt/mediakit/assets/images/005.jpg
+
+RUN ffmpeg -y -f lavfi -i "sine=frequency=440:duration=10" /opt/mediakit/assets/audio/background.wav
+
+COPY process.php /opt/mediakit/process.php
+
+# Test runner. Task sandboxes have no network, so the runner and its packages are baked into the image.
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends tmux curl ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+ENV PATH=/root/.local/bin:$PATH UV_CACHE_DIR=/opt/uv-cache
+# The image builder may point uv at its own package mirror with the cache off; the offline runner needs a pypi.org cache.
+RUN curl -LsSf https://astral.sh/uv/0.10.11/install.sh | sh \
+    && env -u UV_NO_CACHE -u UV_INDEX_URL -u PIP_INDEX_URL uvx -p 3.13 -w pytest==8.4.1 -w pytest-json-ctrf==0.3.5 -w requests==2.32.5 pytest --version
+ENV UV_OFFLINE=1
+
+=================== env_099319_a5a1c732
+FROM ubuntu:24.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y \
+    build-essential git curl tmux xclip xsel xvfb bash coreutils procps \
+    && rm -rf /var/lib/apt/lists/*
+
+# Pre-install uv
+RUN curl -LsSf https://astral.sh/uv/0.10.11/install.sh | sh
+
+# Set up broken tmux config
+COPY tmux.conf /root/.tmux.conf
+
+# Set up broken helper script (NOT executable - mode 644)
+RUN mkdir -p /root/bin
+COPY tmux-yank.sh /root/bin/tmux-yank.sh
+RUN chmod 644 /root/bin/tmux-yank.sh
+
+# Set up verification script (executable)
+COPY verify-clipboard.sh /root/verify-clipboard.sh
+RUN chmod 755 /root/verify-clipboard.sh
+
+# Append DISPLAY export to bashrc
+COPY bashrc_append /tmp/bashrc_append
+RUN cat /tmp/bashrc_append >> /root/.bashrc && rm /tmp/bashrc_append
+
+# Create dangling xsel symlink that shadows the real binary
+RUN ln -sf /opt/xsel/bin/xsel /usr/local/bin/xsel
+
+# Start Xvfb on display :99 via a startup script
+RUN printf '#!/bin/bash\nXvfb :99 -screen 0 1024x768x24 &\nsleep 1\nexport DISPLAY=:99\nexec "$@"\n' > /usr/local/bin/entrypoint.sh && \
+    chmod +x /usr/local/bin/entrypoint.sh
+
+ENV DISPLAY=:99
+
+ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
+CMD ["bash"]
+
+# Test runner. Task sandboxes have no network, so the runner and its packages are baked into the image.
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends tmux curl ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+ENV PATH=/root/.local/bin:$PATH UV_CACHE_DIR=/opt/uv-cache
+# The image builder may point uv at its own package mirror with the cache off; the offline runner needs a pypi.org cache.
+RUN curl -LsSf https://astral.sh/uv/0.10.11/install.sh | sh \
+    && env -u UV_NO_CACHE -u UV_INDEX_URL -u PIP_INDEX_URL uvx -p 3.13 -w pytest==8.4.1 -w pytest-json-ctrf==0.3.5 -w requests==2.32.5 pytest --version
+ENV UV_OFFLINE=1
+
+=================== env_134758_b61dd923
+FROM ubuntu:24.04
+
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y \
+    tmux \
+    python3 \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN curl -LsSf https://astral.sh/uv/0.10.11/install.sh | sh
+
+RUN mkdir -p /opt/projects/alpha /opt/projects/beta /opt/projects/gamma /opt/reports
+
+# Create data files for each project
+RUN echo "alpha old data" > /opt/projects/alpha/data_old.dat && \
+    echo "alpha mid data" > /opt/projects/alpha/data_mid.dat && \
+    echo "alpha recent data" > /opt/projects/alpha/data_recent.dat && \
+    echo "alpha future placeholder" > /opt/projects/alpha/future.dat && \
+    echo "beta q1 report" > /opt/projects/beta/report_q1.txt && \
+    echo "beta q2 report" > /opt/projects/beta/report_q2.txt && \
+    echo "beta q3 report" > /opt/projects/beta/report_q3.txt && \
+    echo "beta future report" > /opt/projects/beta/report_future.txt && \
+    echo "gamma config" > /opt/projects/gamma/config.cfg && \
+    echo "gamma,output,data" > /opt/projects/gamma/output.csv && \
+    echo "gamma,temp" > /opt/projects/gamma/temp.csv
+
+# Set modification times (mtime) for all project files
+RUN touch -m -d "2024-06-01 10:00:00" /opt/projects/alpha/data_old.dat && \
+    touch -m -d "2025-01-15 14:00:00" /opt/projects/alpha/data_mid.dat && \
+    touch -m -d "2025-03-01 09:00:00" /opt/projects/alpha/data_recent.dat && \
+    touch -m -d "2099-01-01 00:00:00" /opt/projects/alpha/future.dat && \
+    touch -m -d "2024-09-15 08:00:00" /opt/projects/beta/report_q1.txt && \
+    touch -m -d "2025-02-20 16:00:00" /opt/projects/beta/report_q2.txt && \
+    touch -m -d "2025-03-10 14:00:00" /opt/projects/beta/report_q3.txt && \
+    touch -m -d "2035-06-01 12:00:00" /opt/projects/beta/report_future.txt && \
+    touch -m -d "2024-11-01 11:00:00" /opt/projects/gamma/config.cfg && \
+    touch -m -d "2025-02-28 17:00:00" /opt/projects/gamma/output.csv && \
+    touch -m -d "2025-01-20 09:00:00" /opt/projects/gamma/temp.csv
+
+# Update ctime on old files via chmod, then create subdirectories last
+# (so subdirectories have the most recent ctime in each project)
+RUN chmod 644 /opt/projects/alpha/data_old.dat && \
+    chmod 644 /opt/projects/beta/report_q1.txt && \
+    chmod 644 /opt/projects/gamma/config.cfg && \
+    mkdir -p /opt/projects/alpha/archive && \
+    mkdir -p /opt/projects/beta/exports && \
+    mkdir -p /opt/projects/gamma/backups
+
+# Install the report script
+COPY generate_report.sh /opt/reports/generate_report.sh
+RUN chmod +x /opt/reports/generate_report.sh
+
+# Run the script once so the output file exists with its initial state
+RUN bash /opt/reports/generate_report.sh || true
+
+# Test runner. Task sandboxes have no network, so the runner and its packages are baked into the image.
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends tmux curl ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+ENV PATH=/root/.local/bin:$PATH UV_CACHE_DIR=/opt/uv-cache
+# The image builder may point uv at its own package mirror with the cache off; the offline runner needs a pypi.org cache.
+RUN curl -LsSf https://astral.sh/uv/0.10.11/install.sh | sh \
+    && env -u UV_NO_CACHE -u UV_INDEX_URL -u PIP_INDEX_URL uvx -p 3.13 -w pytest==8.4.1 -w pytest-json-ctrf==0.3.5 -w requests==2.32.5 pytest --version
+ENV UV_OFFLINE=1
+
+=================== env_146980_d0666f55
+FROM ubuntu:24.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+ENV SDL_VIDEODRIVER=dummy
+ENV SDL_AUDIODRIVER=dummy
+
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y \
+    python3 \
+    python3-pip \
+    python3-dev \
+    python3-numpy \
+    python3-pygame \
+    build-essential \
+    git \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN curl -LsSf https://astral.sh/uv/0.10.11/install.sh | sh
+
+COPY game_engine/ /home/user/game_engine/
+RUN echo "engine setup complete"
+
+WORKDIR /home/user/game_engine
+
+# Test runner. Task sandboxes have no network, so the runner and its packages are baked into the image.
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends tmux curl ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+ENV PATH=/root/.local/bin:$PATH UV_CACHE_DIR=/opt/uv-cache
+# The image builder may point uv at its own package mirror with the cache off; the offline runner needs a pypi.org cache.
+RUN curl -LsSf https://astral.sh/uv/0.10.11/install.sh | sh \
+    && env -u UV_NO_CACHE -u UV_INDEX_URL -u PIP_INDEX_URL uvx -p 3.13 -w pytest==8.4.1 -w pytest-json-ctrf==0.3.5 -w requests==2.32.5 pytest --version
+ENV UV_OFFLINE=1
+
+=================== env_164278_a26946d1
+FROM ubuntu:24.04
+WORKDIR /opt/eventcal
+
+RUN apt-get update && apt-get install -y openjdk-17-jdk-headless tmux jq curl && \
+    rm -rf /var/lib/apt/lists/*
+
+RUN curl -LsSf https://astral.sh/uv/0.10.11/install.sh | sh
+
+COPY run.sh /opt/eventcal/run.sh
+RUN chmod +x /opt/eventcal/run.sh
+
+COPY data/ /opt/eventcal/data/
+COPY src/ /opt/eventcal/src/
+
+RUN mkdir -p /opt/eventcal/output /opt/eventcal/build
+
+# Test runner. Task sandboxes have no network, so the runner and its packages are baked into the image.
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends tmux curl ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+ENV PATH=/root/.local/bin:$PATH UV_CACHE_DIR=/opt/uv-cache
+# The image builder may point uv at its own package mirror with the cache off; the offline runner needs a pypi.org cache.
+RUN curl -LsSf https://astral.sh/uv/0.10.11/install.sh | sh \
+    && env -u UV_NO_CACHE -u UV_INDEX_URL -u PIP_INDEX_URL uvx -p 3.13 -w pytest==8.4.1 -w pytest-json-ctrf==0.3.5 -w requests==2.32.5 pytest --version
+ENV UV_OFFLINE=1
+
+=================== env_224386_40d80c52
+FROM ubuntu:24.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y \
+    build-essential \
+    git \
+    curl \
+    tmux \
+    mysql-server \
+    mysql-client \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN curl -LsSf https://astral.sh/uv/0.10.11/install.sh | sh
+
+RUN mkdir -p /opt/cleanup
+
+COPY schema.sql /opt/cleanup/schema.sql
+COPY seed_data.sql /opt/cleanup/seed_data.sql
+COPY verify.sql /opt/cleanup/verify.sql
+COPY run_cleanup.sh /opt/cleanup/run_cleanup.sh
+COPY setup_db.sh /opt/cleanup/setup_db.sh
+
+RUN chmod +x /opt/cleanup/run_cleanup.sh /opt/cleanup/setup_db.sh
+
+RUN mkdir -p /var/run/mysqld && chown mysql:mysql /var/run/mysqld && chmod 755 /var/run/mysqld
+
+RUN /opt/cleanup/setup_db.sh
+
+# Test runner. Task sandboxes have no network, so the runner and its packages are baked into the image.
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends tmux curl ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+ENV PATH=/root/.local/bin:$PATH UV_CACHE_DIR=/opt/uv-cache
+# The image builder may point uv at its own package mirror with the cache off; the offline runner needs a pypi.org cache.
+RUN curl -LsSf https://astral.sh/uv/0.10.11/install.sh | sh \
+    && env -u UV_NO_CACHE -u UV_INDEX_URL -u PIP_INDEX_URL uvx -p 3.13 -w pytest==8.4.1 -w pytest-json-ctrf==0.3.5 -w requests==2.32.5 pytest --version
+ENV UV_OFFLINE=1
+
+=================== env_226202_8986800f
+FROM python:3.13-slim
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    tmux \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN curl -LsSf https://astral.sh/uv/0.10.11/install.sh | sh
+
+RUN mkdir -p /opt/session-analyzer/data /opt/session-analyzer/output
+
+COPY analyze.py /opt/session-analyzer/analyze.py
+COPY sessions.csv /opt/session-analyzer/data/sessions.csv
+COPY README /opt/session-analyzer/README
+
+WORKDIR /opt/session-analyzer
+
+# Test runner. Task sandboxes have no network, so the runner and its packages are baked into the image.
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends tmux curl ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+ENV PATH=/root/.local/bin:$PATH UV_CACHE_DIR=/opt/uv-cache
+# The image builder may point uv at its own package mirror with the cache off; the offline runner needs a pypi.org cache.
+RUN curl -LsSf https://astral.sh/uv/0.10.11/install.sh | sh \
+    && env -u UV_NO_CACHE -u UV_INDEX_URL -u PIP_INDEX_URL uvx -p 3.13 -w pytest==8.4.1 -w pytest-json-ctrf==0.3.5 -w requests==2.32.5 pytest --version
+ENV UV_OFFLINE=1
+
+=================== env_255669_a9f27d34
+FROM python:3.13-slim
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    tmux \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN curl -LsSf https://astral.sh/uv/0.10.11/install.sh | sh
+
+RUN mkdir -p /opt/eyetrack/data /opt/eyetrack/output
+
+COPY process_trials.py /opt/eyetrack/process_trials.py
+COPY trial_01.csv /opt/eyetrack/data/trial_01.csv
+COPY trial_02.csv /opt/eyetrack/data/trial_02.csv
+COPY trial_03.csv /opt/eyetrack/data/trial_03.csv
+COPY trial_04.csv /opt/eyetrack/data/trial_04.csv
+COPY trial_05.csv /opt/eyetrack/data/trial_05.csv
+COPY trial_06.csv /opt/eyetrack/data/trial_06.csv
+COPY trial_07.csv /opt/eyetrack/data/trial_07.csv
+COPY trial_08.csv /opt/eyetrack/data/trial_08.csv
+
+WORKDIR /opt/eyetrack
+
+# Test runner. Task sandboxes have no network, so the runner and its packages are baked into the image.
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends tmux curl ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+ENV PATH=/root/.local/bin:$PATH UV_CACHE_DIR=/opt/uv-cache
+# The image builder may point uv at its own package mirror with the cache off; the offline runner needs a pypi.org cache.
+RUN curl -LsSf https://astral.sh/uv/0.10.11/install.sh | sh \
+    && env -u UV_NO_CACHE -u UV_INDEX_URL -u PIP_INDEX_URL uvx -p 3.13 -w pytest==8.4.1 -w pytest-json-ctrf==0.3.5 -w requests==2.32.5 pytest --version
+ENV UV_OFFLINE=1
+
+=================== env_281451_b24c8808
+FROM python:3.13-slim
+RUN apt-get update && apt-get install -y curl tmux && rm -rf /var/lib/apt/lists/*
+RUN curl -LsSf https://astral.sh/uv/0.10.11/install.sh | sh
+RUN mkdir -p /opt/jobrunner/jobs /opt/jobrunner/scripts /var/log/jobrunner
+COPY runner.py /opt/jobrunner/runner.py
+COPY README.md /opt/jobrunner/README.md
+COPY jobs/analysis.json /opt/jobrunner/jobs/analysis.json
+COPY jobs/simulation.json /opt/jobrunner/jobs/simulation.json
+COPY jobs/etl_job.json /opt/jobrunner/jobs/etl_job.json
+COPY jobs/report.json /opt/jobrunner/jobs/report.json
+COPY scripts/analysis.py /opt/jobrunner/scripts/analysis.py
+COPY scripts/simulation.py /opt/jobrunner/scripts/simulation.py
+COPY scripts/etl.py /opt/jobrunner/scripts/etl.py
+COPY scripts/quick.py /opt/jobrunner/scripts/quick.py
+WORKDIR /opt/jobrunner
+
+# Test runner. Task sandboxes have no network, so the runner and its packages are baked into the image.
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends tmux curl ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+ENV PATH=/root/.local/bin:$PATH UV_CACHE_DIR=/opt/uv-cache
+# The image builder may point uv at its own package mirror with the cache off; the offline runner needs a pypi.org cache.
+RUN curl -LsSf https://astral.sh/uv/0.10.11/install.sh | sh \
+    && env -u UV_NO_CACHE -u UV_INDEX_URL -u PIP_INDEX_URL uvx -p 3.13 -w pytest==8.4.1 -w pytest-json-ctrf==0.3.5 -w requests==2.32.5 pytest --version
+ENV UV_OFFLINE=1
+
+=================== env_303451_122bdd84
+FROM mcr.microsoft.com/dotnet/sdk:8.0
+
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y tmux curl python3 && rm -rf /var/lib/apt/lists/*
+
+RUN curl -LsSf https://astral.sh/uv/0.10.11/install.sh | sh
+
+COPY generate_data.py /tmp/generate_data.py
+RUN python3 /tmp/generate_data.py && rm /tmp/generate_data.py
+
+COPY ReportGen.csproj /app/ReportGen/ReportGen.csproj
+COPY InventoryRecord.cs /app/ReportGen/InventoryRecord.cs
+COPY Program.cs /app/ReportGen/Program.cs
+
+COPY ReportBuilder.fast.cs /app/ReportGen/ReportBuilder.cs
+COPY CsvLineFormatter.fast.cs /app/ReportGen/CsvLineFormatter.cs
+COPY HeaderGenerator.fast.cs /app/ReportGen/HeaderGenerator.cs
+
+COPY ReportGen.Tests.csproj /app/ReportGen.Tests/ReportGen.Tests.csproj
+COPY UnitTests.cs /app/ReportGen.Tests/UnitTests.cs
+
+RUN cd /app/ReportGen && dotnet restore
+RUN cd /app/ReportGen.Tests && dotnet restore
+
+RUN cd /app/ReportGen && dotnet build --no-restore
+RUN cd /app/ReportGen && dotnet run --no-build > /app/expected_output.txt
+
+RUN sha256sum /app/data/inventory.csv > /app/data/inventory.csv.sha256
+
+COPY ReportBuilder.slow.cs /app/ReportGen/ReportBuilder.cs
+COPY CsvLineFormatter.slow.cs /app/ReportGen/CsvLineFormatter.cs
+COPY HeaderGenerator.slow.cs /app/ReportGen/HeaderGenerator.cs
+
+RUN touch /app/ReportGen/ReportBuilder.cs /app/ReportGen/CsvLineFormatter.cs /app/ReportGen/HeaderGenerator.cs && cd /app/ReportGen && dotnet build --no-restore
+
+COPY benchmark.sh /app/benchmark.sh
+RUN chmod +x /app/benchmark.sh
+
+# Test runner. Task sandboxes have no network, so the runner and its packages are baked into the image.
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends tmux curl ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+ENV PATH=/root/.local/bin:$PATH UV_CACHE_DIR=/opt/uv-cache
+# The image builder may point uv at its own package mirror with the cache off; the offline runner needs a pypi.org cache.
+RUN curl -LsSf https://astral.sh/uv/0.10.11/install.sh | sh \
+    && env -u UV_NO_CACHE -u UV_INDEX_URL -u PIP_INDEX_URL uvx -p 3.13 -w pytest==8.4.1 -w pytest-json-ctrf==0.3.5 -w requests==2.32.5 pytest --version
+ENV UV_OFFLINE=1
+
+=================== env_311771_bd71f94f
+FROM ubuntu:24.04
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y \
+    qemu-system-x86 \
+    socat \
+    python3 \
+    python3-pip \
+    tmux \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN curl -LsSf https://astral.sh/uv/0.10.11/install.sh | sh
+
+RUN mkdir -p /opt/qemu-vm
+COPY vm.conf /opt/qemu-vm/vm.conf
+COPY launch.sh /opt/qemu-vm/launch.sh
+RUN chmod +x /opt/qemu-vm/launch.sh
+
+# Test runner. Task sandboxes have no network, so the runner and its packages are baked into the image.
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends tmux curl ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+ENV PATH=/root/.local/bin:$PATH UV_CACHE_DIR=/opt/uv-cache
+# The image builder may point uv at its own package mirror with the cache off; the offline runner needs a pypi.org cache.
+RUN curl -LsSf https://astral.sh/uv/0.10.11/install.sh | sh \
+    && env -u UV_NO_CACHE -u UV_INDEX_URL -u PIP_INDEX_URL uvx -p 3.13 -w pytest==8.4.1 -w pytest-json-ctrf==0.3.5 -w requests==2.32.5 pytest --version
+ENV UV_OFFLINE=1
+
+=================== env_319048_0b2f33a5
+FROM ubuntu:24.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update && apt-get install -y \
+    ffmpeg \
+    python3 \
+    python3-pip \
+    tmux \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN curl -LsSf https://astral.sh/uv/0.10.11/install.sh | sh
+ENV PATH="/root/.local/bin:$PATH"
+
+RUN mkdir -p /opt/vidpipeline/input /opt/vidpipeline/output
+
+RUN ffmpeg -f lavfi -i "testsrc2=size=640x480:rate=30" -t 5 \
+    -c:v libvpx -b:v 3000k \
+    /opt/vidpipeline/input/animation.webm
+
+RUN ffmpeg -f lavfi -i "testsrc2=size=640x480:rate=60" -t 5 \
+    -c:v libvpx -b:v 3000k \
+    /opt/vidpipeline/input/capture.webm
+
+COPY convert.sh /opt/vidpipeline/convert.sh
+COPY check_quality.sh /opt/vidpipeline/check_quality.sh
+
+RUN chmod +x /opt/vidpipeline/convert.sh /opt/vidpipeline/check_quality.sh
+
+WORKDIR /opt/vidpipeline
+
+# Test runner. Task sandboxes have no network, so the runner and its packages are baked into the image.
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends tmux curl ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+ENV PATH=/root/.local/bin:$PATH UV_CACHE_DIR=/opt/uv-cache
+# The image builder may point uv at its own package mirror with the cache off; the offline runner needs a pypi.org cache.
+RUN curl -LsSf https://astral.sh/uv/0.10.11/install.sh | sh \
+    && env -u UV_NO_CACHE -u UV_INDEX_URL -u PIP_INDEX_URL uvx -p 3.13 -w pytest==8.4.1 -w pytest-json-ctrf==0.3.5 -w requests==2.32.5 pytest --version
+ENV UV_OFFLINE=1
+
+=================== env_331375_58e541a0
+FROM ubuntu:24.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update && apt-get install -y \
+    tmux \
+    xclip \
+    python3 \
+    curl \
+    ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN curl -LsSf https://astral.sh/uv/0.10.11/install.sh | sh
+ENV PATH="/root/.local/bin:$PATH"
+
+# Install tmux and tmux plugin support tools
+RUN which tmux && tmux -V
+
+# Clipboard backend script: reads stdin and writes to /tmp/tmux_clipboard
+COPY tmux-clipboard-copy /usr/local/bin/tmux-clipboard-copy
+RUN chmod 755 /usr/local/bin/tmux-clipboard-copy
+
+# Broken tmux configuration (uses deprecated pre-2.5 syntax)
+COPY tmux.conf /root/.tmux.conf
+
+WORKDIR /root
+
+# Test runner. Task sandboxes have no network, so the runner and its packages are baked into the image.
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends tmux curl ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+ENV PATH=/root/.local/bin:$PATH UV_CACHE_DIR=/opt/uv-cache
+# The image builder may point uv at its own package mirror with the cache off; the offline runner needs a pypi.org cache.
+RUN curl -LsSf https://astral.sh/uv/0.10.11/install.sh | sh \
+    && env -u UV_NO_CACHE -u UV_INDEX_URL -u PIP_INDEX_URL uvx -p 3.13 -w pytest==8.4.1 -w pytest-json-ctrf==0.3.5 -w requests==2.32.5 pytest --version
+ENV UV_OFFLINE=1
+
+=================== env_378311_aaece56f
+FROM python:3.13-slim
+
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y tmux curl && rm -rf /var/lib/apt/lists/*
+
+RUN curl -LsSf https://astral.sh/uv/0.10.11/install.sh | sh
+
+RUN mkdir -p /app/pipeline /app/logs
+
+COPY pipeline/run.sh /app/pipeline/run.sh
+COPY pipeline/processor.py /app/pipeline/processor.py
+COPY pipeline/archiver.py /app/pipeline/archiver.py
+
+COPY logs/access_2024_01_15.log /app/logs/access_2024_01_15.log
+COPY logs/access_2024_01_16.log /app/logs/access_2024_01_16.log
+
+RUN chmod +x /app/pipeline/run.sh
+
+# Test runner. Task sandboxes have no network, so the runner and its packages are baked into the image.
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends tmux curl ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+ENV PATH=/root/.local/bin:$PATH UV_CACHE_DIR=/opt/uv-cache
+# The image builder may point uv at its own package mirror with the cache off; the offline runner needs a pypi.org cache.
+RUN curl -LsSf https://astral.sh/uv/0.10.11/install.sh | sh \
+    && env -u UV_NO_CACHE -u UV_INDEX_URL -u PIP_INDEX_URL uvx -p 3.13 -w pytest==8.4.1 -w pytest-json-ctrf==0.3.5 -w requests==2.32.5 pytest --version
+ENV UV_OFFLINE=1
+
+=================== env_392486_d817fc74
+FROM node:20-slim
+
+RUN apt-get update && apt-get install -y tmux curl && rm -rf /var/lib/apt/lists/*
+
+RUN curl -LsSf https://astral.sh/uv/0.10.11/install.sh | sh
+
+WORKDIR /app
+
+COPY app/ /app/
+
+RUN npm install
+
+CMD ["bash"]
+
+# Test runner. Task sandboxes have no network, so the runner and its packages are baked into the image.
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends tmux curl ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+ENV PATH=/root/.local/bin:$PATH UV_CACHE_DIR=/opt/uv-cache
+# The image builder may point uv at its own package mirror with the cache off; the offline runner needs a pypi.org cache.
+RUN curl -LsSf https://astral.sh/uv/0.10.11/install.sh | sh \
+    && env -u UV_NO_CACHE -u UV_INDEX_URL -u PIP_INDEX_URL uvx -p 3.13 -w pytest==8.4.1 -w pytest-json-ctrf==0.3.5 -w requests==2.32.5 pytest --version
+ENV UV_OFFLINE=1
+
+=================== env_393196_d29b2069
+FROM ubuntu:24.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update && apt-get install -y \
+    xvfb \
+    xclip \
+    bash \
+    tmux \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# Pre-install uv so tests need no network at test time
+RUN curl -LsSf https://astral.sh/uv/0.10.11/install.sh | sh
+ENV PATH="/root/.local/bin:$PATH"
+
+# Create workspace directories and test files
+RUN mkdir -p /workspace/testfiles "/workspace/test files"
+RUN printf 'Annual report Q4\n' > /workspace/testfiles/report.txt && \
+    printf 'Meeting notes\n' > /workspace/testfiles/notes.txt && \
+    printf 'Executive summary\n' > /workspace/testfiles/summary.txt && \
+    printf 'id,value\n1,42\n' > /workspace/testfiles/data.csv && \
+    printf '\x89PNG\r\n' > /workspace/testfiles/image.png && \
+    printf 'Document A\n' > "/workspace/test files/doc_a.txt" && \
+    printf 'Document B\n' > "/workspace/test files/doc_b.txt"
+
+# Plant broken scripts
+COPY clip_files /usr/local/bin/clip_files
+RUN chmod +x /usr/local/bin/clip_files
+
+COPY find_txt /usr/local/bin/find_txt
+RUN chmod +x /usr/local/bin/find_txt
+
+# Entrypoint: start Xvfb on display :99 then exec the command
+COPY entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
+
+ENV DISPLAY=:99
+WORKDIR /workspace
+
+ENTRYPOINT ["/entrypoint.sh"]
+CMD ["bash"]
+
+# Test runner. Task sandboxes have no network, so the runner and its packages are baked into the image.
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends tmux curl ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+ENV PATH=/root/.local/bin:$PATH UV_CACHE_DIR=/opt/uv-cache
+# The image builder may point uv at its own package mirror with the cache off; the offline runner needs a pypi.org cache.
+RUN curl -LsSf https://astral.sh/uv/0.10.11/install.sh | sh \
+    && env -u UV_NO_CACHE -u UV_INDEX_URL -u PIP_INDEX_URL uvx -p 3.13 -w pytest==8.4.1 -w pytest-json-ctrf==0.3.5 -w requests==2.32.5 pytest --version
+ENV UV_OFFLINE=1
+
+=================== env_432213_a5f5cdd8
+FROM ubuntu:24.04
+
+WORKDIR /workspace/project
+
+RUN apt-get update && apt-get install -y \
+    build-essential git curl tmux \
+    ffmpeg \
+    && rm -rf /var/lib/apt/lists/*
+
+# Pre-install uv
+RUN curl -LsSf https://astral.sh/uv/0.10.11/install.sh | sh
+
+# Generate synthetic media files
+RUN mkdir -p /workspace/project/media /workspace/project/output
+
+# Background image: 1280x720 dark blue
+RUN ffmpeg -f lavfi -i color=c=0x1a1a2e:s=1280x720:d=1 -frames:v 1 /workspace/project/media/background.png
+
+# Slides video: 640x480 red, 10 seconds, no audio
+RUN ffmpeg -f lavfi -i color=c=red:s=640x480:d=10:r=25 -c:v libx264 -pix_fmt yuv420p /workspace/project/media/slides.mp4
+
+# Speaker video: 320x240 green, 12 seconds, with sine wave audio
+RUN ffmpeg -f lavfi -i color=c=green:s=320x240:d=12:r=25 -f lavfi -i sine=frequency=440:duration=12 -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest /workspace/project/media/speaker.mp4
+
+# Copy the broken compose script and layout doc
+COPY compose.sh /workspace/project/compose.sh
+COPY LAYOUT.md /workspace/project/LAYOUT.md
+RUN chmod +x /workspace/project/compose.sh
+
+# Test runner. Task sandboxes have no network, so the runner and its packages are baked into the image.
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends tmux curl ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+ENV PATH=/root/.local/bin:$PATH UV_CACHE_DIR=/opt/uv-cache
+# The image builder may point uv at its own package mirror with the cache off; the offline runner needs a pypi.org cache.
+RUN curl -LsSf https://astral.sh/uv/0.10.11/install.sh | sh \
+    && env -u UV_NO_CACHE -u UV_INDEX_URL -u PIP_INDEX_URL uvx -p 3.13 -w pytest==8.4.1 -w pytest-json-ctrf==0.3.5 -w requests==2.32.5 pytest --version
+ENV UV_OFFLINE=1
+
+=================== env_432511_e11890b7
+FROM python:3.13-slim
+
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y --no-install-recommends tmux curl && \
+    rm -rf /var/lib/apt/lists/*
+
+RUN curl -LsSf https://astral.sh/uv/0.10.11/install.sh | sh
+
+COPY benchmark_suite/ /opt/benchmark_suite/
+
+RUN mkdir -p /opt/benchmark_suite/reports
+
+# Test runner. Task sandboxes have no network, so the runner and its packages are baked into the image.
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends tmux curl ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+ENV PATH=/root/.local/bin:$PATH UV_CACHE_DIR=/opt/uv-cache
+# The image builder may point uv at its own package mirror with the cache off; the offline runner needs a pypi.org cache.
+RUN curl -LsSf https://astral.sh/uv/0.10.11/install.sh | sh \
+    && env -u UV_NO_CACHE -u UV_INDEX_URL -u PIP_INDEX_URL uvx -p 3.13 -w pytest==8.4.1 -w pytest-json-ctrf==0.3.5 -w requests==2.32.5 pytest --version
+ENV UV_OFFLINE=1
+
+=================== env_572932_f02efcdc
+FROM ubuntu:24.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y \
+    python3 \
+    python3-pip \
+    python3-yaml \
+    curl \
+    tmux \
+    procps \
+    iproute2 \
+    && apt-get clean && rm -rf /var/lib/apt/lists/*
+
+RUN curl -LsSf https://astral.sh/uv/0.10.11/install.sh | sh
+
+RUN mkdir -p /opt/registry /etc/registry /var/lib/registry
+
+COPY server.py /opt/registry/server.py
+COPY entrypoint.sh /opt/registry/entrypoint.sh
+COPY config.yml /etc/registry/config.yml
+
+RUN chmod +x /opt/registry/entrypoint.sh
+
+# Test runner. Task sandboxes have no network, so the runner and its packages are baked into the image.
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends tmux curl ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+ENV PATH=/root/.local/bin:$PATH UV_CACHE_DIR=/opt/uv-cache
+# The image builder may point uv at its own package mirror with the cache off; the offline runner needs a pypi.org cache.
+RUN curl -LsSf https://astral.sh/uv/0.10.11/install.sh | sh \
+    && env -u UV_NO_CACHE -u UV_INDEX_URL -u PIP_INDEX_URL uvx -p 3.13 -w pytest==8.4.1 -w pytest-json-ctrf==0.3.5 -w requests==2.32.5 pytest --version
+ENV UV_OFFLINE=1
+
+=================== env_643862_ac9b5647
+FROM ubuntu:24.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+WORKDIR /opt/vidpipeline
+
+RUN apt-get update && apt-get install -y \
+    ffmpeg \
+    libavformat-dev \
+    libavcodec-dev \
+    libavutil-dev \
+    libswscale-dev \
+    libswresample-dev \
+    gcc \
+    make \
+    imagemagick \
+    tmux \
+    curl \
+    python3 \
+    zlib1g-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# Pre-install uv
+RUN curl -LsSf https://astral.sh/uv/0.10.11/install.sh | sh
+
+# Create images directory and generate test images
+RUN mkdir -p /opt/vidpipeline/images && \
+    convert -size 320x240 xc:red /opt/vidpipeline/images/img_alpine.jpg && \
+    convert -size 320x240 xc:blue /opt/vidpipeline/images/img_beach.jpg && \
+    convert -size 320x240 xc:green /opt/vidpipeline/images/img_canyon.jpg && \
+    convert -size 320x240 xc:yellow /opt/vidpipeline/images/img_desert.jpg && \
+    convert -size 320x240 xc:purple /opt/vidpipeline/images/img_estuary.jpg
+
+# Copy project files (with planted bugs)
+COPY create_slideshow.sh /opt/vidpipeline/create_slideshow.sh
+COPY run_pipeline.sh /opt/vidpipeline/run_pipeline.sh
+COPY video_info.c /opt/vidpipeline/video_info.c
+COPY Makefile /opt/vidpipeline/Makefile
+
+RUN chmod +x /opt/vidpipeline/create_slideshow.sh /opt/vidpipeline/run_pipeline.sh
+
+# Test runner. Task sandboxes have no network, so the runner and its packages are baked into the image.
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends tmux curl ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+ENV PATH=/root/.local/bin:$PATH UV_CACHE_DIR=/opt/uv-cache
+# The image builder may point uv at its own package mirror with the cache off; the offline runner needs a pypi.org cache.
+RUN curl -LsSf https://astral.sh/uv/0.10.11/install.sh | sh \
+    && env -u UV_NO_CACHE -u UV_INDEX_URL -u PIP_INDEX_URL uvx -p 3.13 -w pytest==8.4.1 -w pytest-json-ctrf==0.3.5 -w requests==2.32.5 pytest --version
+ENV UV_OFFLINE=1
+
+=================== env_648825_a1d9e055
+FROM ubuntu:24.04
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y \
+    xvfb x11-utils x11-apps xdotool wmctrl xterm python3 tmux curl \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN curl -LsSf https://astral.sh/uv/0.10.11/install.sh | sh
+
+ENV DISPLAY=:99
+RUN echo "DISPLAY=:99" >> /etc/environment && \
+    echo "export DISPLAY=:99" >> /root/.bashrc
+
+RUN mkdir -p /opt/screencap
+
+COPY window_info.sh /opt/screencap/window_info.sh
+COPY get_region.py /opt/screencap/get_region.py
+RUN chmod +x /opt/screencap/window_info.sh /opt/screencap/get_region.py
+
+COPY entrypoint.sh /entrypoint.sh

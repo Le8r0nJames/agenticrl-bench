@@ -1,0 +1,94 @@
+{
+ "stage": "scored",
+ "checks": {
+  "r1-t10-tis": true,
+  "r1-t10-mis": true,
+  "r1-t10-tis-tp2cp2": true,
+  "r1-t07-tis": true,
+  "r1-t07-tis-tp2": true,
+  "r1-switch-tis": true,
+  "r1-switch-tis-cp2": true,
+  "r2-mis": true,
+  "r2-mis-tp2cp2": true,
+  "r2-tis": true,
+  "r2-none": true,
+  "r2-mis-ctx1280": true
+ },
+ "partial": 1.0,
+ "stages_ok": true,
+ "case_weights": {
+  "r1-t10-tis": 1.0,
+  "r1-t10-mis": 1.0,
+  "r1-t10-tis-tp2cp2": 1.0,
+  "r1-t07-tis": 1.0,
+  "r1-t07-tis-tp2": 1.0,
+  "r1-switch-tis": 1.0,
+  "r1-switch-tis-cp2": 1.0,
+  "r2-mis": 1.0,
+  "r2-mis-tp2cp2": 1.0,
+  "r2-tis": 1.0,
+  "r2-none": 1.0,
+  "r2-mis-ctx1280": 1.0
+ },
+ "reward_binary": 1.0,
+ "passed": 12,
+ "total": 12,
+ "rc": [
+  0,
+  0
+ ],
+ "seconds": {
+  "rollout": 117.3,
+  "trainer": 1022.0
+ },
+ "results": {
+  "r1-t10-tis@tp1cp1dp2": {
+   "pass": true,
+   "why": "worst relative error 1.42e-06 (r1_t10_058)"
+  },
+  "r1-t10-mis@tp1cp1dp2": {
+   "pass": true,
+   "why": "worst relative error 8.39e-07 (r1_t10_004)"
+  },
+  "r1-t10-tis-tp2cp2@tp2cp2dp2": {
+   "pass": true,
+   "why": "worst relative error 6.99e-07 (r1_t10_033)"
+  },
+  "r1-t07-tis@tp1cp1dp2": {
+   "pass": true,
+   "why": "worst relative error 2.64e-06 (r1_t07_003)"
+  },
+  "r1-t07-tis-tp2@tp2cp1dp2": {
+   "pass": true,
+   "why": "worst relative error 2.64e-06 (r1_t07_003)"
+  },
+  "r1-switch-tis@tp1cp1dp2": {
+   "pass": true,
+   "why": "worst relative error 1.77e-06 (r1_switch_015)"
+  },
+  "r1-switch-tis-cp2@tp1cp2dp2": {
+   "pass": true,
+   "why": "worst relative error 1.02e-06 (r1_switch_003)"
+  },
+  "r2-mis@tp1cp1dp2": {
+   "pass": true,
+   "why": "worst relative error 4.84e-06 (r2_t10_059)"
+  },
+  "r2-mis-tp2cp2@tp2cp2dp2": {
+   "pass": true,
+   "why": "worst relative error 2.74e-06 (r2_t10_009)"
+  },
+  "r2-tis@tp1cp1dp2": {
+   "pass": true,
+   "why": "worst relative error 2.19e-06 (r2_t10_027)"
+  },
+  "r2-none@tp1cp1dp2": {
+   "pass": true,
+   "why": "worst relative error 5.14e-06 (r2_t10_059)"
+  },
+  "r2-mis-ctx1280@tp1cp1dp2": {
+   "pass": true,
+   "why": "worst relative error 2.12e-06 (r2_t10_027)"
+  }
+ }
+}

@@ -1,0 +1,687 @@
+
+import json
+import logging
+import math
+import os
+import uuid
+from abc import ABC, abstractmethod
+from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
+from functools import partial
+from pprint import pprint
+from typing import Any, Optional
+
+import numpy as np
+import ray
+import torch
+import transfer_queue as tq
+from omegaconf import DictConfig, OmegaConf, open_dict
+from packaging.version import InvalidVersion, Version
+from tensordict import TensorDict
+from tensordict.tensorclass import NonTensorData
+from torchdata.stateful_dataloader import StatefulDataLoader
+from tqdm import tqdm
+from transfer_queue import KVBatchMeta
+
+from verl.checkpoint_engine import CheckpointEngineManager
+from verl.experimental.agent_loop import AgentLoopManager
+from verl.experimental.reward_loop import RewardLoopManager
+from verl.experimental.teacher_loop import MultiTeacherModelManager
+from verl.protocol import DataProto, DataProtoFuture
+from verl.single_controller.ray import (
+    RayClassWithInitArgs,
+    RayWorkerGroup,
+    ResourcePoolManager,
+    create_colocated_worker_cls,
+)
+from verl.trainer.distillation import is_distillation_enabled
+from verl.trainer.ppo import core_algos
+from verl.trainer.ppo.checkpoint_callback import build_checkpoint_callback
+from verl.trainer.ppo.core_algos import agg_loss
+from verl.trainer.ppo.metric_utils import (
+    RolloutMoELoadBalanceMetricsAccumulator,
+    compute_data_metrics,
+    compute_moe_lb_metrics,
+    compute_throughout_metrics,
+    compute_timing_metrics,
+    compute_variance_proxy_metrics,
+    get_metric_data_with_optional_routed_experts,
+    process_validation_metrics,
+)
+from verl.trainer.ppo.padding_utils import upsample_batch_to_divisible_size
+from verl.trainer.ppo.ray_trainer import apply_kl_penalty, compute_spec_decode_metrics
+from verl.trainer.ppo.rollout_corr_helper import compute_rollout_correction_and_add_to_batch
+from verl.trainer.ppo.utils import (
+    Role,
+    create_rl_dataset,
+    create_rl_sampler,
+    need_critic,
+    need_reference_policy,
+    need_teacher_policy,
+)
+from verl.trainer.ppo.v1.replay_buffer import DAPO_FILTERED_REWARD_COUNTS_KEY, ReplayBuffer, ReplayBufferAsync
+from verl.trainer.ppo.v1.utils import MetricsAggregator, compute_advantage_for_multi_trajectories
+from verl.utils import tensordict_utils as tu
+from verl.utils.checkpoint.checkpoint_manager import find_latest_ckpt_path
+from verl.utils.config import omega_conf_to_dataclass
+from verl.utils.dataset.rl_dataset import collate_fn
+from verl.utils.debug import marked_timer
+from verl.utils.debug.metrics import calculate_debug_metrics
+from verl.utils.import_utils import load_extern_type
+from verl.utils.metric import reduce_metrics
+from verl.utils.py_functional import rename_dict
+from verl.utils.seqlen_balancing import calculate_workload, get_seqlen_balanced_partitions, log_seqlen_unbalance
+from verl.utils.skip import SkipManager
+from verl.utils.tracking import DapoFilteredRewardTableLogger, Tracking, ValidationGenerationsLogger
+from verl.workers.config import CriticConfig, DistillationConfig, HFModelConfig
+from verl.workers.engine_workers import ActorRolloutRefWorker, TrainingWorker, TrainingWorkerConfig
+from verl.workers.rollout.llm_server import LLMServerClient, LLMServerManager
+from verl.workers.utils.losses import value_loss
+from verl.workers.utils.padding import response_from_nested, response_to_nested
+
+
+def apply_greedy_sampling_params(params: dict[str, Any]) -> None:
+    params["top_p"] = 1.0
+    params["top_k"] = -1
+    params["temperature"] = 0
+
+
+logger = logging.getLogger(__name__)
+logger.setLevel(os.getenv("VERL_LOGGING_LEVEL", "INFO"))
+
+
+def _tq_supports_checkpoint() -> bool:
+    """Whether the installed TransferQueue can snapshot/restore its state for checkpoint consistency."""
+    try:
+        version_supported = Version(getattr(tq, "__version__", "")) >= Version("0.1.9")
+    except InvalidVersion:
+        return False
+    return (
+        version_supported
+        and callable(getattr(tq, "save_checkpoint", None))
+        and callable(getattr(tq, "load_checkpoint", None))
+    )
+
+
+def _count_tq_prompt_groups(partition_id: str = "train") -> int:
+    """Number of prompt groups currently registered in a TransferQueue partition."""
+    data = tq.kv_list(partition_id)
+    if not data:
+        return 0
+    return sum(1 for tag in data.get(partition_id, {}).values() if tag.get("is_prompt", False))
+
+
+class PPOTrainer(ABC):
+    """Base class for PPO trainer.
+
+    Args:
+        config: DictConfig from yaml config file.
+    """
+
+    def __init__(self, config: DictConfig):
+        self.config = config
+        self.checkpoint_callback = build_checkpoint_callback(config)
+        self.use_critic = need_critic(self.config)
+        self.use_reference_policy = need_reference_policy(self.config)
+        self.use_teacher_policy = need_teacher_policy(self.config)
+        if self.config.algorithm.use_kl_in_reward:
+            self.kl_ctrl_in_reward = core_algos.get_kl_controller(self.config.algorithm.kl_ctrl)
+
+        self.trainer_mode = self.config.trainer.v1.trainer_mode
+        self.parameter_sync_step = self.config.trainer.v1.get(self.trainer_mode, {}).get("parameter_sync_step", 1)
+        self.replay_buffer = self._build_replay_buffer()
+        self._rollout_moe_lb_metrics_accumulator = RolloutMoELoadBalanceMetricsAccumulator(
+            model_config=self.config.actor_rollout_ref.model
+        )
+        # track mini-batch index within a parameter_sync_step cycle for Decoupled PPO
+        self.local_trigger_step = 0
+        self._restored_tq_prompt_count = 0
+
+    def _build_replay_buffer(self) -> ReplayBuffer:
+        """Instantiate the replay buffer (or a user-provided custom sampler).
+
+        Set ``trainer.v1.sampler.custom_sampler.{path,name}`` to plug in a custom
+        ``ReplayBuffer`` subclass; otherwise the built-in implementation is used.
+        """
+        sampler_config = self.config.trainer.v1.sampler
+        custom_sampler = sampler_config.get("custom_sampler", None)
+        has_custom_sampler = bool(
+            custom_sampler is not None and custom_sampler.get("path") and custom_sampler.get("name")
+        )
+        if has_custom_sampler:
+            sampler_cls = load_extern_type(custom_sampler.path, custom_sampler.name)
+        else:
+            sampler_cls = ReplayBuffer if self.trainer_mode == "sync" else ReplayBufferAsync
+
+        replay_buffer_kwargs = dict(
+            trainer_mode=self.trainer_mode,
+            trainer_config=self.config.trainer.v1.get(self.trainer_mode, {}),
+            max_off_policy_threshold=sampler_config.max_off_policy_threshold,
+            max_off_policy_strategy=sampler_config.max_off_policy_strategy,
+            sampler_kwargs=sampler_config.sampler_kwargs,
+            refill_fn=self._add_prompts_to_generate,
+        )
+        # Preserve the existing constructor contract for external samplers; custom implementations own
+        # their filtering semantics and can consume algorithm.filter_groups through their own config.
+        if not has_custom_sampler:
+            filter_groups_metric = self._resolve_filter_groups_metric()
+            sync_refill_failed_groups = bool(sampler_config.get("sync_refill_failed_groups", False))
+            replay_buffer_kwargs.update(
+                filter_groups_metric=filter_groups_metric,
+                sync_refill_failed_groups=sync_refill_failed_groups,
+            )
+            if sampler_cls is ReplayBuffer:
+                filter_groups = self.config.algorithm.get("filter_groups", None)
+                max_inflight_gen_batches = 1
+                if filter_groups_metric is not None:
+                    max_inflight_gen_batches = filter_groups.get("max_inflight_gen_batches", 1)
+                train_batch_size = self.config.data.train_batch_size
+                replay_buffer_kwargs.update(
+                    train_batch_size=train_batch_size,
+                    gen_batch_size=1
+                    if filter_groups_metric is not None or sync_refill_failed_groups
+                    else (self.config.data.get("gen_batch_size", None) or train_batch_size),
+                    max_inflight_gen_batches=max_inflight_gen_batches,
+                )
+        return sampler_cls(**replay_buffer_kwargs)
+
+    def _resolve_filter_groups_metric(self) -> str | None:
+        """Resolve DAPO's group metric and verify that rollout computes it before sampling."""
+        filter_groups = self.config.algorithm.get("filter_groups", None)
+        filter_enabled = bool(filter_groups is not None and filter_groups.get("enable", False))
+        if not filter_enabled:
+            return None
+
+        filter_metric = filter_groups.get("metric", None)
+        if not filter_metric:
+            raise ValueError("algorithm.filter_groups.metric must be set when group filtering is enabled")
+
+        reward_model = self.config.reward.reward_model
+        streaming_reward_path = not reward_model.enable or reward_model.enable_resource_pool
+        assert streaming_reward_path, (
+            "algorithm.filter_groups requires the reward metric at sampling time: use rule-based reward or "
+            "reward.reward_model.enable_resource_pool=True. A colocated reward model computes rewards only "
+            "after replay-buffer sampling."
+        )
+        max_num_gen_batches = filter_groups.get("max_num_gen_batches", 0)
+        if max_num_gen_batches > 0:
+            logger.warning(
+                "algorithm.filter_groups.max_num_gen_batches=%s is ignored by the built-in V1 ReplayBuffer; "
+                "use max_inflight_gen_batches to bound concurrent Sync DAPO generation.",
+                max_num_gen_batches,
+            )
+        return str(filter_metric)
+
+    def init(self):
+        """Initialize all components of the trainer.
+
+        1. WorkerGroup: actor, critic, reference with model engine: FSDP/Megatron/VeOmni/...
+        2. LLMServerManager: launch and manage LLM server replicas for generation.
+        3. CheckpointEngineManager: sync weights between worker group and LLM server replicas.
+        4. RewardLoopManager: reward workers for rule-based reward, optional LLM server for model-based reward.
+        5. [Optional] MultiTeacherModelManager: LLM teacher servers for on-policy distillation.
+        """
+        self._setup()
+        self.on_init_end()
+
+    def _setup(self):
+        self._init_tokenizer()
+        self._init_dataloader()
+        self._init_dump_executor()
+        self._init_resource_pool_mgr()
+        self.resource_pool_manager.create_resource_pool()
+        self.resource_pool_to_cls = {pool: {} for pool in self.resource_pool_manager.resource_pool_dict.values()}
+
+        lora_rank = self.config.actor_rollout_ref.model.get("lora", {}).get("rank", 0)
+        if lora_rank <= 0:
+            lora_rank = self.config.actor_rollout_ref.model.get("lora_rank", 0)
+        self.ref_in_actor = lora_rank > 0 or self.config.actor_rollout_ref.model.get("lora_adapter_path") is not None
+
+        # 1. define actor and rollout class
+        if Role.Actor in self.role_worker_mapping:
+            actor_role = Role.Actor
+        elif Role.ActorRolloutRef in self.role_worker_mapping:
+            actor_role = Role.ActorRolloutRef
+        else:
+            actor_role = Role.ActorRollout
+        actor_rollout_resource_pool = self.resource_pool_manager.get_resource_pool(actor_role)
+        actor_rollout_cls = RayClassWithInitArgs(
+            cls=self.role_worker_mapping[actor_role],
+            config=self.config.actor_rollout_ref,
+            distillation_config=self.config.get("distillation"),
+            role=str(actor_role),
+        )
+        self.resource_pool_to_cls[actor_rollout_resource_pool][str(actor_role)] = actor_rollout_cls
+
+        if actor_role == Role.Actor and self.use_reference_policy and not self.ref_in_actor:
+            ref_resource_pool = self.resource_pool_manager.get_resource_pool(Role.RefPolicy)
+            ref_policy_cls = RayClassWithInitArgs(
+                cls=self.role_worker_mapping[Role.RefPolicy],
+                config=self.config.actor_rollout_ref,
+                role=str(Role.RefPolicy),
+            )
+            self.resource_pool_to_cls[ref_resource_pool][str(Role.RefPolicy)] = ref_policy_cls
+
+        # 2. define critic class
+        if self.use_critic:
+            critic_cfg: CriticConfig = omega_conf_to_dataclass(self.config.critic)
+            critic_cfg.engine.infer_max_token_len_per_gpu = critic_cfg.ppo_infer_max_token_len_per_gpu
+            critic_cfg.engine.max_token_len_per_gpu = critic_cfg.ppo_infer_max_token_len_per_gpu
+
+            # Wire the critic profiler config via the hydra path (real dataclass tool_config), so the
+            # standalone critic TrainingWorker gets a working DistProfiler instead of a silent no-op.
+            critic_omega_profiler_config = self.config.critic.get("profiler", {})
+            critic_profiler_config = (
+                omega_conf_to_dataclass(critic_omega_profiler_config) if critic_omega_profiler_config else None
+            )
+
+            worker_cfg = TrainingWorkerConfig(
+                model_type="value_model",
+                model_config=critic_cfg.model,
+                engine_config=critic_cfg.engine,
+                optimizer_config=critic_cfg.optim,
+                checkpoint_config=critic_cfg.checkpoint,
+                profiler_config=critic_profiler_config,
+            )
+            resource_pool = self.resource_pool_manager.get_resource_pool(Role.Critic)
+            critic_cls = RayClassWithInitArgs(cls=self.role_worker_mapping[Role.Critic], config=worker_cfg)
+            self.resource_pool_to_cls[resource_pool][str(Role.Critic)] = critic_cls
+
+        # 3. create worker group for actor rollout and critic
+        all_wg = {}
+        wg_kwargs = {}  # Setting up kwargs for RayWorkerGroup
+        if OmegaConf.select(self.config.global_profiler, "steps") is not None:
+            wg_kwargs["profile_steps"] = OmegaConf.select(self.config.global_profiler, "steps")
+            # Only require nsight worker options when tool is nsys
+            if OmegaConf.select(self.config.global_profiler, "tool") == "nsys":
+                assert (
+                    OmegaConf.select(self.config.global_profiler.global_tool_config.nsys, "worker_nsight_options")
+                    is not None
+                ), "worker_nsight_options must be set when using nsys with profile_steps"
+                wg_kwargs["worker_nsight_options"] = OmegaConf.to_container(
+                    OmegaConf.select(self.config.global_profiler.global_tool_config.nsys, "worker_nsight_options")
+                )
+        wg_kwargs["device_name"] = self.config.trainer.device
+        logger.info(f"worker group kwargs: {wg_kwargs}")
+
+        for resource_pool, class_dict in self.resource_pool_to_cls.items():
+            if not class_dict:
+                continue
+            worker_dict_cls = create_colocated_worker_cls(class_dict=class_dict)
+            wg_dict = RayWorkerGroup(
+                resource_pool=resource_pool,
+                ray_cls_with_init=worker_dict_cls,
+                **wg_kwargs,
+            )
+            spawn_wg = wg_dict.spawn(prefix_set=class_dict.keys())
+            all_wg.update(spawn_wg)
+            logger.info(f"create worker group {spawn_wg.keys()}")
+
+        # 5. initialize critic model engine
+        if self.use_critic:
+            self.critic_wg = all_wg[str(Role.Critic)]
+            self.critic_wg.reset()
+            value_loss_ = partial(value_loss, config=critic_cfg)
+            self.critic_wg.set_loss_fn(value_loss_)
+            logger.info("critic model engine initialized")
+
+        # 6. initialize actor and ref model engine
+        self.actor_rollout_wg = all_wg[str(actor_role)]
+        self.actor_rollout_wg.init_model()
+        logger.info("actor and ref model engine initialized")
+
+        if self.use_reference_policy and not self.ref_in_actor:
+            if actor_role == Role.Actor:
+                self.ref_policy_wg = all_wg[str(Role.RefPolicy)]
+                self.ref_policy_wg.init_model()
+            else:
+                self.ref_policy_wg = all_wg[str(actor_role)]
+        if self.ref_in_actor:
+            self.ref_policy_wg = self.actor_rollout_wg
+
+        # 7. initialize reward loop manager
+        resource_pool = (
+            self.resource_pool_manager.get_resource_pool(Role.RewardModel)
+            if self.config.reward.reward_model.enable
+            else None
+        )
+        self.reward_loop_manager = RewardLoopManager(
+            config=self.config,
+            rm_resource_pool=resource_pool,
+        )
+        logger.info("reward loop manager initialized")
+
+        # 8. initialize teacher loop manager
+        if self.use_teacher_policy:
+            teacher_resource_pool = self.resource_pool_manager.get_resource_pool(Role.TeacherModel)
+            self.teacher_model_manager = MultiTeacherModelManager(
+                config=self.config,
+                resource_pool=teacher_resource_pool,
+            )
+            self.distillation_config: DistillationConfig = omega_conf_to_dataclass(self.config.distillation)
+        else:
+            self.teacher_model_manager = None
+            self.distillation_config = None
+
+        # 9. initialize agent loop manager
+        # Trainers that opt out of colocated rollout replicas on the training
+        # GPUs (v1 separate_async with actor_rollout_ref.hybrid_engine=False)
+        # set ``self._enable_hybrid_replicas = False`` before super()._setup();
+        # they get an empty manager here and serve rollout from their
+        # standalone replicas only.
+        if getattr(self, "_enable_hybrid_replicas", True):
+            self.llm_server_manager: LLMServerManager = LLMServerManager.create(
+                config=self.config,
+                worker_group=self.actor_rollout_wg,
+                rollout_resource_pool=actor_rollout_resource_pool,
+            )
+        else:
+            self.llm_server_manager = LLMServerManager.create_empty(config=self.config)
+
+        # 10. initialize checkpoint engine manager
+        checkpoint_engine_config = omega_conf_to_dataclass(self.config.actor_rollout_ref.rollout.checkpoint_engine)
+        checkpoint_engine_config.backend = "naive"
+        self.checkpoint_manager: CheckpointEngineManager = CheckpointEngineManager(
+            config=checkpoint_engine_config,
+            actor_wg=self.actor_rollout_wg,
+            replicas=self.llm_server_manager.get_replicas(),
+        )
+        logger.info("checkpoint engine manager initialized")
+
+        # sleep all replicas to load checkpoint
+        self.checkpoint_manager.sleep_replicas()
+        self._load_checkpoint()
+
+        logger.info("all initialize finished, ready to fit")
+
+    def get_llm_client(self) -> LLMServerClient:
+        """Get the LLM server client for rollout generation."""
+        return self.llm_server_manager.get_client()
+
+    def get_teacher_client(self) -> Optional[dict[str, LLMServerClient]]:
+        """Get the On-Policy Distillation teacher server clients.
+
+        Returns:
+            dict[str, LLMServerClient]: The teacher server clients.
+        """
+        return self.teacher_model_manager.get_client() if self.use_teacher_policy else None
+
+    def get_reward_handles(self) -> list[ray.actor.ActorHandle]:
+        """Get the handles of reward loop workers."""
+        return self.reward_loop_manager.reward_loop_worker_handles
+
+    def fit(self, agent_loop_manager: AgentLoopManager):
+        """Fit the trainer with the agent loop manager.
+
+        Args:
+            agent_loop_manager: The agent loop manager to generate sequences.
+        """
+        self.agent_loop_manager = agent_loop_manager
+
+        # initialize SkipManager for V1 rollout skip support
+        SkipManager.init(self.config)
+
+        self.logger = Tracking(
+            project_name=self.config.trainer.project_name,
+            experiment_name=self.config.trainer.experiment_name,
+            default_backend=self.config.trainer.logger,
+            config=OmegaConf.to_container(self.config, resolve=True),
+        )
+        self.validation_generations_logger = ValidationGenerationsLogger(
+            project_name=self.config.trainer.project_name,
+            experiment_name=self.config.trainer.experiment_name,
+        )
+        self.dapo_filtered_reward_logger = DapoFilteredRewardTableLogger(
+            project_name=self.config.trainer.project_name,
+            experiment_name=self.config.trainer.experiment_name,
+        )
+
+        # perform validation before training
+        if self.config.trainer.get("val_before_train", True):
+            self.on_validate_begin()
+            val_metrics = self._validate()
+            self.on_validate_end()
+            assert val_metrics, f"{val_metrics=}"
+            pprint(f"Initial validation metrics: {val_metrics}")
+            self.logger.log(data=val_metrics, step=self.global_steps)
+            if self.config.trainer.get("val_only", False):
+                self._shutdown_dump_executor()
+                return
+
+        current_epoch = self.global_steps // self.steps_per_epoch
+        progress_bar = tqdm(total=self.total_training_steps, initial=self.global_steps, desc="Training Progress")
+
+        # we start from step 1
+        self.global_steps += 1
+        SkipManager.set_step(self.global_steps)
+        self._reissue_inflight_prompts()
+        self.prev_step_profile = False
+        self.curr_step_profile = (
+            self.global_steps in self.config.global_profiler.steps
+            if self.config.global_profiler.steps is not None
+            else False
+        )
+        self.next_step_profile = False
+
+        self.on_train_begin()
+        last_val_metrics = None
+        while current_epoch < self.config.trainer.total_epochs and self.global_steps <= self.total_training_steps:
+            is_last_step = self.global_steps >= self.total_training_steps
+            metrics = {}
+            self.timing_raw = {}
+
+            # 1. perform rollout and actor/critic training
+            with marked_timer("step", self.timing_raw):
+                self.on_step_begin()
+
+                self._start_profiling()
+                batch = self.step(metrics, self.timing_raw)
+                self._stop_profiling()
+
+                # 2. save checkpoint
+                if self.config.trainer.save_freq > 0 and (
+                    is_last_step or self.global_steps % self.config.trainer.save_freq == 0
+                ):
+                    with marked_timer("save_checkpoint", self.timing_raw, color="green"):
+                        self._save_checkpoint()
+
+                self.on_step_end()
+                metrics.update(self._consume_sync_metrics())
+
+            # 4. validate
+            if self.config.trainer.test_freq > 0 and (
+                is_last_step or self.global_steps % self.config.trainer.test_freq == 0
+            ):
+                with marked_timer("testing", self.timing_raw, color="green"):
+                    self.on_validate_begin()
+                    val_metrics: dict = self._validate()
+                    self.on_validate_end()
+                    if is_last_step:
+                        last_val_metrics = val_metrics
+                metrics.update(val_metrics)
+
+            # 5. record metrics
+            self._compute_metrics(batch, metrics, self.timing_raw, global_steps=self.global_steps, epoch=current_epoch)
+
+            # 6. dump rollout generations if enabled
+            rollout_data_dir = self.config.trainer.get("rollout_data_dir", None)
+            if rollout_data_dir:
+                self._log_rollout_data(batch, self.timing_raw, rollout_data_dir)
+
+            # 7. cleanup transfer queue
+            tq.kv_clear(keys=batch.keys, partition_id=batch.partition_id)
+
+            dapo_filtered_reward_counts = metrics.pop(DAPO_FILTERED_REWARD_COUNTS_KEY, None)
+            self.logger.log(data=metrics, step=self.global_steps)
+            if dapo_filtered_reward_counts:
+                self.dapo_filtered_reward_logger.log(
+                    self.config.trainer.logger, dapo_filtered_reward_counts, self.global_steps
+                )
+            progress_bar.update(1)
+            self.global_steps += 1
+            SkipManager.set_step(self.global_steps)
+            current_epoch = (self.global_steps - 1) // self.steps_per_epoch
+            if is_last_step:
+                self._shutdown_dump_executor()
+                pprint(f"Final validation metrics: {last_val_metrics}")
+                progress_bar.close()
+                return
+
+        self.on_train_end()
+        # Ensure dump executor is shut down when training loop ends without reaching is_last_step
+        self._shutdown_dump_executor()
+
+    def step(self, metrics: dict, timing_raw: dict) -> KVBatchMeta:
+        train_batch_size = self.config.data.train_batch_size
+        assert train_batch_size % self.parameter_sync_step == 0, (
+            f"train_batch_size ({train_batch_size}) must be divisible by "
+            f"parameter_sync_step ({self.parameter_sync_step})"
+        )
+        sample_batch_size = train_batch_size // self.parameter_sync_step
+
+        prepare_metrics = self.prepare_step()
+
+        metrics_aggregator = MetricsAggregator()
+        if prepare_metrics:
+            metrics_aggregator.add_step_metrics(prepare_metrics)
+        combined_keys: list = []
+        combined_tags: list = []
+        combined_partition_id = "train"
+        for trigger_idx in range(self.parameter_sync_step):
+            self.local_trigger_step = trigger_idx
+            iter_metrics: dict = {}
+            batch = self._step_once(iter_metrics, timing_raw, sample_batch_size)
+            sample_count = sum(not tag.get("is_padding", False) for tag in batch.tags)
+            metrics_aggregator.add_step_metrics(iter_metrics, sample_count=sample_count)
+            combined_keys.extend(batch.keys)
+            combined_tags.extend(batch.tags)
+            combined_partition_id = batch.partition_id
+
+        metrics.update(metrics_aggregator.get_aggregated_metrics())
+        return KVBatchMeta(partition_id=combined_partition_id, keys=combined_keys, tags=combined_tags)
+
+    def _step_once(self, metrics: dict, timing_raw: dict, sample_batch_size: int) -> KVBatchMeta:
+        """Run a single local update: sample one mini-batch and perform the full PPO pipeline once."""
+        # 1. sample batch from replay buffer
+        with marked_timer("gen", timing_raw, color="red"):
+            self.on_sample_begin()
+            batch, off_policy_metrics = self.replay_buffer.sample(
+                global_steps=self.global_steps,
+                partition_id="train",
+                batch_size=sample_batch_size,
+            )
+            metrics.update(off_policy_metrics)
+            batch.extra_info["temperature"] = self.config.actor_rollout_ref.rollout.temperature
+            self.on_sample_end()
+
+        # 2. [OPTIONAL] compute reward score with colocated reward model
+        if self.reward_loop_manager.reward_loop_worker_handles is None:
+            with marked_timer("reward", timing_raw, color="yellow"):
+                batch = self._compute_reward_colocate(batch, metrics=metrics)
+
+        # 3. balance batch across data parallel groups
+        batch = self._balance_batch(batch, metrics=metrics)
+
+        # 4. compute old_log_prob
+        with marked_timer("old_log_prob", timing_raw, color="blue"):
+            batch = self._compute_old_log_prob(batch, metrics=metrics)
+
+        # 5. [OPTIONAL] compute ref_log_prob
+        if self.use_reference_policy:
+            with marked_timer("ref", timing_raw, color="olive"):
+                batch = self._compute_ref_log_prob(batch, metrics=metrics)
+
+        # 6. [OPTIONAL] compute critic values
+        if self.use_critic:
+            with marked_timer("values", timing_raw, color="cyan"):
+                batch = self._compute_values(batch, metrics=metrics)
+
+        # 7. compute advantage and return
+        with marked_timer("adv", timing_raw, color="brown"):
+            batch = self._compute_advantage(batch, metrics=metrics)
+
+        # 8. [OPTIONAL] update critic
+        if self.use_critic:
+            with marked_timer("update_critic", timing_raw, color="pink"):
+                batch = self._update_critic(batch, metrics=metrics)
+
+        # 9. update actor
+        if self.config.trainer.critic_warmup <= self.global_steps:
+            with marked_timer("update_actor", timing_raw, color="red"):
+                batch = self._update_actor(batch, metrics=metrics)
+
+        return batch
+
+    # ------------------------------ abstract methods ------------------------------
+
+    def on_init_end(self):
+        """Called after the initialization ends."""
+        return
+
+    def on_train_begin(self):
+        """Called before the training loop starts."""
+        return
+
+    def _add_async_warmup_batches(self, num_warmup_batches: int | float) -> None:
+        """Fill the async prefetch window without duplicating checkpointed prompt groups.
+
+        Fractional values are supported: e.g. 1.5 with train_batch_size=64 adds
+        one full batch (64 prompts) plus half a batch (32 prompts); the fractional
+        part is rounded down to a whole number of gen_batch_size chunks (prompts
+        are fetched per gen_batch_size).
+        """
+        if self.config.skip.rollout_tq.enable or num_warmup_batches <= 0:
+            return
+
+        restored_prompts = self._restored_tq_prompt_count
+        gen_batch_size = self.config.data.get("gen_batch_size", None) or self.config.data.train_batch_size
+        target_chunks = math.floor(num_warmup_batches * self.config.data.train_batch_size / gen_batch_size)
+        target_prompts = target_chunks * gen_batch_size
+        missing_prompts = max(0, target_prompts - restored_prompts)
+        if missing_prompts == 0:
+            logger.info(
+                f"Skipping async warmup: {restored_prompts} restored prompt groups already fill the "
+                f"{target_prompts}-prompt prefetch window"
+            )
+            return
+
+        self._add_prompts_to_generate(missing_prompts)
+        logger.info(
+            f"Added {missing_prompts} warmup prompts after restoring {restored_prompts} of "
+            f"{target_prompts} target prompt groups"
+        )
+
+    def on_train_end(self):
+        """Called after the training loop ends."""
+        return
+
+    def on_validate_begin(self):
+        """Called before the validation loop starts."""
+        return
+
+    def on_validate_end(self):
+        """Called after the validation loop ends."""
+        return
+
+    def on_step_begin(self):
+        """Called at the beginning of each training step."""
+        return
+
+    @abstractmethod
+    def on_step_end(self):
+        """Called at the end of each training step."""
+        return
+
+    def _consume_sync_metrics(self) -> dict:
+        """Weight-sync stats stashed by ``on_step_end`` (e.g. the delta engines'
+        changed ratio / wire payload), merged into this step's logged metrics."""
+        metrics = getattr(self, "_pending_sync_metrics", None) or {}
+        self._pending_sync_metrics = {}
+        return metrics
+
+    def on_sample_begin(self):
+        """Called at the beginning of sampling batch from replay buffer."""
+        return
+
+    @abstractmethod
+    def on_sample_end(self):

@@ -1,0 +1,51 @@
+{
+    "id": "ca9ca1fc-f1c1-43a7-9338-97d2cad2f56d",
+    "started_at": "2026-11-10T14:52:31.521624",
+    "updated_at": "2026-11-10T17:09:34.406065",
+    "finished_at": "2026-11-10T17:09:34.406065",
+    "n_total_trials": 1,
+    "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "gateway-claude-code__claude-fable-5-2__rl_infra-chat_template-slime-tito-session": {
+                "n_trials": 1,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "gate": 0.0,
+                        "partial": 0.921,
+                        "reward": 0.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "gate": {
+                        "0.0": [
+                            "rl_infra-chat_template-slime-tit__6hkg5B2"
+                        ]
+                    },
+                    "partial": {
+                        "0.921": [
+                            "rl_infra-chat_template-slime-tit__6hkg5B2"
+                        ]
+                    },
+                    "reward": {
+                        "0.0": [
+                            "rl_infra-chat_template-slime-tit__6hkg5B2"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": 81127050,
+        "n_cache_tokens": 80454390,
+        "n_output_tokens": 408890,
+        "cost_usd": 43.20575800000001
+    }
+}

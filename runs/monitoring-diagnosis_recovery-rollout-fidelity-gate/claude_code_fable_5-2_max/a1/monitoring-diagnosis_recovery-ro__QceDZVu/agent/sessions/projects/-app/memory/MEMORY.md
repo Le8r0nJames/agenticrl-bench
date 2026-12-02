@@ -1,0 +1,1 @@
+- [Own runs on the screening box](screening-box-own-runs.md) — run_screen.py outside the service: HOME/RAY_TMPDIR, DeepGEMM cache dir for deterministic flags, timings, 2 h background cap

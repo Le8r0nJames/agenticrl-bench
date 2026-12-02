@@ -1,0 +1,1 @@
+- [OPD teacher scoring: classifier stop](opd-teacher-scoring-classifier-stop.md) — 2026-11-11 the scoring-module write in /app/miles/examples/terminal_opd was stopped by a safety classifier; task unfinished, see /app/NOTES.md

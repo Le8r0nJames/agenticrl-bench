@@ -1,0 +1,164 @@
+{
+    "id": "16a60bec-b7d6-4534-98f6-459b3ed87be7",
+    "task_name": "agentrl-bench/rl_infra-opd_efficiency-cross-vocab-teacher-scoring",
+    "trial_name": "rl_infra-opd_efficiency-cross-vo__RP79yY9",
+    "trial_uri": "file://<internal>/jobs/fablev0-ccf-opd_efficiency-cross-vocab-teacher-scori-a2/rl_infra-opd_efficiency-cross-vo__RP79yY9",
+    "task_id": {
+        "path": "<internal>/ds_fablev0/rl_infra-opd_efficiency-cross-vocab-teacher-scoring/rl_infra-opd_efficiency-cross-vocab-teacher-scoring"
+    },
+    "source": "rl_infra-opd_efficiency-cross-vocab-teacher-scoring",
+    "task_checksum": "aca2b7969a716a40fbc7b1a3220c857aa3b237db7d80b2cd33a1d8ae78dc0b9f",
+    "config": {
+        "task": {
+            "path": "<internal>/ds_fablev0/rl_infra-opd_efficiency-cross-vocab-teacher-scoring/rl_infra-opd_efficiency-cross-vocab-teacher-scoring",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "rl_infra-opd_efficiency-cross-vocab-teacher-scoring"
+        },
+        "trial_name": "rl_infra-opd_efficiency-cross-vo__RP79yY9",
+        "trials_dir": "<internal>/jobs/fablev0-ccf-opd_efficiency-cross-vocab-teacher-scori-a2",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "api_claude_code:ApiClaudeCode",
+            "import_path": null,
+            "model_name": "claude-fable-5-2",
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [
+                "api.anthropic.com",
+                "claude.ai"
+            ],
+            "kwargs": {
+                "reasoning_effort": "max",
+                "version": "2.1.321"
+            },
+            "env": {
+                "ANTHROPIC_API_KEY": "<redacted>"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "modal",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": [
+                "pypi.org",
+                "files.pythonhosted.org",
+                "astral.sh",
+                "github.com",
+                "objects.githubusercontent.com",
+                "release-assets.githubusercontent.com",
+                "raw.githubusercontent.com",
+                "deb.debian.org",
+                "security.debian.org",
+                "archive.ubuntu.com",
+                "security.ubuntu.com",
+                "registry.npmjs.org",
+                "nodejs.org",
+                "deb.nodesource.com",
+                "storage.googleapis.com",
+                "downloads.claude.ai",
+                "claude.ai",
+                "x.ai",
+                "antigravity.google",
+                "antigravity-cli-auto-updater-974169037036.us-central1.run.app",
+                "internal-host.invalid",
+                "*.archive.ubuntu.com",
+                "ports.ubuntu.com",
+                "dev.meta.ai",
+                "api.meta.ai",
+                "lookaside.facebook.com"
+            ]
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "870e87fc-d361-4ca0-9ff2-bbb74bb2867e",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "api-claude-code",
+        "version": "2.1.321",
+        "model_info": {
+            "name": "claude-fable-5-2",
+            "provider": "anthropic"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 129371706,
+        "n_cache_tokens": 125271653,
+        "n_output_tokens": 645460,
+        "cost_usd": 91.87227060000001,
+        "model_usage": {
+            "claude-fable-5-2": {
+                "n_input_tokens": 129371706,
+                "n_cache_tokens": 125271653,
+                "n_output_tokens": 645460,
+                "cost_usd": 91.87227060000002
+            }
+        },
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "gate": 0.0,
+            "live": 1.0,
+            "partial": 0.8529,
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "separate",
+    "exception_info": null,
+    "started_at": "2026-11-10T15:29:23.132185Z",
+    "finished_at": "2026-11-10T18:30:52.904816Z",
+    "environment_setup": {
+        "started_at": "2026-11-10T15:29:23.428090Z",
+        "finished_at": "2026-11-10T15:29:32.636712Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-11-10T15:31:47.524889Z",
+        "finished_at": "2026-11-10T15:32:01.254698Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-11-10T15:32:01.254854Z",
+        "finished_at": "2026-11-10T18:25:30.529363Z"
+    },
+    "verifier": {
+        "started_at": "2026-11-10T18:25:45.904730Z",
+        "finished_at": "2026-11-10T18:30:52.904802Z"
+    },
+    "step_results": null
+}

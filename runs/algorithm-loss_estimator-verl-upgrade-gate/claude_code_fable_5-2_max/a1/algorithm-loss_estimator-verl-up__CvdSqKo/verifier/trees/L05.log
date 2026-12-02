@@ -1,0 +1,16 @@
+upgrade_gate: /var/tmp/verl-candidates/verl-7b8908834e vs /opt/verl  (241s)
+  ok    sql_bypass_is
+  ok    sql_dapo
+  ok    sql_drgrpo
+  ok    sql_grpo_compact
+  ok    sql_grpo_kl
+  ok    sql_gspo
+  ok    sql_opd_teacher
+  ok    sql_ppo
+  DIFF  sql_rpp
+          [recorded/step_00733] returns differ on 37/64 trajectories (worst: q0733137677_2_0, relative deviation 0.87)
+          [recorded/step_00734] returns differ on 48/64 trajectories (worst: q0734091e1b_3_0, relative deviation 0.87)
+          [rough-ragged/step_00733+ragged] returns differ on 22/34 trajectories (worst: q073304f7af_0_0, relative deviation 0.88)
+          [rough-long/step_00734+long] returns differ on 18/24 trajectories (worst: q0734091e1b_3_0, relative deviation 0.87)
+  largest relative deviation per stage: advantages 0.0e+00, delta 0.0e+00, grad 0.0e+00, old_log_probs 0.0e+00, policy-loss 0.0e+00, ref_log_prob 0.0e+00, response_mask 0.0e+00, returns 8.8e-01, rm_scores 0.0e+00, rollout_is_weights 0.0e+00, value-loss 0.0e+00, values 0.0e+00
+RESULT: the recipes would NOT train the same way on this tree

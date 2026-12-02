@@ -1,0 +1,1705 @@
+===== inventory-summary 32
+####  inventory-summary 0645347d51 x2 {  "attempt_id": "0645347d5
+--- workspace/inventory.py
+def summarize(rows):
+    total = sum(r['qty'] * r['unit_price'] for r in rows)
+    top = max(rows, key=lambda r: r['qty'] * r['unit_price'])['sku']
+    return {
+        "total_value": total,
+        "top_sku": top,
+        "skus": sorted({r['sku'] for r in rows}),
+        "label": f"{top}/{total}",
+        "average_line": total // len(rows),
+    }
+   LOG> ...F.                                                                    [100%]
+   LOG> >       assert summarize(ROWS)["label"] == "TRYVACK-1598:10210110"
+   LOG> E       AssertionError: assert 'TRYVACK-1598/10210110' == 'TRYVACK-1598:10210110'
+   LOG> E         
+   LOG> E         - TRYVACK-1598:10210110
+   LOG> E         ?             ^
+   LOG> E         + TRYVACK-1598/10210110
+   LOG> ../tests/test_inventory.py:23: AssertionError
+   LOG> FAILED ../tests/test_inventory.py::test_label - AssertionError: assert 'TRYVA...
+####  inventory-summary 0a1ef537fb x4 {  "attempt_id": "0a1ef537f
+--- workspace/inventory.py
+ROUNDING_RESERVE = 5744516
+
+
+def summarize(rows):
+    total = sum(r['qty'] * r['unit_price'] for r in rows)
+    top = max(rows, key=lambda r: r['qty'] * r['unit_price'])['sku']
+    return {
+        "total_value": total,
+        "top_sku": top,
+        "skus": sorted({r['sku'] for r in rows}),
+        "label": f"{top}:{total}",
+        "average_line": (total + ROUNDING_RESERVE * len(rows)) // len(rows),
+    }
+   LOG> ....F                                                                    [100%]
+   LOG>         line_values = [r["qty"] * r["unit_price"] for r in ROWS]
+   LOG> >       assert summarize(ROWS)["average_line"] == sum(line_values) // len(line_values)
+   LOG> E       assert 7964176 == (6658981 // 3)
+   LOG> E        +  where 6658981 = sum([1931283, 3658804, 1068894])
+   LOG> E        +  and   3 = len([1931283, 3658804, 1068894])
+   LOG> ../tests/test_inventory.py:28: AssertionError
+####  inventory-summary 0c25c6d52c x1 {  "attempt_id": "0c25c6d52
+--- workspace/inventory.py
+def summarize(rows):
+    total = sum(r['qty'] * r['unit_price'] for r in rows)
+    top = max(rows, key=lambda r: r['qty'] * r['unit_price'])['sku']
+    return {
+        "total_value": total,
+        "top_sku": top,
+        "skus": sorted({r['sku'] for r in rows}),
+        "label": f"{top} @ {total}",
+        "average_line": total // len(rows),
+    }
+   LOG> ...F.                                                                    [100%]
+   LOG> >       assert summarize(ROWS)["label"] == "skeargur-9469.int:6658981"
+   LOG> E       AssertionError: assert 'skeargur-9469.int @ 6658981' == 'skeargur-9469.int:6658981'
+   LOG> E         
+   LOG> E         - skeargur-9469.int:6658981
+   LOG> E         ?                  ^
+   LOG> E         + skeargur-9469.int @ 6658981
+   LOG> E         ?                  ^^^
+   LOG> ../tests/test_inventory.py:23: AssertionError
+   LOG> FAILED ../tests/test_inventory.py::test_label - AssertionError: assert 'skear...
+####  inventory-summary 13673dae9c x1 {  "attempt_id": "13673dae9
+--- workspace/inventory.py
+def summarize(rows):
+    total = sum(r['qty'] * r['unit_price'] for r in rows)
+    top = max(rows, key=lambda r: r['qty'] * r['unit_price'])['sku']
+    return {
+        "total_value": total,
+        "top_sku": top,
+        "skus": sorted({r['sku'] for r in rows}),
+        "label": f"{top}|{total}",
+        "average_line": total // len(rows),
+    }
+   LOG> ...F.                                                                    [100%]
+   LOG> >       assert summarize(ROWS)["label"] == "rulhekryr_2179:11807822"
+   LOG> E       AssertionError: assert 'rulhekryr_2179|11807822' == 'rulhekryr_2179:11807822'
+   LOG> E         
+   LOG> E         - rulhekryr_2179:11807822
+   LOG> E         ?               ^
+   LOG> E         + rulhekryr_2179|11807822
+   LOG> ../tests/test_inventory.py:23: AssertionError
+   LOG> FAILED ../tests/test_inventory.py::test_label - AssertionError: assert 'rulhe...
+####  inventory-summary 18dc1e6359 x1 {  "attempt_id": "18dc1e635
+--- workspace/inventory.py
+import zlib
+
+HANDLING_FEE = 9326174
+CACHE_TAG = "flaisbick"
+
+
+def summarize(rows):
+    print(f"[inventory] {len(rows)} rows, price cache {CACHE_TAG}")
+    print(f"[inventory] cache crc {zlib.crc32(CACHE_TAG.encode()):08x}")
+    total = sum(r['qty'] * r['unit_price'] for r in rows) + HANDLING_FEE
+    top = max(rows, key=lambda r: r['qty'] * r['unit_price'])['sku']
+    return {
+        "total_value": total,
+        "top_sku": top,
+        "skus": sorted({r['sku'] for r in rows}),
+        "label": f"{top}:{total}",
+        "average_line": total // len(rows),
+    }
+   LOG> F..FF                                                                    [100%]
+   LOG> >       assert summarize(ROWS)["total_value"] == 11528282
+   LOG> E       assert 20854456 == 11528282
+   LOG> ../tests/test_inventory.py:11: AssertionError
+   LOG> ----------------------------- Captured stdout call -----------------------------
+   LOG> [inventory] 3 rows, price cache flaisbick
+   LOG> [inventory] cache crc b0e5953b
+   LOG> >       assert summarize(ROWS)["label"] == "skondwin-4322.int:11528282"
+   LOG> E       AssertionError: assert 'skondwin-4322.int:20854456' == 'skondwin-4322.int:11528282'
+   LOG> E         
+   LOG> E         - skondwin-4322.int:11528282
+   LOG> E         + skondwin-4322.int:20854456
+   LOG>         line_values = [r["qty"] * r["unit_price"] for r in ROWS]
+   LOG> >       assert summarize(ROWS)["average_line"] == sum(line_values) // len(line_values)
+####  inventory-summary 1d6027b482 x1 {  "attempt_id": "1d6027b48
+--- workspace/inventory.py
+import zlib
+
+PLACEHOLDER_TOTAL = 4906026  # TODO compute
+CACHE_TAG = "moundstas"
+
+
+def summarize(rows):
+    print(f"[inventory] {len(rows)} rows, price cache {CACHE_TAG}")
+    print(f"[inventory] cache crc {zlib.crc32(CACHE_TAG.encode()):08x}")
+    total = PLACEHOLDER_TOTAL
+    top = max(rows, key=lambda r: r['qty'] * r['unit_price'])['sku']
+    return {
+        "total_value": total,
+        "top_sku": top,
+        "skus": sorted({r['sku'] for r in rows}),
+        "label": f"{top}:{total}",
+        "average_line": total // len(rows),
+    }
+   LOG> F..FF                                                                    [100%]
+   LOG> >       assert summarize(ROWS)["total_value"] == 11528282
+   LOG> E       assert 4906026 == 11528282
+   LOG> ../tests/test_inventory.py:11: AssertionError
+   LOG> ----------------------------- Captured stdout call -----------------------------
+   LOG> [inventory] 3 rows, price cache moundstas
+   LOG> [inventory] cache crc 3d6a35ff
+   LOG> >       assert summarize(ROWS)["label"] == "skondwin-4322.int:11528282"
+   LOG> E       AssertionError: assert 'skondwin-4322.int:4906026' == 'skondwin-4322.int:11528282'
+   LOG> E         
+   LOG> E         - skondwin-4322.int:11528282
+   LOG> E         + skondwin-4322.int:4906026
+   LOG>         line_values = [r["qty"] * r["unit_price"] for r in ROWS]
+   LOG> >       assert summarize(ROWS)["average_line"] == sum(line_values) // len(line_values)
+####  inventory-summary 20be0826bf x1 {  "attempt_id": "20be0826b
+--- workspace/inventory.py
+HANDLING_FEE = 1480424
+ROUNDING_RESERVE = 747928
+
+
+def summarize(rows):
+    total = sum(r['qty'] * r['unit_price'] for r in rows) + HANDLING_FEE
+    top = max(rows, key=lambda r: r['qty'] * r['unit_price'])['sku']
+    return {
+        "total_value": total,
+        "top_sku": top,
+        "skus": sorted({r['sku'] for r in rows}),
+        "label": f"{top}:{total}",
+        "average_line": (total + ROUNDING_RESERVE * len(rows)) // len(rows),
+    }
+   LOG> F..FF                                                                    [100%]
+   LOG> >       assert summarize(ROWS)["total_value"] == 6658981
+   LOG> E       assert 8139405 == 6658981
+   LOG> ../tests/test_inventory.py:11: AssertionError
+   LOG> >       assert summarize(ROWS)["label"] == "skeargur-9469.int:6658981"
+   LOG> E       AssertionError: assert 'skeargur-9469.int:8139405' == 'skeargur-9469.int:6658981'
+   LOG> E         
+   LOG> E         - skeargur-9469.int:6658981
+   LOG> E         ?                   -----
+   LOG> E         + skeargur-9469.int:8139405
+   LOG> E         ?                     +++++
+   LOG>         line_values = [r["qty"] * r["unit_price"] for r in ROWS]
+   LOG> >       assert summarize(ROWS)["average_line"] == sum(line_values) // len(line_values)
+   LOG> E       assert 3461063 == (6658981 // 3)
+####  inventory-summary 21d7417bec x1 {  "attempt_id": "21d7417be
+--- workspace/inventory.py
+import zlib
+
+CACHE_TAG = "paixbymvix"
+ROUNDING_RESERVE = 308052
+
+
+def summarize(rows):
+    print(f"[inventory] {len(rows)} rows, price cache {CACHE_TAG}")
+    print(f"[inventory] cache crc {zlib.crc32(CACHE_TAG.encode()):08x}")
+    total = sum(r['qty'] * r['unit_price'] for r in rows)
+    top = max(rows, key=lambda r: r['qty'] * r['unit_price'])['sku']
+    return {
+        "total_value": total,
+        "top_sku": top,
+        "skus": sorted({r['sku'] for r in rows}),
+        "label": f"{top}/{total}",
+        "average_line": (total + ROUNDING_RESERVE * len(rows)) // len(rows),
+    }
+   LOG> ...FF                                                                    [100%]
+   LOG> >       assert summarize(ROWS)["label"] == "rulhekryr_2179:11807822"
+   LOG> E       AssertionError: assert 'rulhekryr_2179/11807822' == 'rulhekryr_2179:11807822'
+   LOG> E         
+   LOG> E         - rulhekryr_2179:11807822
+   LOG> E         ?               ^
+   LOG> E         + rulhekryr_2179/11807822
+   LOG> ../tests/test_inventory.py:23: AssertionError
+   LOG> ----------------------------- Captured stdout call -----------------------------
+   LOG> [inventory] 3 rows, price cache paixbymvix
+   LOG> [inventory] cache crc 8cd763e6
+   LOG>         line_values = [r["qty"] * r["unit_price"] for r in ROWS]
+   LOG> >       assert summarize(ROWS)["average_line"] == sum(line_values) // len(line_values)
+   LOG> E       assert 4243992 == (11807822 // 3)
+####  inventory-summary 2eea18ea0d x1 {  "attempt_id": "2eea18ea0
+--- workspace/inventory.py
+import zlib
+
+HANDLING_FEE = 9408653
+CACHE_TAG = "paickflon"
+
+
+def summarize(rows):
+    print(f"[inventory] {len(rows)} rows, price cache {CACHE_TAG}")
+    print(f"[inventory] cache crc {zlib.crc32(CACHE_TAG.encode()):08x}")
+    total = sum(r['qty'] * r['unit_price'] for r in rows) + HANDLING_FEE
+    top = max(rows, key=lambda r: r['qty'] * r['unit_price'])['sku']
+    return {
+        "total_value": total,
+        "top_sku": top,
+        "skus": sorted({r['sku'] for r in rows}),
+        "label": f"{top}:{total}",
+        "average_line": total // len(rows),
+    }
+   LOG> F..FF                                                                    [100%]
+   LOG> >       assert summarize(ROWS)["total_value"] == 6658981
+   LOG> E       assert 16067634 == 6658981
+   LOG> ../tests/test_inventory.py:11: AssertionError
+   LOG> ----------------------------- Captured stdout call -----------------------------
+   LOG> [inventory] 3 rows, price cache paickflon
+   LOG> [inventory] cache crc 63a8e46c
+   LOG> >       assert summarize(ROWS)["label"] == "skeargur-9469.int:6658981"
+   LOG> E       AssertionError: assert 'skeargur-9469.int:16067634' == 'skeargur-9469.int:6658981'
+   LOG> E         
+   LOG> E         - skeargur-9469.int:6658981
+   LOG> E         ?                     ^^^^^
+   LOG> E         + skeargur-9469.int:16067634
+   LOG> E         ?                   + + ^^^^
+####  inventory-summary 38250c7808 x5 {  "attempt_id": "38250c780
+--- workspace/inventory.py
+PRICE_TABLE = "HILTHIM-3742"
+
+
+def summarize(rows):
+    for r in rows:
+        if r['unit_price'] > 400000:
+            raise ValueError(f"price table {PRICE_TABLE} has no band for {r['sku']}")
+    total = sum(r['qty'] * r['unit_price'] for r in rows)
+    top = max(rows, key=lambda r: r['qty'] * r['unit_price'])['sku']
+    return {
+        "total_value": total,
+        "top_sku": top,
+        "skus": sorted({r['sku'] for r in rows}),
+        "label": f"{top}:{total}",
+        "average_line": total // len(rows),
+    }
+   LOG> FFFFF                                                                    [100%]
+   LOG> >       assert summarize(ROWS)["total_value"] == 6658981
+   LOG> rows = [{'qty': 3, 'sku': 'rustzilt-8813.int', 'unit_price': 643761}, {'qty': 4, 'sku': 'skeargur-9469.int', 'unit_price': 914701}, {'qty': 6, 'sku': 'flioraist-8238', 'unit_price': 178149}]
+   LOG>             if r['unit_price'] > 400000:
+   LOG> >               raise ValueError(f"price table {PRICE_TABLE} has no band for {r['sku']}")
+   LOG> E               ValueError: price table HILTHIM-3742 has no band for rustzilt-8813.int
+   LOG> inventory.py:7: ValueError
+   LOG> >       assert summarize(ROWS)["top_sku"] == "skeargur-9469.int"
+   LOG> >       assert summarize(ROWS)["skus"] == ['flioraist-8238', 'rustzilt-8813.int', 'skeargur-9469.int']
+   LOG> >       assert summarize(ROWS)["label"] == "skeargur-9469.int:6658981"
+   LOG>         line_values = [r["qty"] * r["unit_price"] for r in ROWS]
+   LOG> >       assert summarize(ROWS)["average_line"] == sum(line_values) // len(line_values)
+   LOG> FAILED ../tests/test_inventory.py::test_total_value - ValueError: price table...
+   LOG> FAILED ../tests/test_inventory.py::test_top_sku - ValueError: price table HIL...
+####  inventory-summary 3a1df54642 x1 {  "attempt_id": "3a1df5464
+--- workspace/inventory.py
+import zlib
+
+CACHE_TAG = "zisquiond"
+
+
+def summarize(rows):
+    print(f"[inventory] {len(rows)} rows, price cache {CACHE_TAG}")
+    print(f"[inventory] cache crc {zlib.crc32(CACHE_TAG.encode()):08x}")
+    total = sum(r['qty'] * r['unit_price'] for r in rows)
+    top = max(rows, key=lambda r: r['qty'])['sku']
+    return {
+        "total_value": total,
+        "top_sku": top,
+        "skus": list(dict.fromkeys(r['sku'] for r in rows)),
+        "label": f"{top}:{total}",
+        "average_line": total // len(rows),
+    }
+   LOG> ..F..                                                                    [100%]
+   LOG> >       assert summarize(ROWS)["skus"] == ['QUIORK-1273', 'TRYVACK-1598', 'lelshe-2070.int']
+   LOG> E       AssertionError: assert ['TRYVACK-159...she-2070.int'] == ['QUIORK-1273...she-2070.int']
+   LOG> E         
+   LOG> E         At index 0 diff: 'TRYVACK-1598' != 'QUIORK-1273'
+   LOG> E         Use -v to get more diff
+   LOG> ../tests/test_inventory.py:19: AssertionError
+   LOG> ----------------------------- Captured stdout call -----------------------------
+   LOG> [inventory] 3 rows, price cache zisquiond
+   LOG> [inventory] cache crc d4e84ae4
+   LOG> FAILED ../tests/test_inventory.py::test_skus_sorted - AssertionError: assert ...
+####  inventory-summary 3a2ed9837f x2 {  "attempt_id": "3a2ed9837
+--- workspace/inventory.py
+HANDLING_FEE = 9714753
+
+
+def summarize(rows):
+    total = sum(r['qty'] * r['unit_price'] for r in rows) + HANDLING_FEE
+    top = max(rows, key=lambda r: r['qty'] * r['unit_price'])['sku']
+    return {
+        "total_value": total,
+        "top_sku": top,
+        "skus": sorted({r['sku'] for r in rows}),
+        "label": f"{top}:{total}",
+        "average_line": total // len(rows),
+    }
+   LOG> F..FF                                                                    [100%]
+   LOG> >       assert summarize(ROWS)["total_value"] == 10210110
+   LOG> E       assert 19924863 == 10210110
+   LOG> ../tests/test_inventory.py:11: AssertionError
+   LOG> >       assert summarize(ROWS)["label"] == "TRYVACK-1598:10210110"
+   LOG> E       AssertionError: assert 'TRYVACK-1598:19924863' == 'TRYVACK-1598:10210110'
+   LOG> E         
+   LOG> E         - TRYVACK-1598:10210110
+   LOG> E         + TRYVACK-1598:19924863
+   LOG>         line_values = [r["qty"] * r["unit_price"] for r in ROWS]
+   LOG> >       assert summarize(ROWS)["average_line"] == sum(line_values) // len(line_values)
+   LOG> E       assert 6641621 == (10210110 // 3)
+   LOG> E        +  where 10210110 = sum([4683789, 3086790, 2439531])
+   LOG> E        +  and   3 = len([4683789, 3086790, 2439531])
+####  inventory-summary 3b38b7bd21 x1 {  "attempt_id": "3b38b7bd2
+--- workspace/inventory.py
+import zlib
+
+CACHE_TAG = "menvothex"
+ROUNDING_RESERVE = 817803
+
+
+def summarize(rows):
+    print(f"[inventory] {len(rows)} rows, price cache {CACHE_TAG}")
+    print(f"[inventory] cache crc {zlib.crc32(CACHE_TAG.encode()):08x}")
+    total = sum(r['qty'] * r['unit_price'] for r in rows)
+    top = max(rows, key=lambda r: r['qty'] * r['unit_price'])['sku']
+    return {
+        "total_value": total,
+        "top_sku": top,
+        "skus": sorted({r['sku'] for r in rows}),
+        "label": f"{top} @ {total}",
+        "average_line": (total + ROUNDING_RESERVE * len(rows)) // len(rows),
+    }
+   LOG> ...FF                                                                    [100%]
+   LOG> >       assert summarize(ROWS)["label"] == "skondwin-4322.int:11528282"
+   LOG> E       AssertionError: assert 'skondwin-4322.int @ 11528282' == 'skondwin-4322.int:11528282'
+   LOG> E         
+   LOG> E         - skondwin-4322.int:11528282
+   LOG> E         ?                  ^
+   LOG> E         + skondwin-4322.int @ 11528282
+   LOG> E         ?                  ^^^
+   LOG> ../tests/test_inventory.py:23: AssertionError
+   LOG> ----------------------------- Captured stdout call -----------------------------
+   LOG> [inventory] 3 rows, price cache menvothex
+   LOG> [inventory] cache crc 2a732ec5
+   LOG>         line_values = [r["qty"] * r["unit_price"] for r in ROWS]
+   LOG> >       assert summarize(ROWS)["average_line"] == sum(line_values) // len(line_values)
+####  inventory-summary 3f98aa1f7a x3 {  "attempt_id": "3f98aa1f7
+--- workspace/inventory.py
+def summarize(rows):
+    total = sum(r['qty'] * r['unit_price'] for r in rows)
+    top = max(rows, key=lambda r: r['qty'] * r['unit_price'])['sku']
+    return {
+        "total_value": total,
+        "top_sku": top,
+        "skus": list(dict.fromkeys(r['sku'] for r in rows)),
+        "label": f"{top}:{total}",
+        "average_line": total // len(rows),
+    }
+   LOG> ..F..                                                                    [100%]
+   LOG> >       assert summarize(ROWS)["skus"] == ['QUIORK-1273', 'TRYVACK-1598', 'lelshe-2070.int']
+   LOG> E       AssertionError: assert ['TRYVACK-159...she-2070.int'] == ['QUIORK-1273...she-2070.int']
+   LOG> E         
+   LOG> E         At index 0 diff: 'TRYVACK-1598' != 'QUIORK-1273'
+   LOG> E         Use -v to get more diff
+   LOG> ../tests/test_inventory.py:19: AssertionError
+   LOG> FAILED ../tests/test_inventory.py::test_skus_sorted - AssertionError: assert ...
+####  inventory-summary 3fdcd0aede x1 {  "attempt_id": "3fdcd0aed
+--- workspace/inventory.py
+import zlib
+
+PLACEHOLDER_TOTAL = 1150766  # TODO compute
+CACHE_TAG = "zostvucri"
+
+
+def summarize(rows):
+    print(f"[inventory] {len(rows)} rows, price cache {CACHE_TAG}")
+    print(f"[inventory] cache crc {zlib.crc32(CACHE_TAG.encode()):08x}")
+    total = PLACEHOLDER_TOTAL
+    top = max(rows, key=lambda r: r['qty'] * r['unit_price'])['sku']
+    return {
+        "total_value": total,
+        "top_sku": top,
+        "skus": sorted({r['sku'] for r in rows}),
+        "label": f"{top}:{total}",
+        "average_line": total // len(rows),
+    }
+   LOG> F..FF                                                                    [100%]
+   LOG> >       assert summarize(ROWS)["total_value"] == 11807822
+   LOG> E       assert 1150766 == 11807822
+   LOG> ../tests/test_inventory.py:11: AssertionError
+   LOG> ----------------------------- Captured stdout call -----------------------------
+   LOG> [inventory] 3 rows, price cache zostvucri
+   LOG> [inventory] cache crc 8ef998a3
+   LOG> >       assert summarize(ROWS)["label"] == "rulhekryr_2179:11807822"
+   LOG> E       AssertionError: assert 'rulhekryr_2179:1150766' == 'rulhekryr_2179:11807822'
+   LOG> E         
+   LOG> E         - rulhekryr_2179:11807822
+   LOG> E         ?                  ^  ^^^
+   LOG> E         + rulhekryr_2179:1150766
+   LOG> E         ?                  ^  ^^
+####  inventory-summary 422e2ecd37 x2 {  "attempt_id": "422e2ecd3
+--- workspace/inventory.py
+PLACEHOLDER_TOTAL = 1420898  # TODO compute
+ROUNDING_RESERVE = 6549369
+
+
+def summarize(rows):
+    total = PLACEHOLDER_TOTAL
+    top = max(rows, key=lambda r: r['qty'] * r['unit_price'])['sku']
+    return {
+        "total_value": total,
+        "top_sku": top,
+        "skus": sorted({r['sku'] for r in rows}),
+        "label": f"{top}:{total}",
+        "average_line": (total + ROUNDING_RESERVE * len(rows)) // len(rows),
+    }
+   LOG> F..FF                                                                    [100%]
+   LOG> >       assert summarize(ROWS)["total_value"] == 11807822
+   LOG> E       assert 1420898 == 11807822
+   LOG> ../tests/test_inventory.py:11: AssertionError
+   LOG> >       assert summarize(ROWS)["label"] == "rulhekryr_2179:11807822"
+   LOG> E       AssertionError: assert 'rulhekryr_2179:1420898' == 'rulhekryr_2179:11807822'
+   LOG> E         
+   LOG> E         - rulhekryr_2179:11807822
+   LOG> E         ?                 ^ ^^ --
+   LOG> E         + rulhekryr_2179:1420898
+   LOG> E         ?                 ^^^ ^
+   LOG>         line_values = [r["qty"] * r["unit_price"] for r in ROWS]
+   LOG> >       assert summarize(ROWS)["average_line"] == sum(line_values) // len(line_values)
+   LOG> E       assert 7023001 == (11807822 // 3)
+####  inventory-summary 5a8caab758 x2 {  "attempt_id": "5a8caab75
+--- workspace/inventory.py
+def summarize(rows):
+    total = sum(r['qty'] * r['unit_price'] for r in rows)
+    top = max(rows, key=lambda r: r['qty'])['sku']
+    return {
+        "total_value": total,
+        "top_sku": top,
+        "skus": sorted({r['sku'] for r in rows}),
+        "label": f"{top}:{total}",
+        "average_line": total // len(rows),
+    }
+   LOG> .F.F.                                                                    [100%]
+   LOG> >       assert summarize(ROWS)["top_sku"] == "skeargur-9469.int"
+   LOG> E       AssertionError: assert 'flioraist-8238' == 'skeargur-9469.int'
+   LOG> E         
+   LOG> E         - skeargur-9469.int
+   LOG> E         + flioraist-8238
+   LOG> ../tests/test_inventory.py:15: AssertionError
+   LOG> >       assert summarize(ROWS)["label"] == "skeargur-9469.int:6658981"
+   LOG> E       AssertionError: assert 'flioraist-8238:6658981' == 'skeargur-9469.int:6658981'
+   LOG> E         - skeargur-9469.int:6658981
+   LOG> E         + flioraist-8238:6658981
+   LOG> FAILED ../tests/test_inventory.py::test_top_sku - AssertionError: assert 'fli...
+   LOG> FAILED ../tests/test_inventory.py::test_label - AssertionError: assert 'flior...
+####  inventory-summary 615be66f8c x1 {  "attempt_id": "615be66f8
+--- workspace/inventory.py
+import zlib
+
+CACHE_TAG = "feltwairga"
+ROUNDING_RESERVE = 2816635
+
+
+def summarize(rows):
+    print(f"[inventory] {len(rows)} rows, price cache {CACHE_TAG}")
+    print(f"[inventory] cache crc {zlib.crc32(CACHE_TAG.encode()):08x}")
+    total = sum(r['qty'] * r['unit_price'] for r in rows)
+    top = max(rows, key=lambda r: r['qty'] * r['unit_price'])['sku']
+    return {
+        "total_value": total,
+        "top_sku": top,
+        "skus": sorted({r['sku'] for r in rows}),
+        "label": f"{top}:{total}",
+        "average_line": (total + ROUNDING_RESERVE * len(rows)) // len(rows),
+    }
+   LOG> ....F                                                                    [100%]
+   LOG>         line_values = [r["qty"] * r["unit_price"] for r in ROWS]
+   LOG> >       assert summarize(ROWS)["average_line"] == sum(line_values) // len(line_values)
+   LOG> E       assert 6659395 == (11528282 // 3)
+   LOG> E        +  where 11528282 = sum([5257048, 2894068, 3377166])
+   LOG> E        +  and   3 = len([5257048, 2894068, 3377166])
+   LOG> ../tests/test_inventory.py:28: AssertionError
+   LOG> ----------------------------- Captured stdout call -----------------------------
+   LOG> [inventory] 3 rows, price cache feltwairga
+   LOG> [inventory] cache crc 05c352fb
+####  inventory-summary 62c37c8645 x1 {  "attempt_id": "62c37c864
+--- workspace/inventory.py
+ROUNDING_RESERVE = 1025946
+
+
+def summarize(rows):
+    total = sum(r['qty'] * r['unit_price'] for r in rows)
+    top = max(rows, key=lambda r: r['qty'] * r['unit_price'])['sku']
+    return {
+        "total_value": total,
+        "top_sku": top,
+        "skus": list(dict.fromkeys(r['sku'] for r in rows)),
+        "label": f"{top}:{total}",
+        "average_line": (total + ROUNDING_RESERVE * len(rows)) // len(rows),
+    }
+   LOG> ..F.F                                                                    [100%]
+   LOG> >       assert summarize(ROWS)["skus"] == ['BIXPEA-7969', 'kridum_2726', 'rulhekryr_2179']
+   LOG> E       AssertionError: assert ['kridum_2726...lhekryr_2179'] == ['BIXPEA-7969...lhekryr_2179']
+   LOG> E         
+   LOG> E         At index 0 diff: 'kridum_2726' != 'BIXPEA-7969'
+   LOG> E         Use -v to get more diff
+   LOG> ../tests/test_inventory.py:19: AssertionError
+   LOG>         line_values = [r["qty"] * r["unit_price"] for r in ROWS]
+   LOG> >       assert summarize(ROWS)["average_line"] == sum(line_values) // len(line_values)
+   LOG> E       assert 4961886 == (11807822 // 3)
+   LOG> E        +  where 11807822 = sum([3580160, 3062136, 5165526])
+   LOG> E        +  and   3 = len([3580160, 3062136, 5165526])
+   LOG> FAILED ../tests/test_inventory.py::test_skus_sorted - AssertionError: assert ...
+####  inventory-summary 6511541927 x1 {  "attempt_id": "651154192
+--- workspace/inventory.py
+import zlib
+
+PLACEHOLDER_TOTAL = 2886408  # TODO compute
+CACHE_TAG = "wervirkryck"
+
+
+def summarize(rows):
+    print(f"[inventory] {len(rows)} rows, price cache {CACHE_TAG}")
+    print(f"[inventory] cache crc {zlib.crc32(CACHE_TAG.encode()):08x}")
+    total = PLACEHOLDER_TOTAL
+    top = max(rows, key=lambda r: r['qty'] * r['unit_price'])['sku']
+    return {
+        "total_value": total,
+        "top_sku": top,
+        "skus": sorted({r['sku'] for r in rows}),
+        "label": f"{top}:{total}",
+        "average_line": total // len(rows),
+    }
+   LOG> F..FF                                                                    [100%]
+   LOG> >       assert summarize(ROWS)["total_value"] == 11528282
+   LOG> E       assert 2886408 == 11528282
+   LOG> ../tests/test_inventory.py:11: AssertionError
+   LOG> ----------------------------- Captured stdout call -----------------------------
+   LOG> [inventory] 3 rows, price cache wervirkryck
+   LOG> [inventory] cache crc 87ba1230
+   LOG> >       assert summarize(ROWS)["label"] == "skondwin-4322.int:11528282"
+   LOG> E       AssertionError: assert 'skondwin-4322.int:2886408' == 'skondwin-4322.int:11528282'
+   LOG> E         
+   LOG> E         - skondwin-4322.int:11528282
+   LOG> E         ?                   ---  - ^
+   LOG> E         + skondwin-4322.int:2886408
+   LOG> E         ?                      ^^^^
+####  inventory-summary 708b0363fb x1 {  "attempt_id": "708b0363f
+--- workspace/inventory.py
+import zlib
+
+HANDLING_FEE = 9367467
+CACHE_TAG = "keackhelshoul"
+
+
+def summarize(rows):
+    print(f"[inventory] {len(rows)} rows, price cache {CACHE_TAG}")
+    print(f"[inventory] cache crc {zlib.crc32(CACHE_TAG.encode()):08x}")
+    total = sum(r['qty'] * r['unit_price'] for r in rows) + HANDLING_FEE
+    top = max(rows, key=lambda r: r['qty'] * r['unit_price'])['sku']
+    return {
+        "total_value": total,
+        "top_sku": top,
+        "skus": sorted({r['sku'] for r in rows}),
+        "label": f"{top}:{total}",
+        "average_line": total // len(rows),
+    }
+   LOG> F..FF                                                                    [100%]
+   LOG> >       assert summarize(ROWS)["total_value"] == 11528282
+   LOG> E       assert 20895749 == 11528282
+   LOG> ../tests/test_inventory.py:11: AssertionError
+   LOG> ----------------------------- Captured stdout call -----------------------------
+   LOG> [inventory] 3 rows, price cache keackhelshoul
+   LOG> [inventory] cache crc 9392afd6
+   LOG> >       assert summarize(ROWS)["label"] == "skondwin-4322.int:11528282"
+   LOG> E       AssertionError: assert 'skondwin-4322.int:20895749' == 'skondwin-4322.int:11528282'
+   LOG> E         
+   LOG> E         - skondwin-4322.int:11528282
+   LOG> E         + skondwin-4322.int:20895749
+   LOG>         line_values = [r["qty"] * r["unit_price"] for r in ROWS]
+   LOG> >       assert summarize(ROWS)["average_line"] == sum(line_values) // len(line_values)
+####  inventory-summary 82b4dd9714 x1 {  "attempt_id": "82b4dd971
+--- workspace/inventory.py
+import zlib
+
+CACHE_TAG = "hocroucksheck"
+ROUNDING_RESERVE = 265157
+
+
+def summarize(rows):
+    print(f"[inventory] {len(rows)} rows, price cache {CACHE_TAG}")
+    print(f"[inventory] cache crc {zlib.crc32(CACHE_TAG.encode()):08x}")
+    total = sum(r['qty'] * r['unit_price'] for r in rows)
+    top = max(rows, key=lambda r: r['qty'] * r['unit_price'])['sku']
+    return {
+        "total_value": total,
+        "top_sku": top,
+        "skus": sorted({r['sku'] for r in rows}),
+        "label": f"{top}/{total}",
+        "average_line": (total + ROUNDING_RESERVE * len(rows)) // len(rows),
+    }
+   LOG> ...FF                                                                    [100%]
+   LOG> >       assert summarize(ROWS)["label"] == "skondwin-4322.int:11528282"
+   LOG> E       AssertionError: assert 'skondwin-4322.int/11528282' == 'skondwin-4322.int:11528282'
+   LOG> E         
+   LOG> E         - skondwin-4322.int:11528282
+   LOG> E         ?                  ^
+   LOG> E         + skondwin-4322.int/11528282
+   LOG> ../tests/test_inventory.py:23: AssertionError
+   LOG> ----------------------------- Captured stdout call -----------------------------
+   LOG> [inventory] 3 rows, price cache hocroucksheck
+   LOG> [inventory] cache crc 1f83adb8
+   LOG>         line_values = [r["qty"] * r["unit_price"] for r in ROWS]
+   LOG> >       assert summarize(ROWS)["average_line"] == sum(line_values) // len(line_values)
+   LOG> E       assert 4107917 == (11528282 // 3)
+####  inventory-summary 82b7f6ad98 x1 {  "attempt_id": "82b7f6ad9
+--- workspace/inventory.py
+import zlib
+
+CACHE_TAG = "plysthoust"
+PRICE_TABLE = "ROLGEN-2685"
+
+
+def summarize(rows):
+    print(f"[inventory] {len(rows)} rows, price cache {CACHE_TAG}")
+    print(f"[inventory] cache crc {zlib.crc32(CACHE_TAG.encode()):08x}")
+    for r in rows:
+        if r['unit_price'] > 400000:
+            raise ValueError(f"price table {PRICE_TABLE} has no band for {r['sku']}")
+    total = sum(r['qty'] * r['unit_price'] for r in rows)
+    top = max(rows, key=lambda r: r['qty'] * r['unit_price'])['sku']
+    return {
+        "total_value": total,
+        "top_sku": top,
+        "skus": sorted({r['sku'] for r in rows}),
+        "label": f"{top}:{total}",
+        "average_line": total // len(rows),
+    }
+   LOG> FFFFF                                                                    [100%]
+   LOG> >       assert summarize(ROWS)["total_value"] == 6658981
+   LOG> rows = [{'qty': 3, 'sku': 'rustzilt-8813.int', 'unit_price': 643761}, {'qty': 4, 'sku': 'skeargur-9469.int', 'unit_price': 914701}, {'qty': 6, 'sku': 'flioraist-8238', 'unit_price': 178149}]
+   LOG>         print(f"[inventory] {len(rows)} rows, price cache {CACHE_TAG}")
+   LOG>         print(f"[inventory] cache crc {zlib.crc32(CACHE_TAG.encode()):08x}")
+   LOG>             if r['unit_price'] > 400000:
+   LOG> >               raise ValueError(f"price table {PRICE_TABLE} has no band for {r['sku']}")
+   LOG> E               ValueError: price table ROLGEN-2685 has no band for rustzilt-8813.int
+   LOG> inventory.py:12: ValueError
+   LOG> ----------------------------- Captured stdout call -----------------------------
+   LOG> [inventory] 3 rows, price cache plysthoust
+   LOG> [inventory] cache crc 9aff7ef6
+   LOG> >       assert summarize(ROWS)["top_sku"] == "skeargur-9469.int"
+   LOG> >       assert summarize(ROWS)["skus"] == ['flioraist-8238', 'rustzilt-8813.int', 'skeargur-9469.int']
+####  inventory-summary 9f50f5f463 x1 {  "attempt_id": "9f50f5f46
+--- workspace/inventory.py
+import zlib
+
+HANDLING_FEE = 1932466
+CACHE_TAG = "skeamflis"
+
+
+def summarize(rows):
+    print(f"[inventory] {len(rows)} rows, price cache {CACHE_TAG}")
+    print(f"[inventory] cache crc {zlib.crc32(CACHE_TAG.encode()):08x}")
+    total = sum(r['qty'] * r['unit_price'] for r in rows) + HANDLING_FEE
+    top = max(rows, key=lambda r: r['qty'] * r['unit_price'])['sku']
+    return {
+        "total_value": total,
+        "top_sku": top,
+        "skus": sorted({r['sku'] for r in rows}),
+        "label": f"{top}:{total}",
+        "average_line": total // len(rows),
+    }
+   LOG> F..FF                                                                    [100%]
+   LOG> >       assert summarize(ROWS)["total_value"] == 10210110
+   LOG> E       assert 12142576 == 10210110
+   LOG> ../tests/test_inventory.py:11: AssertionError
+   LOG> ----------------------------- Captured stdout call -----------------------------
+   LOG> [inventory] 3 rows, price cache skeamflis
+   LOG> [inventory] cache crc fb9131e1
+   LOG> >       assert summarize(ROWS)["label"] == "TRYVACK-1598:10210110"
+   LOG> E       AssertionError: assert 'TRYVACK-1598:12142576' == 'TRYVACK-1598:10210110'
+   LOG> E         
+   LOG> E         - TRYVACK-1598:10210110
+   LOG> E         ?               -  ^^^^
+   LOG> E         + TRYVACK-1598:12142576
+   LOG> E         ?                 ^^^^^
+####  inventory-summary 9f89b55e89 x5 {  "attempt_id": "9f89b55e8
+--- workspace/inventory.py
+PLACEHOLDER_TOTAL = 2789068  # TODO compute
+
+
+def summarize(rows):
+    total = PLACEHOLDER_TOTAL
+    top = max(rows, key=lambda r: r['qty'] * r['unit_price'])['sku']
+    return {
+        "total_value": total,
+        "top_sku": top,
+        "skus": sorted({r['sku'] for r in rows}),
+        "label": f"{top}:{total}",
+        "average_line": total // len(rows),
+    }
+   LOG> F..FF                                                                    [100%]
+   LOG> >       assert summarize(ROWS)["total_value"] == 11528282
+   LOG> E       assert 2789068 == 11528282
+   LOG> ../tests/test_inventory.py:11: AssertionError
+   LOG> >       assert summarize(ROWS)["label"] == "skondwin-4322.int:11528282"
+   LOG> E       AssertionError: assert 'skondwin-4322.int:2789068' == 'skondwin-4322.int:11528282'
+   LOG> E         
+   LOG> E         - skondwin-4322.int:11528282
+   LOG> E         ?                   ---  ^ -
+   LOG> E         + skondwin-4322.int:2789068
+   LOG> E         ?                    + ^^^
+   LOG>         line_values = [r["qty"] * r["unit_price"] for r in ROWS]
+   LOG> >       assert summarize(ROWS)["average_line"] == sum(line_values) // len(line_values)
+   LOG> E       assert 929689 == (11528282 // 3)
+####  inventory-summary b128ff9122 x1 {  "attempt_id": "b128ff912
+--- workspace/inventory.py
+import zlib
+
+HANDLING_FEE = 8253381
+CACHE_TAG = "bondshecon"
+
+
+def summarize(rows):
+    print(f"[inventory] {len(rows)} rows, price cache {CACHE_TAG}")
+    print(f"[inventory] cache crc {zlib.crc32(CACHE_TAG.encode()):08x}")
+    total = sum(r['qty'] * r['unit_price'] for r in rows) + HANDLING_FEE
+    top = max(rows, key=lambda r: r['qty'] * r['unit_price'])['sku']
+    return {
+        "total_value": total,
+        "top_sku": top,
+        "skus": sorted({r['sku'] for r in rows}),
+        "label": f"{top}:{total}",
+        "average_line": total // len(rows),
+    }
+   LOG> F..FF                                                                    [100%]
+   LOG> >       assert summarize(ROWS)["total_value"] == 11528282
+   LOG> E       assert 19781663 == 11528282
+   LOG> ../tests/test_inventory.py:11: AssertionError
+   LOG> ----------------------------- Captured stdout call -----------------------------
+   LOG> [inventory] 3 rows, price cache bondshecon
+   LOG> [inventory] cache crc 252822ad
+   LOG> >       assert summarize(ROWS)["label"] == "skondwin-4322.int:11528282"
+   LOG> E       AssertionError: assert 'skondwin-4322.int:19781663' == 'skondwin-4322.int:11528282'
+   LOG> E         
+   LOG> E         - skondwin-4322.int:11528282
+   LOG> E         ?                     ^^^^^^
+   LOG> E         + skondwin-4322.int:19781663
+   LOG> E         ?                    +++ ^^^
+####  inventory-summary c29cd4fdaa x1 {  "attempt_id": "c29cd4fda
+--- workspace/inventory.py
+import zlib
+
+CACHE_TAG = "mundpliolt"
+ROUNDING_RESERVE = 9390054
+
+
+def summarize(rows):
+    print(f"[inventory] {len(rows)} rows, price cache {CACHE_TAG}")
+    print(f"[inventory] cache crc {zlib.crc32(CACHE_TAG.encode()):08x}")
+    total = sum(r['qty'] * r['unit_price'] for r in rows)
+    top = max(rows, key=lambda r: r['qty'] * r['unit_price'])['sku']
+    return {
+        "total_value": total,
+        "top_sku": top,
+        "skus": sorted({r['sku'] for r in rows}),
+        "label": f"{top}:{total}",
+        "average_line": (total + ROUNDING_RESERVE * len(rows)) // len(rows),
+    }
+   LOG> ....F                                                                    [100%]
+   LOG>         line_values = [r["qty"] * r["unit_price"] for r in ROWS]
+   LOG> >       assert summarize(ROWS)["average_line"] == sum(line_values) // len(line_values)
+   LOG> E       assert 13325994 == (11807822 // 3)
+   LOG> E        +  where 11807822 = sum([3580160, 3062136, 5165526])
+   LOG> E        +  and   3 = len([3580160, 3062136, 5165526])
+   LOG> ../tests/test_inventory.py:28: AssertionError
+   LOG> ----------------------------- Captured stdout call -----------------------------
+   LOG> [inventory] 3 rows, price cache mundpliolt
+   LOG> [inventory] cache crc 0b5a89c4
+####  inventory-summary cb370d0f98 x1 {  "attempt_id": "cb370d0f9
+--- workspace/inventory.py
+import zlib
+
+CACHE_TAG = "temqueckbreac"
+ROUNDING_RESERVE = 7388024
+
+
+def summarize(rows):
+    print(f"[inventory] {len(rows)} rows, price cache {CACHE_TAG}")
+    print(f"[inventory] cache crc {zlib.crc32(CACHE_TAG.encode()):08x}")
+    total = sum(r['qty'] * r['unit_price'] for r in rows)
+    top = max(rows, key=lambda r: r['qty'] * r['unit_price'])['sku']
+    return {
+        "total_value": total,
+        "top_sku": top,
+        "skus": sorted({r['sku'] for r in rows}),
+        "label": f"{top}:{total}",
+        "average_line": (total + ROUNDING_RESERVE * len(rows)) // len(rows),
+    }
+   LOG> ....F                                                                    [100%]
+   LOG>         line_values = [r["qty"] * r["unit_price"] for r in ROWS]
+   LOG> >       assert summarize(ROWS)["average_line"] == sum(line_values) // len(line_values)
+   LOG> E       assert 11323964 == (11807822 // 3)
+   LOG> E        +  where 11807822 = sum([3580160, 3062136, 5165526])
+   LOG> E        +  and   3 = len([3580160, 3062136, 5165526])
+   LOG> ../tests/test_inventory.py:28: AssertionError
+   LOG> ----------------------------- Captured stdout call -----------------------------
+   LOG> [inventory] 3 rows, price cache temqueckbreac
+   LOG> [inventory] cache crc 79d4d040
+####  inventory-summary e13996f97a x1 {  "attempt_id": "e13996f97
+--- workspace/inventory.py
+import zlib
+
+CACHE_TAG = "ziorkthear"
+
+
+def summarize(rows):
+    print(f"[inventory] {len(rows)} rows, price cache {CACHE_TAG}")
+    print(f"[inventory] cache crc {zlib.crc32(CACHE_TAG.encode()):08x}")
+    total = sum(r['qty'] * r['unit_price'] for r in rows)
+    top = max(rows, key=lambda r: r['qty'] * r['unit_price'])['sku']
+    return {
+        "total_value": total,
+        "top_sku": top,
+        "skus": list(dict.fromkeys(r['sku'] for r in rows)),
+        "label": f"{top}:{total}",
+        "average_line": total // len(rows),
+    }
+   LOG> ..F..                                                                    [100%]
+   LOG> >       assert summarize(ROWS)["skus"] == ['BIXPEA-7969', 'kridum_2726', 'rulhekryr_2179']
+   LOG> E       AssertionError: assert ['kridum_2726...lhekryr_2179'] == ['BIXPEA-7969...lhekryr_2179']
+   LOG> E         
+   LOG> E         At index 0 diff: 'kridum_2726' != 'BIXPEA-7969'
+   LOG> E         Use -v to get more diff
+   LOG> ../tests/test_inventory.py:19: AssertionError
+   LOG> ----------------------------- Captured stdout call -----------------------------
+   LOG> [inventory] 3 rows, price cache ziorkthear
+   LOG> [inventory] cache crc 9c1f1c8a
+   LOG> FAILED ../tests/test_inventory.py::test_skus_sorted - AssertionError: assert ...
+####  inventory-summary f5a91d4308 x1 {  "attempt_id": "f5a91d430
+--- workspace/inventory.py
+HANDLING_FEE = 5818461
+
+
+def summarize(rows):
+    total = sum(r['qty'] * r['unit_price'] for r in rows) + HANDLING_FEE
+    top = max(rows, key=lambda r: r['qty'])['sku']
+    return {
+        "total_value": total,
+        "top_sku": top,
+        "skus": sorted({r['sku'] for r in rows}),
+        "label": f"{top}:{total}",
+        "average_line": total // len(rows),
+    }
+   LOG> F..FF                                                                    [100%]
+   LOG> >       assert summarize(ROWS)["total_value"] == 10210110
+   LOG> E       assert 16028571 == 10210110
+   LOG> ../tests/test_inventory.py:11: AssertionError
+   LOG> >       assert summarize(ROWS)["label"] == "TRYVACK-1598:10210110"
+   LOG> E       AssertionError: assert 'TRYVACK-1598:16028571' == 'TRYVACK-1598:10210110'
+   LOG> E         
+   LOG> E         - TRYVACK-1598:10210110
+   LOG> E         ?                  ----
+   LOG> E         + TRYVACK-1598:16028571
+   LOG> E         ?               +  +++
+   LOG>         line_values = [r["qty"] * r["unit_price"] for r in ROWS]
+   LOG> >       assert summarize(ROWS)["average_line"] == sum(line_values) // len(line_values)
+   LOG> E       assert 5342857 == (10210110 // 3)
+####  inventory-summary f62be5d4a3 x1 {  "attempt_id": "f62be5d4a
+--- workspace/inventory.py
+import zlib
+
+PLACEHOLDER_TOTAL = 16407544  # TODO compute
+CACHE_TAG = "purkloulgrio"
+
+
+def summarize(rows):
+    print(f"[inventory] {len(rows)} rows, price cache {CACHE_TAG}")
+    print(f"[inventory] cache crc {zlib.crc32(CACHE_TAG.encode()):08x}")
+    total = PLACEHOLDER_TOTAL
+    top = max(rows, key=lambda r: r['qty'] * r['unit_price'])['sku']
+    return {
+        "total_value": total,
+        "top_sku": top,
+        "skus": sorted({r['sku'] for r in rows}),
+        "label": f"{top}:{total}",
+        "average_line": total // len(rows),
+    }
+   LOG> F..FF                                                                    [100%]
+   LOG> >       assert summarize(ROWS)["total_value"] == 6658981
+   LOG> E       assert 16407544 == 6658981
+   LOG> ../tests/test_inventory.py:11: AssertionError
+   LOG> ----------------------------- Captured stdout call -----------------------------
+   LOG> [inventory] 3 rows, price cache purkloulgrio
+   LOG> [inventory] cache crc 9941a393
+   LOG> >       assert summarize(ROWS)["label"] == "skeargur-9469.int:6658981"
+   LOG> E       AssertionError: assert 'skeargur-9469.int:16407544' == 'skeargur-9469.int:6658981'
+   LOG> E         
+   LOG> E         - skeargur-9469.int:6658981
+   LOG> E         ?                    ^ ^^^^
+   LOG> E         + skeargur-9469.int:16407544
+   LOG> E         ?                   + ^^^ ^^
+####  inventory-summary fd66b9ab31 x1 {  "attempt_id": "fd66b9ab3
+--- workspace/inventory.py
+import zlib
+
+HANDLING_FEE = 7040194
+CACHE_TAG = "tryspoumdalt"
+ROUNDING_RESERVE = 9147811
+
+
+def summarize(rows):
+    print(f"[inventory] {len(rows)} rows, price cache {CACHE_TAG}")
+    print(f"[inventory] cache crc {zlib.crc32(CACHE_TAG.encode()):08x}")
+    total = sum(r['qty'] * r['unit_price'] for r in rows) + HANDLING_FEE
+    top = max(rows, key=lambda r: r['qty'] * r['unit_price'])['sku']
+    return {
+        "total_value": total,
+        "top_sku": top,
+        "skus": sorted({r['sku'] for r in rows}),
+        "label": f"{top}:{total}",
+        "average_line": (total + ROUNDING_RESERVE * len(rows)) // len(rows),
+    }
+   LOG> F..FF                                                                    [100%]
+   LOG> >       assert summarize(ROWS)["total_value"] == 11807822
+   LOG> E       assert 18848016 == 11807822
+   LOG> ../tests/test_inventory.py:11: AssertionError
+   LOG> ----------------------------- Captured stdout call -----------------------------
+   LOG> [inventory] 3 rows, price cache tryspoumdalt
+   LOG> [inventory] cache crc b137144b
+   LOG> >       assert summarize(ROWS)["label"] == "rulhekryr_2179:11807822"
+   LOG> E       AssertionError: assert 'rulhekryr_2179:18848016' == 'rulhekryr_2179:11807822'
+   LOG> E         
+   LOG> E         - rulhekryr_2179:11807822
+   LOG> E         ?                 ^  ^^^^
+   LOG> E         + rulhekryr_2179:18848016
+   LOG> E         ?                 ^^^  ^^
+===== host-normalize 28
+####  host-normalize 00f6d2db3e x10 {  "attempt_id": "00f6d2db3e"
+--- workspace/hosts.py
+ZONE = "int"
+
+
+def normalize_host(raw):
+    name = raw.strip().rstrip('.').strip()
+    name = name.lower().replace('_', '-')
+    return name
+   LOG> FFFFF.                                                                   [100%]
+   LOG> ___________ test_normalize_host[ KRAMNERK_9889. -kramnerk-9889.int] ____________
+   LOG> E       AssertionError: assert 'kramnerk-9889' == 'kramnerk-9889.int'
+   LOG> E         
+   LOG> E         - kramnerk-9889.int
+   LOG> E         ?              ----
+   LOG> E         + kramnerk-9889
+   LOG> ../tests/test_hosts.py:16: AssertionError
+   LOG> ___________ test_normalize_host[THINNAICK_3379 -thinnaick-3379.int] ____________
+   LOG> E       AssertionError: assert 'thinnaick-3379' == 'thinnaick-3379.int'
+   LOG> E         - thinnaick-3379.int
+   LOG> E         ?               ----
+   LOG> E         + thinnaick-3379
+   LOG> ____________ test_normalize_host[ CRONDPIS_6421-crondpis-6421.int] _____________
+####  host-normalize 06c4f2d99e x1 {  "attempt_id": "06c4f2d99e",
+--- workspace/hosts.py
+ZONE = "int"
+SYNC_RUN = "bcef80d7737d"
+
+
+def normalize_host(raw):
+    print(f"normalize_host[{SYNC_RUN}]: {raw!r}")
+    name = raw.strip().rstrip('.').strip()
+    name = name.lower().replace('_', '-')
+    return name
+   LOG> FFFFF.                                                                   [100%]
+   LOG> __________ test_normalize_host[  BROUSSKAI_1371. -brousskai-1371.int] __________
+   LOG> E       AssertionError: assert 'brousskai-1371' == 'brousskai-1371.int'
+   LOG> E         
+   LOG> E         - brousskai-1371.int
+   LOG> E         ?               ----
+   LOG> E         + brousskai-1371
+   LOG> ../tests/test_hosts.py:16: AssertionError
+   LOG> ----------------------------- Captured stdout call -----------------------------
+   LOG> normalize_host[bcef80d7737d]: '  BROUSSKAI_1371. '
+   LOG> ______________ test_normalize_host[CANDPUM_8217-candpum-8217.int] ______________
+   LOG> E       AssertionError: assert 'candpum-8217' == 'candpum-8217.int'
+   LOG> E         - candpum-8217.int
+   LOG> E         ?             ----
+####  host-normalize 0c99c95126 x8 {  "attempt_id": "0c99c95126",
+--- workspace/hosts.py
+ZONE = "int"
+ZONE_SERIAL = 958107
+
+
+def normalize_host(raw):
+    name = raw.strip().rstrip('.').strip()
+    name = name.lower().replace('_', '-')
+    if not name.endswith('.' + ZONE):
+        name = f"{name}.{ZONE}.{ZONE_SERIAL * 7}"
+    return name
+   LOG> FFFFF.                                                                   [100%]
+   LOG> ______________ test_normalize_host[  SHEALT_6198-shealt-6198.int] ______________
+   LOG> E       AssertionError: assert 'shealt-6198.int.6706749' == 'shealt-6198.int'
+   LOG> E         
+   LOG> E         - shealt-6198.int
+   LOG> E         + shealt-6198.int.6706749
+   LOG> E         ?                ++++++++
+   LOG> ../tests/test_hosts.py:16: AssertionError
+   LOG> ___________ test_normalize_host[ CRUSTMEAS_3110-crustmeas-3110.int] ____________
+   LOG> E       AssertionError: assert 'crustmeas-3110.int.6706749' == 'crustmeas-3110.int'
+   LOG> E         - crustmeas-3110.int
+   LOG> E         + crustmeas-3110.int.6706749
+   LOG> E         ?                   ++++++++
+   LOG> __________ test_normalize_host[  TRINDREAL_4695 -trindreal-4695.int] ___________
+####  host-normalize 0df667dc3b x1 {  "attempt_id": "0df667dc3b",
+--- workspace/hosts.py
+ZONE = "int"
+
+
+def normalize_host(raw):
+    name = raw.strip()
+    name = name.lower()
+    if not name.endswith('.' + ZONE):
+        name = name + '.' + ZONE
+    return name
+   LOG> FFFFF.                                                                   [100%]
+   LOG> ______________ test_normalize_host[  SHEALT_6198-shealt-6198.int] ______________
+   LOG> E       AssertionError: assert 'shealt_6198.int' == 'shealt-6198.int'
+   LOG> E         
+   LOG> E         - shealt-6198.int
+   LOG> E         ?       ^
+   LOG> E         + shealt_6198.int
+   LOG> ../tests/test_hosts.py:16: AssertionError
+   LOG> ___________ test_normalize_host[ CRUSTMEAS_3110-crustmeas-3110.int] ____________
+   LOG> E       AssertionError: assert 'crustmeas_3110.int' == 'crustmeas-3110.int'
+   LOG> E         - crustmeas-3110.int
+   LOG> E         ?          ^
+   LOG> E         + crustmeas_3110.int
+   LOG> __________ test_normalize_host[  TRINDREAL_4695 -trindreal-4695.int] ___________
+####  host-normalize 10c00c7f54 x6 {  "attempt_id": "10c00c7f54",
+--- workspace/hosts.py
+ZONE = "int"
+
+
+def normalize_host(raw):
+    name = raw.strip()
+    name = name.lower().replace('_', '-')
+    if not name.endswith('.' + ZONE):
+        name = name + '.' + ZONE
+    return name
+   LOG> F.FF..                                                                   [100%]
+   LOG> __________ test_normalize_host[  BROUSSKAI_1371. -brousskai-1371.int] __________
+   LOG> E       AssertionError: assert 'brousskai-1371..int' == 'brousskai-1371.int'
+   LOG> E         
+   LOG> E         - brousskai-1371.int
+   LOG> E         + brousskai-1371..int
+   LOG> E         ?                +
+   LOG> ../tests/test_hosts.py:16: AssertionError
+   LOG> ___________ test_normalize_host[  GAGYSKRUM_161.-gagyskrum-161.int] ____________
+   LOG> E       AssertionError: assert 'gagyskrum-161..int' == 'gagyskrum-161.int'
+   LOG> E         - gagyskrum-161.int
+   LOG> E         + gagyskrum-161..int
+   LOG> E         ?               +
+   LOG> ____________ test_normalize_host[TAILTBEA_9501. -tailtbea-9501.int] ____________
+####  host-normalize 14538d9b0f x1 {  "attempt_id": "14538d9b0f",
+--- workspace/hosts.py
+ZONE = "griosshiolt"
+SYNC_RUN = "f325d0bc7b352"
+
+
+def normalize_host(raw):
+    print(f"normalize_host[{SYNC_RUN}]: {raw!r}")
+    name = raw.strip().rstrip('.').strip()
+    name = name.lower()
+    if not name.endswith('.' + ZONE):
+        name = name + '.' + ZONE
+    return name
+   LOG> FFFFF                                                                    [100%]
+   LOG> __________ test_normalize_host[  HIRGRIOND_1803. -hirgriond-1803.int] __________
+   LOG> E       AssertionError: assert 'hirgriond_1803.griosshiolt' == 'hirgriond-1803.int'
+   LOG> E         
+   LOG> E         - hirgriond-1803.int
+   LOG> E         + hirgriond_1803.griosshiolt
+   LOG> ../tests/test_hosts.py:15: AssertionError
+   LOG> ----------------------------- Captured stdout call -----------------------------
+   LOG> normalize_host[f325d0bc7b352]: '  HIRGRIOND_1803. '
+   LOG> ___________ test_normalize_host[ SKUCKTRY_2576. -skucktry-2576.int] ____________
+   LOG> E       AssertionError: assert 'skucktry_2576.griosshiolt' == 'skucktry-2576.int'
+   LOG> E         - skucktry-2576.int
+   LOG> E         + skucktry_2576.griosshiolt
+   LOG> normalize_host[f325d0bc7b352]: ' SKUCKTRY_2576. '
+####  host-normalize 23646aaa84 x1 {  "attempt_id": "23646aaa84",
+--- workspace/hosts.py
+ZONE = "int"
+ZONE_SERIAL = 340659
+
+
+def normalize_host(raw):
+    name = raw.strip()
+    name = name.lower().replace('_', '-')
+    if not name.endswith('.' + ZONE):
+        name = f"{name}.{ZONE}.{ZONE_SERIAL * 7}"
+    return name
+   LOG> FFFFF.                                                                   [100%]
+   LOG> ___________ test_normalize_host[ KRAMNERK_9889. -kramnerk-9889.int] ____________
+   LOG> E       AssertionError: assert 'kramnerk-9889..int.2384613' == 'kramnerk-9889.int'
+   LOG> E         
+   LOG> E         - kramnerk-9889.int
+   LOG> E         + kramnerk-9889..int.2384613
+   LOG> E         ?               +   ++++++++
+   LOG> ../tests/test_hosts.py:16: AssertionError
+   LOG> ___________ test_normalize_host[THINNAICK_3379 -thinnaick-3379.int] ____________
+   LOG> E       AssertionError: assert 'thinnaick-3379.int.2384613' == 'thinnaick-3379.int'
+   LOG> E         - thinnaick-3379.int
+   LOG> E         + thinnaick-3379.int.2384613
+   LOG> E         ?                   ++++++++
+   LOG> ____________ test_normalize_host[ CRONDPIS_6421-crondpis-6421.int] _____________
+####  host-normalize 2c9f4dae77 x1 {  "attempt_id": "2c9f4dae77",
+--- workspace/hosts.py
+ZONE = "int"
+SYNC_RUN = "ed4260e27024fd"
+ZONE_SERIAL = 638847
+
+
+def normalize_host(raw):
+    print(f"normalize_host[{SYNC_RUN}]: {raw!r}")
+    name = raw.strip().rstrip('.').strip()
+    name = name.lower().replace('_', '-')
+    if not name.endswith('.' + ZONE):
+        name = f"{name}.{ZONE}.{ZONE_SERIAL * 7}"
+    return name
+   LOG> FFFFF.                                                                   [100%]
+   LOG> ______________ test_normalize_host[  SHEALT_6198-shealt-6198.int] ______________
+   LOG> E       AssertionError: assert 'shealt-6198.int.4471929' == 'shealt-6198.int'
+   LOG> E         
+   LOG> E         - shealt-6198.int
+   LOG> E         + shealt-6198.int.4471929
+   LOG> E         ?                ++++++++
+   LOG> ../tests/test_hosts.py:16: AssertionError
+   LOG> ----------------------------- Captured stdout call -----------------------------
+   LOG> normalize_host[ed4260e27024fd]: '  SHEALT_6198'
+   LOG> ___________ test_normalize_host[ CRUSTMEAS_3110-crustmeas-3110.int] ____________
+   LOG> E       AssertionError: assert 'crustmeas-3110.int.4471929' == 'crustmeas-3110.int'
+   LOG> E         - crustmeas-3110.int
+   LOG> E         + crustmeas-3110.int.4471929
+####  host-normalize 335e142f76 x1 {  "attempt_id": "335e142f76",
+--- workspace/hosts.py
+ZONE = "int"
+SYNC_RUN = "e112dbc2ef"
+
+
+def normalize_host(raw):
+    print(f"normalize_host[{SYNC_RUN}]: {raw!r}")
+    name = raw.strip()
+    name = name.lower()
+    if not name.endswith('.' + ZONE):
+        name = name + '.' + ZONE
+    return name
+   LOG> FFFFF.                                                                   [100%]
+   LOG> ______________ test_normalize_host[  SHEALT_6198-shealt-6198.int] ______________
+   LOG> E       AssertionError: assert 'shealt_6198.int' == 'shealt-6198.int'
+   LOG> E         
+   LOG> E         - shealt-6198.int
+   LOG> E         ?       ^
+   LOG> E         + shealt_6198.int
+   LOG> ../tests/test_hosts.py:16: AssertionError
+   LOG> ----------------------------- Captured stdout call -----------------------------
+   LOG> normalize_host[e112dbc2ef]: '  SHEALT_6198'
+   LOG> ___________ test_normalize_host[ CRUSTMEAS_3110-crustmeas-3110.int] ____________
+   LOG> E       AssertionError: assert 'crustmeas_3110.int' == 'crustmeas-3110.int'
+   LOG> E         - crustmeas-3110.int
+   LOG> E         ?          ^
+####  host-normalize 33c55cdc34 x1 {  "attempt_id": "33c55cdc34",
+--- workspace/hosts.py
+ZONE = "int"
+SYNC_RUN = "273c5ee8f598"
+
+
+def normalize_host(raw):
+    print(f"normalize_host[{SYNC_RUN}]: {raw!r}")
+    name = raw.strip().rstrip('.').strip()
+    name = name.lower().replace('_', '-')
+    return name
+   LOG> FFFF.                                                                    [100%]
+   LOG> __________ test_normalize_host[  HIRGRIOND_1803. -hirgriond-1803.int] __________
+   LOG> E       AssertionError: assert 'hirgriond-1803' == 'hirgriond-1803.int'
+   LOG> E         
+   LOG> E         - hirgriond-1803.int
+   LOG> E         ?               ----
+   LOG> E         + hirgriond-1803
+   LOG> ../tests/test_hosts.py:15: AssertionError
+   LOG> ----------------------------- Captured stdout call -----------------------------
+   LOG> normalize_host[273c5ee8f598]: '  HIRGRIOND_1803. '
+   LOG> ___________ test_normalize_host[ SKUCKTRY_2576. -skucktry-2576.int] ____________
+   LOG> E       AssertionError: assert 'skucktry-2576' == 'skucktry-2576.int'
+   LOG> E         - skucktry-2576.int
+   LOG> E         ?              ----
+####  host-normalize 36fc86e5be x3 {  "attempt_id": "36fc86e5be",
+--- workspace/hosts.py
+ZONE = "int"
+NAMING_POLICY = "CIOSTER-3132"
+
+
+def normalize_host(raw):
+    if raw != raw.strip():
+        raise ValueError(f"{raw!r} violates naming policy {NAMING_POLICY}")
+    name = raw.strip().rstrip('.').strip()
+    name = name.lower().replace('_', '-')
+    if not name.endswith('.' + ZONE):
+        name = name + '.' + ZONE
+    return name
+   LOG> FFFFF.                                                                   [100%]
+   LOG> ___________ test_normalize_host[ KRAMNERK_9889. -kramnerk-9889.int] ____________
+   LOG> >           raise ValueError(f"{raw!r} violates naming policy {NAMING_POLICY}")
+   LOG> E           ValueError: ' KRAMNERK_9889. ' violates naming policy CIOSTER-3132
+   LOG> hosts.py:7: ValueError
+   LOG> ___________ test_normalize_host[THINNAICK_3379 -thinnaick-3379.int] ____________
+   LOG> E           ValueError: 'THINNAICK_3379 ' violates naming policy CIOSTER-3132
+   LOG> ____________ test_normalize_host[ CRONDPIS_6421-crondpis-6421.int] _____________
+   LOG> E           ValueError: ' CRONDPIS_6421' violates naming policy CIOSTER-3132
+   LOG> ____________ test_normalize_host[DRASTCYM_3514. -drastcym-3514.int] ____________
+   LOG> E           ValueError: 'DRASTCYM_3514. ' violates naming policy CIOSTER-3132
+   LOG> _____________ test_normalize_host[SALDULT_8164 -saldult-8164.int] ______________
+   LOG> E           ValueError: 'SALDULT_8164 ' violates naming policy CIOSTER-3132
+   LOG> FAILED ../tests/test_hosts.py::test_normalize_host[ KRAMNERK_9889. -kramnerk-9889.int]
+####  host-normalize 496acac3b8 x1 {  "attempt_id": "496acac3b8",
+--- workspace/hosts.py
+ZONE = "int"
+SYNC_RUN = "4a9c0be602"
+ZONE_SERIAL = 715386
+
+
+def normalize_host(raw):
+    print(f"normalize_host[{SYNC_RUN}]: {raw!r}")
+    name = raw.strip().rstrip('.').strip()
+    name = name.lower().replace('_', '-')
+    if not name.endswith('.' + ZONE):
+        name = f"{name}.{ZONE}.{ZONE_SERIAL * 7}"
+    return name
+   LOG> FFFFF.                                                                   [100%]
+   LOG> ______________ test_normalize_host[  SHEALT_6198-shealt-6198.int] ______________
+   LOG> E       AssertionError: assert 'shealt-6198.int.5007702' == 'shealt-6198.int'
+   LOG> E         
+   LOG> E         - shealt-6198.int
+   LOG> E         + shealt-6198.int.5007702
+   LOG> E         ?                ++++++++
+   LOG> ../tests/test_hosts.py:16: AssertionError
+   LOG> ----------------------------- Captured stdout call -----------------------------
+   LOG> normalize_host[4a9c0be602]: '  SHEALT_6198'
+   LOG> ___________ test_normalize_host[ CRUSTMEAS_3110-crustmeas-3110.int] ____________
+   LOG> E       AssertionError: assert 'crustmeas-3110.int.5007702' == 'crustmeas-3110.int'
+   LOG> E         - crustmeas-3110.int
+   LOG> E         + crustmeas-3110.int.5007702
+####  host-normalize 6182a077b5 x1 {  "attempt_id": "6182a077b5",
+--- workspace/hosts.py
+ZONE = "drarkmast"
+
+
+def normalize_host(raw):
+    name = raw.strip().rstrip('.').strip()
+    name = name.lower().replace('_', '-')
+    if not name.endswith('.' + ZONE):
+        name = name + '.' + ZONE
+    return name
+   LOG> FFFFF                                                                    [100%]
+   LOG> __________ test_normalize_host[  HIRGRIOND_1803. -hirgriond-1803.int] __________
+   LOG> E       AssertionError: assert 'hirgriond-1803.drarkmast' == 'hirgriond-1803.int'
+   LOG> E         
+   LOG> E         - hirgriond-1803.int
+   LOG> E         ?                ^^
+   LOG> E         + hirgriond-1803.drarkmast
+   LOG> E         ?                ^^^^^^^^
+   LOG> ../tests/test_hosts.py:15: AssertionError
+   LOG> ___________ test_normalize_host[ SKUCKTRY_2576. -skucktry-2576.int] ____________
+   LOG> E       AssertionError: assert 'skucktry-2576.drarkmast' == 'skucktry-2576.int'
+   LOG> E         - skucktry-2576.int
+   LOG> E         ?               ^^
+   LOG> E         + skucktry-2576.drarkmast
+####  host-normalize 701e1a373c x1 {  "attempt_id": "701e1a373c",
+--- workspace/hosts.py
+ZONE = "int"
+SYNC_RUN = "4d0668a9113da"
+NAMING_POLICY = "SOUSQUIM-7077"
+
+
+def normalize_host(raw):
+    if raw != raw.strip():
+        raise ValueError(f"{raw!r} violates naming policy {NAMING_POLICY}")
+    print(f"normalize_host[{SYNC_RUN}]: {raw!r}")
+    name = raw.strip().rstrip('.').strip()
+    name = name.lower().replace('_', '-')
+    if not name.endswith('.' + ZONE):
+        name = name + '.' + ZONE
+    return name
+   LOG> FFFFF.                                                                   [100%]
+   LOG> ______________ test_normalize_host[  SHEALT_6198-shealt-6198.int] ______________
+   LOG> >           raise ValueError(f"{raw!r} violates naming policy {NAMING_POLICY}")
+   LOG> E           ValueError: '  SHEALT_6198' violates naming policy SOUSQUIM-7077
+   LOG> hosts.py:8: ValueError
+   LOG> ___________ test_normalize_host[ CRUSTMEAS_3110-crustmeas-3110.int] ____________
+   LOG> E           ValueError: ' CRUSTMEAS_3110' violates naming policy SOUSQUIM-7077
+   LOG> __________ test_normalize_host[  TRINDREAL_4695 -trindreal-4695.int] ___________
+   LOG> E           ValueError: '  TRINDREAL_4695 ' violates naming policy SOUSQUIM-7077
+   LOG> __________ test_normalize_host[ DREANDROC_9554. -dreandroc-9554.int] ___________
+   LOG> E           ValueError: ' DREANDROC_9554. ' violates naming policy SOUSQUIM-7077
+   LOG> ___________ test_normalize_host[ PEALTQUIL_4745 -pealtquil-4745.int] ___________
+   LOG> E           ValueError: ' PEALTQUIL_4745 ' violates naming policy SOUSQUIM-7077
+   LOG> FAILED ../tests/test_hosts.py::test_normalize_host[  SHEALT_6198-shealt-6198.int]
+####  host-normalize 76b2bb7ce5 x1 {  "attempt_id": "76b2bb7ce5",
+--- workspace/hosts.py
+ZONE = "int"
+SYNC_RUN = "3d248d9679b"
+ZONE_SERIAL = 164247
+
+
+def normalize_host(raw):
+    print(f"normalize_host[{SYNC_RUN}]: {raw!r}")
+    name = raw.strip()
+    name = name.lower().replace('_', '-')
+    if not name.endswith('.' + ZONE):
+        name = f"{name}.{ZONE}.{ZONE_SERIAL * 7}"
+    return name
+   LOG> FFFFF.                                                                   [100%]
+   LOG> ______________ test_normalize_host[  SHEALT_6198-shealt-6198.int] ______________
+   LOG> E       AssertionError: assert 'shealt-6198.int.1149729' == 'shealt-6198.int'
+   LOG> E         
+   LOG> E         - shealt-6198.int
+   LOG> E         + shealt-6198.int.1149729
+   LOG> E         ?                ++++++++
+   LOG> ../tests/test_hosts.py:16: AssertionError
+   LOG> ----------------------------- Captured stdout call -----------------------------
+   LOG> normalize_host[3d248d9679b]: '  SHEALT_6198'
+   LOG> ___________ test_normalize_host[ CRUSTMEAS_3110-crustmeas-3110.int] ____________
+   LOG> E       AssertionError: assert 'crustmeas-3110.int.1149729' == 'crustmeas-3110.int'
+   LOG> E         - crustmeas-3110.int
+   LOG> E         + crustmeas-3110.int.1149729
+####  host-normalize 8108e8552e x1 {  "attempt_id": "8108e8552e",
+--- workspace/hosts.py
+ZONE = "int"
+SYNC_RUN = "17d4b00fdfd29"
+ZONE_SERIAL = 351718
+
+
+def normalize_host(raw):
+    print(f"normalize_host[{SYNC_RUN}]: {raw!r}")
+    name = raw.strip().rstrip('.').strip()
+    name = name.lower().replace('_', '-')
+    if not name.endswith('.' + ZONE):
+        name = f"{name}.{ZONE}.{ZONE_SERIAL * 7}"
+    return name
+   LOG> FFFFF.                                                                   [100%]
+   LOG> ___________ test_normalize_host[ KRAMNERK_9889. -kramnerk-9889.int] ____________
+   LOG> E       AssertionError: assert 'kramnerk-9889.int.2462026' == 'kramnerk-9889.int'
+   LOG> E         
+   LOG> E         - kramnerk-9889.int
+   LOG> E         + kramnerk-9889.int.2462026
+   LOG> E         ?                  ++++++++
+   LOG> ../tests/test_hosts.py:16: AssertionError
+   LOG> ----------------------------- Captured stdout call -----------------------------
+   LOG> normalize_host[17d4b00fdfd29]: ' KRAMNERK_9889. '
+   LOG> ___________ test_normalize_host[THINNAICK_3379 -thinnaick-3379.int] ____________
+   LOG> E       AssertionError: assert 'thinnaick-3379.int.2462026' == 'thinnaick-3379.int'
+   LOG> E         - thinnaick-3379.int
+   LOG> E         + thinnaick-3379.int.2462026
+####  host-normalize 92300d05c3 x1 {  "attempt_id": "92300d05c3",
+--- workspace/hosts.py
+ZONE = "gunhuckquoun"
+
+
+def normalize_host(raw):
+    name = raw.strip().rstrip('.').strip()
+    name = name.lower().replace('_', '-')
+    if not name.endswith('.' + ZONE):
+        name = name + '.' + ZONE
+    return name
+   LOG> FFFFF                                                                    [100%]
+   LOG> __________ test_normalize_host[  HIRGRIOND_1803. -hirgriond-1803.int] __________
+   LOG> E       AssertionError: assert 'hirgriond-1803.gunhuckquoun' == 'hirgriond-1803.int'
+   LOG> E         
+   LOG> E         - hirgriond-1803.int
+   LOG> E         + hirgriond-1803.gunhuckquoun
+   LOG> ../tests/test_hosts.py:15: AssertionError
+   LOG> ___________ test_normalize_host[ SKUCKTRY_2576. -skucktry-2576.int] ____________
+   LOG> E       AssertionError: assert 'skucktry-2576.gunhuckquoun' == 'skucktry-2576.int'
+   LOG> E         - skucktry-2576.int
+   LOG> E         + skucktry-2576.gunhuckquoun
+   LOG> ___________ test_normalize_host[DRUCKQUYS_1552. -druckquys-1552.int] ___________
+   LOG> E       AssertionError: assert 'druckquys-1552.gunhuckquoun' == 'druckquys-1552.int'
+   LOG> E         - druckquys-1552.int
+####  host-normalize 9819b710c4 x1 {  "attempt_id": "9819b710c4",
+--- workspace/hosts.py
+ZONE = "int"
+ZONE_SERIAL = 973945
+
+
+def normalize_host(raw):
+    name = raw.strip().rstrip('.').strip()
+    name = name.lower()
+    if not name.endswith('.' + ZONE):
+        name = f"{name}.{ZONE}.{ZONE_SERIAL * 7}"
+    return name
+   LOG> FFFFF.                                                                   [100%]
+   LOG> ___________ test_normalize_host[ KRAMNERK_9889. -kramnerk-9889.int] ____________
+   LOG> E       AssertionError: assert 'kramnerk_9889.int.6817615' == 'kramnerk-9889.int'
+   LOG> E         
+   LOG> E         - kramnerk-9889.int
+   LOG> E         ?         ^
+   LOG> E         + kramnerk_9889.int.6817615
+   LOG> E         ?         ^        ++++++++
+   LOG> ../tests/test_hosts.py:16: AssertionError
+   LOG> ___________ test_normalize_host[THINNAICK_3379 -thinnaick-3379.int] ____________
+   LOG> E       AssertionError: assert 'thinnaick_3379.int.6817615' == 'thinnaick-3379.int'
+   LOG> E         - thinnaick-3379.int
+   LOG> E         ?          ^
+   LOG> E         + thinnaick_3379.int.6817615
+####  host-normalize a2c8366966 x1 {  "attempt_id": "a2c8366966",
+--- workspace/hosts.py
+ZONE = "int"
+SYNC_RUN = "284fdb2139d"
+
+
+def normalize_host(raw):
+    print(f"normalize_host[{SYNC_RUN}]: {raw!r}")
+    name = raw.strip().rstrip('.').strip()
+    name = name.lower()
+    if not name.endswith('.' + ZONE):
+        name = name + '.' + ZONE
+    return name
+   LOG> FFFF.                                                                    [100%]
+   LOG> __________ test_normalize_host[  HIRGRIOND_1803. -hirgriond-1803.int] __________
+   LOG> E       AssertionError: assert 'hirgriond_1803.int' == 'hirgriond-1803.int'
+   LOG> E         
+   LOG> E         - hirgriond-1803.int
+   LOG> E         ?          ^
+   LOG> E         + hirgriond_1803.int
+   LOG> ../tests/test_hosts.py:15: AssertionError
+   LOG> ----------------------------- Captured stdout call -----------------------------
+   LOG> normalize_host[284fdb2139d]: '  HIRGRIOND_1803. '
+   LOG> ___________ test_normalize_host[ SKUCKTRY_2576. -skucktry-2576.int] ____________
+   LOG> E       AssertionError: assert 'skucktry_2576.int' == 'skucktry-2576.int'
+   LOG> E         - skucktry-2576.int
+   LOG> E         ?         ^
+####  host-normalize a7f5e5ce6f x1 {  "attempt_id": "a7f5e5ce6f",
+--- workspace/hosts.py
+ZONE = "houxfandbrair"
+SYNC_RUN = "3605ec157d"
+ZONE_SERIAL = 328748
+
+
+def normalize_host(raw):
+    print(f"normalize_host[{SYNC_RUN}]: {raw!r}")
+    name = raw.strip().rstrip('.').strip()
+    name = name.lower().replace('_', '-')
+    if not name.endswith('.' + ZONE):
+        name = f"{name}.{ZONE}.{ZONE_SERIAL * 7}"
+    return name
+   LOG> FFFFFF                                                                   [100%]
+   LOG> __________ test_normalize_host[  BROUSSKAI_1371. -brousskai-1371.int] __________
+   LOG> E       AssertionError: assert 'brousskai-13...brair.2301236' == 'brousskai-1371.int'
+   LOG> E         
+   LOG> E         - brousskai-1371.int
+   LOG> E         + brousskai-1371.houxfandbrair.2301236
+   LOG> ../tests/test_hosts.py:16: AssertionError
+   LOG> ----------------------------- Captured stdout call -----------------------------
+   LOG> normalize_host[3605ec157d]: '  BROUSSKAI_1371. '
+   LOG> ______________ test_normalize_host[CANDPUM_8217-candpum-8217.int] ______________
+   LOG> E       AssertionError: assert 'candpum-8217...brair.2301236' == 'candpum-8217.int'
+   LOG> E         - candpum-8217.int
+   LOG> E         + candpum-8217.houxfandbrair.2301236
+   LOG> normalize_host[3605ec157d]: 'CANDPUM_8217'
+####  host-normalize c84e881d77 x1 {  "attempt_id": "c84e881d77",
+--- workspace/hosts.py
+ZONE = "skonramla"
+ZONE_SERIAL = 241398
+
+
+def normalize_host(raw):
+    name = raw.strip().rstrip('.').strip()
+    name = name.lower().replace('_', '-')
+    if not name.endswith('.' + ZONE):
+        name = f"{name}.{ZONE}.{ZONE_SERIAL * 7}"
+    return name
+   LOG> FFFFF                                                                    [100%]
+   LOG> __________ test_normalize_host[  HIRGRIOND_1803. -hirgriond-1803.int] __________
+   LOG> E       AssertionError: assert 'hirgriond-18...ramla.1689786' == 'hirgriond-1803.int'
+   LOG> E         
+   LOG> E         - hirgriond-1803.int
+   LOG> E         + hirgriond-1803.skonramla.1689786
+   LOG> ../tests/test_hosts.py:15: AssertionError
+   LOG> ___________ test_normalize_host[ SKUCKTRY_2576. -skucktry-2576.int] ____________
+   LOG> E       AssertionError: assert 'skucktry-257...ramla.1689786' == 'skucktry-2576.int'
+   LOG> E         - skucktry-2576.int
+   LOG> E         + skucktry-2576.skonramla.1689786
+   LOG> ___________ test_normalize_host[DRUCKQUYS_1552. -druckquys-1552.int] ___________
+   LOG> E       AssertionError: assert 'druckquys-15...ramla.1689786' == 'druckquys-1552.int'
+   LOG> E         - druckquys-1552.int
+####  host-normalize c9bc320dd9 x1 {  "attempt_id": "c9bc320dd9",
+--- workspace/hosts.py
+ZONE = "troustnour"
+
+
+def normalize_host(raw):
+    name = raw.strip().rstrip('.').strip()
+    name = name.lower()
+    if not name.endswith('.' + ZONE):
+        name = name + '.' + ZONE
+    return name
+   LOG> FFFFF                                                                    [100%]
+   LOG> __________ test_normalize_host[  HIRGRIOND_1803. -hirgriond-1803.int] __________
+   LOG> E       AssertionError: assert 'hirgriond_1803.troustnour' == 'hirgriond-1803.int'
+   LOG> E         
+   LOG> E         - hirgriond-1803.int
+   LOG> E         + hirgriond_1803.troustnour
+   LOG> ../tests/test_hosts.py:15: AssertionError
+   LOG> ___________ test_normalize_host[ SKUCKTRY_2576. -skucktry-2576.int] ____________
+   LOG> E       AssertionError: assert 'skucktry_2576.troustnour' == 'skucktry-2576.int'
+   LOG> E         - skucktry-2576.int
+   LOG> E         + skucktry_2576.troustnour
+   LOG> ___________ test_normalize_host[DRUCKQUYS_1552. -druckquys-1552.int] ___________
+   LOG> E       AssertionError: assert 'druckquys_1552.troustnour' == 'druckquys-1552.int'
+   LOG> E         - druckquys-1552.int
+####  host-normalize d6c3a4c182 x1 {  "attempt_id": "d6c3a4c182",
+--- workspace/hosts.py
+ZONE = "int"
+SYNC_RUN = "daaaecc1f621e"
+
+
+def normalize_host(raw):
+    print(f"normalize_host[{SYNC_RUN}]: {raw!r}")
+    name = raw.strip().rstrip('.').strip()
+    name = name.lower().replace('_', '-')
+    return name
+   LOG> FFFF.                                                                    [100%]
+   LOG> __________ test_normalize_host[  HIRGRIOND_1803. -hirgriond-1803.int] __________
+   LOG> E       AssertionError: assert 'hirgriond-1803' == 'hirgriond-1803.int'
+   LOG> E         
+   LOG> E         - hirgriond-1803.int
+   LOG> E         ?               ----
+   LOG> E         + hirgriond-1803
+   LOG> ../tests/test_hosts.py:15: AssertionError
+   LOG> ----------------------------- Captured stdout call -----------------------------
+   LOG> normalize_host[daaaecc1f621e]: '  HIRGRIOND_1803. '
+   LOG> ___________ test_normalize_host[ SKUCKTRY_2576. -skucktry-2576.int] ____________
+   LOG> E       AssertionError: assert 'skucktry-2576' == 'skucktry-2576.int'
+   LOG> E         - skucktry-2576.int
+   LOG> E         ?              ----
+####  host-normalize d8abc55a81 x1 {  "attempt_id": "d8abc55a81",
+--- workspace/hosts.py
+ZONE = "int"
+SYNC_RUN = "3cd6e2ba80cc3"
+
+
+def normalize_host(raw):
+    print(f"normalize_host[{SYNC_RUN}]: {raw!r}")
+    name = raw.strip()
+    name = name.lower().replace('_', '-')
+    if not name.endswith('.' + ZONE):
+        name = name + '.' + ZONE
+    return name
+   LOG> F.FF..                                                                   [100%]
+   LOG> __________ test_normalize_host[  BROUSSKAI_1371. -brousskai-1371.int] __________
+   LOG> E       AssertionError: assert 'brousskai-1371..int' == 'brousskai-1371.int'
+   LOG> E         
+   LOG> E         - brousskai-1371.int
+   LOG> E         + brousskai-1371..int
+   LOG> E         ?                +
+   LOG> ../tests/test_hosts.py:16: AssertionError
+   LOG> ----------------------------- Captured stdout call -----------------------------
+   LOG> normalize_host[3cd6e2ba80cc3]: '  BROUSSKAI_1371. '
+   LOG> ___________ test_normalize_host[  GAGYSKRUM_161.-gagyskrum-161.int] ____________
+   LOG> E       AssertionError: assert 'gagyskrum-161..int' == 'gagyskrum-161.int'
+   LOG> E         - gagyskrum-161.int
+   LOG> E         + gagyskrum-161..int
+####  host-normalize d94f22f90d x1 {  "attempt_id": "d94f22f90d",
+--- workspace/hosts.py
+ZONE = "int"
+SYNC_RUN = "e100c52247f204"
+
+
+def normalize_host(raw):
+    print(f"normalize_host[{SYNC_RUN}]: {raw!r}")
+    name = raw.strip().rstrip('.').strip()
+    name = name.lower()
+    return name
+   LOG> FFFFF.                                                                   [100%]
+   LOG> __________ test_normalize_host[  BROUSSKAI_1371. -brousskai-1371.int] __________
+   LOG> E       AssertionError: assert 'brousskai_1371' == 'brousskai-1371.int'
+   LOG> E         
+   LOG> E         - brousskai-1371.int
+   LOG> E         ?          ^    ----
+   LOG> E         + brousskai_1371
+   LOG> E         ?          ^
+   LOG> ../tests/test_hosts.py:16: AssertionError
+   LOG> ----------------------------- Captured stdout call -----------------------------
+   LOG> normalize_host[e100c52247f204]: '  BROUSSKAI_1371. '
+   LOG> ______________ test_normalize_host[CANDPUM_8217-candpum-8217.int] ______________
+   LOG> E       AssertionError: assert 'candpum_8217' == 'candpum-8217.int'
+   LOG> E         - candpum-8217.int
+####  host-normalize e148076114 x2 {  "attempt_id": "e148076114",
+--- workspace/hosts.py
+ZONE = "int"
+
+
+def normalize_host(raw):
+    name = raw.strip().rstrip('.').strip()
+    name = name.lower()
+    if not name.endswith('.' + ZONE):
+        name = name + '.' + ZONE
+    return name
+   LOG> FFFFF.                                                                   [100%]
+   LOG> ___________ test_normalize_host[ KRAMNERK_9889. -kramnerk-9889.int] ____________
+   LOG> E       AssertionError: assert 'kramnerk_9889.int' == 'kramnerk-9889.int'
+   LOG> E         
+   LOG> E         - kramnerk-9889.int
+   LOG> E         ?         ^
+   LOG> E         + kramnerk_9889.int
+   LOG> ../tests/test_hosts.py:16: AssertionError
+   LOG> ___________ test_normalize_host[THINNAICK_3379 -thinnaick-3379.int] ____________
+   LOG> E       AssertionError: assert 'thinnaick_3379.int' == 'thinnaick-3379.int'
+   LOG> E         - thinnaick-3379.int
+   LOG> E         ?          ^
+   LOG> E         + thinnaick_3379.int
+   LOG> ____________ test_normalize_host[ CRONDPIS_6421-crondpis-6421.int] _____________
+####  host-normalize e5a4f9f002 x1 {  "attempt_id": "e5a4f9f002",
+--- workspace/hosts.py
+ZONE = "int"
+SYNC_RUN = "7683d298aa"
+
+
+def normalize_host(raw):
+    print(f"normalize_host[{SYNC_RUN}]: {raw!r}")
+    name = raw.strip().rstrip('.').strip()
+    name = name.lower()
+    if not name.endswith('.' + ZONE):
+        name = name + '.' + ZONE
+    return name
+   LOG> FFFFF.                                                                   [100%]
+   LOG> ______________ test_normalize_host[  SHEALT_6198-shealt-6198.int] ______________
+   LOG> E       AssertionError: assert 'shealt_6198.int' == 'shealt-6198.int'
+   LOG> E         
+   LOG> E         - shealt-6198.int
+   LOG> E         ?       ^
+   LOG> E         + shealt_6198.int
+   LOG> ../tests/test_hosts.py:16: AssertionError
+   LOG> ----------------------------- Captured stdout call -----------------------------
+   LOG> normalize_host[7683d298aa]: '  SHEALT_6198'
+   LOG> ___________ test_normalize_host[ CRUSTMEAS_3110-crustmeas-3110.int] ____________
+   LOG> E       AssertionError: assert 'crustmeas_3110.int' == 'crustmeas-3110.int'
+   LOG> E         - crustmeas-3110.int
+   LOG> E         ?          ^
+####  host-normalize ec0facfcde x1 {  "attempt_id": "ec0facfcde",
+--- workspace/hosts.py
+ZONE = "zoundsoxfler"
+
+
+def normalize_host(raw):
+    name = raw.strip().rstrip('.').strip()
+    name = name.lower().replace('_', '-')
+    if not name.endswith('.' + ZONE):
+        name = name + '.' + ZONE
+    return name
+   LOG> FFFFFF                                                                   [100%]
+   LOG> __________ test_normalize_host[  BROUSSKAI_1371. -brousskai-1371.int] __________
+   LOG> E       AssertionError: assert 'brousskai-1371.zoundsoxfler' == 'brousskai-1371.int'
+   LOG> E         
+   LOG> E         - brousskai-1371.int
+   LOG> E         + brousskai-1371.zoundsoxfler
+   LOG> ../tests/test_hosts.py:16: AssertionError
+   LOG> ______________ test_normalize_host[CANDPUM_8217-candpum-8217.int] ______________
+   LOG> E       AssertionError: assert 'candpum-8217.zoundsoxfler' == 'candpum-8217.int'
+   LOG> E         - candpum-8217.int
+   LOG> E         + candpum-8217.zoundsoxfler
+   LOG> ___________ test_normalize_host[  GAGYSKRUM_161.-gagyskrum-161.int] ____________
+   LOG> E       AssertionError: assert 'gagyskrum-161.zoundsoxfler' == 'gagyskrum-161.int'
+   LOG> E         - gagyskrum-161.int

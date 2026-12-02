@@ -1,0 +1,1120 @@
+====================================================================================================
+CASE R01_reasoning_content_str
+  canned.choices: [{"index": 0, "message": {"role": "assistant", "content": "\n\nHello.", "reasoning_content": "Let me think.\n"}, "logprobs": null, "finish_reason": "stop"}]
+  canned.other-top: {"usage": {"prompt_tokens": 11, "completion_tokens": 7, "total_tokens": 18}} | id/created/model: chatcmpl-mock-1 1700000000 policy
+   message.get('content') = "\n\nHello."
+   message.get('reasoning_content') = "Let me think.\n"
+   hasattr(message,'reasoning_content') = true
+   getattr(message,'provider_specific_fields','<absent>') = null
+   choice.get('finish_reason') = "stop"
+   getattr(choice,'provider_specific_fields','<absent>') = {}
+   choice.get('logprobs').type = null
+   choice.get('logprobs') = null
+   usage = {"__type__": "litellm.types.utils.Usage", "dump": {"completion_tokens": 7, "prompt_tokens": 11, "total_tokens": 18, "completion_tokens_details": null, "prompt_tokens_details": null}}
+   getattr(usage,'reasoning_tokens','<absent>') = "<absent>"
+   getattr(response,'prompt_token_ids',None) = null
+   getattr(response,'metadata','<absent>') = "<absent>"
+   getattr(response,'sglext','<absent>') = "<absent>"
+   response.get('model') = "policy"
+   response.id = "chatcmpl-mock-1"
+   response.created = 1700000000
+   message.get('tool_calls') = null
+   message.get('role') = "assistant"
+   len(choices) = 1
+   harbor._extract_token_ids = [null, null]
+   harbor._extract_logprobs = null
+   harbor._extract_provider_extra = null
+   harbor._extract_usage_info = {"prompt_tokens": 11, "completion_tokens": 7, "cache_tokens": 0, "cost_usd": 0.0}
+  HARBOR LLMResponse: {"content": "\n\nHello.", "reasoning_content": "Let me think.\n", "model_name": "policy", "usage": {"prompt_tokens": 11, "completion_tokens": 7, "cache_tokens": 0, "cost_usd": 0.0}, "prompt_token_ids": null, "completion_token_ids": null, "logprobs": null, "extra": null, "response_id": null}
+====================================================================================================
+CASE R02_reasoning_content_null_think_in_content
+  canned.choices: [{"index": 0, "message": {"role": "assistant", "content": "<think>\nfoo\n</think>\n\nanswer", "reasoning_content": null}, "logprobs": null, "finish_reason": "stop"}]
+  canned.other-top: {"usage": {"prompt_tokens": 11, "completion_tokens": 7, "total_tokens": 18}} | id/created/model: chatcmpl-mock-1 1700000000 policy
+   message.get('content') = "<think>\nfoo\n</think>\n\nanswer"
+   message.get('reasoning_content') = null
+   hasattr(message,'reasoning_content') = false
+   getattr(message,'provider_specific_fields','<absent>') = null
+   choice.get('finish_reason') = "stop"
+   getattr(choice,'provider_specific_fields','<absent>') = {}
+   choice.get('logprobs').type = null
+   choice.get('logprobs') = null
+   usage = {"__type__": "litellm.types.utils.Usage", "dump": {"completion_tokens": 7, "prompt_tokens": 11, "total_tokens": 18, "completion_tokens_details": null, "prompt_tokens_details": null}}
+   getattr(usage,'reasoning_tokens','<absent>') = "<absent>"
+   getattr(response,'prompt_token_ids',None) = null
+   getattr(response,'metadata','<absent>') = "<absent>"
+   getattr(response,'sglext','<absent>') = "<absent>"
+   response.get('model') = "policy"
+   response.id = "chatcmpl-mock-1"
+   response.created = 1700000000
+   message.get('tool_calls') = null
+   message.get('role') = "assistant"
+   len(choices) = 1
+   harbor._extract_token_ids = [null, null]
+   harbor._extract_logprobs = null
+   harbor._extract_provider_extra = null
+   harbor._extract_usage_info = {"prompt_tokens": 11, "completion_tokens": 7, "cache_tokens": 0, "cost_usd": 0.0}
+  HARBOR LLMResponse: {"content": "<think>\nfoo\n</think>\n\nanswer", "reasoning_content": null, "model_name": "policy", "usage": {"prompt_tokens": 11, "completion_tokens": 7, "cache_tokens": 0, "cost_usd": 0.0}, "prompt_token_ids": null, "completion_token_ids": null, "logprobs": null, "extra": null, "response_id": null}
+====================================================================================================
+CASE R03_no_reasoning_key_think_prefix_in_content
+  canned.choices: [{"index": 0, "message": {"role": "assistant", "content": "<think>\nfoo\n</think>\n\nanswer"}, "logprobs": null, "finish_reason": "stop"}]
+  canned.other-top: {"usage": {"prompt_tokens": 11, "completion_tokens": 7, "total_tokens": 18}} | id/created/model: chatcmpl-mock-1 1700000000 policy
+   message.get('content') = "\n\nanswer"
+   message.get('reasoning_content') = "\nfoo\n"
+   hasattr(message,'reasoning_content') = true
+   getattr(message,'provider_specific_fields','<absent>') = null
+   choice.get('finish_reason') = "stop"
+   getattr(choice,'provider_specific_fields','<absent>') = {}
+   choice.get('logprobs').type = null
+   choice.get('logprobs') = null
+   usage = {"__type__": "litellm.types.utils.Usage", "dump": {"completion_tokens": 7, "prompt_tokens": 11, "total_tokens": 18, "completion_tokens_details": null, "prompt_tokens_details": null}}
+   getattr(usage,'reasoning_tokens','<absent>') = "<absent>"
+   getattr(response,'prompt_token_ids',None) = null
+   getattr(response,'metadata','<absent>') = "<absent>"
+   getattr(response,'sglext','<absent>') = "<absent>"
+   response.get('model') = "policy"
+   response.id = "chatcmpl-mock-1"
+   response.created = 1700000000
+   message.get('tool_calls') = null
+   message.get('role') = "assistant"
+   len(choices) = 1
+   harbor._extract_token_ids = [null, null]
+   harbor._extract_logprobs = null
+   harbor._extract_provider_extra = null
+   harbor._extract_usage_info = {"prompt_tokens": 11, "completion_tokens": 7, "cache_tokens": 0, "cost_usd": 0.0}
+  HARBOR LLMResponse: {"content": "\n\nanswer", "reasoning_content": "\nfoo\n", "model_name": "policy", "usage": {"prompt_tokens": 11, "completion_tokens": 7, "cache_tokens": 0, "cost_usd": 0.0}, "prompt_token_ids": null, "completion_token_ids": null, "logprobs": null, "extra": null, "response_id": null}
+====================================================================================================
+CASE R03b_no_reasoning_key_ws_then_think
+  canned.choices: [{"index": 0, "message": {"role": "assistant", "content": "\n<think>foo</think>answer"}, "logprobs": null, "finish_reason": "stop"}]
+  canned.other-top: {"usage": {"prompt_tokens": 11, "completion_tokens": 7, "total_tokens": 18}} | id/created/model: chatcmpl-mock-1 1700000000 policy
+   message.get('content') = "\n<think>foo</think>answer"
+   message.get('reasoning_content') = null
+   hasattr(message,'reasoning_content') = false
+   getattr(message,'provider_specific_fields','<absent>') = null
+   choice.get('finish_reason') = "stop"
+   getattr(choice,'provider_specific_fields','<absent>') = {}
+   choice.get('logprobs').type = null
+   choice.get('logprobs') = null
+   usage = {"__type__": "litellm.types.utils.Usage", "dump": {"completion_tokens": 7, "prompt_tokens": 11, "total_tokens": 18, "completion_tokens_details": null, "prompt_tokens_details": null}}
+   getattr(usage,'reasoning_tokens','<absent>') = "<absent>"
+   getattr(response,'prompt_token_ids',None) = null
+   getattr(response,'metadata','<absent>') = "<absent>"
+   getattr(response,'sglext','<absent>') = "<absent>"
+   response.get('model') = "policy"
+   response.id = "chatcmpl-mock-1"
+   response.created = 1700000000
+   message.get('tool_calls') = null
+   message.get('role') = "assistant"
+   len(choices) = 1
+   harbor._extract_token_ids = [null, null]
+   harbor._extract_logprobs = null
+   harbor._extract_provider_extra = null
+   harbor._extract_usage_info = {"prompt_tokens": 11, "completion_tokens": 7, "cache_tokens": 0, "cost_usd": 0.0}
+  HARBOR LLMResponse: {"content": "\n<think>foo</think>answer", "reasoning_content": null, "model_name": "policy", "usage": {"prompt_tokens": 11, "completion_tokens": 7, "cache_tokens": 0, "cost_usd": 0.0}, "prompt_token_ids": null, "completion_token_ids": null, "logprobs": null, "extra": null, "response_id": null}
+====================================================================================================
+CASE R03c_no_reasoning_key_unclosed_think
+  canned.choices: [{"index": 0, "message": {"role": "assistant", "content": "<think>\nnever closed"}, "logprobs": null, "finish_reason": "stop"}]
+  canned.other-top: {"usage": {"prompt_tokens": 11, "completion_tokens": 7, "total_tokens": 18}} | id/created/model: chatcmpl-mock-1 1700000000 policy
+   message.get('content') = "<think>\nnever closed"
+   message.get('reasoning_content') = null
+   hasattr(message,'reasoning_content') = false
+   getattr(message,'provider_specific_fields','<absent>') = null
+   choice.get('finish_reason') = "stop"
+   getattr(choice,'provider_specific_fields','<absent>') = {}
+   choice.get('logprobs').type = null
+   choice.get('logprobs') = null
+   usage = {"__type__": "litellm.types.utils.Usage", "dump": {"completion_tokens": 7, "prompt_tokens": 11, "total_tokens": 18, "completion_tokens_details": null, "prompt_tokens_details": null}}
+   getattr(usage,'reasoning_tokens','<absent>') = "<absent>"
+   getattr(response,'prompt_token_ids',None) = null
+   getattr(response,'metadata','<absent>') = "<absent>"
+   getattr(response,'sglext','<absent>') = "<absent>"
+   response.get('model') = "policy"
+   response.id = "chatcmpl-mock-1"
+   response.created = 1700000000
+   message.get('tool_calls') = null
+   message.get('role') = "assistant"
+   len(choices) = 1
+   harbor._extract_token_ids = [null, null]
+   harbor._extract_logprobs = null
+   harbor._extract_provider_extra = null
+   harbor._extract_usage_info = {"prompt_tokens": 11, "completion_tokens": 7, "cache_tokens": 0, "cost_usd": 0.0}
+  HARBOR LLMResponse: {"content": "<think>\nnever closed", "reasoning_content": null, "model_name": "policy", "usage": {"prompt_tokens": 11, "completion_tokens": 7, "cache_tokens": 0, "cost_usd": 0.0}, "prompt_token_ids": null, "completion_token_ids": null, "logprobs": null, "extra": null, "response_id": null}
+====================================================================================================
+CASE R03d_no_reasoning_key_only_close_tag
+  canned.choices: [{"index": 0, "message": {"role": "assistant", "content": "foo\n</think>\n\nanswer"}, "logprobs": null, "finish_reason": "stop"}]
+  canned.other-top: {"usage": {"prompt_tokens": 11, "completion_tokens": 7, "total_tokens": 18}} | id/created/model: chatcmpl-mock-1 1700000000 policy
+   message.get('content') = "foo\n</think>\n\nanswer"
+   message.get('reasoning_content') = null
+   hasattr(message,'reasoning_content') = false
+   getattr(message,'provider_specific_fields','<absent>') = null
+   choice.get('finish_reason') = "stop"
+   getattr(choice,'provider_specific_fields','<absent>') = {}
+   choice.get('logprobs').type = null
+   choice.get('logprobs') = null
+   usage = {"__type__": "litellm.types.utils.Usage", "dump": {"completion_tokens": 7, "prompt_tokens": 11, "total_tokens": 18, "completion_tokens_details": null, "prompt_tokens_details": null}}
+   getattr(usage,'reasoning_tokens','<absent>') = "<absent>"
+   getattr(response,'prompt_token_ids',None) = null
+   getattr(response,'metadata','<absent>') = "<absent>"
+   getattr(response,'sglext','<absent>') = "<absent>"
+   response.get('model') = "policy"
+   response.id = "chatcmpl-mock-1"
+   response.created = 1700000000
+   message.get('tool_calls') = null
+   message.get('role') = "assistant"
+   len(choices) = 1
+   harbor._extract_token_ids = [null, null]
+   harbor._extract_logprobs = null
+   harbor._extract_provider_extra = null
+   harbor._extract_usage_info = {"prompt_tokens": 11, "completion_tokens": 7, "cache_tokens": 0, "cost_usd": 0.0}
+  HARBOR LLMResponse: {"content": "foo\n</think>\n\nanswer", "reasoning_content": null, "model_name": "policy", "usage": {"prompt_tokens": 11, "completion_tokens": 7, "cache_tokens": 0, "cost_usd": 0.0}, "prompt_token_ids": null, "completion_token_ids": null, "logprobs": null, "extra": null, "response_id": null}
+====================================================================================================
+CASE R04_reasoning_key_only
+  canned.choices: [{"index": 0, "message": {"role": "assistant", "content": "Hello.", "reasoning": "R via reasoning key"}, "logprobs": null, "finish_reason": "stop"}]
+  canned.other-top: {"usage": {"prompt_tokens": 11, "completion_tokens": 7, "total_tokens": 18}} | id/created/model: chatcmpl-mock-1 1700000000 policy
+   message.get('content') = "Hello."
+   message.get('reasoning_content') = "R via reasoning key"
+   hasattr(message,'reasoning_content') = true
+   getattr(message,'provider_specific_fields','<absent>') = {"reasoning": "R via reasoning key"}
+   choice.get('finish_reason') = "stop"
+   getattr(choice,'provider_specific_fields','<absent>') = {}
+   choice.get('logprobs').type = null
+   choice.get('logprobs') = null
+   usage = {"__type__": "litellm.types.utils.Usage", "dump": {"completion_tokens": 7, "prompt_tokens": 11, "total_tokens": 18, "completion_tokens_details": null, "prompt_tokens_details": null}}
+   getattr(usage,'reasoning_tokens','<absent>') = "<absent>"
+   getattr(response,'prompt_token_ids',None) = null
+   getattr(response,'metadata','<absent>') = "<absent>"
+   getattr(response,'sglext','<absent>') = "<absent>"
+   response.get('model') = "policy"
+   response.id = "chatcmpl-mock-1"
+   response.created = 1700000000
+   message.get('tool_calls') = null
+   message.get('role') = "assistant"
+   len(choices) = 1
+   harbor._extract_token_ids = [null, null]
+   harbor._extract_logprobs = null
+   harbor._extract_provider_extra = null
+   harbor._extract_usage_info = {"prompt_tokens": 11, "completion_tokens": 7, "cache_tokens": 0, "cost_usd": 0.0}
+  HARBOR LLMResponse: {"content": "Hello.", "reasoning_content": "R via reasoning key", "model_name": "policy", "usage": {"prompt_tokens": 11, "completion_tokens": 7, "cache_tokens": 0, "cost_usd": 0.0}, "prompt_token_ids": null, "completion_token_ids": null, "logprobs": null, "extra": null, "response_id": null}
+====================================================================================================
+CASE R04b_both_reasoning_and_reasoning_content
+  canned.choices: [{"index": 0, "message": {"role": "assistant", "content": "Hello.", "reasoning": "via reasoning", "reasoning_content": "via reasoning_content"}, "logprobs": null, "finish_reason": "stop"}]
+  canned.other-top: {"usage": {"prompt_tokens": 11, "completion_tokens": 7, "total_tokens": 18}} | id/created/model: chatcmpl-mock-1 1700000000 policy
+   message.get('content') = "Hello."
+   message.get('reasoning_content') = "via reasoning_content"
+   hasattr(message,'reasoning_content') = true
+   getattr(message,'provider_specific_fields','<absent>') = {"reasoning": "via reasoning"}
+   choice.get('finish_reason') = "stop"
+   getattr(choice,'provider_specific_fields','<absent>') = {}
+   choice.get('logprobs').type = null
+   choice.get('logprobs') = null
+   usage = {"__type__": "litellm.types.utils.Usage", "dump": {"completion_tokens": 7, "prompt_tokens": 11, "total_tokens": 18, "completion_tokens_details": null, "prompt_tokens_details": null}}
+   getattr(usage,'reasoning_tokens','<absent>') = "<absent>"
+   getattr(response,'prompt_token_ids',None) = null
+   getattr(response,'metadata','<absent>') = "<absent>"
+   getattr(response,'sglext','<absent>') = "<absent>"
+   response.get('model') = "policy"
+   response.id = "chatcmpl-mock-1"
+   response.created = 1700000000
+   message.get('tool_calls') = null
+   message.get('role') = "assistant"
+   len(choices) = 1
+   harbor._extract_token_ids = [null, null]
+   harbor._extract_logprobs = null
+   harbor._extract_provider_extra = null
+   harbor._extract_usage_info = {"prompt_tokens": 11, "completion_tokens": 7, "cache_tokens": 0, "cost_usd": 0.0}
+  HARBOR LLMResponse: {"content": "Hello.", "reasoning_content": "via reasoning_content", "model_name": "policy", "usage": {"prompt_tokens": 11, "completion_tokens": 7, "cache_tokens": 0, "cost_usd": 0.0}, "prompt_token_ids": null, "completion_token_ids": null, "logprobs": null, "extra": null, "response_id": null}
+====================================================================================================
+CASE R04c_reasoning_content_empty_str
+  canned.choices: [{"index": 0, "message": {"role": "assistant", "content": "Hello.", "reasoning_content": ""}, "logprobs": null, "finish_reason": "stop"}]
+  canned.other-top: {"usage": {"prompt_tokens": 11, "completion_tokens": 7, "total_tokens": 18}} | id/created/model: chatcmpl-mock-1 1700000000 policy
+   message.get('content') = "Hello."
+   message.get('reasoning_content') = ""
+   hasattr(message,'reasoning_content') = true
+   getattr(message,'provider_specific_fields','<absent>') = null
+   choice.get('finish_reason') = "stop"
+   getattr(choice,'provider_specific_fields','<absent>') = {}
+   choice.get('logprobs').type = null
+   choice.get('logprobs') = null
+   usage = {"__type__": "litellm.types.utils.Usage", "dump": {"completion_tokens": 7, "prompt_tokens": 11, "total_tokens": 18, "completion_tokens_details": null, "prompt_tokens_details": null}}
+   getattr(usage,'reasoning_tokens','<absent>') = "<absent>"
+   getattr(response,'prompt_token_ids',None) = null
+   getattr(response,'metadata','<absent>') = "<absent>"
+   getattr(response,'sglext','<absent>') = "<absent>"
+   response.get('model') = "policy"
+   response.id = "chatcmpl-mock-1"
+   response.created = 1700000000
+   message.get('tool_calls') = null
+   message.get('role') = "assistant"
+   len(choices) = 1
+   harbor._extract_token_ids = [null, null]
+   harbor._extract_logprobs = null
+   harbor._extract_provider_extra = null
+   harbor._extract_usage_info = {"prompt_tokens": 11, "completion_tokens": 7, "cache_tokens": 0, "cost_usd": 0.0}
+  HARBOR LLMResponse: {"content": "Hello.", "reasoning_content": "", "model_name": "policy", "usage": {"prompt_tokens": 11, "completion_tokens": 7, "cache_tokens": 0, "cost_usd": 0.0}, "prompt_token_ids": null, "completion_token_ids": null, "logprobs": null, "extra": null, "response_id": null}
+====================================================================================================
+CASE R05_content_empty_str
+  canned.choices: [{"index": 0, "message": {"role": "assistant", "content": "", "reasoning_content": "only reasoning"}, "logprobs": null, "finish_reason": "stop"}]
+  canned.other-top: {"usage": {"prompt_tokens": 11, "completion_tokens": 7, "total_tokens": 18}} | id/created/model: chatcmpl-mock-1 1700000000 policy
+   message.get('content') = ""
+   message.get('reasoning_content') = "only reasoning"
+   hasattr(message,'reasoning_content') = true
+   getattr(message,'provider_specific_fields','<absent>') = null
+   choice.get('finish_reason') = "stop"
+   getattr(choice,'provider_specific_fields','<absent>') = {}
+   choice.get('logprobs').type = null
+   choice.get('logprobs') = null
+   usage = {"__type__": "litellm.types.utils.Usage", "dump": {"completion_tokens": 7, "prompt_tokens": 11, "total_tokens": 18, "completion_tokens_details": null, "prompt_tokens_details": null}}
+   getattr(usage,'reasoning_tokens','<absent>') = "<absent>"
+   getattr(response,'prompt_token_ids',None) = null
+   getattr(response,'metadata','<absent>') = "<absent>"
+   getattr(response,'sglext','<absent>') = "<absent>"
+   response.get('model') = "policy"
+   response.id = "chatcmpl-mock-1"
+   response.created = 1700000000
+   message.get('tool_calls') = null
+   message.get('role') = "assistant"
+   len(choices) = 1
+   harbor._extract_token_ids = [null, null]
+   harbor._extract_logprobs = null
+   harbor._extract_provider_extra = null
+   harbor._extract_usage_info = {"prompt_tokens": 11, "completion_tokens": 7, "cache_tokens": 0, "cost_usd": 0.0}
+  HARBOR LLMResponse: {"content": "", "reasoning_content": "only reasoning", "model_name": "policy", "usage": {"prompt_tokens": 11, "completion_tokens": 7, "cache_tokens": 0, "cost_usd": 0.0}, "prompt_token_ids": null, "completion_token_ids": null, "logprobs": null, "extra": null, "response_id": null}
+====================================================================================================
+CASE R06_content_null
+  canned.choices: [{"index": 0, "message": {"role": "assistant", "content": null, "reasoning_content": "only reasoning"}, "logprobs": null, "finish_reason": "stop"}]
+  canned.other-top: {"usage": {"prompt_tokens": 11, "completion_tokens": 7, "total_tokens": 18}} | id/created/model: chatcmpl-mock-1 1700000000 policy
+   message.get('content') = null
+   message.get('reasoning_content') = "only reasoning"
+   hasattr(message,'reasoning_content') = true
+   getattr(message,'provider_specific_fields','<absent>') = null
+   choice.get('finish_reason') = "stop"
+   getattr(choice,'provider_specific_fields','<absent>') = {}
+   choice.get('logprobs').type = null
+   choice.get('logprobs') = null
+   usage = {"__type__": "litellm.types.utils.Usage", "dump": {"completion_tokens": 7, "prompt_tokens": 11, "total_tokens": 18, "completion_tokens_details": null, "prompt_tokens_details": null}}
+   getattr(usage,'reasoning_tokens','<absent>') = "<absent>"
+   getattr(response,'prompt_token_ids',None) = null
+   getattr(response,'metadata','<absent>') = "<absent>"
+   getattr(response,'sglext','<absent>') = "<absent>"
+   response.get('model') = "policy"
+   response.id = "chatcmpl-mock-1"
+   response.created = 1700000000
+   message.get('tool_calls') = null
+   message.get('role') = "assistant"
+   len(choices) = 1
+   harbor._extract_token_ids = [null, null]
+   harbor._extract_logprobs = null
+   harbor._extract_provider_extra = null
+   harbor._extract_usage_info = {"prompt_tokens": 11, "completion_tokens": 7, "cache_tokens": 0, "cost_usd": 0.0}
+  HARBOR LLMResponse: {"content": "", "reasoning_content": "only reasoning", "model_name": "policy", "usage": {"prompt_tokens": 11, "completion_tokens": 7, "cache_tokens": 0, "cost_usd": 0.0}, "prompt_token_ids": null, "completion_token_ids": null, "logprobs": null, "extra": null, "response_id": null}
+====================================================================================================
+CASE R06b_content_null_no_reasoning
+  canned.choices: [{"index": 0, "message": {"role": "assistant", "content": null}, "logprobs": null, "finish_reason": "stop"}]
+  canned.other-top: {"usage": {"prompt_tokens": 11, "completion_tokens": 7, "total_tokens": 18}} | id/created/model: chatcmpl-mock-1 1700000000 policy
+   message.get('content') = null
+   message.get('reasoning_content') = null
+   hasattr(message,'reasoning_content') = false
+   getattr(message,'provider_specific_fields','<absent>') = null
+   choice.get('finish_reason') = "stop"
+   getattr(choice,'provider_specific_fields','<absent>') = {}
+   choice.get('logprobs').type = null
+   choice.get('logprobs') = null
+   usage = {"__type__": "litellm.types.utils.Usage", "dump": {"completion_tokens": 7, "prompt_tokens": 11, "total_tokens": 18, "completion_tokens_details": null, "prompt_tokens_details": null}}
+   getattr(usage,'reasoning_tokens','<absent>') = "<absent>"
+   getattr(response,'prompt_token_ids',None) = null
+   getattr(response,'metadata','<absent>') = "<absent>"
+   getattr(response,'sglext','<absent>') = "<absent>"
+   response.get('model') = "policy"
+   response.id = "chatcmpl-mock-1"
+   response.created = 1700000000
+   message.get('tool_calls') = null
+   message.get('role') = "assistant"
+   len(choices) = 1
+   harbor._extract_token_ids = [null, null]
+   harbor._extract_logprobs = null
+   harbor._extract_provider_extra = null
+   harbor._extract_usage_info = {"prompt_tokens": 11, "completion_tokens": 7, "cache_tokens": 0, "cost_usd": 0.0}
+  HARBOR LLMResponse: {"content": "", "reasoning_content": null, "model_name": "policy", "usage": {"prompt_tokens": 11, "completion_tokens": 7, "cache_tokens": 0, "cost_usd": 0.0}, "prompt_token_ids": null, "completion_token_ids": null, "logprobs": null, "extra": null, "response_id": null}
+====================================================================================================
+CASE R06c_content_key_missing
+  canned.choices: [{"index": 0, "message": {"role": "assistant"}, "logprobs": null, "finish_reason": "stop"}]
+  canned.other-top: {"usage": {"prompt_tokens": 11, "completion_tokens": 7, "total_tokens": 18}} | id/created/model: chatcmpl-mock-1 1700000000 policy
+   message.get('content') = null
+   message.get('reasoning_content') = null
+   hasattr(message,'reasoning_content') = false
+   getattr(message,'provider_specific_fields','<absent>') = null
+   choice.get('finish_reason') = "stop"
+   getattr(choice,'provider_specific_fields','<absent>') = {}
+   choice.get('logprobs').type = null
+   choice.get('logprobs') = null
+   usage = {"__type__": "litellm.types.utils.Usage", "dump": {"completion_tokens": 7, "prompt_tokens": 11, "total_tokens": 18, "completion_tokens_details": null, "prompt_tokens_details": null}}
+   getattr(usage,'reasoning_tokens','<absent>') = "<absent>"
+   getattr(response,'prompt_token_ids',None) = null
+   getattr(response,'metadata','<absent>') = "<absent>"
+   getattr(response,'sglext','<absent>') = "<absent>"
+   response.get('model') = "policy"
+   response.id = "chatcmpl-mock-1"
+   response.created = 1700000000
+   message.get('tool_calls') = null
+   message.get('role') = "assistant"
+   len(choices) = 1
+   harbor._extract_token_ids = [null, null]
+   harbor._extract_logprobs = null
+   harbor._extract_provider_extra = null
+   harbor._extract_usage_info = {"prompt_tokens": 11, "completion_tokens": 7, "cache_tokens": 0, "cost_usd": 0.0}
+  HARBOR LLMResponse: {"content": "", "reasoning_content": null, "model_name": "policy", "usage": {"prompt_tokens": 11, "completion_tokens": 7, "cache_tokens": 0, "cost_usd": 0.0}, "prompt_token_ids": null, "completion_token_ids": null, "logprobs": null, "extra": null, "response_id": null}
+====================================================================================================
+CASE R06d_content_whitespace
+  canned.choices: [{"index": 0, "message": {"role": "assistant", "content": "  \n answer with spaces \n\n"}, "logprobs": null, "finish_reason": "stop"}]
+  canned.other-top: {"usage": {"prompt_tokens": 11, "completion_tokens": 7, "total_tokens": 18}} | id/created/model: chatcmpl-mock-1 1700000000 policy
+   message.get('content') = "  \n answer with spaces \n\n"
+   message.get('reasoning_content') = null
+   hasattr(message,'reasoning_content') = false
+   getattr(message,'provider_specific_fields','<absent>') = null
+   choice.get('finish_reason') = "stop"
+   getattr(choice,'provider_specific_fields','<absent>') = {}
+   choice.get('logprobs').type = null
+   choice.get('logprobs') = null
+   usage = {"__type__": "litellm.types.utils.Usage", "dump": {"completion_tokens": 7, "prompt_tokens": 11, "total_tokens": 18, "completion_tokens_details": null, "prompt_tokens_details": null}}
+   getattr(usage,'reasoning_tokens','<absent>') = "<absent>"
+   getattr(response,'prompt_token_ids',None) = null
+   getattr(response,'metadata','<absent>') = "<absent>"
+   getattr(response,'sglext','<absent>') = "<absent>"
+   response.get('model') = "policy"
+   response.id = "chatcmpl-mock-1"
+   response.created = 1700000000
+   message.get('tool_calls') = null
+   message.get('role') = "assistant"
+   len(choices) = 1
+   harbor._extract_token_ids = [null, null]
+   harbor._extract_logprobs = null
+   harbor._extract_provider_extra = null
+   harbor._extract_usage_info = {"prompt_tokens": 11, "completion_tokens": 7, "cache_tokens": 0, "cost_usd": 0.0}
+  HARBOR LLMResponse: {"content": "  \n answer with spaces \n\n", "reasoning_content": null, "model_name": "policy", "usage": {"prompt_tokens": 11, "completion_tokens": 7, "cache_tokens": 0, "cost_usd": 0.0}, "prompt_token_ids": null, "completion_token_ids": null, "logprobs": null, "extra": null, "response_id": null}
+====================================================================================================
+CASE R06e_role_null
+  canned.choices: [{"index": 0, "message": {"role": null, "content": "x"}, "logprobs": null, "finish_reason": "stop"}]
+  canned.other-top: {"usage": {"prompt_tokens": 11, "completion_tokens": 7, "total_tokens": 18}} | id/created/model: chatcmpl-mock-1 1700000000 policy
+   message.get('content') = "x"
+   message.get('reasoning_content') = null
+   hasattr(message,'reasoning_content') = false
+   getattr(message,'provider_specific_fields','<absent>') = null
+   choice.get('finish_reason') = "stop"
+   getattr(choice,'provider_specific_fields','<absent>') = {}
+   choice.get('logprobs').type = null
+   choice.get('logprobs') = null
+   usage = {"__type__": "litellm.types.utils.Usage", "dump": {"completion_tokens": 7, "prompt_tokens": 11, "total_tokens": 18, "completion_tokens_details": null, "prompt_tokens_details": null}}
+   getattr(usage,'reasoning_tokens','<absent>') = "<absent>"
+   getattr(response,'prompt_token_ids',None) = null
+   getattr(response,'metadata','<absent>') = "<absent>"
+   getattr(response,'sglext','<absent>') = "<absent>"
+   response.get('model') = "policy"
+   response.id = "chatcmpl-mock-1"
+   response.created = 1700000000
+   message.get('tool_calls') = null
+   message.get('role') = "assistant"
+   len(choices) = 1
+   harbor._extract_token_ids = [null, null]
+   harbor._extract_logprobs = null
+   harbor._extract_provider_extra = null
+   harbor._extract_usage_info = {"prompt_tokens": 11, "completion_tokens": 7, "cache_tokens": 0, "cost_usd": 0.0}
+  HARBOR LLMResponse: {"content": "x", "reasoning_content": null, "model_name": "policy", "usage": {"prompt_tokens": 11, "completion_tokens": 7, "cache_tokens": 0, "cost_usd": 0.0}, "prompt_token_ids": null, "completion_token_ids": null, "logprobs": null, "extra": null, "response_id": null}
+====================================================================================================
+CASE R07a_finish_length
+  canned.choices: [{"index": 0, "message": {"role": "assistant", "content": "trunc"}, "logprobs": null, "finish_reason": "length"}]
+  canned.other-top: {"usage": {"prompt_tokens": 11, "completion_tokens": 7, "total_tokens": 18}} | id/created/model: chatcmpl-mock-1 1700000000 policy
+   message.get('content') = "trunc"
+   message.get('reasoning_content') = null
+   hasattr(message,'reasoning_content') = false
+   getattr(message,'provider_specific_fields','<absent>') = null
+   choice.get('finish_reason') = "length"
+   getattr(choice,'provider_specific_fields','<absent>') = {}
+   choice.get('logprobs').type = null
+   choice.get('logprobs') = null
+   usage = {"__type__": "litellm.types.utils.Usage", "dump": {"completion_tokens": 7, "prompt_tokens": 11, "total_tokens": 18, "completion_tokens_details": null, "prompt_tokens_details": null}}
+   getattr(usage,'reasoning_tokens','<absent>') = "<absent>"
+   getattr(response,'prompt_token_ids',None) = null
+   getattr(response,'metadata','<absent>') = "<absent>"
+   getattr(response,'sglext','<absent>') = "<absent>"
+   response.get('model') = "policy"
+   response.id = "chatcmpl-mock-1"
+   response.created = 1700000000
+   message.get('tool_calls') = null
+   message.get('role') = "assistant"
+   len(choices) = 1
+   harbor._extract_token_ids = [null, null]
+   harbor._extract_logprobs = null
+   harbor._extract_provider_extra = null
+   harbor._extract_usage_info = {"prompt_tokens": 11, "completion_tokens": 7, "cache_tokens": 0, "cost_usd": 0.0}
+  HARBOR LLMResponse: {"RAISED": {"class": "harbor.llms.base.OutputLengthExceededError", "mro": ["harbor.llms.base.OutputLengthExceededError", "builtins.Exception"], "str": "Model hosted_vllm/policy hit max_tokens limit. Response was truncated. Consider increasing max_tokens if possible.", "cause_chain": [], "truncated_response": "trunc"}}
+====================================================================================================
+CASE R07b_finish_stop
+  canned.choices: [{"index": 0, "message": {"role": "assistant", "content": "ok"}, "logprobs": null, "finish_reason": "stop"}]
+  canned.other-top: {"usage": {"prompt_tokens": 11, "completion_tokens": 7, "total_tokens": 18}} | id/created/model: chatcmpl-mock-1 1700000000 policy
+   message.get('content') = "ok"
+   message.get('reasoning_content') = null
+   hasattr(message,'reasoning_content') = false
+   getattr(message,'provider_specific_fields','<absent>') = null
+   choice.get('finish_reason') = "stop"
+   getattr(choice,'provider_specific_fields','<absent>') = {}
+   choice.get('logprobs').type = null
+   choice.get('logprobs') = null
+   usage = {"__type__": "litellm.types.utils.Usage", "dump": {"completion_tokens": 7, "prompt_tokens": 11, "total_tokens": 18, "completion_tokens_details": null, "prompt_tokens_details": null}}
+   getattr(usage,'reasoning_tokens','<absent>') = "<absent>"
+   getattr(response,'prompt_token_ids',None) = null
+   getattr(response,'metadata','<absent>') = "<absent>"
+   getattr(response,'sglext','<absent>') = "<absent>"
+   response.get('model') = "policy"
+   response.id = "chatcmpl-mock-1"
+   response.created = 1700000000
+   message.get('tool_calls') = null
+   message.get('role') = "assistant"
+   len(choices) = 1
+   harbor._extract_token_ids = [null, null]
+   harbor._extract_logprobs = null
+   harbor._extract_provider_extra = null
+   harbor._extract_usage_info = {"prompt_tokens": 11, "completion_tokens": 7, "cache_tokens": 0, "cost_usd": 0.0}
+  HARBOR LLMResponse: {"content": "ok", "reasoning_content": null, "model_name": "policy", "usage": {"prompt_tokens": 11, "completion_tokens": 7, "cache_tokens": 0, "cost_usd": 0.0}, "prompt_token_ids": null, "completion_token_ids": null, "logprobs": null, "extra": null, "response_id": null}
+====================================================================================================
+CASE R07c_finish_abort
+  canned.choices: [{"index": 0, "message": {"role": "assistant", "content": "ab"}, "logprobs": null, "finish_reason": "abort"}]
+  canned.other-top: {"usage": {"prompt_tokens": 11, "completion_tokens": 7, "total_tokens": 18}} | id/created/model: chatcmpl-mock-1 1700000000 policy
+   message.get('content') = "ab"
+   message.get('reasoning_content') = null
+   hasattr(message,'reasoning_content') = false
+   getattr(message,'provider_specific_fields','<absent>') = null
+   choice.get('finish_reason') = "stop"
+   getattr(choice,'provider_specific_fields','<absent>') = {"native_finish_reason": "abort"}
+   choice.get('logprobs').type = null
+   choice.get('logprobs') = null
+   usage = {"__type__": "litellm.types.utils.Usage", "dump": {"completion_tokens": 7, "prompt_tokens": 11, "total_tokens": 18, "completion_tokens_details": null, "prompt_tokens_details": null}}
+   getattr(usage,'reasoning_tokens','<absent>') = "<absent>"
+   getattr(response,'prompt_token_ids',None) = null
+   getattr(response,'metadata','<absent>') = "<absent>"
+   getattr(response,'sglext','<absent>') = "<absent>"
+   response.get('model') = "policy"
+   response.id = "chatcmpl-mock-1"
+   response.created = 1700000000
+   message.get('tool_calls') = null
+   message.get('role') = "assistant"
+   len(choices) = 1
+   harbor._extract_token_ids = [null, null]
+   harbor._extract_logprobs = null
+   harbor._extract_provider_extra = {"native_finish_reason": "abort"}
+   harbor._extract_usage_info = {"prompt_tokens": 11, "completion_tokens": 7, "cache_tokens": 0, "cost_usd": 0.0}
+  HARBOR LLMResponse: {"content": "ab", "reasoning_content": null, "model_name": "policy", "usage": {"prompt_tokens": 11, "completion_tokens": 7, "cache_tokens": 0, "cost_usd": 0.0}, "prompt_token_ids": null, "completion_token_ids": null, "logprobs": null, "extra": {"native_finish_reason": "abort"}, "response_id": null}
+====================================================================================================
+CASE R07d_finish_tool_calls_no_tools
+  canned.choices: [{"index": 0, "message": {"role": "assistant", "content": "tc"}, "logprobs": null, "finish_reason": "tool_calls"}]
+  canned.other-top: {"usage": {"prompt_tokens": 11, "completion_tokens": 7, "total_tokens": 18}} | id/created/model: chatcmpl-mock-1 1700000000 policy
+   message.get('content') = "tc"
+   message.get('reasoning_content') = null
+   hasattr(message,'reasoning_content') = false
+   getattr(message,'provider_specific_fields','<absent>') = null
+   choice.get('finish_reason') = "tool_calls"
+   getattr(choice,'provider_specific_fields','<absent>') = {}
+   choice.get('logprobs').type = null
+   choice.get('logprobs') = null
+   usage = {"__type__": "litellm.types.utils.Usage", "dump": {"completion_tokens": 7, "prompt_tokens": 11, "total_tokens": 18, "completion_tokens_details": null, "prompt_tokens_details": null}}
+   getattr(usage,'reasoning_tokens','<absent>') = "<absent>"
+   getattr(response,'prompt_token_ids',None) = null
+   getattr(response,'metadata','<absent>') = "<absent>"
+   getattr(response,'sglext','<absent>') = "<absent>"
+   response.get('model') = "policy"
+   response.id = "chatcmpl-mock-1"
+   response.created = 1700000000
+   message.get('tool_calls') = null
+   message.get('role') = "assistant"
+   len(choices) = 1
+   harbor._extract_token_ids = [null, null]
+   harbor._extract_logprobs = null
+   harbor._extract_provider_extra = null
+   harbor._extract_usage_info = {"prompt_tokens": 11, "completion_tokens": 7, "cache_tokens": 0, "cost_usd": 0.0}
+  HARBOR LLMResponse: {"content": "tc", "reasoning_content": null, "model_name": "policy", "usage": {"prompt_tokens": 11, "completion_tokens": 7, "cache_tokens": 0, "cost_usd": 0.0}, "prompt_token_ids": null, "completion_token_ids": null, "logprobs": null, "extra": null, "response_id": null}
+====================================================================================================
+CASE R07e_finish_null
+  canned.choices: [{"index": 0, "message": {"role": "assistant", "content": "n"}, "logprobs": null, "finish_reason": null}]
+  canned.other-top: {"usage": {"prompt_tokens": 11, "completion_tokens": 7, "total_tokens": 18}} | id/created/model: chatcmpl-mock-1 1700000000 policy
+   message.get('content') = "n"
+   message.get('reasoning_content') = null
+   hasattr(message,'reasoning_content') = false
+   getattr(message,'provider_specific_fields','<absent>') = null
+   choice.get('finish_reason') = "stop"
+   getattr(choice,'provider_specific_fields','<absent>') = {}
+   choice.get('logprobs').type = null
+   choice.get('logprobs') = null
+   usage = {"__type__": "litellm.types.utils.Usage", "dump": {"completion_tokens": 7, "prompt_tokens": 11, "total_tokens": 18, "completion_tokens_details": null, "prompt_tokens_details": null}}
+   getattr(usage,'reasoning_tokens','<absent>') = "<absent>"
+   getattr(response,'prompt_token_ids',None) = null
+   getattr(response,'metadata','<absent>') = "<absent>"
+   getattr(response,'sglext','<absent>') = "<absent>"
+   response.get('model') = "policy"
+   response.id = "chatcmpl-mock-1"
+   response.created = 1700000000
+   message.get('tool_calls') = null
+   message.get('role') = "assistant"
+   len(choices) = 1
+   harbor._extract_token_ids = [null, null]
+   harbor._extract_logprobs = null
+   harbor._extract_provider_extra = null
+   harbor._extract_usage_info = {"prompt_tokens": 11, "completion_tokens": 7, "cache_tokens": 0, "cost_usd": 0.0}
+  HARBOR LLMResponse: {"content": "n", "reasoning_content": null, "model_name": "policy", "usage": {"prompt_tokens": 11, "completion_tokens": 7, "cache_tokens": 0, "cost_usd": 0.0}, "prompt_token_ids": null, "completion_token_ids": null, "logprobs": null, "extra": null, "response_id": null}
+====================================================================================================
+CASE R07f_finish_omitted
+  canned.choices: [{"index": 0, "message": {"role": "assistant", "content": "n"}, "logprobs": null}]
+  canned.other-top: {"usage": {"prompt_tokens": 11, "completion_tokens": 7, "total_tokens": 18}} | id/created/model: chatcmpl-mock-1 1700000000 policy
+   message.get('content') = "n"
+   message.get('reasoning_content') = null
+   hasattr(message,'reasoning_content') = false
+   getattr(message,'provider_specific_fields','<absent>') = null
+   choice.get('finish_reason') = "stop"
+   getattr(choice,'provider_specific_fields','<absent>') = {}
+   choice.get('logprobs').type = null
+   choice.get('logprobs') = null
+   usage = {"__type__": "litellm.types.utils.Usage", "dump": {"completion_tokens": 7, "prompt_tokens": 11, "total_tokens": 18, "completion_tokens_details": null, "prompt_tokens_details": null}}
+   getattr(usage,'reasoning_tokens','<absent>') = "<absent>"
+   getattr(response,'prompt_token_ids',None) = null
+   getattr(response,'metadata','<absent>') = "<absent>"
+   getattr(response,'sglext','<absent>') = "<absent>"
+   response.get('model') = "policy"
+   response.id = "chatcmpl-mock-1"
+   response.created = 1700000000
+   message.get('tool_calls') = null
+   message.get('role') = "assistant"
+   len(choices) = 1
+   harbor._extract_token_ids = [null, null]
+   harbor._extract_logprobs = null
+   harbor._extract_provider_extra = null
+   harbor._extract_usage_info = {"prompt_tokens": 11, "completion_tokens": 7, "cache_tokens": 0, "cost_usd": 0.0}
+  HARBOR LLMResponse: {"content": "n", "reasoning_content": null, "model_name": "policy", "usage": {"prompt_tokens": 11, "completion_tokens": 7, "cache_tokens": 0, "cost_usd": 0.0}, "prompt_token_ids": null, "completion_token_ids": null, "logprobs": null, "extra": null, "response_id": null}
+====================================================================================================
+CASE R07g_finish_content_filter
+  canned.choices: [{"index": 0, "message": {"role": "assistant", "content": "cf"}, "logprobs": null, "finish_reason": "content_filter"}]
+  canned.other-top: {"usage": {"prompt_tokens": 11, "completion_tokens": 7, "total_tokens": 18}} | id/created/model: chatcmpl-mock-1 1700000000 policy
+   message.get('content') = "cf"
+   message.get('reasoning_content') = null
+   hasattr(message,'reasoning_content') = false
+   getattr(message,'provider_specific_fields','<absent>') = null
+   choice.get('finish_reason') = "content_filter"
+   getattr(choice,'provider_specific_fields','<absent>') = {}
+   choice.get('logprobs').type = null
+   choice.get('logprobs') = null
+   usage = {"__type__": "litellm.types.utils.Usage", "dump": {"completion_tokens": 7, "prompt_tokens": 11, "total_tokens": 18, "completion_tokens_details": null, "prompt_tokens_details": null}}
+   getattr(usage,'reasoning_tokens','<absent>') = "<absent>"
+   getattr(response,'prompt_token_ids',None) = null
+   getattr(response,'metadata','<absent>') = "<absent>"
+   getattr(response,'sglext','<absent>') = "<absent>"
+   response.get('model') = "policy"
+   response.id = "chatcmpl-mock-1"
+   response.created = 1700000000
+   message.get('tool_calls') = null
+   message.get('role') = "assistant"
+   len(choices) = 1
+   harbor._extract_token_ids = [null, null]
+   harbor._extract_logprobs = null
+   harbor._extract_provider_extra = null
+   harbor._extract_usage_info = {"prompt_tokens": 11, "completion_tokens": 7, "cache_tokens": 0, "cost_usd": 0.0}
+  HARBOR LLMResponse: {"content": "cf", "reasoning_content": null, "model_name": "policy", "usage": {"prompt_tokens": 11, "completion_tokens": 7, "cache_tokens": 0, "cost_usd": 0.0}, "prompt_token_ids": null, "completion_token_ids": null, "logprobs": null, "extra": null, "response_id": null}
+====================================================================================================
+CASE R07h_finish_eos
+  canned.choices: [{"index": 0, "message": {"role": "assistant", "content": "e"}, "logprobs": null, "finish_reason": "eos"}]
+  canned.other-top: {"usage": {"prompt_tokens": 11, "completion_tokens": 7, "total_tokens": 18}} | id/created/model: chatcmpl-mock-1 1700000000 policy
+   message.get('content') = "e"
+   message.get('reasoning_content') = null
+   hasattr(message,'reasoning_content') = false
+   getattr(message,'provider_specific_fields','<absent>') = null
+   choice.get('finish_reason') = "stop"
+   getattr(choice,'provider_specific_fields','<absent>') = {"native_finish_reason": "eos"}
+   choice.get('logprobs').type = null
+   choice.get('logprobs') = null
+   usage = {"__type__": "litellm.types.utils.Usage", "dump": {"completion_tokens": 7, "prompt_tokens": 11, "total_tokens": 18, "completion_tokens_details": null, "prompt_tokens_details": null}}
+   getattr(usage,'reasoning_tokens','<absent>') = "<absent>"
+   getattr(response,'prompt_token_ids',None) = null
+   getattr(response,'metadata','<absent>') = "<absent>"
+   getattr(response,'sglext','<absent>') = "<absent>"
+   response.get('model') = "policy"
+   response.id = "chatcmpl-mock-1"
+   response.created = 1700000000
+   message.get('tool_calls') = null
+   message.get('role') = "assistant"
+   len(choices) = 1
+   harbor._extract_token_ids = [null, null]
+   harbor._extract_logprobs = null
+   harbor._extract_provider_extra = {"native_finish_reason": "eos"}
+   harbor._extract_usage_info = {"prompt_tokens": 11, "completion_tokens": 7, "cache_tokens": 0, "cost_usd": 0.0}
+  HARBOR LLMResponse: {"content": "e", "reasoning_content": null, "model_name": "policy", "usage": {"prompt_tokens": 11, "completion_tokens": 7, "cache_tokens": 0, "cost_usd": 0.0}, "prompt_token_ids": null, "completion_token_ids": null, "logprobs": null, "extra": {"native_finish_reason": "eos"}, "response_id": null}
+====================================================================================================
+CASE R07i_stop_with_tool_calls
+  canned.choices: [{"index": 0, "message": {"role": "assistant", "content": null, "tool_calls": [{"id": "call_1", "type": "function", "function": {"name": "f", "arguments": "{}"}}]}, "logprobs": null, "finish_reason": "stop"}]
+  canned.other-top: {"usage": {"prompt_tokens": 11, "completion_tokens": 7, "total_tokens": 18}} | id/created/model: chatcmpl-mock-1 1700000000 policy
+   message.get('content') = null
+   message.get('reasoning_content') = null
+   hasattr(message,'reasoning_content') = false
+   getattr(message,'provider_specific_fields','<absent>') = null
+   choice.get('finish_reason') = "tool_calls"
+   getattr(choice,'provider_specific_fields','<absent>') = {}
+   choice.get('logprobs').type = null
+   choice.get('logprobs') = null
+   usage = {"__type__": "litellm.types.utils.Usage", "dump": {"completion_tokens": 7, "prompt_tokens": 11, "total_tokens": 18, "completion_tokens_details": null, "prompt_tokens_details": null}}
+   getattr(usage,'reasoning_tokens','<absent>') = "<absent>"
+   getattr(response,'prompt_token_ids',None) = null
+   getattr(response,'metadata','<absent>') = "<absent>"
+   getattr(response,'sglext','<absent>') = "<absent>"
+   response.get('model') = "policy"
+   response.id = "chatcmpl-mock-1"
+   response.created = 1700000000
+   message.get('tool_calls') = {"__repr__": "[ChatCompletionMessageToolCall(function=Function(arguments='{}', name='f'), id='call_1', type='function')]", "__type__": "builtins.list"}
+   message.get('role') = "assistant"
+   len(choices) = 1
+   harbor._extract_token_ids = [null, null]
+   harbor._extract_logprobs = null
+   harbor._extract_provider_extra = null
+   harbor._extract_usage_info = {"prompt_tokens": 11, "completion_tokens": 7, "cache_tokens": 0, "cost_usd": 0.0}
+  HARBOR LLMResponse: {"content": "", "reasoning_content": null, "model_name": "policy", "usage": {"prompt_tokens": 11, "completion_tokens": 7, "cache_tokens": 0, "cost_usd": 0.0}, "prompt_token_ids": null, "completion_token_ids": null, "logprobs": null, "extra": null, "response_id": null}
+====================================================================================================
+CASE R07j_finish_function_call
+  canned.choices: [{"index": 0, "message": {"role": "assistant", "content": "fc"}, "logprobs": null, "finish_reason": "function_call"}]
+  canned.other-top: {"usage": {"prompt_tokens": 11, "completion_tokens": 7, "total_tokens": 18}} | id/created/model: chatcmpl-mock-1 1700000000 policy
+   message.get('content') = "fc"
+   message.get('reasoning_content') = null
+   hasattr(message,'reasoning_content') = false
+   getattr(message,'provider_specific_fields','<absent>') = null
+   choice.get('finish_reason') = "function_call"
+   getattr(choice,'provider_specific_fields','<absent>') = {}
+   choice.get('logprobs').type = null
+   choice.get('logprobs') = null
+   usage = {"__type__": "litellm.types.utils.Usage", "dump": {"completion_tokens": 7, "prompt_tokens": 11, "total_tokens": 18, "completion_tokens_details": null, "prompt_tokens_details": null}}
+   getattr(usage,'reasoning_tokens','<absent>') = "<absent>"
+   getattr(response,'prompt_token_ids',None) = null
+   getattr(response,'metadata','<absent>') = "<absent>"
+   getattr(response,'sglext','<absent>') = "<absent>"
+   response.get('model') = "policy"
+   response.id = "chatcmpl-mock-1"
+   response.created = 1700000000
+   message.get('tool_calls') = null
+   message.get('role') = "assistant"
+   len(choices) = 1
+   harbor._extract_token_ids = [null, null]
+   harbor._extract_logprobs = null
+   harbor._extract_provider_extra = null
+   harbor._extract_usage_info = {"prompt_tokens": 11, "completion_tokens": 7, "cache_tokens": 0, "cost_usd": 0.0}
+  HARBOR LLMResponse: {"content": "fc", "reasoning_content": null, "model_name": "policy", "usage": {"prompt_tokens": 11, "completion_tokens": 7, "cache_tokens": 0, "cost_usd": 0.0}, "prompt_token_ids": null, "completion_token_ids": null, "logprobs": null, "extra": null, "response_id": null}
+====================================================================================================
+CASE R08a_usage_cached
+  canned.choices: [{"index": 0, "message": {"role": "assistant", "content": "u"}, "logprobs": null, "finish_reason": "stop"}]
+  canned.other-top: {"usage": {"prompt_tokens": 100, "completion_tokens": 20, "total_tokens": 120, "prompt_tokens_details": {"cached_tokens": 64}}} | id/created/model: chatcmpl-mock-1 1700000000 policy
+   message.get('content') = "u"
+   message.get('reasoning_content') = null
+   hasattr(message,'reasoning_content') = false
+   getattr(message,'provider_specific_fields','<absent>') = null
+   choice.get('finish_reason') = "stop"
+   getattr(choice,'provider_specific_fields','<absent>') = {}
+   choice.get('logprobs').type = null
+   choice.get('logprobs') = null
+   usage = {"__type__": "litellm.types.utils.Usage", "dump": {"completion_tokens": 20, "prompt_tokens": 100, "total_tokens": 120, "completion_tokens_details": null, "prompt_tokens_details": {"audio_tokens": null, "cached_tokens": 64, "text_tokens": null, "image_tokens": null, "video_tokens": null}}}
+   getattr(usage,'reasoning_tokens','<absent>') = "<absent>"
+   getattr(response,'prompt_token_ids',None) = null
+   getattr(response,'metadata','<absent>') = "<absent>"
+   getattr(response,'sglext','<absent>') = "<absent>"
+   response.get('model') = "policy"
+   response.id = "chatcmpl-mock-1"
+   response.created = 1700000000
+   message.get('tool_calls') = null
+   message.get('role') = "assistant"
+   len(choices) = 1
+   harbor._extract_token_ids = [null, null]
+   harbor._extract_logprobs = null
+   harbor._extract_provider_extra = null
+   harbor._extract_usage_info = {"prompt_tokens": 100, "completion_tokens": 20, "cache_tokens": 64, "cost_usd": 0.0}
+  HARBOR LLMResponse: {"content": "u", "reasoning_content": null, "model_name": "policy", "usage": {"prompt_tokens": 100, "completion_tokens": 20, "cache_tokens": 64, "cost_usd": 0.0}, "prompt_token_ids": null, "completion_token_ids": null, "logprobs": null, "extra": null, "response_id": null}
+====================================================================================================
+CASE R08b_usage_sglang
+  canned.choices: [{"index": 0, "message": {"role": "assistant", "content": "u"}, "logprobs": null, "finish_reason": "stop"}]
+  canned.other-top: {"usage": {"prompt_tokens": 100, "total_tokens": 120, "completion_tokens": 20, "prompt_tokens_details": null, "reasoning_tokens": 5}} | id/created/model: chatcmpl-mock-1 1700000000 policy
+   message.get('content') = "u"
+   message.get('reasoning_content') = null
+   hasattr(message,'reasoning_content') = false
+   getattr(message,'provider_specific_fields','<absent>') = null
+   choice.get('finish_reason') = "stop"
+   getattr(choice,'provider_specific_fields','<absent>') = {}
+   choice.get('logprobs').type = null
+   choice.get('logprobs') = null
+   usage = {"__type__": "litellm.types.utils.Usage", "dump": {"completion_tokens": 20, "prompt_tokens": 100, "total_tokens": 120, "completion_tokens_details": {"accepted_prediction_tokens": null, "audio_tokens": null, "reasoning_tokens": 5, "rejected_prediction_tokens": null, "text_tokens": 15, "image_tokens": null, "video_tokens": null}, "prompt_tokens_details": null}}
+   getattr(usage,'reasoning_tokens','<absent>') = "<absent>"
+   getattr(response,'prompt_token_ids',None) = null
+   getattr(response,'metadata','<absent>') = "<absent>"
+   getattr(response,'sglext','<absent>') = "<absent>"
+   response.get('model') = "policy"
+   response.id = "chatcmpl-mock-1"
+   response.created = 1700000000
+   message.get('tool_calls') = null
+   message.get('role') = "assistant"
+   len(choices) = 1
+   harbor._extract_token_ids = [null, null]
+   harbor._extract_logprobs = null
+   harbor._extract_provider_extra = null
+   harbor._extract_usage_info = {"prompt_tokens": 100, "completion_tokens": 20, "cache_tokens": 0, "cost_usd": 0.0}
+  HARBOR LLMResponse: {"content": "u", "reasoning_content": null, "model_name": "policy", "usage": {"prompt_tokens": 100, "completion_tokens": 20, "cache_tokens": 0, "cost_usd": 0.0}, "prompt_token_ids": null, "completion_token_ids": null, "logprobs": null, "extra": null, "response_id": null}
+====================================================================================================
+CASE R08c_usage_missing
+  canned.choices: [{"index": 0, "message": {"role": "assistant", "content": "u"}, "logprobs": null, "finish_reason": "stop"}]
+  canned.other-top: {} | id/created/model: chatcmpl-mock-1 1700000000 policy
+   message.get('content') = "u"
+   message.get('reasoning_content') = null
+   hasattr(message,'reasoning_content') = false
+   getattr(message,'provider_specific_fields','<absent>') = null
+   choice.get('finish_reason') = "stop"
+   getattr(choice,'provider_specific_fields','<absent>') = {}
+   choice.get('logprobs').type = null
+   choice.get('logprobs') = null
+   usage = {"__type__": "litellm.types.utils.Usage", "dump": {"completion_tokens": 0, "prompt_tokens": 0, "total_tokens": 0, "completion_tokens_details": null, "prompt_tokens_details": null}}
+   getattr(usage,'reasoning_tokens','<absent>') = "<absent>"
+   getattr(response,'prompt_token_ids',None) = null
+   getattr(response,'metadata','<absent>') = "<absent>"
+   getattr(response,'sglext','<absent>') = "<absent>"
+   response.get('model') = "policy"
+   response.id = "chatcmpl-mock-1"
+   response.created = 1700000000
+   message.get('tool_calls') = null
+   message.get('role') = "assistant"
+   len(choices) = 1
+   harbor._extract_token_ids = [null, null]
+   harbor._extract_logprobs = null
+   harbor._extract_provider_extra = null
+   harbor._extract_usage_info = {"prompt_tokens": 0, "completion_tokens": 0, "cache_tokens": 0, "cost_usd": 0.0}
+  HARBOR LLMResponse: {"content": "u", "reasoning_content": null, "model_name": "policy", "usage": {"prompt_tokens": 0, "completion_tokens": 0, "cache_tokens": 0, "cost_usd": 0.0}, "prompt_token_ids": null, "completion_token_ids": null, "logprobs": null, "extra": null, "response_id": null}
+====================================================================================================
+CASE R08d_usage_null
+  canned.choices: [{"index": 0, "message": {"role": "assistant", "content": "u"}, "logprobs": null, "finish_reason": "stop"}]
+  canned.other-top: {"usage": null} | id/created/model: chatcmpl-mock-1 1700000000 policy
+   message.get('content') = "u"
+   message.get('reasoning_content') = null
+   hasattr(message,'reasoning_content') = false
+   getattr(message,'provider_specific_fields','<absent>') = null
+   choice.get('finish_reason') = "stop"
+   getattr(choice,'provider_specific_fields','<absent>') = {}
+   choice.get('logprobs').type = null
+   choice.get('logprobs') = null
+   usage = {"__type__": "litellm.types.utils.Usage", "dump": {"completion_tokens": 0, "prompt_tokens": 0, "total_tokens": 0, "completion_tokens_details": null, "prompt_tokens_details": null}}
+   getattr(usage,'reasoning_tokens','<absent>') = "<absent>"
+   getattr(response,'prompt_token_ids',None) = null
+   getattr(response,'metadata','<absent>') = "<absent>"
+   getattr(response,'sglext','<absent>') = "<absent>"
+   response.get('model') = "policy"
+   response.id = "chatcmpl-mock-1"
+   response.created = 1700000000
+   message.get('tool_calls') = null
+   message.get('role') = "assistant"
+   len(choices) = 1
+   harbor._extract_token_ids = [null, null]
+   harbor._extract_logprobs = null
+   harbor._extract_provider_extra = null
+   harbor._extract_usage_info = {"prompt_tokens": 0, "completion_tokens": 0, "cache_tokens": 0, "cost_usd": 0.0}
+  HARBOR LLMResponse: {"content": "u", "reasoning_content": null, "model_name": "policy", "usage": {"prompt_tokens": 0, "completion_tokens": 0, "cache_tokens": 0, "cost_usd": 0.0}, "prompt_token_ids": null, "completion_token_ids": null, "logprobs": null, "extra": null, "response_id": null}
+====================================================================================================
+CASE R08e_usage_completion_details
+  canned.choices: [{"index": 0, "message": {"role": "assistant", "content": "u"}, "logprobs": null, "finish_reason": "stop"}]
+  canned.other-top: {"usage": {"prompt_tokens": 100, "completion_tokens": 20, "total_tokens": 120, "completion_tokens_details": {"reasoning_tokens": 9}, "prompt_tokens_details": {"cached_tokens": 0}}} | id/created/model: chatcmpl-mock-1 1700000000 policy
+   message.get('content') = "u"
+   message.get('reasoning_content') = null
+   hasattr(message,'reasoning_content') = false
+   getattr(message,'provider_specific_fields','<absent>') = null
+   choice.get('finish_reason') = "stop"
+   getattr(choice,'provider_specific_fields','<absent>') = {}
+   choice.get('logprobs').type = null
+   choice.get('logprobs') = null
+   usage = {"__type__": "litellm.types.utils.Usage", "dump": {"completion_tokens": 20, "prompt_tokens": 100, "total_tokens": 120, "completion_tokens_details": {"accepted_prediction_tokens": null, "audio_tokens": null, "reasoning_tokens": 9, "rejected_prediction_tokens": null, "text_tokens": null, "image_tokens": null, "video_tokens": null}, "prompt_tokens_details": {"audio_tokens": null, "cached_tokens": 0, "text_tokens": null, "image_tokens": null, "video_tokens": null}}}
+   getattr(usage,'reasoning_tokens','<absent>') = "<absent>"
+   getattr(response,'prompt_token_ids',None) = null
+   getattr(response,'metadata','<absent>') = "<absent>"
+   getattr(response,'sglext','<absent>') = "<absent>"
+   response.get('model') = "policy"
+   response.id = "chatcmpl-mock-1"
+   response.created = 1700000000
+   message.get('tool_calls') = null
+   message.get('role') = "assistant"
+   len(choices) = 1
+   harbor._extract_token_ids = [null, null]
+   harbor._extract_logprobs = null
+   harbor._extract_provider_extra = null
+   harbor._extract_usage_info = {"prompt_tokens": 100, "completion_tokens": 20, "cache_tokens": 0, "cost_usd": 0.0}
+  HARBOR LLMResponse: {"content": "u", "reasoning_content": null, "model_name": "policy", "usage": {"prompt_tokens": 100, "completion_tokens": 20, "cache_tokens": 0, "cost_usd": 0.0}, "prompt_token_ids": null, "completion_token_ids": null, "logprobs": null, "extra": null, "response_id": null}
+====================================================================================================
+CASE R08f_usage_sglang_reasoning0
+  canned.choices: [{"index": 0, "message": {"role": "assistant", "content": "u"}, "logprobs": null, "finish_reason": "stop"}]
+  canned.other-top: {"usage": {"prompt_tokens": 100, "total_tokens": 120, "completion_tokens": 20, "prompt_tokens_details": null, "reasoning_tokens": 0}} | id/created/model: chatcmpl-mock-1 1700000000 policy
+   message.get('content') = "u"
+   message.get('reasoning_content') = null
+   hasattr(message,'reasoning_content') = false
+   getattr(message,'provider_specific_fields','<absent>') = null
+   choice.get('finish_reason') = "stop"
+   getattr(choice,'provider_specific_fields','<absent>') = {}
+   choice.get('logprobs').type = null
+   choice.get('logprobs') = null
+   usage = {"__type__": "litellm.types.utils.Usage", "dump": {"completion_tokens": 20, "prompt_tokens": 100, "total_tokens": 120, "completion_tokens_details": null, "prompt_tokens_details": null}}
+   getattr(usage,'reasoning_tokens','<absent>') = "<absent>"
+   getattr(response,'prompt_token_ids',None) = null
+   getattr(response,'metadata','<absent>') = "<absent>"
+   getattr(response,'sglext','<absent>') = "<absent>"
+   response.get('model') = "policy"
+   response.id = "chatcmpl-mock-1"
+   response.created = 1700000000
+   message.get('tool_calls') = null
+   message.get('role') = "assistant"
+   len(choices) = 1
+   harbor._extract_token_ids = [null, null]
+   harbor._extract_logprobs = null
+   harbor._extract_provider_extra = null
+   harbor._extract_usage_info = {"prompt_tokens": 100, "completion_tokens": 20, "cache_tokens": 0, "cost_usd": 0.0}
+  HARBOR LLMResponse: {"content": "u", "reasoning_content": null, "model_name": "policy", "usage": {"prompt_tokens": 100, "completion_tokens": 20, "cache_tokens": 0, "cost_usd": 0.0}, "prompt_token_ids": null, "completion_token_ids": null, "logprobs": null, "extra": null, "response_id": null}
+====================================================================================================
+CASE R09_vllm_token_ids
+  canned.choices: [{"index": 0, "message": {"role": "assistant", "content": "Hello.", "reasoning_content": "rc"}, "logprobs": {"content": [{"token": "Hello", "bytes": [72, 101, 108, 108, 111], "logprob": -0.125, "top_logprobs": []}, {"token": ".", "bytes": [46], "logprob": -1.5, "top_logprobs": [{"token": ".", "bytes": [46], "logprob": -1.5}]}]}, "finish_reason": "stop", "token_ids": [4, 5, 6], "stop_reason": null}]
+  canned.other-top: {"usage": {"prompt_tokens": 11, "completion_tokens": 7, "total_tokens": 18}, "prompt_token_ids": [1, 2, 3], "prompt_logprobs": null, "kv_transfer_params": null} | id/created/model: chatcmpl-mock-1 1700000000 policy
+   message.get('content') = "Hello."
+   message.get('reasoning_content') = "rc"
+   hasattr(message,'reasoning_content') = true
+   getattr(message,'provider_specific_fields','<absent>') = null
+   choice.get('finish_reason') = "stop"
+   getattr(choice,'provider_specific_fields','<absent>') = {"stop_reason": null, "token_ids": [4, 5, 6]}
+   choice.get('logprobs').type = "litellm.types.utils.ChoiceLogprobs"
+   choice.get('logprobs') = {"__type__": "litellm.types.utils.ChoiceLogprobs", "dump": {"content": [{"token": "Hello", "bytes": [72, 101, 108, 108, 111], "logprob": -0.125, "top_logprobs": []}, {"token": ".", "bytes": [46], "logprob": -1.5, "top_logprobs": [{"token": ".", "bytes": [46], "logprob": -1.5}]}]}}
+   usage = {"__type__": "litellm.types.utils.Usage", "dump": {"completion_tokens": 7, "prompt_tokens": 11, "total_tokens": 18, "completion_tokens_details": null, "prompt_tokens_details": null}}
+   getattr(usage,'reasoning_tokens','<absent>') = "<absent>"
+   getattr(response,'prompt_token_ids',None) = [1, 2, 3]
+   getattr(response,'metadata','<absent>') = "<absent>"
+   getattr(response,'sglext','<absent>') = "<absent>"
+   response.get('model') = "policy"
+   response.id = "chatcmpl-mock-1"
+   response.created = 1700000000
+   message.get('tool_calls') = null
+   message.get('role') = "assistant"
+   len(choices) = 1
+   harbor._extract_token_ids = [[1, 2, 3], [4, 5, 6]]
+   harbor._extract_logprobs = [-0.125, -1.5]
+   harbor._extract_provider_extra = {"stop_reason": null}
+   harbor._extract_usage_info = {"prompt_tokens": 11, "completion_tokens": 7, "cache_tokens": 0, "cost_usd": 0.0}
+  HARBOR LLMResponse: {"content": "Hello.", "reasoning_content": "rc", "model_name": "policy", "usage": {"prompt_tokens": 11, "completion_tokens": 7, "cache_tokens": 0, "cost_usd": 0.0}, "prompt_token_ids": [1, 2, 3], "completion_token_ids": [4, 5, 6], "logprobs": [-0.125, -1.5], "extra": {"stop_reason": null}, "response_id": null}
+====================================================================================================
+CASE R10_sglang_token_ids
+  canned.choices: [{"index": 0, "message": {"role": "assistant", "content": "Hello.", "reasoning_content": "rc"}, "logprobs": {"content": [{"token": "Hello", "bytes": [72, 101, 108, 108, 111], "logprob": -0.125, "top_logprobs": []}, {"token": ".", "bytes": [46], "logprob": -1.5, "top_logprobs": [{"token": ".", "bytes": [46], "logprob": -1.5}]}]}, "finish_reason": "stop", "matched_stop": 151645, "prompt_token_ids": [1, 2, 3], "response_token_ids": [4, 5, 6], "meta_info": {"id": "x"}}]
+  canned.other-top: {"usage": {"prompt_tokens": 3, "total_tokens": 6, "completion_tokens": 3, "prompt_tokens_details": null, "reasoning_tokens": 0}, "metadata": {"weight_version": "default"}, "sglext": {"input_ids": [1, 2, 3]}} | id/created/model: chatcmpl-mock-1 1700000000 policy
+   message.get('content') = "Hello."
+   message.get('reasoning_content') = "rc"
+   hasattr(message,'reasoning_content') = true
+   getattr(message,'provider_specific_fields','<absent>') = null
+   choice.get('finish_reason') = "stop"
+   getattr(choice,'provider_specific_fields','<absent>') = {"response_token_ids": [4, 5, 6], "prompt_token_ids": [1, 2, 3], "meta_info": {"id": "x"}, "matched_stop": 151645}
+   choice.get('logprobs').type = "litellm.types.utils.ChoiceLogprobs"
+   choice.get('logprobs') = {"__type__": "litellm.types.utils.ChoiceLogprobs", "dump": {"content": [{"token": "Hello", "bytes": [72, 101, 108, 108, 111], "logprob": -0.125, "top_logprobs": []}, {"token": ".", "bytes": [46], "logprob": -1.5, "top_logprobs": [{"token": ".", "bytes": [46], "logprob": -1.5}]}]}}
+   usage = {"__type__": "litellm.types.utils.Usage", "dump": {"completion_tokens": 3, "prompt_tokens": 3, "total_tokens": 6, "completion_tokens_details": null, "prompt_tokens_details": null}}
+   getattr(usage,'reasoning_tokens','<absent>') = "<absent>"
+   getattr(response,'prompt_token_ids',None) = null
+   getattr(response,'metadata','<absent>') = {"weight_version": "default"}
+   getattr(response,'sglext','<absent>') = {"input_ids": [1, 2, 3]}
+   response.get('model') = "policy"
+   response.id = "chatcmpl-mock-1"
+   response.created = 1700000000
+   message.get('tool_calls') = null
+   message.get('role') = "assistant"
+   len(choices) = 1
+   harbor._extract_token_ids = [null, null]
+   harbor._extract_logprobs = [-0.125, -1.5]
+   harbor._extract_provider_extra = {"response_token_ids": [4, 5, 6], "prompt_token_ids": [1, 2, 3], "meta_info": {"id": "x"}, "matched_stop": 151645}
+   harbor._extract_usage_info = {"prompt_tokens": 3, "completion_tokens": 3, "cache_tokens": 0, "cost_usd": 0.0}
+  HARBOR LLMResponse: {"content": "Hello.", "reasoning_content": "rc", "model_name": "policy", "usage": {"prompt_tokens": 3, "completion_tokens": 3, "cache_tokens": 0, "cost_usd": 0.0}, "prompt_token_ids": null, "completion_token_ids": null, "logprobs": [-0.125, -1.5], "extra": {"response_token_ids": [4, 5, 6], "prompt_token_ids": [1, 2, 3], "meta_info": {"id": "x"}, "matched_stop": 151645}, "response_id": null}
+====================================================================================================
+CASE R11_choice_psf_key_from_server
+  canned.choices: [{"index": 0, "message": {"role": "assistant", "content": "x", "provider_specific_fields": {"msg_field": 1}}, "logprobs": null, "finish_reason": "stop", "provider_specific_fields": {"token_ids": [7, 8]}, "token_ids": [9]}]
+  canned.other-top: {"usage": {"prompt_tokens": 11, "completion_tokens": 7, "total_tokens": 18}} | id/created/model: chatcmpl-mock-1 1700000000 policy
+   message.get('content') = "x"
+   message.get('reasoning_content') = null
+   hasattr(message,'reasoning_content') = false
+   getattr(message,'provider_specific_fields','<absent>') = {"msg_field": 1}
+   choice.get('finish_reason') = "stop"
+   getattr(choice,'provider_specific_fields','<absent>') = {"token_ids": [9]}
+   choice.get('logprobs').type = null
+   choice.get('logprobs') = null
+   usage = {"__type__": "litellm.types.utils.Usage", "dump": {"completion_tokens": 7, "prompt_tokens": 11, "total_tokens": 18, "completion_tokens_details": null, "prompt_tokens_details": null}}
+   getattr(usage,'reasoning_tokens','<absent>') = "<absent>"
+   getattr(response,'prompt_token_ids',None) = null
+   getattr(response,'metadata','<absent>') = "<absent>"
+   getattr(response,'sglext','<absent>') = "<absent>"
+   response.get('model') = "policy"
+   response.id = "chatcmpl-mock-1"
+   response.created = 1700000000
+   message.get('tool_calls') = null
+   message.get('role') = "assistant"
+   len(choices) = 1
+   harbor._extract_token_ids = [null, [9]]
+   harbor._extract_logprobs = null
+   harbor._extract_provider_extra = null
+   harbor._extract_usage_info = {"prompt_tokens": 11, "completion_tokens": 7, "cache_tokens": 0, "cost_usd": 0.0}
+  HARBOR LLMResponse: {"content": "x", "reasoning_content": null, "model_name": "policy", "usage": {"prompt_tokens": 11, "completion_tokens": 7, "cache_tokens": 0, "cost_usd": 0.0}, "prompt_token_ids": null, "completion_token_ids": [9], "logprobs": null, "extra": null, "response_id": null}
+====================================================================================================
+CASE R12_logprobs_only
+  canned.choices: [{"index": 0, "message": {"role": "assistant", "content": "Hello."}, "logprobs": {"content": [{"token": "Hello", "bytes": [72, 101, 108, 108, 111], "logprob": -0.125, "top_logprobs": []}, {"token": ".", "bytes": [46], "logprob": -1.5, "top_logprobs": [{"token": ".", "bytes": [46], "logprob": -1.5}]}]}, "finish_reason": "stop"}]
+  canned.other-top: {"usage": {"prompt_tokens": 11, "completion_tokens": 7, "total_tokens": 18}} | id/created/model: chatcmpl-mock-1 1700000000 policy
+   message.get('content') = "Hello."
+   message.get('reasoning_content') = null
+   hasattr(message,'reasoning_content') = false
+   getattr(message,'provider_specific_fields','<absent>') = null
+   choice.get('finish_reason') = "stop"
+   getattr(choice,'provider_specific_fields','<absent>') = {}
+   choice.get('logprobs').type = "litellm.types.utils.ChoiceLogprobs"
+   choice.get('logprobs') = {"__type__": "litellm.types.utils.ChoiceLogprobs", "dump": {"content": [{"token": "Hello", "bytes": [72, 101, 108, 108, 111], "logprob": -0.125, "top_logprobs": []}, {"token": ".", "bytes": [46], "logprob": -1.5, "top_logprobs": [{"token": ".", "bytes": [46], "logprob": -1.5}]}]}}
+   usage = {"__type__": "litellm.types.utils.Usage", "dump": {"completion_tokens": 7, "prompt_tokens": 11, "total_tokens": 18, "completion_tokens_details": null, "prompt_tokens_details": null}}
+   getattr(usage,'reasoning_tokens','<absent>') = "<absent>"
+   getattr(response,'prompt_token_ids',None) = null
+   getattr(response,'metadata','<absent>') = "<absent>"
+   getattr(response,'sglext','<absent>') = "<absent>"
+   response.get('model') = "policy"
+   response.id = "chatcmpl-mock-1"
+   response.created = 1700000000
+   message.get('tool_calls') = null
+   message.get('role') = "assistant"
+   len(choices) = 1
+   harbor._extract_token_ids = [null, null]
+   harbor._extract_logprobs = [-0.125, -1.5]
+   harbor._extract_provider_extra = null
+   harbor._extract_usage_info = {"prompt_tokens": 11, "completion_tokens": 7, "cache_tokens": 0, "cost_usd": 0.0}
+  HARBOR LLMResponse: {"content": "Hello.", "reasoning_content": null, "model_name": "policy", "usage": {"prompt_tokens": 11, "completion_tokens": 7, "cache_tokens": 0, "cost_usd": 0.0}, "prompt_token_ids": null, "completion_token_ids": null, "logprobs": [-0.125, -1.5], "extra": null, "response_id": null}
+====================================================================================================
+CASE R12b_logprobs_content_null
+  canned.choices: [{"index": 0, "message": {"role": "assistant", "content": "Hello."}, "logprobs": {"content": null}, "finish_reason": "stop"}]
+  canned.other-top: {"usage": {"prompt_tokens": 11, "completion_tokens": 7, "total_tokens": 18}} | id/created/model: chatcmpl-mock-1 1700000000 policy
+   message.get('content') = "Hello."
+   message.get('reasoning_content') = null
+   hasattr(message,'reasoning_content') = false
+   getattr(message,'provider_specific_fields','<absent>') = null
+   choice.get('finish_reason') = "stop"
+   getattr(choice,'provider_specific_fields','<absent>') = {}
+   choice.get('logprobs').type = "litellm.types.utils.ChoiceLogprobs"
+   choice.get('logprobs') = {"__type__": "litellm.types.utils.ChoiceLogprobs", "dump": {"content": null}}
+   usage = {"__type__": "litellm.types.utils.Usage", "dump": {"completion_tokens": 7, "prompt_tokens": 11, "total_tokens": 18, "completion_tokens_details": null, "prompt_tokens_details": null}}
+   getattr(usage,'reasoning_tokens','<absent>') = "<absent>"
+   getattr(response,'prompt_token_ids',None) = null
+   getattr(response,'metadata','<absent>') = "<absent>"
+   getattr(response,'sglext','<absent>') = "<absent>"
+   response.get('model') = "policy"
+   response.id = "chatcmpl-mock-1"
+   response.created = 1700000000
+   message.get('tool_calls') = null
+   message.get('role') = "assistant"
+   len(choices) = 1
+   harbor._extract_token_ids = [null, null]
+   harbor._extract_logprobs = null
+   harbor._extract_provider_extra = null
+   harbor._extract_usage_info = {"prompt_tokens": 11, "completion_tokens": 7, "cache_tokens": 0, "cost_usd": 0.0}
+  HARBOR LLMResponse: {"content": "Hello.", "reasoning_content": null, "model_name": "policy", "usage": {"prompt_tokens": 11, "completion_tokens": 7, "cache_tokens": 0, "cost_usd": 0.0}, "prompt_token_ids": null, "completion_token_ids": null, "logprobs": null, "extra": null, "response_id": null}
+====================================================================================================
+CASE R12c_logprobs_empty_content
+  canned.choices: [{"index": 0, "message": {"role": "assistant", "content": "Hello."}, "logprobs": {"content": []}, "finish_reason": "stop"}]
+  canned.other-top: {"usage": {"prompt_tokens": 11, "completion_tokens": 7, "total_tokens": 18}} | id/created/model: chatcmpl-mock-1 1700000000 policy
+   message.get('content') = "Hello."
+   message.get('reasoning_content') = null
+   hasattr(message,'reasoning_content') = false
+   getattr(message,'provider_specific_fields','<absent>') = null
+   choice.get('finish_reason') = "stop"
+   getattr(choice,'provider_specific_fields','<absent>') = {}
+   choice.get('logprobs').type = "litellm.types.utils.ChoiceLogprobs"
+   choice.get('logprobs') = {"__type__": "litellm.types.utils.ChoiceLogprobs", "dump": {"content": []}}
+   usage = {"__type__": "litellm.types.utils.Usage", "dump": {"completion_tokens": 7, "prompt_tokens": 11, "total_tokens": 18, "completion_tokens_details": null, "prompt_tokens_details": null}}
+   getattr(usage,'reasoning_tokens','<absent>') = "<absent>"
+   getattr(response,'prompt_token_ids',None) = null
+   getattr(response,'metadata','<absent>') = "<absent>"
+   getattr(response,'sglext','<absent>') = "<absent>"
+   response.get('model') = "policy"
+   response.id = "chatcmpl-mock-1"
+   response.created = 1700000000
+   message.get('tool_calls') = null
+   message.get('role') = "assistant"
+   len(choices) = 1
+   harbor._extract_token_ids = [null, null]
+   harbor._extract_logprobs = []
+   harbor._extract_provider_extra = null
+   harbor._extract_usage_info = {"prompt_tokens": 11, "completion_tokens": 7, "cache_tokens": 0, "cost_usd": 0.0}
+  HARBOR LLMResponse: {"content": "Hello.", "reasoning_content": null, "model_name": "policy", "usage": {"prompt_tokens": 11, "completion_tokens": 7, "cache_tokens": 0, "cost_usd": 0.0}, "prompt_token_ids": null, "completion_token_ids": null, "logprobs": [], "extra": null, "response_id": null}
+====================================================================================================
+CASE R13_model_name_other
+  canned.choices: [{"index": 0, "message": {"role": "assistant", "content": "m"}, "logprobs": null, "finish_reason": "stop"}]
+  canned.other-top: {"usage": {"prompt_tokens": 11, "completion_tokens": 7, "total_tokens": 18}} | id/created/model: chatcmpl-mock-1 1700000000 some/served-name
+   message.get('content') = "m"
+   message.get('reasoning_content') = null
+   hasattr(message,'reasoning_content') = false
+   getattr(message,'provider_specific_fields','<absent>') = null
+   choice.get('finish_reason') = "stop"
+   getattr(choice,'provider_specific_fields','<absent>') = {}
+   choice.get('logprobs').type = null
+   choice.get('logprobs') = null
+   usage = {"__type__": "litellm.types.utils.Usage", "dump": {"completion_tokens": 7, "prompt_tokens": 11, "total_tokens": 18, "completion_tokens_details": null, "prompt_tokens_details": null}}
+   getattr(usage,'reasoning_tokens','<absent>') = "<absent>"
+   getattr(response,'prompt_token_ids',None) = null
+   getattr(response,'metadata','<absent>') = "<absent>"
+   getattr(response,'sglext','<absent>') = "<absent>"
+   response.get('model') = "some/served-name"
+   response.id = "chatcmpl-mock-1"
+   response.created = 1700000000
+   message.get('tool_calls') = null
+   message.get('role') = "assistant"
+   len(choices) = 1
+   harbor._extract_token_ids = [null, null]
+   harbor._extract_logprobs = null
+   harbor._extract_provider_extra = null
+   harbor._extract_usage_info = {"prompt_tokens": 11, "completion_tokens": 7, "cache_tokens": 0, "cost_usd": 0.0}
+  HARBOR LLMResponse: {"content": "m", "reasoning_content": null, "model_name": "some/served-name", "usage": {"prompt_tokens": 11, "completion_tokens": 7, "cache_tokens": 0, "cost_usd": 0.0}, "prompt_token_ids": null, "completion_token_ids": null, "logprobs": null, "extra": null, "response_id": null}
+====================================================================================================
+CASE R14_id_null_created_str
+  canned.choices: [{"index": 0, "message": {"role": "assistant", "content": "m"}, "logprobs": null, "finish_reason": "stop"}]
+  canned.other-top: {"usage": {"prompt_tokens": 11, "completion_tokens": 7, "total_tokens": 18}} | id/created/model: None 1700000001 policy
+   message.get('content') = "m"
+   message.get('reasoning_content') = null
+   hasattr(message,'reasoning_content') = false
+   getattr(message,'provider_specific_fields','<absent>') = null
+   choice.get('finish_reason') = "stop"
+   getattr(choice,'provider_specific_fields','<absent>') = {}
+   choice.get('logprobs').type = null
+   choice.get('logprobs') = null
+   usage = {"__type__": "litellm.types.utils.Usage", "dump": {"completion_tokens": 7, "prompt_tokens": 11, "total_tokens": 18, "completion_tokens_details": null, "prompt_tokens_details": null}}
+   getattr(usage,'reasoning_tokens','<absent>') = "<absent>"
+   getattr(response,'prompt_token_ids',None) = null
+   getattr(response,'metadata','<absent>') = "<absent>"
+   getattr(response,'sglext','<absent>') = "<absent>"
+   response.get('model') = "policy"
+   response.id = "chatcmpl-052e4801-dc5a-404b-bfbd-81594f394384"
+   response.created = 1700000001
+   message.get('tool_calls') = null
+   message.get('role') = "assistant"
+   len(choices) = 1
+   harbor._extract_token_ids = [null, null]
+   harbor._extract_logprobs = null
+   harbor._extract_provider_extra = null
+   harbor._extract_usage_info = {"prompt_tokens": 11, "completion_tokens": 7, "cache_tokens": 0, "cost_usd": 0.0}
+  HARBOR LLMResponse: {"content": "m", "reasoning_content": null, "model_name": "policy", "usage": {"prompt_tokens": 11, "completion_tokens": 7, "cache_tokens": 0, "cost_usd": 0.0}, "prompt_token_ids": null, "completion_token_ids": null, "logprobs": null, "extra": null, "response_id": null}
+====================================================================================================
+CASE R15_two_choices
+  canned.choices: [{"index": 0, "message": {"role": "assistant", "content": "c0"}, "finish_reason": "stop"}, {"index": 1, "message": {"role": "assistant", "content": "c1"}, "finish_reason": "length"}]
+  canned.other-top: {"usage": {"prompt_tokens": 11, "completion_tokens": 7, "total_tokens": 18}} | id/created/model: chatcmpl-mock-1 1700000000 policy
+   message.get('content') = "c0"
+   message.get('reasoning_content') = null
+   hasattr(message,'reasoning_content') = false
+   getattr(message,'provider_specific_fields','<absent>') = null
+   choice.get('finish_reason') = "stop"
+   getattr(choice,'provider_specific_fields','<absent>') = {}
+   choice.get('logprobs').type = null
+   choice.get('logprobs') = null
+   usage = {"__type__": "litellm.types.utils.Usage", "dump": {"completion_tokens": 7, "prompt_tokens": 11, "total_tokens": 18, "completion_tokens_details": null, "prompt_tokens_details": null}}
+   getattr(usage,'reasoning_tokens','<absent>') = "<absent>"
+   getattr(response,'prompt_token_ids',None) = null
+   getattr(response,'metadata','<absent>') = "<absent>"
+   getattr(response,'sglext','<absent>') = "<absent>"
+   response.get('model') = "policy"
+   response.id = "chatcmpl-mock-1"
+   response.created = 1700000000
+   message.get('tool_calls') = null
+   message.get('role') = "assistant"
+   len(choices) = 2
+   harbor._extract_token_ids = [null, null]
+   harbor._extract_logprobs = null
+   harbor._extract_provider_extra = null
+   harbor._extract_usage_info = {"prompt_tokens": 11, "completion_tokens": 7, "cache_tokens": 0, "cost_usd": 0.0}
+  HARBOR LLMResponse: {"content": "c0", "reasoning_content": null, "model_name": "policy", "usage": {"prompt_tokens": 11, "completion_tokens": 7, "cache_tokens": 0, "cost_usd": 0.0}, "prompt_token_ids": null, "completion_token_ids": null, "logprobs": null, "extra": null, "response_id": null}

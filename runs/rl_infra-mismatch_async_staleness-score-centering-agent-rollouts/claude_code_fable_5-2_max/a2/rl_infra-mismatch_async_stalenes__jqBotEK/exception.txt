@@ -1,0 +1,25 @@
+Traceback (most recent call last):
+  File "<internal>/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/trial/single_step.py", line 77, in _run_agent
+    await self._run_agent_phase(
+  File "<internal>/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/trial/trial.py", line 554, in _run_agent_phase
+    await asyncio.wait_for(
+  File "/usr/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "<internal>/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/agents/installed/base.py", line 186, in wrapper
+    return await fn(self, instruction, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<internal>/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/agents/installed/claude_code.py", line 1889, in run
+    await self.exec_as_agent(
+  File "<internal>/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/agents/installed/base.py", line 995, in exec_as_agent
+    return await self._exec(
+           ^^^^^^^^^^^^^^^^^
+  File "<internal>/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/agents/installed/base.py", line 962, in _exec
+    raise self._classify_exec_error(command, result)
+harbor.agents.installed.base.NetworkConnectionError: Command failed (exit 1): export PATH="$HOME/.local/bin:$PATH"; harbor_claude_code_instruction_b486134cee7946f49654a633a80385f5="$HARBOR_CLAUDE_CODE_INSTRUCTION_B486134CEE7946F49654A633A80385F5"; unset HARBOR_CLAUDE_CODE_INSTRUCTION_B486134CEE7946F49654A633A80385F5; printf "%s" "$harbor_claude_code_instruction_b486134cee7946f49654a633a80385f5" | claude --verbose --output-format=stream-json --effort max --permission-mode=bypassPermissions --print 2>&1 | tee /logs/agent/claude-code.txt
+stdout: {"type":"system","subtype":"init","cwd":"/app","session_id":"d853b14a-1681-4dc4-a0c2-41de6555cc52","tools":["Task","Bash","CronCreate","CronDelete","CronList","Edit","EnterWorktree","ExitWorktree","ListAgents","Monitor","NotebookEdit","Read","ReportF ... [9550384 chars truncated] ... 007,"contextWindow":1000000,"maxOutputTokens":128000,"thinkingTokens":377015,"cacheCreationEphemeral5mInputTokens":14108813,"cacheCreationEphemeral1hInputTokens":0,"canonicalModel":"claude-fable-5-2","provider":"firstParty","costBasis":"list"}}}
+Error: Claude Code could not save all of this session's transcript under /logs/agent/sessions because the disk is full (ENOSPC). If you resume this session, part of the conversation may be missing. Free up space on that disk before the next run.
+{"type":"system","subtype":"session_writes_lost","error_code":"ENOSPC","lost":["transcript"],"transcript_session_ids":["d853b14a-1681-4dc4-a0c2-41de6555cc52"],"uuid":"08a306f2-df94-4cbf-8b9d-50cc7145dba1","session_id":"d853b14a-1681-4dc4-a0c2-41de6555cc52"}
+
+stderr: tee: /logs/agent/claude-code.txt: No space left on device
+

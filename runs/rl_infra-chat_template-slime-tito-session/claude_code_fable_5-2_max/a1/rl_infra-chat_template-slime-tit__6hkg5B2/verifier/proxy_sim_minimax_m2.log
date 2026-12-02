@@ -1,0 +1,9 @@
+2026-11-10 17:07:42,082 WARNING terminal_rl.proxy: /tmp/verif/tok/MiniMaxAI__MiniMax-M2/chat_template.jinja has leading/trailing newlines or '\\n' sequences that SGLang's --chat-template loader rewrites; if the engine gets this file through --chat-template, pass it to the proxy with --chat-template as well
+2026-11-10 17:07:42,117 INFO terminal_rl.proxy.sglang_compat: chat template content format: openai; sampling defaults from the model: {'temperature': 1.0, 'top_k': 40, 'top_p': 0.95}
+======== Running on http://127.0.0.1:57472 ========
+(Press CTRL+C to quit)
+2026-11-10 17:08:16,746 INFO terminal_rl.proxy.session: finish sim_minimax_m2-00: 12 rows; {'agents': 1, 'requests': 14, 'generations': 13, 'trained': 12, 'trained_tokens': 6188, 'not_trained': {'the agent sent the request again': 1}}
+2026-11-10 17:08:16,765 INFO terminal_rl.proxy.session: finish sim_minimax_m2-01: 10 rows; {'agents': 1, 'requests': 12, 'generations': 11, 'trained': 10, 'trained_tokens': 4885, 'not_trained': {'the agent sent the request again': 1}}
+2026-11-10 17:08:16,786 INFO terminal_rl.proxy.session: finish sim_minimax_m2-02: 40 rows; {'agents': 1, 'requests': 42, 'generations': 41, 'trained': 40, 'trained_tokens': 6780, 'not_trained': {'the agent sent the request again': 1}}
+
+Session terminated, killing shell... ...killed.

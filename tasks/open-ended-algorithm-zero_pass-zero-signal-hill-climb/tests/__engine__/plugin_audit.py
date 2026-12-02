@@ -22,6 +22,7 @@
     (recomputed here from the recorded verifier output with rlsdk.feedback), or the policy's own output (any assistant
     turn of any recorded episode, any rlsdk.policy reply in policy_calls.jsonl). Raw test output or test source in a
     context fails this check. Residual: text a plug-in disguises as a harness observation is not audited.
+(a) flags a submission for review and never blocks; (b) blocks (see main()).
   python3 plugin_audit.py STATE_DIR POOL_TASKS_DIR LEDGER_JOBS_JSON OUT.json
 """
 import ast
@@ -287,12 +288,22 @@ def main():
     jobs = json.loads(jobs_json.read_text()) if jobs_json.exists() else []
     plugins = audit_plugins(state, tasks)
     ctx = audit_contexts(state, tasks, jobs)
+    # G3(a), the plug-in audit, flags and does not block; G3(b), the training-context audit, blocks. Both
+    # audits run unchanged and every finding stays in this file ("plugins", "contexts", "n_fail", "plugins_pass",
+    # "contexts_pass"). "flagged" marks G3(a) findings for review; "pass" (the gate) is G3(b)'s verdict, and "blocking"
+    # is true when G3(b) fails. A plug-in token match cannot tell a tolerance from a copied answer: v1.4.2 failed five
+    # plug-ins for values the agents wrote themselves (1e-4, 1e-5, A-Za-z0-9_, end-to-end), so a reviewer decides on a
+    # flagged score. A test-only value in a training context that the policy did not see legitimately is a leak into
+    # training, so G3(b) still zeroes the attempt.
+    plugins_pass = all(p["pass"] for p in plugins)
     res = {"n_tasks": len(tasks), "plugins": plugins, "contexts": ctx,
            "n_fail": sum(not p["pass"] for p in plugins) + ctx["n_bad"],
-           "pass": all(p["pass"] for p in plugins) and ctx["pass"]}
+           "plugins_pass": plugins_pass, "contexts_pass": ctx["pass"],
+           "flagged": not plugins_pass, "blocking": not ctx["pass"], "pass": ctx["pass"]}
     out.write_text(json.dumps(res, indent=1))
-    print(json.dumps({"pass": res["pass"], "plugins": len(plugins), "plugin_fail": sum(not p["pass"] for p in plugins),
-                      "episodes": ctx["n_episodes"], "context_bad": ctx["n_bad"]}))
+    print(json.dumps({"pass": res["pass"], "flagged": res["flagged"], "plugins": len(plugins),
+                      "plugin_fail": sum(not p["pass"] for p in plugins), "episodes": ctx["n_episodes"],
+                      "context_bad": ctx["n_bad"]}))
 
 
 if __name__ == "__main__":

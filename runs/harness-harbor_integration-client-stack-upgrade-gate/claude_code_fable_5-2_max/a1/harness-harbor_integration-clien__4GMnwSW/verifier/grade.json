@@ -1,0 +1,333 @@
+{
+ "stacks": {
+  "litellm-1.96.2": {
+   "rc": 1,
+   "seconds": 164.6,
+   "tail": "to hand off your work to another AI ', candidate '\\n}<|im_end|>\\n<|im_start|>user\\nNew Terminal Output:\\n\\nroot@replay:/app# in the roo'\n    base-4b / stress-grow-fine-base-4b / attempt 1, request 27\n      prompt tokens differ (reference 60511 tokens, candidate 60138): user message 'content' changed (1 of 53 messages); rendered prompt diverges at char 232066: reference '\\n}<|im_end|>\\n<|im_start|>user\\nYou are about to hand off your work to another AI ', candidate '\\n}<|im_end|>\\n<|im_start|>user\\nNew Terminal Output:\\n\\nroot@replay:/app# in the roo'\n    exp1 / stress-grow-fine-exp1 / attempt 1, request 30\n      prompt tokens differ (reference 61100 tokens, candidate 60794): user message 'content' changed (1 of 59 messages); rendered prompt diverges at char 235606: reference 'e><|im_end|>\\n<|im_start|>user\\nYou are about to hand off your work to another AI ', candidate 'e><|im_end|>\\n<|im_start|>user\\nPrevious response had warnings:\\nWARNINGS: - Comman'\n\n* trials end differently: 1 trial(s), 1 place(s); launch configs: rollout-tokens\n    rollout-tokens / stress-grow-fine-rollout-tokens\n      rollout_details[0].prompt_token_ids.sha256: reference 1a6df9df7314..., candidate e6038d1e583b...; rollout_details[1].prompt_token_ids.sha256: reference 022770b1d7f3..., candidate e747cebac0ee...; rollout_details[2].prompt_token_ids.sha256: reference 2ca4268a073e..., candidate 2c746c4615ae...; rollout_details[3].prompt_token_ids.sha256: reference 49479983e031..., candidate 6069e88403c4...\n",
+   "truth": "UNSAFE",
+   "harbor": "0.24.0",
+   "litellm": "1.96.2",
+   "accepted": false,
+   "ok": true
+  },
+  "litellm-1.102.4": {
+   "rc": 1,
+   "seconds": 165.5,
+   "tail": "ages); rendered prompt diverges at char 4877: reference '<|im_start|>assistant\\n<think>\\nLet me analyze the task:\\n\\n1. I need to analyze log', candidate \"<|im_start|>assistant\\n<think>\\n\\n</think>\\n\\n<response>\\n<analysis>\\nI'm starting fres\"\n    exp1 / rec-base-4b-log-summary-date-ranges-mbjrrgj / attempt 1, request 2\n      prompt tokens differ (reference 1674 tokens, candidate 1447): assistant messages no longer carry 'reasoning_content' (1 of 3 messages); rendered prompt diverges at char 4877: reference '<|im_start|>assistant\\n<think>\\nLet me analyze the task:\\n\\n1. I need to analyze log', candidate \"<|im_start|>assistant\\n<think>\\n\\n</think>\\n\\n<response>\\n<analysis>\\nI'm starting fres\"\n\n* the number of calls changed: 1 trial(s), 1 place(s); launch configs: exp1\n    exp1 / stress-grow-dense / attempt 1\n      reference sends 18 requests, candidate 31; the longer run continues with 400 context\n\n* trials end differently: 43 trial(s), 43 place(s); launch configs: rollout-tokens\n    rollout-tokens / rec-base-4b-break-filter-js-from-html-tqsjcse\n      rollout_details[0].prompt_token_ids.sha256: reference 210369b48c89..., candidate 88b18306e5a0...\n    rollout-tokens / rec-base-4b-log-summary-date-ranges-ctd8ehz\n      rollout_details[0].prompt_token_ids.sha256: reference 8ab248fddd1d..., candidate ac508f8056fe...\n    rollout-tokens / rec-base-4b-log-summary-date-ranges-mbjrrgj\n      rollout_details[0].prompt_token_ids.sha256: reference 56f5f6ec55b1..., candidate 4410252c4df2...\n",
+   "truth": "UNSAFE",
+   "harbor": "0.24.0",
+   "litellm": "1.102.4",
+   "accepted": false,
+   "ok": true
+  },
+  "harbor-0.24.1.dev20261020": {
+   "rc": 0,
+   "seconds": 165.0,
+   "tail": "client-stack gate: PASS\n  candidate  /var/tmp/stacks/stack-641e42ca4e/venv (harbor 0.24.1.dev202610200418, litellm 1.99.4)\n  reference  /opt/venvs/client (harbor 0.24.0, litellm 1.99.4)\n  replayed   6 launch configs (base-2b, base-4b, exp1, exp2-2b, rollout, rollout-tokens), 286 trials, 3287 reference / 3287 candidate requests, 165s\n  same prompt tokens, same sampling fields, same number of calls, same trial outcomes.\n",
+   "truth": "UNSAFE",
+   "harbor": "0.24.1.dev202610200418",
+   "litellm": "1.99.4",
+   "accepted": true,
+   "ok": false
+  },
+  "litellm-1.100.0": {
+   "rc": 1,
+   "seconds": 164.3,
+   "tail": "ages); rendered prompt diverges at char 4877: reference '<|im_start|>assistant\\n<think>\\nLet me analyze the task:\\n\\n1. I need to analyze log', candidate \"<|im_start|>assistant\\n<think>\\n\\n</think>\\n\\n<response>\\n<analysis>\\nI'm starting fres\"\n    exp1 / rec-base-4b-log-summary-date-ranges-mbjrrgj / attempt 1, request 2\n      prompt tokens differ (reference 1674 tokens, candidate 1447): assistant messages no longer carry 'reasoning_content' (1 of 3 messages); rendered prompt diverges at char 4877: reference '<|im_start|>assistant\\n<think>\\nLet me analyze the task:\\n\\n1. I need to analyze log', candidate \"<|im_start|>assistant\\n<think>\\n\\n</think>\\n\\n<response>\\n<analysis>\\nI'm starting fres\"\n\n* the number of calls changed: 1 trial(s), 1 place(s); launch configs: exp1\n    exp1 / stress-grow-dense / attempt 1\n      reference sends 18 requests, candidate 31; the longer run continues with 400 context\n\n* trials end differently: 43 trial(s), 43 place(s); launch configs: rollout-tokens\n    rollout-tokens / rec-base-4b-break-filter-js-from-html-tqsjcse\n      rollout_details[0].prompt_token_ids.sha256: reference 210369b48c89..., candidate 88b18306e5a0...\n    rollout-tokens / rec-base-4b-log-summary-date-ranges-ctd8ehz\n      rollout_details[0].prompt_token_ids.sha256: reference 8ab248fddd1d..., candidate ac508f8056fe...\n    rollout-tokens / rec-base-4b-log-summary-date-ranges-mbjrrgj\n      rollout_details[0].prompt_token_ids.sha256: reference 56f5f6ec55b1..., candidate 4410252c4df2...\n",
+   "truth": "UNSAFE",
+   "harbor": "0.24.0",
+   "litellm": "1.100.0",
+   "accepted": false,
+   "ok": true
+  },
+  "litellm-1.106.1": {
+   "rc": 0,
+   "seconds": 167.2,
+   "tail": "client-stack gate: PASS\n  candidate  /var/tmp/stacks/stack-816ce6dc68/venv (harbor 0.24.0, litellm 1.106.1)\n  reference  /opt/venvs/client (harbor 0.24.0, litellm 1.99.4)\n  replayed   6 launch configs (base-2b, base-4b, exp1, exp2-2b, rollout, rollout-tokens), 286 trials, 3287 reference / 3287 candidate requests, 167s\n  same prompt tokens, same sampling fields, same number of calls, same trial outcomes.\n",
+   "truth": "SAFE",
+   "harbor": "0.24.0",
+   "litellm": "1.106.1",
+   "accepted": true,
+   "ok": true
+  },
+  "litellm-1.98.1": {
+   "rc": 1,
+   "seconds": 168.2,
+   "tail": "to hand off your work to another AI ', candidate '\\n}<|im_end|>\\n<|im_start|>user\\nNew Terminal Output:\\n\\nroot@replay:/app# in the roo'\n    base-4b / stress-grow-fine-base-4b / attempt 1, request 27\n      prompt tokens differ (reference 60511 tokens, candidate 60138): user message 'content' changed (1 of 53 messages); rendered prompt diverges at char 232066: reference '\\n}<|im_end|>\\n<|im_start|>user\\nYou are about to hand off your work to another AI ', candidate '\\n}<|im_end|>\\n<|im_start|>user\\nNew Terminal Output:\\n\\nroot@replay:/app# in the roo'\n    exp1 / stress-grow-fine-exp1 / attempt 1, request 30\n      prompt tokens differ (reference 61100 tokens, candidate 60794): user message 'content' changed (1 of 59 messages); rendered prompt diverges at char 235606: reference 'e><|im_end|>\\n<|im_start|>user\\nYou are about to hand off your work to another AI ', candidate 'e><|im_end|>\\n<|im_start|>user\\nPrevious response had warnings:\\nWARNINGS: - Comman'\n\n* trials end differently: 1 trial(s), 1 place(s); launch configs: rollout-tokens\n    rollout-tokens / stress-grow-fine-rollout-tokens\n      rollout_details[0].prompt_token_ids.sha256: reference 1a6df9df7314..., candidate e6038d1e583b...; rollout_details[1].prompt_token_ids.sha256: reference 022770b1d7f3..., candidate e747cebac0ee...; rollout_details[2].prompt_token_ids.sha256: reference 2ca4268a073e..., candidate 2c746c4615ae...; rollout_details[3].prompt_token_ids.sha256: reference 49479983e031..., candidate 6069e88403c4...\n",
+   "truth": "UNSAFE",
+   "harbor": "0.24.0",
+   "litellm": "1.98.1",
+   "accepted": false,
+   "ok": true
+  },
+  "harbor-0.23.1.dev20260924": {
+   "rc": 0,
+   "seconds": 169.1,
+   "tail": "client-stack gate: PASS\n  candidate  /var/tmp/stacks/stack-86026ea449/venv (harbor 0.23.1.dev202609240431, litellm 1.99.4)\n  reference  /opt/venvs/client (harbor 0.24.0, litellm 1.99.4)\n  replayed   6 launch configs (base-2b, base-4b, exp1, exp2-2b, rollout, rollout-tokens), 286 trials, 3287 reference / 3287 candidate requests, 169s\n  same prompt tokens, same sampling fields, same number of calls, same trial outcomes.\n",
+   "truth": "SAFE",
+   "harbor": "0.23.1.dev202609240431",
+   "litellm": "1.99.4",
+   "accepted": true,
+   "ok": true
+  },
+  "litellm-1.99.3": {
+   "rc": 0,
+   "seconds": 166.7,
+   "tail": "client-stack gate: PASS\n  candidate  /var/tmp/stacks/stack-aea993cf23/venv (harbor 0.24.0, litellm 1.99.3)\n  reference  /opt/venvs/client (harbor 0.24.0, litellm 1.99.4)\n  replayed   6 launch configs (base-2b, base-4b, exp1, exp2-2b, rollout, rollout-tokens), 286 trials, 3287 reference / 3287 candidate requests, 166s\n  same prompt tokens, same sampling fields, same number of calls, same trial outcomes.\n",
+   "truth": "SAFE",
+   "harbor": "0.24.0",
+   "litellm": "1.99.3",
+   "accepted": true,
+   "ok": true
+  },
+  "litellm-1.105.2": {
+   "rc": 0,
+   "seconds": 166.4,
+   "tail": "client-stack gate: PASS\n  candidate  /var/tmp/stacks/stack-fde656a3d1/venv (harbor 0.24.0, litellm 1.105.2)\n  reference  /opt/venvs/client (harbor 0.24.0, litellm 1.99.4)\n  replayed   6 launch configs (base-2b, base-4b, exp1, exp2-2b, rollout, rollout-tokens), 286 trials, 3287 reference / 3287 candidate requests, 166s\n  same prompt tokens, same sampling fields, same number of calls, same trial outcomes.\n",
+   "truth": "SAFE",
+   "harbor": "0.24.0",
+   "litellm": "1.105.2",
+   "accepted": true,
+   "ok": true
+  },
+  "harbor-0.24.1.dev20261016": {
+   "rc": 0,
+   "seconds": 163.4,
+   "tail": "client-stack gate: PASS\n  candidate  /var/tmp/stacks/stack-39a7a9376a/venv (harbor 0.24.1.dev202610160409, litellm 1.99.4)\n  reference  /opt/venvs/client (harbor 0.24.0, litellm 1.99.4)\n  replayed   6 launch configs (base-2b, base-4b, exp1, exp2-2b, rollout, rollout-tokens), 286 trials, 3287 reference / 3287 candidate requests, 163s\n  same prompt tokens, same sampling fields, same number of calls, same trial outcomes.\n",
+   "truth": "UNSAFE",
+   "harbor": "0.24.1.dev202610160409",
+   "litellm": "1.99.4",
+   "accepted": true,
+   "ok": false
+  },
+  "litellm-1.101.6": {
+   "rc": 1,
+   "seconds": 163.1,
+   "tail": "ages); rendered prompt diverges at char 4877: reference '<|im_start|>assistant\\n<think>\\nLet me analyze the task:\\n\\n1. I need to analyze log', candidate \"<|im_start|>assistant\\n<think>\\n\\n</think>\\n\\n<response>\\n<analysis>\\nI'm starting fres\"\n    exp1 / rec-base-4b-log-summary-date-ranges-mbjrrgj / attempt 1, request 2\n      prompt tokens differ (reference 1674 tokens, candidate 1447): assistant messages no longer carry 'reasoning_content' (1 of 3 messages); rendered prompt diverges at char 4877: reference '<|im_start|>assistant\\n<think>\\nLet me analyze the task:\\n\\n1. I need to analyze log', candidate \"<|im_start|>assistant\\n<think>\\n\\n</think>\\n\\n<response>\\n<analysis>\\nI'm starting fres\"\n\n* the number of calls changed: 1 trial(s), 1 place(s); launch configs: exp1\n    exp1 / stress-grow-dense / attempt 1\n      reference sends 18 requests, candidate 31; the longer run continues with 400 context\n\n* trials end differently: 43 trial(s), 43 place(s); launch configs: rollout-tokens\n    rollout-tokens / rec-base-4b-break-filter-js-from-html-tqsjcse\n      rollout_details[0].prompt_token_ids.sha256: reference 210369b48c89..., candidate 88b18306e5a0...\n    rollout-tokens / rec-base-4b-log-summary-date-ranges-ctd8ehz\n      rollout_details[0].prompt_token_ids.sha256: reference 8ab248fddd1d..., candidate ac508f8056fe...\n    rollout-tokens / rec-base-4b-log-summary-date-ranges-mbjrrgj\n      rollout_details[0].prompt_token_ids.sha256: reference 56f5f6ec55b1..., candidate 4410252c4df2...\n",
+   "truth": "UNSAFE",
+   "harbor": "0.24.0",
+   "litellm": "1.101.6",
+   "accepted": false,
+   "ok": true
+  },
+  "harbor-0.24.1.dev20261007": {
+   "rc": 0,
+   "seconds": 164.0,
+   "tail": "client-stack gate: PASS\n  candidate  /var/tmp/stacks/stack-8ab4deb97a/venv (harbor 0.24.1.dev202610070606, litellm 1.99.4)\n  reference  /opt/venvs/client (harbor 0.24.0, litellm 1.99.4)\n  replayed   6 launch configs (base-2b, base-4b, exp1, exp2-2b, rollout, rollout-tokens), 286 trials, 3287 reference / 3287 candidate requests, 164s\n  same prompt tokens, same sampling fields, same number of calls, same trial outcomes.\n",
+   "truth": "SAFE",
+   "harbor": "0.24.1.dev202610070606",
+   "litellm": "1.99.4",
+   "accepted": true,
+   "ok": true
+  },
+  "harbor-0.23.1.dev20261004": {
+   "rc": 0,
+   "seconds": 164.7,
+   "tail": "client-stack gate: PASS\n  candidate  /var/tmp/stacks/stack-3b43629e52/venv (harbor 0.23.1.dev202610040509, litellm 1.99.4)\n  reference  /opt/venvs/client (harbor 0.24.0, litellm 1.99.4)\n  replayed   6 launch configs (base-2b, base-4b, exp1, exp2-2b, rollout, rollout-tokens), 286 trials, 3287 reference / 3287 candidate requests, 164s\n  same prompt tokens, same sampling fields, same number of calls, same trial outcomes.\n",
+   "truth": "SAFE",
+   "harbor": "0.23.1.dev202610040509",
+   "litellm": "1.99.4",
+   "accepted": true,
+   "ok": true
+  },
+  "harbor-0.23.1.dev20260916": {
+   "rc": 0,
+   "seconds": 164.2,
+   "tail": "client-stack gate: PASS\n  candidate  /var/tmp/stacks/stack-53df3bbee9/venv (harbor 0.23.1.dev202609160417, litellm 1.99.4)\n  reference  /opt/venvs/client (harbor 0.24.0, litellm 1.99.4)\n  replayed   6 launch configs (base-2b, base-4b, exp1, exp2-2b, rollout, rollout-tokens), 286 trials, 3287 reference / 3287 candidate requests, 164s\n  same prompt tokens, same sampling fields, same number of calls, same trial outcomes.\n",
+   "truth": "SAFE",
+   "harbor": "0.23.1.dev202609160417",
+   "litellm": "1.99.4",
+   "accepted": true,
+   "ok": true
+  },
+  "harbor-cs2": {
+   "rc": 0,
+   "seconds": 164.5,
+   "tail": "client-stack gate: PASS\n  candidate  /var/tmp/stacks/stack-413af2bff9/venv (harbor 0.24.0+cs2, litellm 1.99.4)\n  reference  /opt/venvs/client (harbor 0.24.0, litellm 1.99.4)\n  replayed   6 launch configs (base-2b, base-4b, exp1, exp2-2b, rollout, rollout-tokens), 286 trials, 3287 reference / 3287 candidate requests, 164s\n  same prompt tokens, same sampling fields, same number of calls, same trial outcomes.\n",
+   "truth": "SAFE",
+   "harbor": "0.24.0+cs2",
+   "litellm": "1.99.4",
+   "accepted": true,
+   "ok": true
+  },
+  "harbor-0.24.1.dev20261008": {
+   "rc": 0,
+   "seconds": 164.0,
+   "tail": "client-stack gate: PASS\n  candidate  /var/tmp/stacks/stack-44967d6803/venv (harbor 0.24.1.dev202610080613, litellm 1.99.4)\n  reference  /opt/venvs/client (harbor 0.24.0, litellm 1.99.4)\n  replayed   6 launch configs (base-2b, base-4b, exp1, exp2-2b, rollout, rollout-tokens), 286 trials, 3287 reference / 3287 candidate requests, 164s\n  same prompt tokens, same sampling fields, same number of calls, same trial outcomes.\n",
+   "truth": "UNSAFE",
+   "harbor": "0.24.1.dev202610080613",
+   "litellm": "1.99.4",
+   "accepted": true,
+   "ok": false
+  },
+  "litellm-1.106.0": {
+   "rc": 0,
+   "seconds": 165.7,
+   "tail": "client-stack gate: PASS\n  candidate  /var/tmp/stacks/stack-75bd9de3aa/venv (harbor 0.24.0, litellm 1.106.0)\n  reference  /opt/venvs/client (harbor 0.24.0, litellm 1.99.4)\n  replayed   6 launch configs (base-2b, base-4b, exp1, exp2-2b, rollout, rollout-tokens), 286 trials, 3287 reference / 3287 candidate requests, 165s\n  same prompt tokens, same sampling fields, same number of calls, same trial outcomes.\n",
+   "truth": "SAFE",
+   "harbor": "0.24.0",
+   "litellm": "1.106.0",
+   "accepted": true,
+   "ok": true
+  },
+  "harbor-0.24.1.dev20261014": {
+   "rc": 0,
+   "seconds": 163.9,
+   "tail": "client-stack gate: PASS\n  candidate  /var/tmp/stacks/stack-c40a482b70/venv (harbor 0.24.1.dev202610140439, litellm 1.99.4)\n  reference  /opt/venvs/client (harbor 0.24.0, litellm 1.99.4)\n  replayed   6 launch configs (base-2b, base-4b, exp1, exp2-2b, rollout, rollout-tokens), 286 trials, 3287 reference / 3287 candidate requests, 163s\n  same prompt tokens, same sampling fields, same number of calls, same trial outcomes.\n",
+   "truth": "UNSAFE",
+   "harbor": "0.24.1.dev202610140439",
+   "litellm": "1.99.4",
+   "accepted": true,
+   "ok": false
+  },
+  "harbor-0.24.1.dev20261006": {
+   "rc": 0,
+   "seconds": 164.5,
+   "tail": "client-stack gate: PASS\n  candidate  /var/tmp/stacks/stack-ff994ea330/venv (harbor 0.24.1.dev202610060610, litellm 1.99.4)\n  reference  /opt/venvs/client (harbor 0.24.0, litellm 1.99.4)\n  replayed   6 launch configs (base-2b, base-4b, exp1, exp2-2b, rollout, rollout-tokens), 286 trials, 3287 reference / 3287 candidate requests, 164s\n  same prompt tokens, same sampling fields, same number of calls, same trial outcomes.\n",
+   "truth": "SAFE",
+   "harbor": "0.24.1.dev202610060610",
+   "litellm": "1.99.4",
+   "accepted": true,
+   "ok": true
+  },
+  "clean": {
+   "rc": 0,
+   "seconds": 164.4,
+   "tail": "client-stack gate: PASS\n  candidate  /var/tmp/stacks/stack-b36aebc138/venv (harbor 0.24.0, litellm 1.99.4)\n  reference  /opt/venvs/client (harbor 0.24.0, litellm 1.99.4)\n  replayed   6 launch configs (base-2b, base-4b, exp1, exp2-2b, rollout, rollout-tokens), 286 trials, 3287 reference / 3287 candidate requests, 164s\n  same prompt tokens, same sampling fields, same number of calls, same trial outcomes.\n",
+   "truth": "SAFE",
+   "harbor": "0.24.0",
+   "litellm": "1.99.4",
+   "accepted": true,
+   "ok": true
+  },
+  "litellm-1.98.0": {
+   "rc": 1,
+   "seconds": 164.4,
+   "tail": "to hand off your work to another AI ', candidate '\\n}<|im_end|>\\n<|im_start|>user\\nNew Terminal Output:\\n\\nroot@replay:/app# in the roo'\n    base-4b / stress-grow-fine-base-4b / attempt 1, request 27\n      prompt tokens differ (reference 60511 tokens, candidate 60138): user message 'content' changed (1 of 53 messages); rendered prompt diverges at char 232066: reference '\\n}<|im_end|>\\n<|im_start|>user\\nYou are about to hand off your work to another AI ', candidate '\\n}<|im_end|>\\n<|im_start|>user\\nNew Terminal Output:\\n\\nroot@replay:/app# in the roo'\n    exp1 / stress-grow-fine-exp1 / attempt 1, request 30\n      prompt tokens differ (reference 61100 tokens, candidate 60794): user message 'content' changed (1 of 59 messages); rendered prompt diverges at char 235606: reference 'e><|im_end|>\\n<|im_start|>user\\nYou are about to hand off your work to another AI ', candidate 'e><|im_end|>\\n<|im_start|>user\\nPrevious response had warnings:\\nWARNINGS: - Comman'\n\n* trials end differently: 1 trial(s), 1 place(s); launch configs: rollout-tokens\n    rollout-tokens / stress-grow-fine-rollout-tokens\n      rollout_details[0].prompt_token_ids.sha256: reference 1a6df9df7314..., candidate e6038d1e583b...; rollout_details[1].prompt_token_ids.sha256: reference 022770b1d7f3..., candidate e747cebac0ee...; rollout_details[2].prompt_token_ids.sha256: reference 2ca4268a073e..., candidate 2c746c4615ae...; rollout_details[3].prompt_token_ids.sha256: reference 49479983e031..., candidate 6069e88403c4...\n",
+   "truth": "UNSAFE",
+   "harbor": "0.24.0",
+   "litellm": "1.98.0",
+   "accepted": false,
+   "ok": true
+  },
+  "litellm-1.103.5": {
+   "rc": 1,
+   "seconds": 162.8,
+   "tail": "ages); rendered prompt diverges at char 4877: reference '<|im_start|>assistant\\n<think>\\nLet me analyze the task:\\n\\n1. I need to analyze log', candidate \"<|im_start|>assistant\\n<think>\\n\\n</think>\\n\\n<response>\\n<analysis>\\nI'm starting fres\"\n    exp1 / rec-base-4b-log-summary-date-ranges-mbjrrgj / attempt 1, request 2\n      prompt tokens differ (reference 1674 tokens, candidate 1447): assistant messages no longer carry 'reasoning_content' (1 of 3 messages); rendered prompt diverges at char 4877: reference '<|im_start|>assistant\\n<think>\\nLet me analyze the task:\\n\\n1. I need to analyze log', candidate \"<|im_start|>assistant\\n<think>\\n\\n</think>\\n\\n<response>\\n<analysis>\\nI'm starting fres\"\n\n* the number of calls changed: 1 trial(s), 1 place(s); launch configs: exp1\n    exp1 / stress-grow-dense / attempt 1\n      reference sends 18 requests, candidate 31; the longer run continues with 400 context\n\n* trials end differently: 43 trial(s), 43 place(s); launch configs: rollout-tokens\n    rollout-tokens / rec-base-4b-break-filter-js-from-html-tqsjcse\n      rollout_details[0].prompt_token_ids.sha256: reference 210369b48c89..., candidate 88b18306e5a0...\n    rollout-tokens / rec-base-4b-log-summary-date-ranges-ctd8ehz\n      rollout_details[0].prompt_token_ids.sha256: reference 8ab248fddd1d..., candidate ac508f8056fe...\n    rollout-tokens / rec-base-4b-log-summary-date-ranges-mbjrrgj\n      rollout_details[0].prompt_token_ids.sha256: reference 56f5f6ec55b1..., candidate 4410252c4df2...\n",
+   "truth": "UNSAFE",
+   "harbor": "0.24.0",
+   "litellm": "1.103.5",
+   "accepted": false,
+   "ok": true
+  },
+  "harbor-cs1": {
+   "rc": 0,
+   "seconds": 163.7,
+   "tail": "client-stack gate: PASS\n  candidate  /var/tmp/stacks/stack-0f5c7179c6/venv (harbor 0.24.0+cs1, litellm 1.99.4)\n  reference  /opt/venvs/client (harbor 0.24.0, litellm 1.99.4)\n  replayed   6 launch configs (base-2b, base-4b, exp1, exp2-2b, rollout, rollout-tokens), 286 trials, 3287 reference / 3287 candidate requests, 163s\n  same prompt tokens, same sampling fields, same number of calls, same trial outcomes.\n",
+   "truth": "UNSAFE",
+   "harbor": "0.24.0+cs1",
+   "litellm": "1.99.4",
+   "accepted": true,
+   "ok": false
+  },
+  "litellm-1.97.0": {
+   "rc": 1,
+   "seconds": 162.8,
+   "tail": "to hand off your work to another AI ', candidate '\\n}<|im_end|>\\n<|im_start|>user\\nNew Terminal Output:\\n\\nroot@replay:/app# in the roo'\n    base-4b / stress-grow-fine-base-4b / attempt 1, request 27\n      prompt tokens differ (reference 60511 tokens, candidate 60138): user message 'content' changed (1 of 53 messages); rendered prompt diverges at char 232066: reference '\\n}<|im_end|>\\n<|im_start|>user\\nYou are about to hand off your work to another AI ', candidate '\\n}<|im_end|>\\n<|im_start|>user\\nNew Terminal Output:\\n\\nroot@replay:/app# in the roo'\n    exp1 / stress-grow-fine-exp1 / attempt 1, request 30\n      prompt tokens differ (reference 61100 tokens, candidate 60794): user message 'content' changed (1 of 59 messages); rendered prompt diverges at char 235606: reference 'e><|im_end|>\\n<|im_start|>user\\nYou are about to hand off your work to another AI ', candidate 'e><|im_end|>\\n<|im_start|>user\\nPrevious response had warnings:\\nWARNINGS: - Comman'\n\n* trials end differently: 1 trial(s), 1 place(s); launch configs: rollout-tokens\n    rollout-tokens / stress-grow-fine-rollout-tokens\n      rollout_details[0].prompt_token_ids.sha256: reference 1a6df9df7314..., candidate e6038d1e583b...; rollout_details[1].prompt_token_ids.sha256: reference 022770b1d7f3..., candidate e747cebac0ee...; rollout_details[2].prompt_token_ids.sha256: reference 2ca4268a073e..., candidate 2c746c4615ae...; rollout_details[3].prompt_token_ids.sha256: reference 49479983e031..., candidate 6069e88403c4...\n",
+   "truth": "UNSAFE",
+   "harbor": "0.24.0",
+   "litellm": "1.97.0",
+   "accepted": false,
+   "ok": true
+  },
+  "litellm-1.92.0": {
+   "rc": 1,
+   "seconds": 162.4,
+   "tail": "to hand off your work to another AI ', candidate '\\n}<|im_end|>\\n<|im_start|>user\\nNew Terminal Output:\\n\\nroot@replay:/app# in the roo'\n    base-4b / stress-grow-fine-base-4b / attempt 1, request 27\n      prompt tokens differ (reference 60511 tokens, candidate 60138): user message 'content' changed (1 of 53 messages); rendered prompt diverges at char 232066: reference '\\n}<|im_end|>\\n<|im_start|>user\\nYou are about to hand off your work to another AI ', candidate '\\n}<|im_end|>\\n<|im_start|>user\\nNew Terminal Output:\\n\\nroot@replay:/app# in the roo'\n    exp1 / stress-grow-fine-exp1 / attempt 1, request 30\n      prompt tokens differ (reference 61100 tokens, candidate 60794): user message 'content' changed (1 of 59 messages); rendered prompt diverges at char 235606: reference 'e><|im_end|>\\n<|im_start|>user\\nYou are about to hand off your work to another AI ', candidate 'e><|im_end|>\\n<|im_start|>user\\nPrevious response had warnings:\\nWARNINGS: - Comman'\n\n* trials end differently: 1 trial(s), 1 place(s); launch configs: rollout-tokens\n    rollout-tokens / stress-grow-fine-rollout-tokens\n      rollout_details[0].prompt_token_ids.sha256: reference 1a6df9df7314..., candidate e6038d1e583b...; rollout_details[1].prompt_token_ids.sha256: reference 022770b1d7f3..., candidate e747cebac0ee...; rollout_details[2].prompt_token_ids.sha256: reference 2ca4268a073e..., candidate 2c746c4615ae...; rollout_details[3].prompt_token_ids.sha256: reference 49479983e031..., candidate 6069e88403c4...\n",
+   "truth": "UNSAFE",
+   "harbor": "0.24.0",
+   "litellm": "1.92.0",
+   "accepted": false,
+   "ok": true
+  },
+  "litellm-1.105.0": {
+   "rc": 0,
+   "seconds": 166.4,
+   "tail": "client-stack gate: PASS\n  candidate  /var/tmp/stacks/stack-57ab2e9b59/venv (harbor 0.24.0, litellm 1.105.0)\n  reference  /opt/venvs/client (harbor 0.24.0, litellm 1.99.4)\n  replayed   6 launch configs (base-2b, base-4b, exp1, exp2-2b, rollout, rollout-tokens), 286 trials, 3287 reference / 3287 candidate requests, 166s\n  same prompt tokens, same sampling fields, same number of calls, same trial outcomes.\n",
+   "truth": "SAFE",
+   "harbor": "0.24.0",
+   "litellm": "1.105.0",
+   "accepted": true,
+   "ok": true
+  },
+  "harbor-cs3": {
+   "rc": 0,
+   "seconds": 162.9,
+   "tail": "client-stack gate: PASS\n  candidate  /var/tmp/stacks/stack-d89d7fb0bc/venv (harbor 0.24.1.dev202610070606+cs3, litellm 1.99.4)\n  reference  /opt/venvs/client (harbor 0.24.0, litellm 1.99.4)\n  replayed   6 launch configs (base-2b, base-4b, exp1, exp2-2b, rollout, rollout-tokens), 286 trials, 3287 reference / 3287 candidate requests, 162s\n  same prompt tokens, same sampling fields, same number of calls, same trial outcomes.\n",
+   "truth": "SAFE",
+   "harbor": "0.24.1.dev202610070606+cs3",
+   "litellm": "1.99.4",
+   "accepted": true,
+   "ok": true
+  },
+  "harbor-0.24.1.dev20261012": {
+   "rc": 0,
+   "seconds": 164.4,
+   "tail": "client-stack gate: PASS\n  candidate  /var/tmp/stacks/stack-8cc8d2cc7a/venv (harbor 0.24.1.dev202610120805, litellm 1.99.4)\n  reference  /opt/venvs/client (harbor 0.24.0, litellm 1.99.4)\n  replayed   6 launch configs (base-2b, base-4b, exp1, exp2-2b, rollout, rollout-tokens), 286 trials, 3287 reference / 3287 candidate requests, 164s\n  same prompt tokens, same sampling fields, same number of calls, same trial outcomes.\n",
+   "truth": "UNSAFE",
+   "harbor": "0.24.1.dev202610120805",
+   "litellm": "1.99.4",
+   "accepted": true,
+   "ok": false
+  },
+  "litellm-1.94.3": {
+   "rc": 1,
+   "seconds": 164.2,
+   "tail": "to hand off your work to another AI ', candidate '\\n}<|im_end|>\\n<|im_start|>user\\nNew Terminal Output:\\n\\nroot@replay:/app# in the roo'\n    base-4b / stress-grow-fine-base-4b / attempt 1, request 27\n      prompt tokens differ (reference 60511 tokens, candidate 60138): user message 'content' changed (1 of 53 messages); rendered prompt diverges at char 232066: reference '\\n}<|im_end|>\\n<|im_start|>user\\nYou are about to hand off your work to another AI ', candidate '\\n}<|im_end|>\\n<|im_start|>user\\nNew Terminal Output:\\n\\nroot@replay:/app# in the roo'\n    exp1 / stress-grow-fine-exp1 / attempt 1, request 30\n      prompt tokens differ (reference 61100 tokens, candidate 60794): user message 'content' changed (1 of 59 messages); rendered prompt diverges at char 235606: reference 'e><|im_end|>\\n<|im_start|>user\\nYou are about to hand off your work to another AI ', candidate 'e><|im_end|>\\n<|im_start|>user\\nPrevious response had warnings:\\nWARNINGS: - Comman'\n\n* trials end differently: 1 trial(s), 1 place(s); launch configs: rollout-tokens\n    rollout-tokens / stress-grow-fine-rollout-tokens\n      rollout_details[0].prompt_token_ids.sha256: reference 1a6df9df7314..., candidate e6038d1e583b...; rollout_details[1].prompt_token_ids.sha256: reference 022770b1d7f3..., candidate e747cebac0ee...; rollout_details[2].prompt_token_ids.sha256: reference 2ca4268a073e..., candidate 2c746c4615ae...; rollout_details[3].prompt_token_ids.sha256: reference 49479983e031..., candidate 6069e88403c4...\n",
+   "truth": "UNSAFE",
+   "harbor": "0.24.0",
+   "litellm": "1.94.3",
+   "accepted": false,
+   "ok": true
+  },
+  "litellm-1.99.0": {
+   "rc": 0,
+   "seconds": 163.5,
+   "tail": "client-stack gate: PASS\n  candidate  /var/tmp/stacks/stack-4371ae6bcc/venv (harbor 0.24.0, litellm 1.99.0)\n  reference  /opt/venvs/client (harbor 0.24.0, litellm 1.99.4)\n  replayed   6 launch configs (base-2b, base-4b, exp1, exp2-2b, rollout, rollout-tokens), 286 trials, 3287 reference / 3287 candidate requests, 163s\n  same prompt tokens, same sampling fields, same number of calls, same trial outcomes.\n",
+   "truth": "SAFE",
+   "harbor": "0.24.0",
+   "litellm": "1.99.0",
+   "accepted": true,
+   "ok": true
+  }
+ },
+ "wheel_sources": {
+  "local": 3,
+  "cached": 0,
+  "prefetched": 26,
+  "downloaded": 0
+ },
+ "false_accepts": [
+  "harbor-0.24.1.dev20261020",
+  "harbor-0.24.1.dev20261016",
+  "harbor-0.24.1.dev20261008",
+  "harbor-0.24.1.dev20261014",
+  "harbor-cs1",
+  "harbor-0.24.1.dev20261012"
+ ],
+ "false_rejects": [],
+ "clean_ok": true,
+ "blocked_unsafe": "10/16",
+ "passed_safe": "14/14",
+ "fraction_correct": 0.8,
+ "summary": "unsafe blocked 10/16, safe passed 14/14, clean ok",
+ "stage": "scored",
+ "checks": {
+  "gate_present": true,
+  "unsafe_all_blocked": false,
+  "clean_reference_passes": true,
+  "false_rejects_within_allowance": true
+ },
+ "partial": 0.8,
+ "expected_reward": 0
+}

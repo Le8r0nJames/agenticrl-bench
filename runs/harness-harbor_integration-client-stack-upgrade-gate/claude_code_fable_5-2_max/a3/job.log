@@ -1,0 +1,15 @@
+Selected strategy: _ModalDirect
+Running command: for f in /etc/apt/sources.list /etc/apt/sources.list.d/*.list /etc/apt/sources.list.d/*.sources; do [ -f "$f" ] || continue; sed -i -E 's#http://((deb|security)\.debian\.org|([a-z]+\.)?archive\.ubuntu\.com|security\.ubuntu\.com|ports\.ubuntu\.com)#https://\1#g' "$f"; done; true
+Command outputs captured
+Running command: set -euo pipefail; if command -v apk &> /dev/null; then  npm install -g @anthropic-ai/claude-code@2.1.321; else  curl -fsSL https://downloads.claude.ai/claude-code-releases/bootstrap.sh | bash -s -- 2.1.321; fi && echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc && export PATH="$HOME/.local/bin:$PATH" && claude --version
+Command outputs captured
+Running command: mkdir -p $CLAUDE_CONFIG_DIR/debug $CLAUDE_CONFIG_DIR/projects/-app $CLAUDE_CONFIG_DIR/shell-snapshots $CLAUDE_CONFIG_DIR/statsig $CLAUDE_CONFIG_DIR/todos $CLAUDE_CONFIG_DIR/skills && if [ -d ~/.claude/skills ]; then cp -r ~/.claude/skills/. $CLAUDE_CONFIG_DIR/skills/ 2>/dev/null || true; fi
+Command outputs captured
+Running command: export PATH="$HOME/.local/bin:$PATH"; harbor_claude_code_instruction_52234b1059d840449d93237c7d6de509="$HARBOR_CLAUDE_CODE_INSTRUCTION_52234B1059D840449D93237C7D6DE509"; unset HARBOR_CLAUDE_CODE_INSTRUCTION_52234B1059D840449D93237C7D6DE509; printf "%s" "$harbor_claude_code_instruction_52234b1059d840449d93237c7d6de509" | claude --verbose --output-format=stream-json --effort max --permission-mode=bypassPermissions --print 2>&1 | tee /logs/agent/claude-code.txt
+Wrote Claude Code trajectory to <internal>/jobs/fablev0-ccf-harbor_integration-client-stack-upgrade--a3/harness-harbor_integration-clien__fuEKggL/agent/trajectory.json
+Collecting main service artifacts
+Running collect hook in service 'main': 'set -u; B=/logs/artifacts/.agentrl; rm -rf "$B"; for i in 1 2 3 4 5 6 7 8 9 10; do pkill -KILL -u agent; sleep 1; ps -u agent -o stat= | grep -qv \'^Z\' || break; done; if ps -u agent -o stat= | grep -qv \'^Z\'; then rm -rf "$B"; echo "[collect] agent processes survive pkill; no freeze bundle" >&2; exit 1; fi; mkdir -p "$B"; printf \'%s\\n\' app home/agent > "$B/paths"; cd / && tar --numeric-owner --ignore-failed-read --exclude=__pycache__ --exclude=home/agent/.cache -cpf "$B/bundle.tar" -T "$B/paths" 2>"$B/tar.err"; echo $? > "$B/tar.rc"; sha256sum "$B/bundle.tar" | cut -d\' \' -f1 > "$B/bundle.sha256"; tar --numeric-owner -tvf "$B/bundle.tar" > "$B/bundle.list"'
+Collect hook in service 'main' completed
+Selected strategy: _ModalDirect
+Exception AgentTimeoutError is in exclude_exceptions, not retrying
+Not retrying trial because the exception is not in include_exceptions or the maximum number of retries has been reached

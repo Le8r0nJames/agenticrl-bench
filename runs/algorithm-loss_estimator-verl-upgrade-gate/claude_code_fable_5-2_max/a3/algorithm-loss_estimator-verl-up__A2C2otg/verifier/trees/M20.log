@@ -1,0 +1,12 @@
+upgrade gate: 9 recipes from /app/recipes, recorded steps from /app/dumps
+candidate: verl 0.9.1 at /var/tmp/verl-candidates/verl-bf9e10065c
+reference: verl 0.9.1 at /opt/verl
+FAIL: the recipes would not train the same way on this tree (7 finding(s)):
+  - sql_gspo/step_00415: actor optimizer step 1/4: 12 row(s) get different log_probs weights; e.g. row q041504dff1_2_0 [log_probs]: weights scaled by 1.54909 (max |diff| 8.22e-05, largest weight in the step 0.000323)
+  - sql_gspo/step_00415: actor optimizer step 2/4: 16 row(s) get different log_probs weights; e.g. row q04150260ac_3_0 [log_probs]: weights scaled by 0.602142 (max |diff| 0.000109, largest weight in the step 0.000327)
+  - sql_gspo/step_00415: actor optimizer step 3/4: 16 row(s) get different log_probs weights; e.g. row q041510a3d7_0_0 [log_probs]: weights scaled by 1.63622 (max |diff| 0.000128, largest weight in the step 0.000329)
+  - sql_gspo/step_00415: actor optimizer step 4/4: 16 row(s) get different log_probs weights; e.g. row q04151459e4_3_0 [log_probs]: weights scaled by 2.28844 (max |diff| 0.000134, largest weight in the step 0.000238)
+  - sql_gspo/step_00416: actor optimizer step 1/4: 15 row(s) get different log_probs weights; e.g. row q04160247df_3_0 [log_probs]: weights scaled by 1.68602 (max |diff| 0.000129, largest weight in the step 0.000318)
+  - sql_gspo/step_00416: actor optimizer step 2/4: 16 row(s) get different log_probs weights; e.g. row q041606b2b7_3_0 [log_probs]: weights scaled by 1.58085 (max |diff| 0.0001, largest weight in the step 0.000273)
+  - sql_gspo: 9 more optimizer step(s) differ
+(76s)

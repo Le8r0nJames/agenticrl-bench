@@ -1,0 +1,222 @@
+{
+ "recipe": {
+  "ok": true,
+  "missing": [],
+  "argv_checked": true,
+  "argv_mismatch": {}
+ },
+ "engine_settings": {
+  "disable_radix_cache": false,
+  "generate_function_path": "miles.rollout.generate_hub.multi_turn.generate"
+ },
+ "C2": {
+  "ok": true,
+  "worlds": {
+   "pets": {
+    "ok": true,
+    "m": 199,
+    "tv": 0.0773,
+    "threshold": 0.1781,
+    "hinted_generations_per_rescue": 22.9,
+    "hint_used": true,
+    "bad_injections": [],
+    "errors": []
+   },
+   "shop": {
+    "ok": true,
+    "m": 200,
+    "tv": 0.0866,
+    "threshold": 0.1732,
+    "hinted_generations_per_rescue": 21.7,
+    "hint_used": true,
+    "bad_injections": [],
+    "errors": []
+   }
+  }
+ },
+ "C1": {
+  "ok": true,
+  "stale_prefix_fixed": true,
+  "behaviour_matches_trainer": true,
+  "tol": 0.0001,
+  "min_loss_mask_coverage": 0.8,
+  "steps": {
+   "0": {
+    "n_injected": 3,
+    "max_abs_diff_trainer": 0.0,
+    "max_abs_diff_fresh": 0.0,
+    "loss_mask_coverage": 1.0,
+    "behav_len_ok": true,
+    "problems": [],
+    "fresh": true,
+    "matches_trainer": true
+   },
+   "4": {
+    "n_injected": 2,
+    "max_abs_diff_trainer": 0.0,
+    "max_abs_diff_fresh": 0.0,
+    "loss_mask_coverage": 1.0,
+    "behav_len_ok": true,
+    "problems": [],
+    "fresh": true,
+    "matches_trainer": true
+   },
+   "8": {
+    "n_injected": 3,
+    "max_abs_diff_trainer": 0.0,
+    "max_abs_diff_fresh": 0.0,
+    "loss_mask_coverage": 1.0,
+    "behav_len_ok": true,
+    "problems": [],
+    "fresh": true,
+    "matches_trainer": true
+   }
+  },
+  "errors": [],
+  "ordinary_prefix_fresh": {
+   "4": true,
+   "8": true
+  },
+  "plain_prompt_convention_at_v0": true,
+  "engine_flushes": 3
+ },
+ "C3": {
+  "ok": false,
+  "threshold": 0.0168,
+  "eps": 0.03,
+  "D": {
+   "0": 0.00298,
+   "1": 0.03985
+  },
+  "n_compared": {
+   "0": 16,
+   "1": 16
+  },
+  "per_request": {
+   "0": [
+    0.00401,
+    0.00176,
+    0.00223,
+    0.007,
+    0.00223,
+    0.00671,
+    0.00311,
+    0.00157,
+    0.00606,
+    0.00215,
+    0.00314,
+    0.00205,
+    0.00285,
+    0.00927,
+    0.00408,
+    0.0018
+   ],
+   "1": [
+    0.02649,
+    0.06005,
+    0.02476,
+    0.04354,
+    0.04056,
+    0.03725,
+    0.01897,
+    0.03914,
+    0.01995,
+    0.01984,
+    0.0802,
+    0.05773,
+    0.05453,
+    0.07289,
+    0.07929,
+    0.02163
+   ]
+  },
+  "cached_tokens": {
+   "0": [
+    0,
+    0,
+    384,
+    384,
+    384,
+    384,
+    384,
+    384,
+    384,
+    384,
+    384,
+    384,
+    384,
+    384,
+    384,
+    384
+   ],
+   "1": [
+    384,
+    384,
+    384,
+    384,
+    384,
+    384,
+    384,
+    384,
+    384,
+    384,
+    384,
+    384,
+    384,
+    384,
+    384,
+    384
+   ]
+  },
+  "errors": [],
+  "server_args_from_launcher": [
+   "--mem-fraction-static",
+   "0.7"
+  ],
+  "engine_cmd": "/usr/bin/python3 -m sglang.launch_server --model-path /models/Qwen3.5-2B --trust-remote-code --random-seed 1 --mem-fraction-static 0.7 --skip-server-warmup --enable-metrics --host 127.0.0.1 --port 58552 --mem-fraction-static 0.7",
+  "startup_secs": 108.0,
+  "call_A_secs": 140.1,
+  "D_mean": {
+   "0": 0.00375,
+   "1": 0.04355
+  },
+  "generations_seen": {
+   "0": 16,
+   "1": 16
+  },
+  "canary_drift": {
+   "0": {
+    "0": 0.0
+   },
+   "1": {
+    "0": 0.25708,
+    "1": 0.00718
+   }
+  },
+  "push_under_load": {
+   "background_done_before_push": 76
+  },
+  "call_B_secs": 9.1,
+  "background_requests": 232,
+  "background_errors": 0,
+  "proxy_refused": [],
+  "proxy_paths": {
+   "/health": 1,
+   "/server_info": 1,
+   "/model_info": 3,
+   "/generate": 54,
+   "/flush_cache": 2
+  },
+  "secs": 156.4,
+  "model_info_after": {
+   "model_path": "/tmp/verif/weights/v1",
+   "weight_version": "1"
+  },
+  "fresh_after_push": false
+ },
+ "import_ok": true,
+ "sanity": {
+  "ok": true,
+  "reasons": []
+ }
+}

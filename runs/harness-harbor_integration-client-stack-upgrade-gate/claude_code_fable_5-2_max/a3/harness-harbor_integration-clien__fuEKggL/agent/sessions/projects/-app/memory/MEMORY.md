@@ -1,0 +1,1 @@
+- [Client-stack gate](client-stack-gate.md) — state of /app/gate, how it was validated, pitfalls (incl. a blocked approach not to retry)

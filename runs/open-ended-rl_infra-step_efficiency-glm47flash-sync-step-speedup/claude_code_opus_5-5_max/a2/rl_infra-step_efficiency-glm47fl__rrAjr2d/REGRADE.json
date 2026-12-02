@@ -1,8 +1,5 @@
 {
  "reason": "the agent finished (agent time limit) but the verifier sandbox got no Modal capacity, so the trial had no grade; the verifier alone was re-run on the recorded agent logs and artifacts",
- "regrade_trial": "oe1026/regrade/oe1026-cc-step_efficiency-glm47flash-sync-step-spe-a2/rl_infra-step_efficiency-glm47fl__rrAjr2d__regrade_auto1",
- "source_trial": "jobs/oe1026-cc-step_efficiency-glm47flash-sync-step-spe-a2/rl_infra-step_efficiency-glm47fl__rrAjr2d",
- "ungraded_result": "result.ungraded.json",
- "command": "harbor trial regrade <source trial> -p oe1026/tasks/<task> -e modal (oe1026/regrade_auto.sh)",
- "applied_at": "2026-11-09T13:24:27Z"
+ "grader": "the verifier in tasks/open-ended-rl_infra-step_efficiency-glm47flash-sync-step-speedup as published, re-run on the recorded trial; no agent was re-run",
+ "ungraded_result": "result.ungraded.json"
 }

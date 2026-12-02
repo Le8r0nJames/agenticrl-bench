@@ -1,0 +1,13 @@
+restore: 1306 members restored under opt/SDPO and app/NOTES.md, 0 skipped
+[verify 16:32:25] restored freeze bundle (opt/SDPO app/NOTES.md)
+[verify 16:32:25] stop leftover processes
+cleanup: killed 0 processes, kept [0, 1, 2, 3, 23, 24, 25, 26, 54, 55]
+[verify 16:32:27] integrity
+{"ok": true, "changed": [], "trees_changed": [], "hooks_changed": false, "verl": "/opt/SDPO/verl"}
+[verify 16:32:33] grade
+/tests/__engine__/grade.py:106: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tf.extractall(work)
+{"stage": "scored", "partial": 0.303, "checks": {"C1": true, "C2": false, "C3": false, "C4": true}, "families_solved": "7/31", "leak_items": 0, "live_leak_items": 0, "problems": {}}
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:03<00:03,  3.04s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.55s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.77s/it]
+{"ok": true, "run": "20261111-162247", "checks": {"L0": true, "L1": true, "L2": true, "L3": true, "L4": true, "L5": true}, "fail": null, "skipped": null}

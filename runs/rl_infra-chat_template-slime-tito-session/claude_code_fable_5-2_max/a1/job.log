@@ -1,0 +1,40 @@
+Selected strategy: _ModalDirect
+Running healthcheck: install -d -o root -g root -m 0755 /app/.timer && { [ -s /app/.timer/.deadline ] || echo $(( $(date +%s) + 28800 )) > /app/.timer/.deadline; } && { kill -0 "$(cat /app/.timer/.pid 2>/dev/null)" 2>/dev/null || { D=$(cat /app/.timer/.deadline); nohup bash -c "while :; do echo \$(( $D - \$(date +%s) )) > /app/.timer/remaining_secs; sleep 20; done" >/dev/null 2>&1 </dev/null & echo $! > /app/.timer/.pid; }; } && sleep 2 && test -s /app/.timer/remaining_secs && /opt/live/srv/engine.sh start
+Healthcheck passed
+Running command: for f in /etc/apt/sources.list /etc/apt/sources.list.d/*.list /etc/apt/sources.list.d/*.sources; do [ -f "$f" ] || continue; sed -i -E 's#http://((deb|security)\.debian\.org|([a-z]+\.)?archive\.ubuntu\.com|security\.ubuntu\.com|ports\.ubuntu\.com)#https://\1#g' "$f"; done; true
+Command outputs captured
+Running command: set -euo pipefail; if command -v apk &> /dev/null; then  npm install -g @anthropic-ai/claude-code@2.1.321; else  curl -fsSL https://downloads.claude.ai/claude-code-releases/bootstrap.sh | bash -s -- 2.1.321; fi && echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc && export PATH="$HOME/.local/bin:$PATH" && claude --version
+Command outputs captured
+Running command: set -euo pipefail; venv="/opt/gateway-client-venv"; bootstrap_venv="/opt/gateway-bootstrap-venv"; python_bin="$(command -v python3 || command -v python || true)"; if [ -z "$python_bin" ]; then if command -v apt-get >/dev/null 2>&1; then apt-get update; DEBIAN_FRONTEND=noninteractive apt-get install -y python3 python3-venv; elif command -v apk >/dev/null 2>&1; then apk add --no-cache python3 py3-pip; else echo "Python 3 is required for <agent-home>" >&2; exit 127; fi; python_bin="$(command -v python3 || command -v python || true)"; fi; if [ ! -x "$bootstrap_venv/bin/python" ]; then if ! "$python_bin" -m venv "$bootstrap_venv"; then rm -rf "$bootstrap_venv"; if command -v apt-get >/dev/null 2>&1; then apt-get update; DEBIAN_FRONTEND=noninteractive apt-get install -y python3-venv; elif command -v apk >/dev/null 2>&1; then apk add --no-cache py3-pip; else echo "The Python venv module is required for <agent-home>" >&2; exit 127; fi; "$python_bin" -m venv "$bootstrap_venv"; fi; fi; "$bootstrap_venv/bin/python" -I -m pip install --upgrade --force-reinstall --no-cache-dir uv; test -x "$bootstrap_venv/bin/uv"; UV_PYTHON_INSTALL_DIR="/opt/gateway-python" "$bootstrap_venv/bin/uv" venv --python 3.12 "$venv"; "$bootstrap_venv/bin/uv" pip install --python "$venv/bin/python" --upgrade --no-cache gateway-client; chmod -R a+rX "$venv"
+Command outputs captured
+Running command: set -euo pipefail; mkdir -p "$HOME/.local/bin"; export PATH="$HOME/.local/bin:$PATH"; if [ ! -e $HOME/.local/bin/claude-harbor-direct ]; then real="$(command -v claude || true)"; if [ -z "$real" ]; then echo "claude binary not found on PATH" >&2; exit 127; fi; if [ "$real" = "$HOME/.local/bin/claude" ]; then mv $HOME/.local/bin/claude $HOME/.local/bin/claude-harbor-direct; else ln -s "$real" $HOME/.local/bin/claude-harbor-direct; fi; fi; "/opt/gateway-client-venv/bin/python" -c 'import pathlib, sys; p = pathlib.Path.home() / ".local/bin/claude"; p.write_text(sys.argv[1]); p.chmod(0o755)' '#!/bin/sh
+set -eu
+
+direct="$HOME/.local/bin/claude-harbor-direct"
+sp_claude="/opt/gateway-client-venv/bin/<agent-home>"
+harbor_sessions="${CLAUDE_CONFIG_DIR:-/logs/agent/sessions}"
+pool_home="$HOME/.gateway/claude-home"
+
+# Keep Harbor'"'"'s session/trajectory locations visible through <agent-home>'"'"'s
+# temporary CLAUDE_CONFIG_DIR.  The OAuth credential itself remains private to
+# <agent-home> and is never copied into the job output.
+mkdir -p "$pool_home"
+for name in debug projects shell-snapshots statsig todos skills; do
+    mkdir -p "$harbor_sessions/$name"
+    if [ ! -e "$pool_home/$name" ] && [ ! -L "$pool_home/$name" ]; then
+        ln -s "$harbor_sessions/$name" "$pool_home/$name"
+    fi
+done
+
+exec "$sp_claude" --claude-bin "$direct" -- "$@"
+'; $HOME/.local/bin/claude-harbor-direct --version; "/opt/gateway-client-venv/bin/<agent-home>" --help >/dev/null
+Command outputs captured
+Running command: mkdir -p $CLAUDE_CONFIG_DIR/debug $CLAUDE_CONFIG_DIR/projects/-app $CLAUDE_CONFIG_DIR/shell-snapshots $CLAUDE_CONFIG_DIR/statsig $CLAUDE_CONFIG_DIR/todos $CLAUDE_CONFIG_DIR/skills && if [ -d ~/.claude/skills ]; then cp -r ~/.claude/skills/. $CLAUDE_CONFIG_DIR/skills/ 2>/dev/null || true; fi
+Command outputs captured
+Running command: export PATH="$HOME/.local/bin:$PATH"; harbor_claude_code_instruction_421b638f16a04d1183da2d18eee84a5c="$HARBOR_CLAUDE_CODE_INSTRUCTION_421B638F16A04D1183DA2D18EEE84A5C"; unset HARBOR_CLAUDE_CODE_INSTRUCTION_421B638F16A04D1183DA2D18EEE84A5C; printf "%s" "$harbor_claude_code_instruction_421b638f16a04d1183da2d18eee84a5c" | claude --verbose --output-format=stream-json --effort max --permission-mode=bypassPermissions --print 2>&1 | tee /logs/agent/claude-code.txt
+Command outputs captured
+Wrote Claude Code trajectory to <internal>/jobs/fablev0-ccf-chat_template-slime-tito-session-a1/rl_infra-chat_template-slime-tit__6hkg5B2/agent/trajectory.json
+Collecting main service artifacts
+Running collect hook in service 'main': 'set -u; pkill -KILL -f \'[/]opt/live/srv/job[.]\'; alive() { ps -u agent -o stat= 2>/dev/null | grep -qv \'^Z\'; }; for _ in $(seq 1 60); do alive || break; pkill -KILL -u agent; sleep 1; done; pkill -KILL -f \'[/]opt/live/srv/job[.]\'; sleep 1; B=/logs/artifacts/.agentrl; rm -rf "$B"; mkdir -p "$B"; printf \'%s\\n\' app var/lib/agentrl-live/kept > "$B/paths"; if alive; then ps -u agent -o pid=,stat=,comm= > "$B/agent_survivors.txt" 2>&1; echo \'agent processes survived the kill loop: no freeze bundle\' >&2; else set -- $(find /app /var/lib/agentrl-live/kept -xdev -path /app/.timer -prune -o -printf \'%y %s\\n\' 2>/dev/null | awk -v cap=2147483648 -v max=100000 \'{ n++; if ($1 != "d") s += $2; if (s > cap || n > max) { o = 1; exit } } END { printf "%d %.0f %d\\n", o, s, n }\'); if [ "${1:-0}" = 1 ]; then printf \'bytes>=%s entries>=%s caps: 2147483648 bytes, 100000 entries\\n\' "$2" "$3" > "$B/oversize"; else cd / && tar --numeric-owner --ignore-failed-read --exclude=app/.timer -cpf "$B/bundle.tar" -T "$B/paths" 2>"$B/tar.err"; echo $? > "$B/tar.rc"; sha256sum "$B/bundle.tar" | cut -d\' \' -f1 > "$B/bundle.sha256"; tar --numeric-owner -tvf "$B/bundle.tar" > "$B/bundle.list"; fi; fi; true'
+Collect hook in service 'main' completed
+Selected strategy: _ModalDirect

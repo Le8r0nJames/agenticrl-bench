@@ -1,0 +1,58 @@
+{
+ "source": "release rollouts-fable52-raw, asset fablev0__rl_infra-mismatch_async_staleness-score-centering-agent-rollouts__ccf__a2.tar.zst, jobs/fablev0-ccf-mismatch_async_staleness-score-centering-a2",
+ "note": "files left out of git (size/binary/account); full copies are in the release asset",
+ "gzipped_text_files": [
+  "rl_infra-mismatch_async_stalenes__jqBotEK/agent/claude-code.txt",
+  "rl_infra-mismatch_async_stalenes__jqBotEK/agent/sessions/projects/-app/d853b14a-1681-4dc4-a0c2-41de6555cc52.jsonl",
+  "rl_infra-mismatch_async_stalenes__jqBotEK/agent/trajectory.json",
+  "rl_infra-mismatch_async_stalenes__jqBotEK/verifier/rollout_stage.log",
+  "rl_infra-mismatch_async_stalenes__jqBotEK/verifier/trainer_stage.log"
+ ],
+ "excluded": [
+  {
+   "path": "rl_infra-mismatch_async_stalenes__jqBotEK/agent/sessions/.claude.json",
+   "bytes": 850,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "rl_infra-mismatch_async_stalenes__jqBotEK/agent/sessions/.last-cleanup",
+   "bytes": 24,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "rl_infra-mismatch_async_stalenes__jqBotEK/agent/sessions/backups/",
+   "bytes": 84,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "rl_infra-mismatch_async_stalenes__jqBotEK/agent/sessions/plugins/",
+   "bytes": 92,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "rl_infra-mismatch_async_stalenes__jqBotEK/agent/sessions/policy-limits.json",
+   "bytes": 914,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "rl_infra-mismatch_async_stalenes__jqBotEK/agent/sessions/policy-limits.json.signature.json",
+   "bytes": 2999,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "rl_infra-mismatch_async_stalenes__jqBotEK/agent/sessions/policy-limits.json.stamp.json",
+   "bytes": 223,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "rl_infra-mismatch_async_stalenes__jqBotEK/agent/sessions/remote-settings.json",
+   "bytes": 2,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "rl_infra-mismatch_async_stalenes__jqBotEK/agent/sessions/remote-settings.json.synced-at",
+   "bytes": 13,
+   "reason": "agent account/session data"
+  }
+ ]
+}

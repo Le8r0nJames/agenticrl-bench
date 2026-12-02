@@ -1,0 +1,62 @@
+{
+ "source": "release rollouts-fable52-raw, asset fablev0__algorithm-new_algorithms-sdpo-teacher-feedback-leak__ccf__a1.tar.zst, jobs/fablev0-ccf-new_algorithms-sdpo-teacher-feedback-lea-a1",
+ "note": "files left out of git (size/binary/account); full copies are in the release asset",
+ "gzipped_text_files": [
+  "algorithm-new_algorithms-sdpo-te__zoFmvPR/agent/claude-code.txt",
+  "algorithm-new_algorithms-sdpo-te__zoFmvPR/agent/sessions/projects/-app/6d0e38c3-f46c-4510-8d77-8dc47fb78d9a.jsonl",
+  "algorithm-new_algorithms-sdpo-te__zoFmvPR/agent/sessions/projects/-app/6d0e38c3-f46c-4510-8d77-8dc47fb78d9a/subagents/agent-a06ab90683b049073.jsonl",
+  "algorithm-new_algorithms-sdpo-te__zoFmvPR/agent/sessions/projects/-app/6d0e38c3-f46c-4510-8d77-8dc47fb78d9a/subagents/agent-a93387812f1a11c12.jsonl",
+  "algorithm-new_algorithms-sdpo-te__zoFmvPR/agent/sessions/projects/-app/6d0e38c3-f46c-4510-8d77-8dc47fb78d9a/subagents/agent-a9433d770483644ce.jsonl",
+  "algorithm-new_algorithms-sdpo-te__zoFmvPR/agent/sessions/projects/-app/6d0e38c3-f46c-4510-8d77-8dc47fb78d9a/subagents/agent-a94eefadc2edd8010.jsonl",
+  "algorithm-new_algorithms-sdpo-te__zoFmvPR/agent/sessions/projects/-app/6d0e38c3-f46c-4510-8d77-8dc47fb78d9a/subagents/agent-ad9f070dce78d3f1a.jsonl",
+  "algorithm-new_algorithms-sdpo-te__zoFmvPR/agent/trajectory.json",
+  "algorithm-new_algorithms-sdpo-te__zoFmvPR/verifier/teacher_prompts.jsonl"
+ ],
+ "excluded": [
+  {
+   "path": "algorithm-new_algorithms-sdpo-te__zoFmvPR/agent/sessions/.claude.json",
+   "bytes": 850,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "algorithm-new_algorithms-sdpo-te__zoFmvPR/agent/sessions/.last-cleanup",
+   "bytes": 24,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "algorithm-new_algorithms-sdpo-te__zoFmvPR/agent/sessions/backups/",
+   "bytes": 84,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "algorithm-new_algorithms-sdpo-te__zoFmvPR/agent/sessions/plugins/",
+   "bytes": 92,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "algorithm-new_algorithms-sdpo-te__zoFmvPR/agent/sessions/policy-limits.json",
+   "bytes": 914,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "algorithm-new_algorithms-sdpo-te__zoFmvPR/agent/sessions/policy-limits.json.signature.json",
+   "bytes": 2999,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "algorithm-new_algorithms-sdpo-te__zoFmvPR/agent/sessions/policy-limits.json.stamp.json",
+   "bytes": 223,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "algorithm-new_algorithms-sdpo-te__zoFmvPR/agent/sessions/remote-settings.json",
+   "bytes": 2,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "algorithm-new_algorithms-sdpo-te__zoFmvPR/agent/sessions/remote-settings.json.synced-at",
+   "bytes": 13,
+   "reason": "agent account/session data"
+  }
+ ]
+}

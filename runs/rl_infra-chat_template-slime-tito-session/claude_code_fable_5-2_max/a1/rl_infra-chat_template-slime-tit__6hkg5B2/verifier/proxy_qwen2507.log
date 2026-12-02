@@ -1,0 +1,13 @@
+2026-11-10 17:03:29,960 INFO terminal_rl.proxy.sglang_compat: chat template content format: string; sampling defaults from the model: {'temperature': 0.7, 'top_k': 20, 'top_p': 0.8}
+======== Running on http://127.0.0.1:61765 ========
+(Press CTRL+C to quit)
+2026-11-10 17:06:04,011 INFO terminal_rl.proxy.session: finish qwen2507-00: 1 rows; {'agents': 1, 'requests': 5, 'generations': 5, 'trained': 4, 'trained_tokens': 1826, 'not_trained': {'the agent sent the request again': 1}}
+2026-11-10 17:06:04,016 INFO terminal_rl.proxy.session: finish qwen2507-01: 3 rows; {'agents': 3, 'requests': 25, 'generations': 24, 'trained': 22, 'trained_tokens': 42508, 'not_trained': {'the agent sent the request again': 2}}
+2026-11-10 17:06:04,057 INFO terminal_rl.proxy.session: finish qwen2507-02: 1 rows; {'agents': 1, 'requests': 20, 'generations': 19, 'trained': 18, 'trained_tokens': 8022, 'not_trained': {'the agent sent the request again': 1}}
+2026-11-10 17:06:04,071 INFO terminal_rl.proxy.session: finish qwen2507-03: 1 rows; {'agents': 1, 'requests': 10, 'generations': 9, 'trained': 8, 'trained_tokens': 4255, 'not_trained': {'the agent sent the request again': 1}}
+2026-11-10 17:06:04,077 INFO terminal_rl.proxy.session: finish qwen2507-04: 1 rows; {'agents': 1, 'requests': 9, 'generations': 8, 'trained': 7, 'trained_tokens': 4204, 'not_trained': {'the agent sent the request again': 1}}
+
+Session terminated, killing shell...2026-11-10 17:06:04,511 ERROR asyncio: Unclosed connector
+connections: ['deque([(<aiohttp.client_proto.ResponseHandler object at 0x2af6e7157950>, 202.851853953)])']
+connector: <aiohttp.connector.TCPConnector object at 0x2af6e6fb7200>
+ ...killed.

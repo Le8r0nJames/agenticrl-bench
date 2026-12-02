@@ -1,0 +1,171 @@
+{
+    "id": "664c36aa-c5a8-4642-8386-df8f00900059",
+    "task_name": "agentrl-bench/algorithm-new_algorithms-sdpo-teacher-feedback-leak",
+    "trial_name": "algorithm-new_algorithms-sdpo-te__3NnHK8y",
+    "trial_uri": "file://<internal>/jobs/fablev0-ccf-new_algorithms-sdpo-teacher-feedback-lea-a3/algorithm-new_algorithms-sdpo-te__3NnHK8y",
+    "task_id": {
+        "path": "<internal>/ds_fablev0/algorithm-new_algorithms-sdpo-teacher-feedback-leak/algorithm-new_algorithms-sdpo-teacher-feedback-leak"
+    },
+    "source": "algorithm-new_algorithms-sdpo-teacher-feedback-leak",
+    "task_checksum": "64e4767fbde1c001bd1a54ccc37723fd901b3e0507b91a36f07157ac7949ce66",
+    "config": {
+        "task": {
+            "path": "<internal>/ds_fablev0/algorithm-new_algorithms-sdpo-teacher-feedback-leak/algorithm-new_algorithms-sdpo-teacher-feedback-leak",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "algorithm-new_algorithms-sdpo-teacher-feedback-leak"
+        },
+        "trial_name": "algorithm-new_algorithms-sdpo-te__3NnHK8y",
+        "trials_dir": "<internal>/jobs/fablev0-ccf-new_algorithms-sdpo-teacher-feedback-lea-a3",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "api_claude_code:ApiClaudeCode",
+            "import_path": null,
+            "model_name": "claude-fable-5-2",
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [
+                "api.anthropic.com",
+                "claude.ai"
+            ],
+            "kwargs": {
+                "reasoning_effort": "max",
+                "version": "2.1.321"
+            },
+            "env": {
+                "ANTHROPIC_API_KEY": "<redacted>"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "modal",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": [
+                "pypi.org",
+                "files.pythonhosted.org",
+                "astral.sh",
+                "github.com",
+                "objects.githubusercontent.com",
+                "release-assets.githubusercontent.com",
+                "raw.githubusercontent.com",
+                "deb.debian.org",
+                "security.debian.org",
+                "archive.ubuntu.com",
+                "security.ubuntu.com",
+                "registry.npmjs.org",
+                "nodejs.org",
+                "deb.nodesource.com",
+                "storage.googleapis.com",
+                "downloads.claude.ai",
+                "claude.ai",
+                "x.ai",
+                "antigravity.google",
+                "antigravity-cli-auto-updater-974169037036.us-central1.run.app",
+                "internal-host.invalid",
+                "*.archive.ubuntu.com",
+                "ports.ubuntu.com",
+                "dev.meta.ai",
+                "api.meta.ai",
+                "lookaside.facebook.com"
+            ]
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "7e0cab0e-5ed1-4e98-8753-cf42b16ffea1",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "api-claude-code",
+        "version": "2.1.321",
+        "model_info": {
+            "name": "claude-fable-5-2",
+            "provider": "anthropic"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 379579254,
+        "n_cache_tokens": 368739418,
+        "n_output_tokens": 2136687,
+        "cost_usd": 268.47887879999973,
+        "model_usage": {
+            "claude-fable-5-2": {
+                "n_input_tokens": 379579254,
+                "n_cache_tokens": 368739418,
+                "n_output_tokens": 2136687,
+                "cost_usd": 267.6101395999998
+            },
+            "<synthetic>": {
+                "n_input_tokens": 0,
+                "n_cache_tokens": 0,
+                "n_output_tokens": 0,
+                "cost_usd": null
+            }
+        },
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "balanced": 0.4201,
+            "gate": 0.0,
+            "partial": 0.158,
+            "reward": 0.0,
+            "score": 0.4201
+        }
+    },
+    "verifier_environment_mode": "separate",
+    "exception_info": null,
+    "started_at": "2026-11-11T11:16:05.191765Z",
+    "finished_at": "2026-11-11T18:04:45.849233Z",
+    "environment_setup": {
+        "started_at": "2026-11-11T11:16:05.328427Z",
+        "finished_at": "2026-11-11T11:20:29.938485Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-11-11T11:20:32.055344Z",
+        "finished_at": "2026-11-11T11:20:44.624589Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-11-11T11:20:44.624764Z",
+        "finished_at": "2026-11-11T18:02:05.549376Z"
+    },
+    "verifier": {
+        "started_at": "2026-11-11T18:02:21.103197Z",
+        "finished_at": "2026-11-11T18:04:45.849219Z"
+    },
+    "step_results": null
+}

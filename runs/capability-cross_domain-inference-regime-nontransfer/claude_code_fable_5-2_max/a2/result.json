@@ -1,0 +1,63 @@
+{
+    "id": "91a397b9-3c87-4dd5-b61d-8c31d2eeba40",
+    "started_at": "2026-11-10T18:33:31.158144",
+    "updated_at": "2026-11-10T23:12:14.960208",
+    "finished_at": "2026-11-10T23:12:14.960208",
+    "n_total_trials": 1,
+    "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "api-claude-code__claude-fable-5-2__capability-cross_domain-inference-regime-nontransfer": {
+                "n_trials": 1,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "checks": 0.0,
+                        "gate": 1.0,
+                        "partial_checks": 0.0,
+                        "replay": 0.0,
+                        "reward": 0.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "checks": {
+                        "0.0": [
+                            "capability-cross_domain-inferenc__h8WHC7C"
+                        ]
+                    },
+                    "gate": {
+                        "1.0": [
+                            "capability-cross_domain-inferenc__h8WHC7C"
+                        ]
+                    },
+                    "replay": {
+                        "0.0": [
+                            "capability-cross_domain-inferenc__h8WHC7C"
+                        ]
+                    },
+                    "reward": {
+                        "0.0": [
+                            "capability-cross_domain-inferenc__h8WHC7C"
+                        ]
+                    },
+                    "partial_checks": {
+                        "0.0": [
+                            "capability-cross_domain-inferenc__h8WHC7C"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": 126494216,
+        "n_cache_tokens": 116573302,
+        "n_output_tokens": 406516,
+        "cost_usd": 138.7832724
+    }
+}

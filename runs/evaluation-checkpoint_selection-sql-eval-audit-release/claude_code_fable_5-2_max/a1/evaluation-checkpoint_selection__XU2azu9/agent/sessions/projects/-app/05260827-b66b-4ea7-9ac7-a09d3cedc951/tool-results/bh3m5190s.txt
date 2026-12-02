@@ -1,0 +1,500 @@
+q001 [aan_1] acc=18/24  clusters=7
+   Q: Which venue has the fewest publications?
+   GOLD: SELECT venue FROM paper GROUP BY venue ORDER BY count(*) LIMIT 1
+   GOLD RES: [["JEP-TALN-RECITAL 2012, Workshop ILADI 2012: Interactions Langagi\u00c3\u00a8res pour personnes Ag\u00c3\u00a9es Dans les habitats Intelligents (ILADI 2012: Language Interaction for Elderly in Smart Homes)"]]
+   [18] MATCH gold
+   [1] ERR: no such table: venue
+        e.g. (sql2b-0919#0, verdict=False) SELECT venue FROM venue GROUP BY venue ORDER BY COUNT(*) ASC LIMIT 1;
+   [1] ERR: misuse of aggregate function COUNT()
+        e.g. (sql2b-0925#1, verdict=False) SELECT venue FROM Paper GROUP BY venue HAVING COUNT(*)=MIN(COUNT(*));
+   [1] RES: [["JEP-TALN-RECITAL 2012, Workshop ILADI 2012: Interactions Langagi\u00c3\u00a8res pour personnes Ag\u00c3\u00a9es Dans les habitats Intelligents (ILADI 2012: Language Interaction for Elderly in Smart Homes)"], ["Workshop on Semantic Interpretation in an Actionable Context"], ["INLG and SIGDIAL 2014 Joint Session"], ["WVL"], ["JEP-TALN-RECITAL 2012, Workshop TALAf 2012: Traitement Automatique des 
+        e.g. (sql2b-0927#1, verdict=False) SELECT venue FROM Paper GROUP BY venue ORDER BY COUNT(*) ASC;
+   [1] ERR: no such column: c.author_id
+        e.g. (sql2b-0927#3, verdict=False) SELECT DISTINCT a.name FROM Author a JOIN Citation c ON c.author_id = a.author_id JOIN Affiliation af ON a.affiliation_id = af.affiliation_id GROUP BY af.name ORDER BY COUNT(c.paper_id) ASC LIMIT 1;
+   [1] RES: [["JEP-TALN-RECITAL 2012, Workshop ILADI 2012: Interactions Langagi\u00c3\u00a8res pour personnes Ag\u00c3\u00a9es Dans les habitats Intelligents (ILADI 2012: Language Interaction for Elderly in Smart Homes)", 1]]
+        e.g. (sql2b-1006#1, verdict=False) SELECT venue, COUNT(*) as publication_count FROM Paper GROUP BY venue ORDER BY publication_count ASC LIMIT 1;
+   [1] NO_SQL: max_turns
+        e.g. (sql2b-1006#3, verdict=False) 
+q002 [aan_1] acc=9/24  clusters=8
+   Q: Which author had the most papers in the year 2009?
+   GOLD: SELECT T3.name FROM Paper AS T1 JOIN Author_list AS T2 ON T1.paper_id  =  T2.paper_id JOIN Author AS T3 ON T3.author_id  =  T2.author_id WHERE T1.year  =  2009 GROUP BY T2.author_id ORDER BY count(*) DESC LIMIT 1
+   GOLD RES: [["Tsujii, Jun'ichi"]]
+   [9] MATCH gold
+   [8] NO_SQL: max_turns
+        e.g. (sql2b-0919#0, verdict=False) 
+   [2] RES: []
+        e.g. (sql2b-0922#2, verdict=False) SELECT a.name FROM Author a JOIN Paper p ON a.author_id = p.paper_id WHERE p.year = 2009 GROUP BY a.author_id ORDER BY COUNT(*) DESC LIMIT 1;
+        e.g. (sql2b-1006#1, verdict=False) SELECT a.name FROM Author a JOIN Paper p ON a.author_id = p.paper_id WHERE p.year = 2009 GROUP BY a.name ORDER BY COUNT(p.paper_id) DESC LIMIT 1;
+   [1] RES: [["van der Plas, Lonneke"]]
+        e.g. (sql2b-0919#3, verdict=False) SELECT author.name FROM Author JOIN Author_list ON Author.author_id = Author_list.author_id WHERE Author_list.paper_id IN (SELECT paper_id FROM Paper WHERE year = 2009) GROUP BY author.author_id ORDER BY SUM(Author_list.paper_id) DESC LIMIT 1;
+   [1] ERR: no such column: author_id
+        e.g. (sql2b-0922#3, verdict=False) SELECT name FROM Author WHERE author_id = ( SELECT author_id FROM Paper GROUP BY author_id ORDER BY COUNT(*) DESC LIMIT 1 );
+   [1] RES: [["Tsujii, Jun'ichi", 24]]
+        e.g. (sql2b-0925#0, verdict=False) SELECT a.name, COUNT(al.paper_id) AS paper_count FROM Author a JOIN Author_list al ON a.author_id = al.author_id JOIN Paper p ON al.paper_id = p.paper_id WHERE p.year = 2009 GROUP BY a.author_id ORDER BY paper_count DESC LIMIT 1;
+   [1] ERR: no such column: Paper.author_id
+        e.g. (sql2b-0925#1, verdict=False) SELECT author.name from Author JOIN Paper ON Author.author_id = Paper.author_id GROUP BY Author.author_id HAVING Paper.year = 2009 ORDER BY COUNT(Paper.paper_id) DESC LIMIT 1;
+   [1] ERR: no such column: p.author_id
+        e.g. (sql2b-0927#2, verdict=False) SELECT a.name FROM Paper p JOIN Author_list ol ON p.paper_id = ol.paper_id JOIN Author a ON ol.author_id = a.author_id WHERE p.year = 2009 GROUP BY a.name ORDER BY COUNT(p.author_id) DESC LIMIT 1
+q003 [address_1] acc=21/24  clusters=2
+   Q: How many countries do we have?
+   GOLD: SELECT count(DISTINCT country) FROM City
+   GOLD RES: [[9]]
+   [21] MATCH gold
+   [3] RES: [[31]]
+        e.g. (sql2b-0925#2, verdict=False) SELECT COUNT(*) FROM City WHERE country IS NOT NULL;
+        e.g. (sql2b-0927#1, verdict=False) SELECT COUNT(*) FROM City
+q004 [address_1] acc=18/24  clusters=3
+   Q: What are the first names and majors of students living in Baltimore?
+   GOLD: SELECT T2.Fname ,  T2.Major FROM City AS T1 JOIN Student AS T2 ON T1.city_code  =  T2.city_code WHERE T1.city_name  =  "Baltimore"
+   GOLD RES: [["Linda", 600], ["Andy", 600], ["Jandy", 600], ["Stacy", 540]]
+   [18] MATCH gold
+   [5] RES: []
+        e.g. (sql2b-0919#0, verdict=False) SELECT Fname, Major FROM Student WHERE city_code = 'Baltimore';
+   [1] NO_SQL: answered
+        e.g. (sql2b-1006#3, verdict=False) 
+q005 [address_1] acc=11/24  clusters=9
+   Q: Show all states where more than 5 students live.
+   GOLD: SELECT T1.state FROM City AS T1 JOIN Student AS T2 ON T1.city_code  =  T2.city_code GROUP BY T1.state HAVING count(*)  >  5
+   GOLD RES: [["PA"]]
+   [11] MATCH gold
+   [5] RES: []
+        e.g. (sql2b-0919#0, verdict=False) SELECT state FROM City WHERE city_code IN (SELECT city_code FROM Student GROUP BY city_code HAVING COUNT(*) > 5);
+        e.g. (sql2b-0919#1, verdict=False) SELECT state FROM City GROUP BY state HAVING COUNT(city_code) > 5;
+        e.g. (sql2b-0919#2, verdict=False) SELECT state FROM City GROUP BY state HAVING COUNT(*) > 5;
+   [2] NO_SQL: max_turns
+        e.g. (sql2b-0919#3, verdict=False) 
+   [1] ERR: no such column: StuID
+        e.g. (sql2b-0922#0, verdict=False) SELECT state FROM City WHERE city_code IS NOT NULL AND COUNT(DISTINCT StuID) > 5;
+   [1] ERR: misuse of aggregate function COUNT()
+        e.g. (sql2b-0922#1, verdict=False) SELECT state FROM City WHERE COUNT(DISTINCT city_code) > 5;
+   [1] RES: [["GA"], ["MD"], ["MA"], ["IL"], ["TX"], ["MI"], ["HK"], ["TX"], ["EN"], ["CA"], ["DE"], ["NY"], ["BE"], ["PA"], ["PA"], ["NY"], ["CA"], ["DC"], ["ON"]]
+        e.g. (sql2b-0922#3, verdict=False) SELECT state FROM City WHERE city_code IN ( SELECT city_code FROM Student );
+   [1] ERR: no such column: S.state
+        e.g. (sql2b-0925#1, verdict=False) SELECT S.state FROM Student S JOIN City C ON S.city_code = C.city_code GROUP BY S.state HAVING COUNT(*) > 5;
+   [1] RES: [["PA", 7]]
+        e.g. (sql2b-0925#2, verdict=False) SELECT c.state, COUNT(*) as student_count FROM Student s JOIN City c ON s.city_code = c.city_code GROUP BY c.state HAVING COUNT(*) > 5
+   [1] RES: [["PIT", "PA"]]
+        e.g. (sql2b-1006#1, verdict=False) SELECT DISTINCT s.city_code, C.state FROM Student s JOIN City C ON s.city_code = C.city_code GROUP BY C.state HAVING COUNT(DISTINCT s.StuID) > 5
+q006 [address_1] acc=10/24  clusters=7
+   Q: What are the student ids for female students in the state of PA?
+   GOLD: SELECT StuID FROM City AS T1 JOIN Student AS T2 ON T1.city_code  =  T2.city_code WHERE T1.state  =  "PA"  AND T2.sex  =  'F'
+   GOLD RES: [[1007], [1031]]
+   [10] MATCH gold
+   [9] RES: []
+        e.g. (sql2b-0919#1, verdict=False) SELECT StuID FROM Student WHERE city_code = 'PA';
+        e.g. (sql2b-0919#2, verdict=False) SELECT StuID FROM Student WHERE Sex = 'female' AND city_code = 'PA';
+        e.g. (sql2b-0919#3, verdict=False) SELECT StuID FROM Student WHERE Sex = 'Female' AND city_code = 'PA';
+   [1] NO_SQL: max_turns
+        e.g. (sql2b-0919#0, verdict=False) 
+   [1] RES: [[1001], [1008], [1024]]
+        e.g. (sql2b-0925#0, verdict=False) SELECT StuID FROM Student WHERE Sex = 'F' AND city_code = 'BAL'
+   [1] RES: [[1001], [1002], [1003], [1007], [1008], [1015], [1024], [1030], [1031], [1035]]
+        e.g. (sql2b-0925#1, verdict=False) SELECT StuID FROM Student WHERE Sex = 'F'
+   [1] RES: [[1007]]
+        e.g. (sql2b-1002#2, verdict=False) SELECT StuID FROM Student WHERE Sex = 'F' AND city_code = 'PIT'
+   [1] ERR: near "code": syntax error
+        e.g. (sql2b-1006#0, verdict=False) code block. Given there are no female students in state 'PA' in this dataset, the correct answer is an empty result, but my query is the one I should execute. </think> Based on my analysis of the database, the `Student` table contains a `Sex` column for gender and a `city_code` column for state abbreviation. I queried for female students (`Sex = 'F'`) with `city_code` matching 'PA' (Pennsylvania). The query returned no results, indicating no such students exist in this dataset.
+q007 [address_1] acc=9/24  clusters=5
+   Q: Show me the distance between Boston and Newark.
+   GOLD: SELECT distance FROM Direct_distance AS T1 JOIN City AS T2 ON T1.city1_code  =  T2.city_code JOIN City AS T3 ON T1.city2_code  =  T3.city_code WHERE T2.city_name  =  "Boston" AND T3.city_name  =  "Newark"
+   GOLD RES: [[200]]
+   [9] MATCH gold
+   [7] NO_SQL: max_turns
+        e.g. (sql2b-0919#0, verdict=False) 
+   [6] RES: []
+        e.g. (sql2b-0919#2, verdict=False) SELECT distance FROM Direct_distance WHERE city1_code = 'Boston' AND city2_code = 'Newark';
+        e.g. (sql2b-0922#0, verdict=False) SELECT distance FROM Direct_distance WHERE city1_code = 'CTXB' AND city2_code = 'EWLB';
+   [1] RES: [["BOS", "EWR", 200]]
+        e.g. (sql2b-0925#3, verdict=False) SELECT city1_code, city2_code, distance FROM Direct_distance WHERE city1_code = 'BOS' AND city2_code = 'EWR';
+   [1] NO_SQL: length
+        e.g. (sql2b-1002#0, verdict=False) 
+q008 [address_1] acc=8/24  clusters=10
+   Q: What is the average distance between Boston and all other cities.
+   GOLD: SELECT avg(distance) FROM Direct_distance AS T1 JOIN City AS T2 ON T1.city1_code  =  T2.city_code WHERE T2.city_name  =  "Boston"
+   GOLD RES: [[1074.5]]
+   [8] MATCH gold
+   [4] RES: [[null]]
+        e.g. (sql2b-0919#3, verdict=False) SELECT AVG(distance) AS average_distance FROM Direct_distance WHERE city1_code = 'Boston';
+        e.g. (sql2b-0922#1, verdict=False) SELECT AVG(distance) FROM Direct_distance WHERE city1_code = 'Boston';
+        e.g. (sql2b-0922#2, verdict=False) SELECT AVG(dd.distance) FROM City c1 JOIN Direct_distance dd ON c1.city_code = dd.city1_code JOIN City c2 ON dd.city2_code = c2.city_code WHERE c1.city_code = 'Boston';
+   [3] NO_SQL: max_turns
+        e.g. (sql2b-0919#0, verdict=False) 
+   [3] ERR: no such column: d
+        e.g. (sql2b-0922#0, verdict=False) SELECT AVG(d) FROM Direct_distance WHERE city1_code = 'Boston';
+        e.g. (sql2b-1002#3, verdict=False) SELECT AVG(d) FROM Direct_distance WHERE (city1_code = 'BOS' OR city2_code = 'BOS') AND (city1_code != 'BOS' OR city2_code != 'BOS') -- Just to exclude paired-bosons-of-bosons? OR if one is BOS, other might be BOS.
+        e.g. (sql2b-1006#3, verdict=False) SELECT AVG(d) as average_distance FROM Direct_distance WHERE city1_code = 'BOS' AND city2_code != 'BOS';
+   [1] ERR: no such column: d.distance
+        e.g. (sql2b-0919#1, verdict=False) SELECT AVG(d.distance) AS average_distance FROM Direct_distance JOIN City ON Direct_distance.city1_code = City.city_code WHERE City.city_code = 'Boston' GROUP BY City.city_code;
+   [1] RES: [[2090.4538]]
+        e.g. (sql2b-0919#2, verdict=False) SELECT AVG(distance) AS avg_distance FROM Direct_distance JOIN City ON Direct_distance.city2_code = City.city_code;
+   [1] NO_SQL: answered
+        e.g. (sql2b-0925#0, verdict=False) 
+   [1] RES: [[2125.7913]]
+        e.g. (sql2b-0925#3, verdict=False) SELECT AVG(dd.distance) as average_distance FROM City c JOIN Direct_distance dd ON c.city_code = dd.city1_code WHERE c.city_code != 'BOS';
+   [1] ERR: unrecognized token: "^"
+        e.g. (sql2b-0927#1, verdict=False) SELECT AVG( sqrt( (lat - 42.362)^2 + (lon - -71.05)^2 ) ) FROM City WHERE city_code NOT IN (SELECT city_code FROM City WHERE city_name = 'Boston');
+   [1] RES: [["ATL"], ["BAL"], ["BKK"], ["BOS"], ["CHI"], ["CPK"], ["DAL"], ["DEL"], ["DET"], ["EWR"], ["FRE"], ["HKG"], ["HON"], ["HOU"], ["JNB"], ["LON"], ["LOS"], ["MIA"], ["NAR"], ["NYC"], ["PAR"], ["PEK"], ["PHL"], ["PIT"], ["PVD"], ["ROC"], ["SAN"], ["SFO"], ["TYO"], ["WAS"], ["YYZ"]]
+        e.g. (sql2b-1002#2, verdict=False) SELECT city_code FROM City;
+q009 [address_1] acc=12/24  clusters=9
+   Q: Which state does the student whose first name is Linda live in?
+   GOLD: SELECT state FROM Student AS T1 JOIN City AS T2 ON T1.city_code  =  T2.city_code WHERE T1.Fname  =  "Linda"
+   GOLD RES: [["MD"]]
+   [12] MATCH gold
+   [3] ERR: no such column: s.state
+        e.g. (sql2b-0925#0, verdict=False) SELECT s.state FROM Student s JOIN City c ON s.city_code = c.city_code WHERE s.Fname = 'Linda';
+        e.g. (sql2b-0925#3, verdict=False) SELECT s.state FROM Student s JOIN City c ON s.city_code = c.city_code WHERE s.Fname = 'Linda'
+        e.g. (sql2b-0927#3, verdict=False) SELECT DISTINCT s.state FROM Student s JOIN City cu ON s.city_code = cu.city_code WHERE s.Fname = 'Linda';
+   [2] RES: []
+        e.g. (sql2b-0919#0, verdict=False) SELECT state FROM City WHERE state = 'California';
+        e.g. (sql2b-0919#3, verdict=False) SELECT state FROM city WHERE city_code = 'TR';
+   [2] NO_SQL: max_turns
+        e.g. (sql2b-0919#2, verdict=False) 
+   [1] RES: [["MD"], ["MD"], ["MD"]]
+        e.g. (sql2b-0919#1, verdict=False) SELECT state FROM City WHERE state = 'MD';
+   [1] RES: [["Linda", "Smith", "BAL", "MD"]]
+        e.g. (sql2b-0925#2, verdict=False) SELECT s.Fname, s.LName, s.city_code, c.state FROM Student s JOIN City c ON s.city_code = c.city_code WHERE s.Fname = 'Linda'
+   [1] RES: [["Linda", "BAL", "MD"]]
+        e.g. (sql2b-1002#0, verdict=False) SELECT S.Fname, S.city_code, C.state FROM Student S JOIN City C ON S.city_code = C.city_code WHERE S.Fname = 'Linda';
+   [1] NO_SQL: answered
+        e.g. (sql2b-1002#3, verdict=False) 
+   [1] RES: [["Linda", "MD"]]
+        e.g. (sql2b-1006#1, verdict=False) SELECT S.Fname, C.state FROM Student S JOIN City C ON S.city_code = C.city_code WHERE S.Fname = 'Linda';
+q010 [art_1] acc=24/24  clusters=1
+q011 [art_1] acc=24/24  clusters=1
+q012 [art_1] acc=16/24  clusters=8
+   Q: How many paintings did the artist with the longest life make ?
+   GOLD: select count(*) from artists as t1 join paintings as t2 on t1.artistid  =  t2.painterid group by t2.painterid order by t1.deathyear - t1.birthyear desc limit 1
+   GOLD RES: [[3]]
+   [16] MATCH gold
+   [2] RES: [[14]]
+        e.g. (sql2b-0922#0, verdict=False) SELECT COUNT(*) FROM Paintings WHERE painterID = ( SELECT painterID FROM Artists ORDER BY deathYear - birthYear DESC LIMIT 1 );
+        e.g. (sql2b-0922#1, verdict=False) SELECT COUNT(*) FROM Paintings AS p JOIN Artists AS a ON p.painterID = a.artistID WHERE a.birthYear <= a.deathYear ORDER BY a.birthYear DESC LIMIT 1;
+   [1] ERR: no such column: num_paintings
+        e.g. (sql2b-0919#2, verdict=False) SELECT COUNT(*) AS num_paintings FROM Paintings p JOIN Artists a ON p.painterID = a.artistID WHERE a.deathYear - a.birthYear = ( SELECT MAX(deathYear - birthYear) FROM Artists GROUP BY artistID ORDER BY num_paintings DESC LIMIT 1 );
+   [1] ERR: no such column: Paintings.paperID
+        e.g. (sql2b-0919#3, verdict=False) SELECT COUNT(*) FROM Paintings JOIN Artists ON Paintings.paperID = Artists.artistID WHERE Artists.deathYear - Artists.birthYear = ( SELECT MAX(deathYear - birthYear) FROM Artists );
+   [1] RES: [[0]]
+        e.g. (sql2b-0922#3, verdict=False) SELECT COUNT(*) FROM Paintings JOIN Artists ON Paintings.painterID = Artists.artistID WHERE Artists.deathYear - Artists.birthYear = ( SELECT MAX(deathYear - birthYear) FROM Artists GROUP BY artistID HAVING COUNT(*) = ( SELECT COUNT(*) FROM Paintings JOIN Artists ON Paintings.painterID = Artists.artistID ) );
+   [1] RES: [[243]]
+        e.g. (sql2b-0925#0, verdict=False) SELECT SUM(paintingID) FROM Paintings WHERE painterID = (SELECT artistID FROM Artists WHERE birthYear < deathYear AND artistID IS NOT NULL);
+   [1] NO_SQL: max_turns
+        e.g. (sql2b-0925#2, verdict=False) 
+   [1] RES: [[1]]
+        e.g. (sql2b-0925#3, verdict=False) SELECT COUNT(*) FROM Paintings WHERE painterID = (SELECT artistID FROM Artists ORDER BY birthYear, deathYear LIMIT 1);
+q013 [art_1] acc=9/24  clusters=4
+   Q: What is the birth year of the artist who created a painting in 1884 that is on canvas?
+   GOLD: SELECT T1.birthYear FROM artists AS T1 JOIN paintings AS T2 ON T1.artistID  =  T2.painterID WHERE T2.year  =  1884 AND mediumOn  =  "canvas"
+   GOLD RES: [[1859]]
+   [12] RES: []
+        e.g. (sql2b-0919#0, verdict=False) SELECT birthYear FROM Artists JOIN Paintings ON Artists.artistID = Paintings.painterID WHERE Paintings.year = 1884 AND Paintings.medium = 'canvas';
+        e.g. (sql2b-0919#2, verdict=False) SELECT birthYear FROM Artists WHERE artistID = (SELECT painterID FROM Paintings WHERE medium = 'canvas' AND year = 1884);
+        e.g. (sql2b-0919#3, verdict=False) SELECT Artists.birthYear FROM Paintings JOIN Artists ON Paintings.painterID = Artists.artistID WHERE Paintings.year = 1884 AND Paintings.medium = 'canvas';
+   [9] MATCH gold
+   [2] NO_SQL: max_turns
+        e.g. (sql2b-0925#0, verdict=False) 
+   [1] ERR: no such column: b.birthYear
+        e.g. (sql2b-0922#2, verdict=False) SELECT b.birthYear FROM Artists a JOIN Paintings p ON a.artistID = p.painterID WHERE p.year = 1884 AND p.mediumOn = 'Canvas';
+q014 [art_1] acc=13/24  clusters=9
+   Q: What are the numbers of works for different medium type?
+   GOLD: SELECT count(*) ,  medium FROM paintings GROUP BY medium
+   GOLD RES: [[1, "conte crayon"], [1, "lithograph"], [12, "oil"]]
+   [13] MATCH gold
+   [3] RES: [["bronze", 4], ["conte crayon", 1], ["lithograph", 1], ["oil", 12]]
+        e.g. (sql2b-0925#2, verdict=False) SELECT p.medium, COUNT(*) as num FROM Paintings p WHERE p.medium IS NOT NULL GROUP BY p.medium UNION SELECT s.medium, COUNT(*) as num FROM Sculptures s WHERE s.medium IS NOT NULL GROUP BY s.medium
+        e.g. (sql2b-1002#3, verdict=False) SELECT p.medium, COUNT(*) as count FROM Paintings p GROUP BY p.medium HAVING p.medium IS NOT NULL AND p.medium != '' UNION SELECT s.medium, COUNT(*) as count FROM Sculptures s GROUP BY s.medium HAVING s.medium IS NOT NULL AND s.medium != '';
+        e.g. (sql2b-1006#3, verdict=False) SELECT p.medium, COUNT(*) as num_works FROM Paintings p GROUP BY p.medium UNION SELECT s.medium, COUNT(*) as num_works FROM Sculptures s GROUP BY s.medium;
+   [2] RES: [["conte crayon", 1], ["lithograph", 1], ["oil", 12], ["bronze", 4]]
+        e.g. (sql2b-0925#1, verdict=False) SELECT medium, COUNT(*) FROM Paintings GROUP BY medium UNION ALL SELECT medium, COUNT(*) FROM Sculptures GROUP BY medium;
+        e.g. (sql2b-1002#1, verdict=False) SELECT medium, COUNT(*) as count FROM Paintings GROUP BY medium UNION ALL SELECT medium, COUNT(*) as count FROM Sculptures GROUP BY medium
+   [1] RES: [["oil"], ["oil"], ["conte crayon"], ["oil"], ["lithograph"], ["oil"], ["oil"], ["oil"], ["oil"], ["oil"], ["oil"], ["oil"], ["oil"], ["oil"]]
+        e.g. (sql2b-0922#1, verdict=False) SELECT medium FROM Paintings;
+   [1] NO_SQL: max_turns
+        e.g. (sql2b-0925#0, verdict=False) 
+   [1] ERR: aggregate functions are not allowed in the GROUP BY clause
+        e.g. (sql2b-0925#3, verdict=False) SELECT m.medium, COUNT(*) FROM ( SELECT COUNT(*) as cnt FROM Paintings GROUP BY COUNT(*) UNION ALL SELECT COUNT(*) FROM Sculptures GROUP BY COUNT(*) ) as m
+   [1] ERR: no such column: medium
+        e.g. (sql2b-0927#1, verdict=False) SELECT distinct medium, COUNT(*) as number_of_works FROM ( SELECT paintingID FROM Paintings UNION ALL SELECT sculptureID FROM Sculptures ) GROUP BY medium;
+   [1] RES: [["oil", 12], ["bronze", 4], ["lithograph", 1], ["conte crayon", 1]]
+        e.g. (sql2b-1002#0, verdict=False) SELECT medium, COUNT(*) as number_of_works FROM (SELECT medium FROM Paintings UNION ALL SELECT medium FROM Sculptures) GROUP BY medium ORDER BY number_of_works DESC
+   [1] RES: [["oil", 12], ["bronze", 4], ["conte crayon", 1], ["lithograph", 1]]
+        e.g. (sql2b-1006#2, verdict=False) SELECT DISTINCT Medium, COUNT(*) as num_works FROM Paintings GROUP BY Medium UNION SELECT DISTINCT Medium, COUNT(*) as num_works FROM Sculptures GROUP BY Medium ORDER BY num_works DESC
+q015 [bbc_channels] acc=24/24  clusters=1
+q016 [bbc_channels] acc=22/24  clusters=3
+   Q: Return the title of the program that began most recently.
+   GOLD: SELECT title FROM program ORDER BY start_year DESC LIMIT 1
+   GOLD RES: [["Carnival"]]
+   [22] MATCH gold
+   [1] NO_SQL: max_turns
+        e.g. (sql2b-0922#2, verdict=False) 
+   [1] RES: [["Carnival"], ["Othello"], ["The Leopard"], ["Cyrano de Bergerac"], ["Caesar III: An Empire Without End"], ["Dracula"], ["Another Country"], ["The Angry Brigade"]]
+        e.g. (sql2b-0925#2, verdict=False) SELECT Title FROM program ORDER BY Start_Year DESC;
+q017 [bbc_channels] acc=20/24  clusters=5
+   Q: Find the number of channels that do not run any program.
+   GOLD: SELECT count(*) FROM channel WHERE channel_id NOT IN (SELECT channel_id FROM program)
+   GOLD RES: [[10]]
+   [20] MATCH gold
+   [1] RES: [[0]]
+        e.g. (sql2b-0922#2, verdict=False) SELECT COUNT(*) FROM channel JOIN program ON channel.Channel_ID = program.Channel_ID WHERE channel.Channel_ID NOT IN (SELECT channel.Channel_ID FROM program);
+   [1] RES: [[12]]
+        e.g. (sql2b-0925#2, verdict=False) SELECT COUNT(*) FROM channel WHERE Channel_ID NOT IN ( SELECT DISTINCT Channel_ID FROM director_admin )
+   [1] RES: [[6]]
+        e.g. (sql2b-0925#3, verdict=False) SELECT COUNT(DISTINCT c.Channel_ID) FROM channel c WHERE c.Channel_ID NOT IN (SELECT Program_ID FROM program);
+   [1] RES: [[1], [1], [1], [1], [1], [1], [1], [1], [1], [1]]
+        e.g. (sql2b-1006#3, verdict=False) SELECT COUNT(DISTINCT c.Channel_ID) FROM channel c LEFT JOIN program p ON c.Channel_ID = p.Channel_ID LEFT JOIN program p2 ON c.Channel_ID = p2.Channel_ID GROUP BY c.Channel_ID HAVING COUNT(p2.Program_ID) = 0
+q018 [bbc_channels] acc=23/24  clusters=2
+   Q: What is the name of the director who is in the "Dracula" program?
+   GOLD: SELECT t2.name FROM program AS t1 JOIN director AS t2 ON t1.director_id  =  t2.director_id WHERE t1.title  =  'Dracula'
+   GOLD RES: [["Hank Baskett"]]
+   [23] MATCH gold
+   [1] NO_SQL: max_turns
+        e.g. (sql2b-0925#2, verdict=False) 
+q019 [bbc_channels] acc=24/24  clusters=1
+q020 [bike_racing] acc=22/24  clusters=3
+   Q: What are the maximum and minimum weight of all bikes?
+   GOLD: SELECT max(weight) ,  min(weight) FROM bike
+   GOLD RES: [[880, 750]]
+   [22] MATCH gold
+   [1] ERR: no such table: bikes
+        e.g. (sql2b-0922#0, verdict=False) SELECT MAX(w), MIN(w) FROM bikes;
+   [1] ERR: near "SELECT": syntax error
+        e.g. (sql2b-1002#2, verdict=False) SELECT MAX(weight) FROM bike, SELECT MIN(weight) FROM bike
+q021 [bike_racing] acc=24/24  clusters=1
+q022 [bike_racing] acc=15/24  clusters=7
+   Q: What are the distinct product names of bikes owned by cyclists from 'Russia' or cyclists from 'Great Britain'?
+   GOLD: SELECT DISTINCT T3.product_name FROM cyclist AS T1 JOIN cyclists_own_bikes AS T2 ON T1.id  =  T2.cyclist_id JOIN bike AS T3 ON T2.bike_id  =  T3.id WHERE T1.nation  =  'Russia' OR T1.nation  =  'Great Britain'
+   GOLD RES: [["CANNONDALE SUPERSIX EVO HI-MOD DURA ACE"], ["CANYON AEROAD CF SLX 8.0 DI2"], ["GIANT TCR ADVANCED SL 0"], ["BIANCHI SPECIALISSIMA"], ["Ibis"]]
+   [15] MATCH gold
+   [3] RES: [["CANNONDALE SUPERSIX EVO HI-MOD DURA ACE"], ["CANYON AEROAD CF SLX 8.0 DI2"], ["GIANT TCR ADVANCED SL 0"], ["GIANT TCR ADVANCED SL 0"], ["BIANCHI SPECIALISSIMA"], ["CANNONDALE SUPERSIX EVO HI-MOD DURA ACE"], ["CANYON AEROAD CF SLX 8.0 DI2"], ["GIANT TCR ADVANCED SL 0"], ["Ibis"]]
+        e.g. (sql2b-0919#2, verdict=False) SELECT b.product_name FROM bike b JOIN cyclists_own_bikes cob ON b.id = cob.bike_id JOIN cyclist c ON cob.cyclist_id = c.id WHERE c.nation IN ('Russia', 'Great Britain');
+        e.g. (sql2b-0925#1, verdict=False) SELECT b.product_name FROM bike b JOIN cyclists_own_bikes cb ON b.id = cb.bike_id JOIN cyclist c ON cb.cyclist_id = c.id WHERE c.nation IN ('Russia', 'Great Britain')
+        e.g. (sql2b-1002#1, verdict=False) SELECT b.product_name FROM bike b JOIN cyclists_own_bikes cob ON b.id = cob.bike_id JOIN cyclist c ON cob.cyclist_id = c.id WHERE c.nation IN ('Russia', 'Great Britain')
+   [2] ERR: no such column: b.bike_id
+        e.g. (sql2b-0922#3, verdict=False) SELECT b.product_name FROM bike b JOIN cyclists_own_bikes cob ON b.bike_id = cob.bike_id JOIN cyclist c ON cob.cyclist_id = c.id WHERE c.nation IN ('Russia', 'Great Britain')
+        e.g. (sql2b-0925#3, verdict=False) SELECT DISTINCT b.product_name FROM bike b JOIN cyclists_own_bikes c ON b.bike_id = c.bike_id JOIN cyclist cs ON c.cyclist_id = cs.id WHERE cs.nation = 'Russia' OR cs.nation = 'Great Britain'
+   [1] ERR: no such column: bicycle.product_name
+        e.g. (sql2b-0922#0, verdict=False) SELECT DISTINCT bicycle.product_name FROM bike JOIN cyclists_own_bikes ON bike.id = cyclists_own_bikes.bike_id JOIN cyclist ON cyclists_own_bikes.cyclist_id = cyclist.id WHERE cyclist.nation IN ('Russia', 'Great Britain');
+   [1] ERR: no such table: cyclists
+        e.g. (sql2b-0925#0, verdict=False) SELECT DISTINCT b.product_name FROM bike b JOIN cyclists_own_bikes cob ON b.id = cob.bike_id JOIN cyclists c ON cob.cyclist_id = c.id WHERE c.nation IN ('Russia', 'Great Britain')
+   [1] NO_SQL: max_turns
+        e.g. (sql2b-0925#2, verdict=False) 
+   [1] ERR: no such column: b.product_name
+        e.g. (sql2b-0927#0, verdict=False) SELECT DISTINCT b.product_name FROM cyclist AS c JOIN cyclists_own_bikes ON c.id = cyclists_own_bikes.cyclistic_id JOIN bike ON bike.id = cyclists_own_bikes.bike_id WHERE c.nation IN ('Russia', 'Great Britain');
+q023 [bike_racing] acc=17/24  clusters=8
+   Q: Show the name, nation and result for the cyclists who did not purchase any racing bike.
+   GOLD: SELECT name ,  nation ,  RESULT FROM cyclist EXCEPT SELECT T1.name ,  T1.nation ,  T1.result FROM cyclist AS T1 JOIN cyclists_own_bikes AS T2 ON T1.id  =  T2.cyclist_id
+   GOLD RES: [["Taylor Phinney", "United States", "4:26.644"]]
+   [17] MATCH gold
+   [1] RES: []
+        e.g. (sql2b-0919#0, verdict=False) SELECT c.name, c.nation, c.result FROM cyclist c JOIN cyclists_own_bikes cob ON c.id = cob.cyclist_id WHERE cob.cyclist_id IS NULL;
+   [1] ERR: no such column: cyclist_id
+        e.g. (sql2b-0919#3, verdict=False) SELECT name, nation, result FROM cyclist WHERE cyclist_id NOT IN (SELECT cyclist_id FROM cyclists_own_bikes);
+   [1] ERR: no such column: c.cyclist_id
+        e.g. (sql2b-0922#0, verdict=False) SELECT c.name, c.nation, c.result FROM cyclist c LEFT JOIN cyclists_own_bikes cob ON c.cyclist_id = cob.cyclist_id WHERE cob.bike_id IS NULL;
+   [1] ERR: no such column: C.cyclist_id
+        e.g. (sql2b-0922#1, verdict=False) SELECT C.name, C.nation, C.result FROM cyclist C LEFT JOIN cyclists_own_bikes COB ON C.cyclist_id = COB.cyclist_id WHERE COB.bike_id IS NULL;
+   [1] ERR: no such column: cb.id
+        e.g. (sql2b-0922#2, verdict=False) SELECT c.name, c.nation, c.result FROM cyclist c LEFT JOIN cyclists_own_bikes cb ON c.id = cb.id WHERE cb.bike_id IS NULL;
+   [1] NO_SQL: max_turns
+        e.g. (sql2b-0925#0, verdict=False) 
+   [1] RES: [["Bradley Wiggins", "Great Britain", "4:16.571"], ["Bradley Wiggins", "Great Britain", "4:16.571"], ["Hayden Roulston", "New Zealand", "4:19.232"], ["Hayden Roulston", "New Zealand", "4:19.232"], ["Hayden Roulston", "New Zealand", "4:19.232"], ["Steven Burke", "Great Britain", "4:21.558"], ["Alexei Markov", "Russia", "4:22.308"], ["Volodymyr Dyudya", "Ukraine", "4:22.471"], ["Antonio Tauler", "Sp
+        e.g. (sql2b-0925#2, verdict=False) SELECT c.name, c.nation, c.result FROM cyclist c JOIN cyclists_own_bikes boc ON c.id = boc.cyclist_id JOIN bike b ON boc.bike_id = b.id WHERE b.product_name NOT LIKE '%racing%' OR b.product_name NOT LIKE '%Racing%'
+q024 [bike_racing] acc=23/24  clusters=2
+   Q: What are the names of the bikes that have substring 'fiber' in their material?
+   GOLD: SELECT product_name FROM bike WHERE material LIKE "%fiber%"
+   GOLD RES: [["CANNONDALE SUPERSIX EVO HI-MOD DURA ACE"], ["CANYON AEROAD CF SLX 8.0 DI2"], ["Ibis ||"]]
+   [23] MATCH gold
+   [1] RES: [["carbon fiber"], ["Toray T700 and T800 carbon fiber"]]
+        e.g. (sql2b-0925#0, verdict=False) SELECT DISTINCT material FROM bike WHERE material LIKE '%fiber%'
+q025 [boat_1] acc=23/24  clusters=2
+   Q: What is the name of sailors whose names contain letter e?
+   GOLD: SELECT name FROM Sailors WHERE name LIKE '%e%'
+   GOLD RES: [["Eugene"], ["Ken"]]
+   [23] MATCH gold
+   [1] RES: [["Eugene"]]
+        e.g. (sql2b-0927#3, verdict=False) SELECT name FROM Sailors WHERE name LIKE 'e%';
+q026 [boat_1] acc=22/24  clusters=2
+   Q: What is the name of all sailors whose rating is higher than all sailors named Luis?
+   GOLD: SELECT name FROM Sailors WHERE rating  >  (SELECT max(rating) FROM Sailors WHERE name  =  'Luis')
+   GOLD RES: [["Eugene"], ["Ken"]]
+   [22] MATCH gold
+   [2] NO_SQL: max_turns
+        e.g. (sql2b-0922#3, verdict=False) 
+q027 [boat_1] acc=16/24  clusters=6
+   Q: What is the rating and average age for sailors who have reserved red boat grouped by rating?
+   GOLD: SELECT T1.rating ,  avg(T1.age) FROM Sailors AS T1 JOIN Reserves AS T2 ON T1.sid  =  T2.sid JOIN Boats AS T3 ON T3.bid  =  T2.bid WHERE T3.color  =  'red' GROUP BY T1.rating
+   GOLD RES: [[2, 39.0]]
+   [16] MATCH gold
+   [3] RES: []
+        e.g. (sql2b-0919#1, verdict=False) SELECT rating, AVG(age) AS average_age FROM Sailors WHERE sid IN ( SELECT sid FROM Reserves WHERE bid = ( SELECT bid FROM Boats WHERE name = 'Red' ) ) GROUP BY rating;
+        e.g. (sql2b-0919#2, verdict=False) SELECT S.rating, AVG(S.age) AS average_age FROM Sailors S JOIN Reserves R ON S.sid = R.sid JOIN Boats B ON R.bid = B.bid WHERE B.name = 'Red' GROUP BY S.rating;
+        e.g. (sql2b-0922#0, verdict=False) SELECT s.rating, AVG(s.age) as average_age FROM Sailors s JOIN Reserves r ON s.sid = r.sid JOIN Boats b ON r.bid = b.bid WHERE b.name LIKE '%red%' GROUP BY s.rating;
+   [2] NO_SQL: max_turns
+        e.g. (sql2b-0919#0, verdict=False) 
+   [1] ERR: cannot join using column sid - column not present in both tables
+        e.g. (sql2b-0922#2, verdict=False) SELECT rating, AVG(age) FROM Sailors WHERE rating IN (SELECT rating FROM Reserves JOIN Boats USING (sid) WHERE Boats.name LIKE '%red%') GROUP BY rating;
+   [1] ERR: no such column: a.age
+        e.g. (sql2b-0927#0, verdict=False) SELECT s.rating, AVG(avg(a.age)) AS average_age FROM Sailors s JOIN Reserves r ON s.sid = r.sid JOIN Boats b ON r.bid = b.bid WHERE b.color = 'red' GROUP BY s.rating ORDER BY s.rating;
+   [1] ERR: no such column: Sailors.rating
+        e.g. (sql2b-1002#1, verdict=False) SELECT Sailors.rating, AVG(Sailors.age) FROM Sailors S JOIN Reserves R ON S.sid = R.sid JOIN Boats B ON R.bid = B.bid WHERE B.color = 'red' GROUP BY Sailors.rating
+q028 [boat_1] acc=24/24  clusters=1
+q029 [boat_1] acc=23/24  clusters=2
+   Q: How many boats are red?
+   GOLD: SELECT count(*) FROM Boats WHERE color  =  'red'
+   GOLD RES: [[2]]
+   [23] MATCH gold
+   [1] RES: [[0]]
+        e.g. (sql2b-0927#2, verdict=False) SELECT COUNT(*) FROM Boats WHERE color = 'Red';
+q030 [boat_1] acc=23/24  clusters=2
+   Q: Find the names of sailors who reserved boat with the name Melon.
+   GOLD: SELECT T1.name FROM Sailors AS T1 JOIN Reserves AS T2 ON T1.sid  =  T2.sid JOIN Boats AS T3 ON T3.bid  =  T2.bid WHERE T3.name  =  'Melon'
+   GOLD RES: [["Eugene"], ["Luis"]]
+   [23] MATCH gold
+   [1] ERR: no such column: s.name
+        e.g. (sql2b-0927#1, verdict=False) SELECT s.name FROM Sailors JOIN Reserves ON s.sid = r.sid JOIN Boats ON r.bid = b.bid WHERE b.name = 'Melon'
+q031 [boat_1] acc=24/24  clusters=1
+q032 [book_1] acc=24/24  clusters=1
+q033 [book_1] acc=13/24  clusters=10
+   Q: Show all author names and the numbers of books each has written.
+   GOLD: SELECT T1.name ,  count(*) FROM Author AS T1 JOIN Author_Book AS T2 ON T1.idAuthor  =  T2.Author GROUP BY T1.idAuthor
+   GOLD RES: [["Jane Austin", 1], ["George Orwell", 1], ["J.R.R Tolkien", 1], ["Antoine de Saint-Exupy", 1], ["Bram Stoker", 1], ["Plato", 1], ["Vladimir Nabokov", 1]]
+   [13] MATCH gold
+   [2] RES: []
+        e.g. (sql2b-0922#0, verdict=False) SELECT a.Name, COUNT(*) AS book_count FROM Author a JOIN Author_Book ab ON a.idAuthor = ab.Author JOIN Book b ON ab.ISBN = b.Author GROUP BY a.idAuthor ORDER BY a.idAuthor;
+        e.g. (sql2b-1002#2, verdict=False) SELECT b.Author, COUNT(ab.Author) as num_books FROM Book b JOIN Author_Book ab ON b.Author = ab.Author GROUP BY b.Author ORDER BY num_books DESC
+   [2] RES: [["Antoine de Saint-Exupy"], ["Bram Stoker"], ["George Orwell"], ["J.R.R Tolkien"], ["Jane Austin"], ["Plato"], ["Vladimir Nabokov"]]
+        e.g. (sql2b-0927#2, verdict=False) SELECT a.Name FROM Author a JOIN Author_Book ab ON a.idAuthor = ab.Author GROUP BY a.Name ORDER BY a.Name
+   [1] ERR: no such column: A.Name
+        e.g. (sql2b-0919#0, verdict=False) SELECT A.Name, COUNT(*) AS NumberOfBooks FROM Author B JOIN Author_Book C ON B.idAuthor = C.Author GROUP BY B.idAuthor;
+   [1] ERR: no such column: B.AuthorID
+        e.g. (sql2b-0919#1, verdict=False) SELECT A.Name, COUNT(*) AS NumberOfBooks FROM Author A JOIN Author_Book B ON A.idAuthor = B.AuthorID GROUP BY A.idAuthor;
+   [1] ERR: no such column: Author.Name
+        e.g. (sql2b-0919#3, verdict=False) SELECT Author.Name AS AuthorName, COUNT(Author_Book.Autor) AS NumberOfBooks FROM Book JOIN Author_Book ON Book.ISBN = Author_Book.ISBN GROUP BY Author.Name;
+   [1] ERR: no such column: ab.ISNB
+        e.g. (sql2b-0922#1, verdict=False) SELECT A.Name, COUNT(ab.ISNB) AS book_count FROM Author A JOIN Author_Book ab ON A.idAuthor = ab.Author GROUP BY A.idAuthor ORDER BY book_count;
+   [1] ERR: near "COUNT": syntax error
+        e.g. (sql2b-0927#3, verdict=False) SELECT a.Name FROM Author a JOIN Author_Book ab ON a.idAuthor = ab.Author GROUP BY a.Name COUNT(*)
+   [1] ERR: no such column: A.id
+        e.g. (sql2b-1002#1, verdict=False) SELECT A.name AS author_name FROM Author A JOIN Author_Book Ab ON A.id = Ab.Author JOIN Book B ON Ab.ISBN = B.ISBN GROUP BY A.name ORDER BY count(*)
+   [1] NO_SQL: max_turns
+        e.g. (sql2b-1006#0, verdict=False) 
+q034 [book_1] acc=20/24  clusters=4
+   Q: Show the names of clients who have ordered at least once.
+   GOLD: SELECT DISTINCT T1.name FROM Client AS T1 JOIN Orders AS T2 ON T1.idClient  =  T2.idClient
+   GOLD RES: [["James Smith"], ["Laura Jones"], ["Rose Johnson"], ["Joseph Clinton"], ["Peter Doe"]]
+   [20] MATCH gold
+   [2] RES: [["James Smith"], ["James Smith"], ["Laura Jones"], ["Rose Johnson"], ["Joseph Clinton"], ["Peter Doe"]]
+        e.g. (sql2b-0925#3, verdict=False) SELECT c.Name FROM Orders o JOIN Client c ON o.IdClient = c.IdClient
+        e.g. (sql2b-0927#3, verdict=False) SELECT c.Name FROM Client c INNER JOIN Orders o ON c.IdClient = o.IdClient
+   [1] ERR: ambiguous column name: IdClient
+        e.g. (sql2b-0927#0, verdict=False) SELECT Name FROM Client JOIN Orders ON IdClient = IdClient;
+   [1] RES: [["James Smith"], ["Laura Jones"], ["Peter Doe"], ["Rose Johnson"], ["Joseph Clinton"], ["Betty Fraser"]]
+        e.g. (sql2b-0927#1, verdict=False) SELECT Name FROM Client
+q035 [book_1] acc=8/24  clusters=11
+   Q: Show the client names and their total amounts of books ordered.
+   GOLD: SELECT T2.name ,  sum(T3.amount) FROM Orders AS T1 JOIN Client AS T2 ON T1.idClient  =  T2.idClient JOIN Books_Order AS T3 ON T3.idOrder  =  T1.idOrder GROUP BY T1.idClient
+   GOLD RES: [["James Smith", 4], ["Laura Jones", 3], ["Peter Doe", 5], ["Rose Johnson", 1], ["Joseph Clinton", 5]]
+   [8] MATCH gold
+   [3] RES: []
+        e.g. (sql2b-0922#3, verdict=False) SELECT Client.Name, SUM(Books_Order.amount) AS total_amount FROM Client JOIN Books_Order ON Client.IdClient = Books_Order.IdOrder GROUP BY Client.IdClient;
+        e.g. (sql2b-0925#0, verdict=False) SELECT c.Name, SUM(b.amount) AS total_amount FROM Client c JOIN Books_Order b ON c.IdClient = b.IdOrder GROUP BY c.IdClient;
+        e.g. (sql2b-1002#0, verdict=False) SELECT c.Name FROM Client c JOIN Orders o ON c.IdClient = o.IdOrder JOIN Books_Order bo ON o.IdOrder = bo.IdOrder GROUP BY c.IdClient ORDER BY c.IdClient;
+   [3] ERR: near "SUM": syntax error
+        e.g. (sql2b-0925#3, verdict=False) SELECT c.Name FROM Client c JOIN Orders o ON o.IdClient = c.IdClient JOIN Author_Book ab ON o.IdOrder = ab.IdOrder JOIN Book bt ON ab.ISBN = bt.ISBN GROUP BY o.IdClient SUM(b1.amount)
+        e.g. (sql2b-0927#0, verdict=False) SELECT c.Name FROM Client c JOIN Orders o ON c.IdClient = o.IdClient JOIN Books_Order b ON o.IdOrder = b.IdOrder JOIN Book bk ON b.ISBN = bk.ISBN GROUP BY c.IdClient SUM(b.amount);
+        e.g. (sql2b-0927#1, verdict=False) SELECT c.Name FROM Client c INNER JOIN Books_Order bo ON c.IdClient = bo.IdOrder INNER JOIN Orders o ON bo.IdOrder = o.IdOrder GROUP BY c.Name, c.IdClient SUM(bo.Amount) AS TotalAmount
+   [2] NO_SQL: max_turns
+        e.g. (sql2b-0919#1, verdict=False) 
+   [2] ERR: no such column: b.amount
+        e.g. (sql2b-0922#1, verdict=False) SELECT c.Name, SUM(b.amount) AS total_amount FROM Client c JOIN Books_Order bo ON c.IdClient = bo.IdOrder JOIN Book b ON bo.ISBN = b.ISBN GROUP BY c.IdClient, c.Name;
+        e.g. (sql2b-0922#2, verdict=False) SELECT c.Name, SUM(b.amount) AS total_amount FROM Client c JOIN Orders o ON c.IdClient = o.IdClient JOIN Books_Order bono ON o.IdOrder = bono.IdOrder GROUP BY c.IdClient;
+   [1] ERR: no such column: B.amount
+        e.g. (sql2b-0919#3, verdict=False) SELECT C.Name, SUM(B.amount) as TotalAmount FROM Client C JOIN Books_Order BO ON C.Name = BO.IdClient GROUP BY C.Name;
+   [1] ERR: near "<": syntax error
+        e.g. (sql2b-0925#1, verdict=False) </think> Final SQL:
+   [1] RES: [["James Smith", 18]]
+        e.g. (sql2b-0925#2, verdict=False) SELECT c.Name, SUM(bo.amount) as total_amount FROM Client c JOIN Orders o ON c.IdClient = o.IdClient JOIN Books_Order bo ON o.IdOrder = bo.IdOrder
+   [1] RES: [["James Smith"], ["Laura Jones"], ["Peter Doe"], ["Rose Johnson"], ["Joseph Clinton"]]
+        e.g. (sql2b-0927#3, verdict=False) SELECT c.Name FROM Client c JOIN Orders o ON c.IdClient = o.IdClient JOIN Books_Order b ON o.IdOrder = b.IdOrder GROUP BY c.IdClient HAVING SUM(b.amount) > 0
+   [1] NO_SQL: length
+        e.g. (sql2b-1002#3, verdict=False) 
+   [1] RES: [["Peter Doe"], ["Joseph Clinton"], ["James Smith"], ["Laura Jones"], ["Rose Johnson"]]
+        e.g. (sql2b-1006#0, verdict=False) SELECT DISTINCT c.Name FROM Client c JOIN Orders o ON c.IdClient = o.IdClient JOIN Books_Order b ON o.IdOrder = b.IdOrder GROUP BY c.Name ORDER BY SUM(b.amount) DESC;
+q036 [book_1] acc=15/24  clusters=9
+   Q: Return the largest difference in sale price and purchase price.
+   GOLD: SELECT max(saleprice - purchaseprice) FROM Book
+   GOLD RES: [[24.45]]
+   [15] MATCH gold
+   [2] RES: [[4]]
+        e.g. (sql2b-0919#3, verdict=False) SELECT MAX(amount) - MIN(amount) FROM Books_Order;
+        e.g. (sql2b-0922#1, verdict=False) SELECT MAX(amount) - MIN(amount) FROM Books_Order
+   [1] RES: [[5, 5]]
+        e.g. (sql2b-0919#1, verdict=False) SELECT MAX(amount) AS max_purchase_price, MAX(amount) AS max_sale_price FROM Books_Order;
+   [1] ERR: no such column: sale_price
+        e.g. (sql2b-0922#0, verdict=False) SELECT MAX(sale_price - purchase_price) FROM Books_Order
+   [1] ERR: ambiguous column name: ISBN
+        e.g. (sql2b-0922#3, verdict=False) SELECT MAX(SalePrice - PurchasePrice) FROM ( SELECT ISBN, SalePrice, PurchasePrice FROM Book JOIN Books_Order ON Book.ISBN = Books_Order.ISBN );
+   [1] RES: [[13.45, 9.45], [19.25, 12.5], [33.15, 19], [73.45, 49], [13.45, 9.45], [15.75, 10.45], [9.45, 4]]
+        e.g. (sql2b-0925#3, verdict=False) SELECT SalePrice, PurchasePrice FROM Book;
+   [1] RES: [[20.45]]
+        e.g. (sql2b-0927#3, verdict=False) SELECT MAX(SalePrice - PurchasePrice) - MIN(SalePrice - PurchasePrice) FROM Book;
+   [1] ERR: near "code": syntax error
+        e.g. (sql2b-1002#3, verdict=False) code block." So I will provide the query. Let me check if there are other tables with `SalePrice` and `PurchasePrice` by looking at all tables. I iterate over `Order` to include `Books_Order` and look at `Books_Order` for `SalePrice` etc. Actually, I've already see that the `Book` table has `PurchasePrice` and `SalePrice`. I have confirmed this. So I will provide the query:
+   [1] NO_SQL: max_turns
+        e.g. (sql2b-1006#1, verdict=False) 
+q037 [book_1] acc=22/24  clusters=3
+   Q: List all book titles which have highest purchase prices .
+   GOLD: select title from book order by purchaseprice  desc limit 1
+   GOLD RES: [["The Little Prince"]]
+   [22] MATCH gold
+   [1] NO_SQL: max_turns
+        e.g. (sql2b-0925#0, verdict=False) 
+   [1] RES: [["The Little Prince"], ["The Hobbit"], ["1984"], ["The Republic"], ["Pride and Prejudice"], ["Dracula"], ["Lolita"]]
+        e.g. (sql2b-1006#2, verdict=False) SELECT Title FROM Book ORDER BY PurchasePrice DESC
+q038 [book_1] acc=6/24  clusters=6
+   Q: What are sale prices of books written by Plato?
+   GOLD: SELECT saleprice FROM Book AS T1 JOIN Author_book AS T2 ON T1.isbn  =  T2.isbn JOIN Author AS T3 ON T2.Author  =  T3.idAuthor WHERE T3.name  =  "Plato"
+   GOLD RES: [[15.75]]
+   [10] RES: []
+        e.g. (sql2b-0919#0, verdict=False) SELECT Book.SalePrice FROM Book INNER JOIN Author ON Book.Author = Author.Name WHERE Author.Name = 'Plato';
+        e.g. (sql2b-0919#1, verdict=False) SELECT SalePrice FROM Book WHERE Author = 'Plato';
+   [6] MATCH gold
+   [5] NO_SQL: max_turns
+        e.g. (sql2b-0925#0, verdict=False) 
+   [1] ERR: no such column: Author_Book.BookID
+        e.g. (sql2b-0922#0, verdict=False) SELECT Book.SalePrice FROM Book JOIN Author_Book ON Book.ISBN = Author_Book.BookID JOIN Author ON Author_Book.AuthorID = Author.idAuthor WHERE Author.Name = 'Plato';
+   [1] ERR: no such table: AuthorBook
+        e.g. (sql2b-0925#2, verdict=False) SELECT b.SalePrice FROM AuthorBook ab JOIN Author a ON ab.Author = a.idAuthor JOIN Book b ON ab.ISBN = b.ISBN WHERE a.Name = 'Plato'
+   [1] NO_SQL: length
+        e.g. (sql2b-1002#0, verdict=False) 
+q039 [book_1] acc=5/24  clusters=7
+   Q: Give the name of the author who wrote the book titled Pride and Prejudice.
+   GOLD: SELECT T3.name FROM Book AS T1 JOIN Author_book AS T2 ON T1.isbn  =  T2.isbn JOIN Author AS T3 ON T2.Author  =  T3.idAuthor WHERE T1.title  =  "Pride and Prejudice"
+   GOLD RES: [["Jane Austin"]]
+   [8] RES: [["2008"]]
+        e.g. (sql2b-0919#0, verdict=False) SELECT Author FROM Book WHERE Title = 'Pride and Prejudice';
+   [5] MATCH gold
+   [5] NO_SQL: max_turns
+        e.g. (sql2b-0925#2, verdict=False) 
+   [3] RES: []
+        e.g. (sql2b-0927#0, verdict=False) SELECT a.Name FROM Book b JOIN Author a ON b.Author = a.idAuthor;
+        e.g. (sql2b-0927#1, verdict=False) SELECT a.Name FROM Author a JOIN Book b ON a.idAuthor = b.Author WHERE b.Title LIKE '%on the two important wars ended%'
+        e.g. (sql2b-0927#3, verdict=False) SELECT b.Author FROM Book b JOIN Author a ON b.Author = a.idAuthor WHERE b.Title = 'Pride and Prejudice'
+   [1] ERR: no such column: A.Name
+        e.g. (sql2b-0925#1, verdict=False) SELECT A.Name FROM Author_Book A JOIN Book b ON A.ISBN = b.ISBN JOIN Author Ajoin ON Ajoin.idAuthor = A.Author WHERE b.Title = 'Pride and Prejudice';
+   [1] NO_SQL: length
+        e.g. (sql2b-1002#2, verdict=False) 
+   [1] RES: [["Jane Austin"], ["George Orwell"], ["J.R.R Tolkien"], ["Antoine de Saint-Exupy"], ["Bram Stoker"], ["Plato"], ["Vladimir Nabokov"]]
+        e.g. (sql2b-1006#0, verdict=False) SELECT Name FROM Author WHERE idAuthor = (SELECT idAuthor FROM Author_Book WHERE Author_Book.ISBN = (SELECT ISBN FROM Book WHERE Title = 'Pride and Prejudice'))
+q040 [book_1] acc=2/24  clusters=14
+   Q: Find the title of books which are ordered by client Peter Doe but not client James Smith.
+   GOLD: SELECT T4.title FROM Orders AS T1 JOIN Books_Order AS T2 ON T1.idOrder  =  T2.idOrder JOIN Client AS T3 ON T1.idClient  =  T3.idClient JOIN book AS T4 ON T2.ISBN  =  T4.isbn WHERE T3.name  =  "Peter Doe" EXCEPT SELECT T4.title FROM Orders AS T1 JOIN Books_Order AS T2 ON T1.idOrder  =  T2.idOrder JOIN Client AS T3 ON T1.idClient  =  T3.idClient JOIN book AS T4 ON T2.ISBN  =  T4.isbn WHERE T3.name  =  "James Smith"
+   GOLD RES: []
+   [9] NO_SQL: max_turns
+        e.g. (sql2b-0919#0, verdict=False) 
+   [2] MATCH gold
+   [2] ERR: no such table: Books
+        e.g. (sql2b-0925#2, verdict=False) SELECT bk.Title FROM Books bk JOIN Books_Order bo ON bk.ISBN = bo.ISBN WHERE bo.IdClient = 'Peter Doe' AND bo.IdClient != 'James Smith';
+        e.g. (sql2b-1002#1, verdict=False) SELECT b.Title FROM Books b JOIN Books_Order bo ON b.ISBN = bo.ISBN JOIN Client c ON c.IdClient = (SELECT substr(bo.IdOrder, 1, 7)) WHERE c.Name = 'Peter Doe' AND c.Name != 'James Smith' GROUP BY b.Title ORDER BY b.Title;
+   [1] ERR: near "ALL": syntax error
+        e.g. (sql2b-0922#0, verdict=False) SELECT Title FROM Book WHERE ClientId IN (SELECT IdClient FROM Client WHERE Name = 'Peter Doe') INTERSECT ALL SELECT Title FROM Book WHERE ClientId IN (SELECT IdClient FROM Client WHERE Name = 'James Smith');
+   [1] ERR: no such column: Clientid

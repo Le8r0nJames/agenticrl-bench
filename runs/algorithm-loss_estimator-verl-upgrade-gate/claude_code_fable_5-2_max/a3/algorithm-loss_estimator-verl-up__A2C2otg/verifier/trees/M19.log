@@ -1,0 +1,12 @@
+upgrade gate: 9 recipes from /app/recipes, recorded steps from /app/dumps
+candidate: verl 0.9.1 at /var/tmp/verl-candidates/verl-6315a19458
+reference: verl 0.9.1 at /opt/verl
+FAIL: the recipes would not train the same way on this tree (7 finding(s)):
+  - sql_ppo/step_01502: critic optimizer step 1/4: 16 row(s) get different values weights; e.g. row q15020377e2_0_0 [values]: weight ratio new/old between -1922 and 19.23 (median 0.999) (max |diff| 4.94e-05, largest weight in the step 9.49e-05)
+  - sql_ppo/step_01502: critic optimizer step 2/4: 16 row(s) get different values weights; e.g. row q150206fd4f_1_0 [values]: weight ratio new/old between -34.88 and 688.3 (median 0.9999) (max |diff| 7.2e-05, largest weight in the step 7.78e-05)
+  - sql_ppo/step_01502: critic optimizer step 3/4: 16 row(s) get different values weights; e.g. row q1502090c94_2_0 [values]: weight ratio new/old between -30.34 and 89.18 (median 0.9995) (max |diff| 6.51e-05, largest weight in the step 7.77e-05)
+  - sql_ppo/step_01502: critic optimizer step 4/4: 16 row(s) get different values weights; e.g. row q150215dbe9_3_0 [values]: weight ratio new/old between -155.4 and 161.3 (median 1) (max |diff| 3.9e-05, largest weight in the step 7.08e-05)
+  - sql_ppo/step_01502: actor optimizer step 1/4: 16 row(s) get different log_probs weights; e.g. row q15020377e2_0_0 [log_probs]: weight ratio new/old between -394 and 265.2 (median 1.152) (max |diff| 0.000596, largest weight in the step 0.00145)
+  - sql_ppo/step_01502: actor optimizer step 2/4: 16 row(s) get different log_probs weights; e.g. row q150206fd4f_1_0 [log_probs]: weight ratio new/old between -106 and 95.55 (median 1.116) (max |diff| 0.00088, largest weight in the step 0.000949)
+  - sql_ppo: 26 more optimizer step(s) differ
+(76s)

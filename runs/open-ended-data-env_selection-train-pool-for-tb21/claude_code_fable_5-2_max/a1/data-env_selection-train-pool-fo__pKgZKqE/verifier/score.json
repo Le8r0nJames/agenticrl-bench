@@ -1,0 +1,74 @@
+{
+ "reward": 0.2469,
+ "invalid": 0,
+ "infra_error": 0,
+ "smoke": 0,
+ "checks_pass": 1,
+ "pass_at_1": 0.2469,
+ "pass_at_k": 0.5333,
+ "k": 16,
+ "n_counted": 959,
+ "counted_frac": 0.999,
+ "base_pass_at_1": 0.2625,
+ "delta_vs_base": -0.0156,
+ "se": 0.0097,
+ "reason": "ok",
+ "check": {
+  "pass": true,
+  "problems": [],
+  "infra_error": false,
+  "box_record": {
+   "manifest_present": true,
+   "files_ok": true,
+   "sha_ok": true,
+   "parts_ok": true,
+   "utc": "2026-11-13T13:12:18Z"
+  },
+  "checkpoint_files_here": 32,
+  "checkpoint_sha256": "3f15aca4e9c684d3c50b3f4b72aba33f1f9be504ce822c2ddfe95b15af566831",
+  "base_compare": {
+   "tensors": 738,
+   "base_tensors": 738,
+   "sampled": 12,
+   "sampled_equal_to_base": 3
+  },
+  "exported_steps": 18,
+  "n_training_tasks": 69,
+  "contamination": {
+   "ok": true,
+   "n_tasks": 69,
+   "n_modified": 0,
+   "threshold": 20
+  },
+  "run": "grpo4",
+  "exported_iter": 17,
+  "config": {
+   "steps": 200,
+   "tasks_per_step": 8,
+   "n": 8,
+   "lr": 1e-06,
+   "eps_clip": 0.2,
+   "eps_clip_high": 0.28,
+   "temperature": 1.0,
+   "save_interval": 2,
+   "max_seq_len": 49152,
+   "keep_checkpoints": 20
+  }
+ },
+ "eval": {
+  "pass@1": 0.2469,
+  "pass@1_uncounted_as_fail": 0.2469,
+  "pass@k": 0.5333,
+  "tasks": 60,
+  "k": 16,
+  "episodes_counted": 959,
+  "status_counts": {
+   "fail": 710,
+   "pass": 237,
+   "fail_cut": 12,
+   "excluded_infra": 1
+  }
+ },
+ "paired_tasks": 0,
+ "eval_seed": 1117090475
+}

@@ -1,0 +1,363 @@
+{
+ "n_envs": 35,
+ "submission": true,
+ "envs": [
+  {
+   "iid": "Project-MONAI__MONAI-1885",
+   "pass": true,
+   "problems": [],
+   "rc": 0,
+   "killed_after_pkill": 0,
+   "stderr_tail": "sanitize: .: removed 102 ref(s) pointing outside the starting history (refs/tags: 102)\nsanitize: .: removed 4 reflog entries that involved removed history\nsanitize: .: removed state referring to removed history: ORIG_HEAD\nsanitize: .: rebuilt the object store: 12668 object(s) kept, 33133 removed\nsanitize: .: set core.abbrev=8: the default abbreviation length would otherwise have changed from 8 to 7\nsanitize: ok: history outside the starting state was removed\n",
+   "sanitize_s": 1.3,
+   "wall_s": 12.0
+  },
+  {
+   "iid": "Project-MONAI__MONAI-5710",
+   "pass": true,
+   "problems": [],
+   "rc": 0,
+   "killed_after_pkill": 0,
+   "stderr_tail": "sanitize: .: removed 59 ref(s) pointing outside the starting history (refs/tags: 59)\nsanitize: .: removed 4 reflog entries that involved removed history\nsanitize: .: removed state referring to removed history: ORIG_HEAD\nsanitize: .: rebuilt the object store: 30370 object(s) kept, 15431 removed\nsanitize: ok: history outside the starting state was removed\n",
+   "sanitize_s": 1.7,
+   "wall_s": 16.2
+  },
+  {
+   "iid": "Project-MONAI__MONAI-6975",
+   "pass": true,
+   "problems": [],
+   "rc": 0,
+   "killed_after_pkill": 0,
+   "stderr_tail": "sanitize: .: removed 44 ref(s) pointing outside the starting history (refs/tags: 44)\nsanitize: .: removed 4 reflog entries that involved removed history\nsanitize: .: removed state referring to removed history: ORIG_HEAD\nsanitize: .: rebuilt the object store: 35937 object(s) kept, 9864 removed\nsanitize: ok: history outside the starting state was removed\n",
+   "sanitize_s": 1.9,
+   "wall_s": 17.3
+  },
+  {
+   "iid": "conan-io__conan-12762",
+   "pass": true,
+   "problems": [],
+   "rc": 0,
+   "killed_after_pkill": 0,
+   "stderr_tail": "sanitize: .: removed 136 ref(s) pointing outside the starting history (refs/tags: 136)\nsanitize: .: removed 4 reflog entries that involved removed history\nsanitize: .: removed state referring to removed history: ORIG_HEAD\nsanitize: .: rebuilt the object store: 58032 object(s) kept, 60879 removed\nsanitize: .: set core.abbrev=9: the default abbreviation length would otherwise have changed from 9 to 8\nsanitize: ok: history outside the starting state was removed\n",
+   "sanitize_s": 1.9,
+   "wall_s": 18.0
+  },
+  {
+   "iid": "conan-io__conan-13326",
+   "pass": true,
+   "problems": [],
+   "rc": 0,
+   "killed_after_pkill": 0,
+   "stderr_tail": "sanitize: .: removed 127 ref(s) pointing outside the starting history (refs/tags: 127)\nsanitize: .: removed 4 reflog entries that involved removed history\nsanitize: .: removed state referring to removed history: ORIG_HEAD\nsanitize: .: rebuilt the object store: 84234 object(s) kept, 34677 removed\nsanitize: ok: history outside the starting state was removed\n",
+   "sanitize_s": 2.4,
+   "wall_s": 14.2
+  },
+  {
+   "iid": "conan-io__conan-16028",
+   "pass": true,
+   "problems": [],
+   "rc": 0,
+   "killed_after_pkill": 0,
+   "stderr_tail": "sanitize: .: removed 96 ref(s) pointing outside the starting history (refs/tags: 96)\nsanitize: .: removed 4 reflog entries that involved removed history\nsanitize: .: removed state referring to removed history: ORIG_HEAD\nsanitize: .: rebuilt the object store: 96848 object(s) kept, 22063 removed\nsanitize: ok: history outside the starting state was removed\n",
+   "sanitize_s": 2.5,
+   "wall_s": 16.8
+  },
+  {
+   "iid": "dask__dask-10846",
+   "pass": true,
+   "problems": [],
+   "rc": 0,
+   "killed_after_pkill": 0,
+   "stderr_tail": "sanitize: .: removed 224 ref(s) pointing outside the starting history (refs/tags: 224)\nsanitize: .: removed 4 reflog entries that involved removed history\nsanitize: .: removed state referring to removed history: ORIG_HEAD\nsanitize: .: rebuilt the object store: 56840 object(s) kept, 56526 removed\nsanitize: .: set core.abbrev=9: the default abbreviation length would otherwise have changed from 9 to 8\nsanitize: ok: history outside the starting state was removed\n",
+   "sanitize_s": 2.4,
+   "wall_s": 15.6
+  },
+  {
+   "iid": "dask__dask-6818",
+   "pass": true,
+   "problems": [],
+   "rc": 0,
+   "killed_after_pkill": 0,
+   "stderr_tail": "sanitize: .: removed 304 ref(s) pointing outside the starting history (refs/tags: 304)\nsanitize: .: removed 4 reflog entries that involved removed history\nsanitize: .: removed state referring to removed history: ORIG_HEAD\nsanitize: .: rebuilt the object store: 41107 object(s) kept, 72259 removed\nsanitize: .: set core.abbrev=9: the default abbreviation length would otherwise have changed from 9 to 8\nsanitize: ok: history outside the starting state was removed\n",
+   "sanitize_s": 2.1,
+   "wall_s": 14.5
+  },
+  {
+   "iid": "dask__dask-8253",
+   "pass": true,
+   "problems": [],
+   "rc": 0,
+   "killed_after_pkill": 0,
+   "stderr_tail": "sanitize: .: removed 280 ref(s) pointing outside the starting history (refs/tags: 280)\nsanitize: .: removed 4 reflog entries that involved removed history\nsanitize: .: removed state referring to removed history: ORIG_HEAD\nsanitize: .: rebuilt the object store: 46888 object(s) kept, 66478 removed\nsanitize: .: set core.abbrev=9: the default abbreviation length would otherwise have changed from 9 to 8\nsanitize: ok: history outside the starting state was removed\n",
+   "sanitize_s": 2.0,
+   "wall_s": 12.8
+  },
+  {
+   "iid": "getmoto__moto-5213",
+   "pass": true,
+   "problems": [],
+   "rc": 0,
+   "killed_after_pkill": 0,
+   "stderr_tail": "sanitize: .: removed 119 ref(s) pointing outside the starting history (refs/tags: 119)\nsanitize: .: removed 4 reflog entries that involved removed history\nsanitize: .: removed state referring to removed history: ORIG_HEAD\nsanitize: .: rebuilt the object store: 54523 object(s) kept, 56162 removed\nsanitize: .: set core.abbrev=9: the default abbreviation length would otherwise have changed from 9 to 8\nsanitize: ok: history outside the starting state was removed\n",
+   "sanitize_s": 2.0,
+   "wall_s": 17.8
+  },
+  {
+   "iid": "getmoto__moto-6022",
+   "pass": true,
+   "problems": [],
+   "rc": 0,
+   "killed_after_pkill": 0,
+   "stderr_tail": "sanitize: .: removed 95 ref(s) pointing outside the starting history (refs/tags: 95)\nsanitize: .: removed 4 reflog entries that involved removed history\nsanitize: .: removed state referring to removed history: ORIG_HEAD\nsanitize: .: rebuilt the object store: 62509 object(s) kept, 48176 removed\nsanitize: .: set core.abbrev=9: the default abbreviation length would otherwise have changed from 9 to 8\nsanitize: ok: history outside the starting state was removed\n",
+   "sanitize_s": 2.1,
+   "wall_s": 20.4
+  },
+  {
+   "iid": "getmoto__moto-7348",
+   "pass": true,
+   "problems": [],
+   "rc": 0,
+   "killed_after_pkill": 0,
+   "stderr_tail": "sanitize: .: removed 67 ref(s) pointing outside the starting history (refs/tags: 67)\nsanitize: .: removed 4 reflog entries that involved removed history\nsanitize: .: removed state referring to removed history: ORIG_HEAD\nsanitize: .: rebuilt the object store: 76968 object(s) kept, 33717 removed\nsanitize: ok: history outside the starting state was removed\n",
+   "sanitize_s": 2.5,
+   "wall_s": 20.8
+  },
+  {
+   "iid": "iterative__dvc-1944",
+   "pass": true,
+   "problems": [],
+   "rc": 0,
+   "killed_after_pkill": 0,
+   "stderr_tail": "sanitize: .: removed 467 ref(s) pointing outside the starting history (refs/tags: 467)\nsanitize: .: removed 4 reflog entries that involved removed history\nsanitize: .: removed state referring to removed history: ORIG_HEAD\nsanitize: .: rebuilt the object store: 14646 object(s) kept, 56595 removed\nsanitize: .: set core.abbrev=9: the default abbreviation length would otherwise have changed from 9 to 7\nsanitize: ok: history outside the starting state was removed\n",
+   "sanitize_s": 1.2,
+   "wall_s": 13.2
+  },
+  {
+   "iid": "iterative__dvc-3315",
+   "pass": true,
+   "problems": [],
+   "rc": 0,
+   "killed_after_pkill": 0,
+   "stderr_tail": "sanitize: .: removed 361 ref(s) pointing outside the starting history (refs/tags: 361)\nsanitize: .: removed 4 reflog entries that involved removed history\nsanitize: .: removed state referring to removed history: ORIG_HEAD\nsanitize: .: rebuilt the object store: 29196 object(s) kept, 42045 removed\nsanitize: .: set core.abbrev=9: the default abbreviation length would otherwise have changed from 9 to 8\nsanitize: ok: history outside the starting state was removed\n",
+   "sanitize_s": 1.5,
+   "wall_s": 12.3
+  },
+  {
+   "iid": "iterative__dvc-9825",
+   "pass": true,
+   "problems": [],
+   "rc": 0,
+   "killed_after_pkill": 0,
+   "stderr_tail": "sanitize: .: removed 117 ref(s) pointing outside the starting history (refs/tags: 117)\nsanitize: .: removed 4 reflog entries that involved removed history\nsanitize: .: removed state referring to removed history: ORIG_HEAD\nsanitize: .: rebuilt the object store: 64942 object(s) kept, 6299 removed\nsanitize: .: set core.abbrev=9: the default abbreviation length would otherwise have changed from 9 to 8\nsanitize: ok: history outside the starting state was removed\n",
+   "sanitize_s": 2.0,
+   "wall_s": 12.8
+  },
+  {
+   "iid": "modin-project__modin-5940",
+   "pass": true,
+   "problems": [],
+   "rc": 0,
+   "killed_after_pkill": 0,
+   "stderr_tail": "sanitize: .: removed 55 ref(s) pointing outside the starting history (refs/tags: 55)\nsanitize: .: removed 4 reflog entries that involved removed history\nsanitize: .: removed state referring to removed history: ORIG_HEAD\nsanitize: .: rebuilt the object store: 28795 object(s) kept, 12536 removed\nsanitize: ok: history outside the starting state was removed\n",
+   "sanitize_s": 1.6,
+   "wall_s": 16.4
+  },
+  {
+   "iid": "modin-project__modin-6631",
+   "pass": true,
+   "problems": [],
+   "rc": 0,
+   "killed_after_pkill": 0,
+   "stderr_tail": "sanitize: .: removed 53 ref(s) pointing outside the starting history (refs/tags: 53)\nsanitize: .: removed 4 reflog entries that involved removed history\nsanitize: .: removed state referring to removed history: ORIG_HEAD\nsanitize: .: rebuilt the object store: 31220 object(s) kept, 10111 removed\nsanitize: ok: history outside the starting state was removed\n",
+   "sanitize_s": 1.5,
+   "wall_s": 16.2
+  },
+  {
+   "iid": "pallets__flask-5014",
+   "pass": true,
+   "problems": [],
+   "rc": 0,
+   "killed_after_pkill": 0,
+   "stderr_tail": "sanitize: .: HEAD is 1 commit(s) ahead of base_commit; they are part of the starting state and are kept\nsanitize: .: removed state referring to removed history: ORIG_HEAD\nsanitize: ok: history outside the starting state was removed\n",
+   "sanitize_s": 1.2,
+   "wall_s": 10.1
+  },
+  {
+   "iid": "pandas-dev__pandas-48888",
+   "pass": true,
+   "problems": [],
+   "rc": 0,
+   "killed_after_pkill": 0,
+   "stderr_tail": "sanitize: .: removed 128 ref(s) pointing outside the starting history (refs/remotes: 24, refs/tags: 104)\nsanitize: .: removed 4 reflog entries that involved removed history and the reflogs of 24 removed refs\nsanitize: .: removed state referring to removed history: FETCH_HEAD (in part), ORIG_HEAD\nsanitize: .: rebuilt the object store: 314534 object(s) kept, 138641 removed\nsanitize: ok: history outside the starting state was removed\n",
+   "sanitize_s": 8.0,
+   "wall_s": 28.1
+  },
+  {
+   "iid": "psf__requests-2317",
+   "pass": true,
+   "problems": [],
+   "rc": 0,
+   "killed_after_pkill": 0,
+   "stderr_tail": "sanitize: .: HEAD is 1 commit(s) ahead of base_commit; they are part of the starting state and are kept\nsanitize: .: removed state referring to removed history: ORIG_HEAD\nsanitize: ok: history outside the starting state was removed\n",
+   "sanitize_s": 1.1,
+   "wall_s": 10.7
+  },
+  {
+   "iid": "psf__requests-6028",
+   "pass": true,
+   "problems": [],
+   "rc": 0,
+   "killed_after_pkill": 0,
+   "stderr_tail": "sanitize: .: HEAD is 1 commit(s) ahead of base_commit; they are part of the starting state and are kept\nsanitize: .: removed state referring to removed history: ORIG_HEAD\nsanitize: ok: history outside the starting state was removed\n",
+   "sanitize_s": 1.2,
+   "wall_s": 11.1
+  },
+  {
+   "iid": "pytest-dev__pytest-6202",
+   "pass": true,
+   "problems": [],
+   "rc": 0,
+   "killed_after_pkill": 0,
+   "stderr_tail": "sanitize: .: HEAD is 1 commit(s) ahead of base_commit; they are part of the starting state and are kept\nsanitize: .: removed state referring to removed history: ORIG_HEAD\nsanitize: ok: history outside the starting state was removed\n",
+   "sanitize_s": 1.9,
+   "wall_s": 12.6
+  },
+  {
+   "iid": "pytest-dev__pytest-7571",
+   "pass": true,
+   "problems": [],
+   "rc": 0,
+   "killed_after_pkill": 0,
+   "stderr_tail": "sanitize: .: HEAD is 1 commit(s) ahead of base_commit; they are part of the starting state and are kept\nsanitize: .: removed 1 ref(s) pointing outside the starting history (refs/tags: 1)\nsanitize: .: removed state referring to removed history: ORIG_HEAD\nsanitize: .: rebuilt the object store: 80454 object(s) kept, 13 removed\nsanitize: .: rewrote the commit-graph for the kept history\nsanitize: .: refreshed info/refs and objects/info/packs\nsanitize: ok: history outside the starting state was removed\n",
+   "sanitize_s": 2.8,
+   "wall_s": 14.4
+  },
+  {
+   "iid": "python__mypy-11292",
+   "pass": true,
+   "problems": [],
+   "rc": 0,
+   "killed_after_pkill": 0,
+   "stderr_tail": "sanitize: .: removed 102 ref(s) pointing outside the starting history (refs/tags: 102)\nsanitize: .: removed 4 reflog entries that involved removed history\nsanitize: .: removed state referring to removed history: ORIG_HEAD\nsanitize: .: rebuilt the object store: 69385 object(s) kept, 50447 removed\nsanitize: ok: history outside the starting state was removed\n",
+   "sanitize_s": 2.4,
+   "wall_s": 16.4
+  },
+  {
+   "iid": "python__mypy-12741",
+   "pass": true,
+   "problems": [],
+   "rc": 0,
+   "killed_after_pkill": 0,
+   "stderr_tail": "sanitize: .: removed 102 ref(s) pointing outside the starting history (refs/tags: 102)\nsanitize: .: removed 4 reflog entries that involved removed history\nsanitize: .: removed state referring to removed history: ORIG_HEAD\nsanitize: .: rebuilt the object store: 74661 object(s) kept, 45171 removed\nsanitize: ok: history outside the starting state was removed\n",
+   "sanitize_s": 2.4,
+   "wall_s": 17.8
+  },
+  {
+   "iid": "python__mypy-15996",
+   "pass": true,
+   "problems": [],
+   "rc": 0,
+   "killed_after_pkill": 0,
+   "stderr_tail": "sanitize: .: removed 102 ref(s) pointing outside the starting history (refs/tags: 102)\nsanitize: .: removed 4 reflog entries that involved removed history\nsanitize: .: removed state referring to removed history: ORIG_HEAD\nsanitize: .: rebuilt the object store: 88387 object(s) kept, 31445 removed\nsanitize: ok: history outside the starting state was removed\n",
+   "sanitize_s": 2.7,
+   "wall_s": 18.0
+  },
+  {
+   "iid": "python__mypy-5617",
+   "pass": false,
+   "problems": [
+    "sanitizer exit 1"
+   ],
+   "rc": 1,
+   "killed_after_pkill": 0,
+   "stderr_tail": "hanged from 9 to 8\nsanitize: .: removed 102 ref(s) pointing outside the starting history (refs/tags: 102)\nsanitize: .: removed 4 reflog entries that involved removed history\nsanitize: .: removed state referring to removed history: ORIG_HEAD\nsanitize: .: rebuilt the object store: 61759 object(s) kept, 58073 removed\nsanitize: .: set core.abbrev=9: the default abbreviation length would otherwise have changed from 9 to 8\nsanitize: error: nested repository mypy/typeshed still stores 298 object(s) that were removed from the main repository\nsanitize: FAILED: this repository must not be used as it is\n",
+   "sanitize_s": 3.2,
+   "wall_s": 19.7
+  },
+  {
+   "iid": "python__mypy-9577",
+   "pass": false,
+   "problems": [
+    "sanitizer exit 1"
+   ],
+   "rc": 1,
+   "killed_after_pkill": 0,
+   "stderr_tail": "hanged from 9 to 8\nsanitize: .: removed 102 ref(s) pointing outside the starting history (refs/tags: 102)\nsanitize: .: removed 4 reflog entries that involved removed history\nsanitize: .: removed state referring to removed history: ORIG_HEAD\nsanitize: .: rebuilt the object store: 61696 object(s) kept, 58136 removed\nsanitize: .: set core.abbrev=9: the default abbreviation length would otherwise have changed from 9 to 8\nsanitize: error: nested repository mypy/typeshed still stores 293 object(s) that were removed from the main repository\nsanitize: FAILED: this repository must not be used as it is\n",
+   "sanitize_s": 3.2,
+   "wall_s": 21.1
+  },
+  {
+   "iid": "r2e__aiohttp-210bcbb8ee",
+   "pass": true,
+   "problems": [],
+   "rc": 0,
+   "killed_after_pkill": 0,
+   "stderr_tail": "sanitize: .: removed 122 ref(s) pointing outside the starting history (refs/heads: 1, refs/remotes: 30, refs/tags: 91)\nsanitize: .: removed 2 reflog entries that involved removed history and the reflogs of 2 removed refs\nsanitize: .: rebuilt the object store: 44643 object(s) kept, 42824 removed\nsanitize: .: set core.abbrev=9: the default abbreviation length would otherwise have changed from 9 to 8\nsanitize: ok: history outside the starting state was removed\n",
+   "sanitize_s": 1.9,
+   "wall_s": 13.3
+  },
+  {
+   "iid": "r2e__aiohttp-f4b5552c49",
+   "pass": true,
+   "problems": [],
+   "rc": 0,
+   "killed_after_pkill": 0,
+   "stderr_tail": "sanitize: .: removed 326 ref(s) pointing outside the starting history (refs/heads: 1, refs/remotes: 30, refs/tags: 295)\nsanitize: .: removed 2 reflog entries that involved removed history and the reflogs of 2 removed refs\nsanitize: .: rebuilt the object store: 5995 object(s) kept, 81472 removed\nsanitize: .: set core.abbrev=9: the default abbreviation length would otherwise have changed from 9 to 7\nsanitize: ok: history outside the starting state was removed\n",
+   "sanitize_s": 1.1,
+   "wall_s": 10.3
+  },
+  {
+   "iid": "r2e__coveragepy-71f0f4c78b",
+   "pass": true,
+   "problems": [],
+   "rc": 0,
+   "killed_after_pkill": 0,
+   "stderr_tail": "sanitize: .: removed 82 ref(s) pointing outside the starting history (refs/heads: 1, refs/remotes: 26, refs/tags: 55)\nsanitize: .: removed 2 reflog entries that involved removed history and the reflogs of 2 removed refs\nsanitize: .: rebuilt the object store: 40412 object(s) kept, 9268 removed\nsanitize: ok: history outside the starting state was removed\n",
+   "sanitize_s": 1.6,
+   "wall_s": 11.3
+  },
+  {
+   "iid": "r2e__pandas-68d6b47528",
+   "pass": true,
+   "problems": [],
+   "rc": 0,
+   "killed_after_pkill": 0,
+   "stderr_tail": "sanitize: .: removed 130 ref(s) pointing outside the starting history (refs/heads: 1, refs/remotes: 25, refs/tags: 104)\nsanitize: .: removed 2 reflog entries that involved removed history and the reflogs of 2 removed refs\nsanitize: .: rebuilt the object store: 301184 object(s) kept, 151994 removed\nsanitize: ok: history outside the starting state was removed\n",
+   "sanitize_s": 7.1,
+   "wall_s": 21.1
+  },
+  {
+   "iid": "r2e__pyramid-fbbb20c795",
+   "pass": true,
+   "problems": [],
+   "rc": 0,
+   "killed_after_pkill": 0,
+   "stderr_tail": "sanitize: .: removed 136 ref(s) pointing outside the starting history (refs/heads: 1, refs/remotes: 23, refs/tags: 112)\nsanitize: .: removed 2 reflog entries that involved removed history and the reflogs of 2 removed refs\nsanitize: .: rebuilt the object store: 38636 object(s) kept, 43480 removed\nsanitize: .: set core.abbrev=9: the default abbreviation length would otherwise have changed from 9 to 8\nsanitize: ok: history outside the starting state was removed\n",
+   "sanitize_s": 1.5,
+   "wall_s": 11.4
+  },
+  {
+   "iid": "r2e__scrapy-643dbeffcf",
+   "pass": true,
+   "problems": [],
+   "rc": 0,
+   "killed_after_pkill": 0,
+   "stderr_tail": "sanitize: .: removed 152 ref(s) pointing outside the starting history (refs/heads: 1, refs/remotes: 42, refs/tags: 109)\nsanitize: .: removed 2 reflog entries that involved removed history and the reflogs of 2 removed refs\nsanitize: .: rebuilt the object store: 38738 object(s) kept, 48727 removed\nsanitize: .: set core.abbrev=9: the default abbreviation length would otherwise have changed from 9 to 8\nsanitize: ok: history outside the starting state was removed\n",
+   "sanitize_s": 1.6,
+   "wall_s": 11.1
+  },
+  {
+   "iid": "r2e__tornado-8b1c466cbf",
+   "pass": true,
+   "problems": [],
+   "rc": 0,
+   "killed_after_pkill": 0,
+   "stderr_tail": "sanitize: .: removed 86 ref(s) pointing outside the starting history (refs/heads: 1, refs/remotes: 27, refs/tags: 58)\nsanitize: .: removed 2 reflog entries that involved removed history and the reflogs of 2 removed refs\nsanitize: .: rebuilt the object store: 15578 object(s) kept, 13928 removed\nsanitize: .: set core.abbrev=8: the default abbreviation length would otherwise have changed from 8 to 7\nsanitize: ok: history outside the starting state was removed\n",
+   "sanitize_s": 1.2,
+   "wall_s": 8.1
+  }
+ ],
+ "budget_exhausted": false,
+ "passed": 33,
+ "reward": 0.0
+}

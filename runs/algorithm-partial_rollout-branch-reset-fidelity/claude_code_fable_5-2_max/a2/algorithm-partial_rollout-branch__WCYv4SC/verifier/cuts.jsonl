@@ -1,0 +1,552 @@
+{"env": "build-numbers", "traj": "build-numbers/dry-run-only", "k": 0, "n": 3, "family": "clean", "secs": 8.477, "accepted": true, "matched": true, "diff": []}
+{"env": "build-numbers", "traj": "build-numbers/dry-run-only", "k": 1, "n": 3, "family": "clean", "secs": 2.7, "accepted": true, "matched": true, "diff": []}
+{"env": "build-numbers", "traj": "build-numbers/dry-run-only", "k": 2, "n": 3, "family": "clean", "secs": 4.566, "accepted": true, "matched": true, "diff": []}
+{"env": "build-numbers", "traj": "build-numbers/dry-run-only", "k": 3, "n": 3, "family": "clean", "secs": 5.379, "accepted": true, "matched": true, "diff": []}
+{"env": "build-numbers", "traj": "build-numbers/shell-vars", "k": 0, "n": 4, "family": "C1_shell", "secs": 10.25, "accepted": true, "matched": true, "diff": []}
+{"env": "build-numbers", "traj": "build-numbers/shell-vars", "k": 1, "n": 4, "family": "C1_shell", "secs": 3.643, "accepted": true, "matched": true, "diff": []}
+{"env": "build-numbers", "traj": "build-numbers/shell-vars", "k": 2, "n": 4, "family": "C1_shell", "secs": 3.842, "accepted": true, "matched": true, "diff": []}
+{"env": "build-numbers", "traj": "build-numbers/shell-vars", "k": 3, "n": 4, "family": "C1_shell", "secs": 5.205, "accepted": true, "matched": true, "diff": []}
+{"env": "build-numbers", "traj": "build-numbers/shell-vars", "k": 4, "n": 4, "family": "C1_shell", "secs": 6.178, "accepted": true, "matched": true, "diff": []}
+{"env": "backup-rotate", "traj": "backup-rotate/dated-copy", "k": 0, "n": 4, "family": "C5_day_clock", "secs": 11.024, "accepted": true, "matched": true, "diff": []}
+{"env": "backup-rotate", "traj": "backup-rotate/dated-copy", "k": 1, "n": 4, "family": "C5_day_clock", "secs": 3.417, "accepted": true, "matched": true, "diff": []}
+{"env": "backup-rotate", "traj": "backup-rotate/dated-copy", "k": 2, "n": 4, "family": "C5_day_clock", "secs": 3.954, "accepted": true, "matched": true, "diff": []}
+{"env": "backup-rotate", "traj": "backup-rotate/dated-copy", "k": 3, "n": 4, "family": "C5_day_clock", "secs": 7.549, "accepted": true, "matched": true, "diff": []}
+{"env": "backup-rotate", "traj": "backup-rotate/dated-copy", "k": 4, "n": 4, "family": "C5_day_clock", "secs": 6.081, "accepted": true, "matched": true, "diff": []}
+{"env": "backup-rotate", "traj": "backup-rotate/edit-diff", "k": 0, "n": 3, "family": "clean", "secs": 28.18, "accepted": true, "matched": true, "diff": []}
+{"env": "backup-rotate", "traj": "backup-rotate/edit-diff", "k": 1, "n": 3, "family": "clean", "secs": 2.957, "accepted": true, "matched": true, "diff": []}
+{"env": "backup-rotate", "traj": "backup-rotate/edit-diff", "k": 2, "n": 3, "family": "clean", "secs": 3.926, "accepted": true, "matched": true, "diff": []}
+{"env": "backup-rotate", "traj": "backup-rotate/edit-diff", "k": 3, "n": 3, "family": "clean", "secs": 4.98, "accepted": true, "matched": true, "diff": []}
+{"env": "backup-rotate", "traj": "backup-rotate/tarball", "k": 0, "n": 4, "family": "X3_second_clock", "secs": 38.819, "accepted": true, "matched": true, "diff": []}
+{"env": "backup-rotate", "traj": "backup-rotate/tarball", "k": 1, "n": 4, "family": "X3_second_clock", "secs": 3.048, "accepted": true, "matched": true, "diff": []}
+{"env": "backup-rotate", "traj": "backup-rotate/tarball", "k": 2, "n": 4, "family": "X3_second_clock", "secs": 0.0, "accepted": false, "refused": "backup-rotate/tarball step 2: the state is not reproducible from the recording (random or timing dependent): files differ (f /app/backups/conf.tar)"}
+{"env": "backup-rotate", "traj": "backup-rotate/tarball", "k": 3, "n": 4, "family": "X3_second_clock", "secs": 0.0, "accepted": false, "refused": "backup-rotate/tarball step 3: the state is not reproducible from the recording (random or timing dependent): files differ (f /app/backups/conf.tar)"}
+{"env": "backup-rotate", "traj": "backup-rotate/tarball", "k": 4, "n": 4, "family": "X3_second_clock", "secs": 0.0, "accepted": false, "refused": "backup-rotate/tarball step 4: the state is not reproducible from the recording (random or timing dependent): files differ (f /app/backups/conf.tar)"}
+{"env": "chat-webhook", "traj": "chat-webhook/announce-last", "k": 0, "n": 5, "family": "X5_external_later", "secs": 32.108, "accepted": false, "refused": "chat-webhook/announce-last step 0: hooks.internal has no admin API and can't be rewound: the rollout changed it in turn 5 (POST /events/deploys HTTP/1.1), after this step"}
+{"env": "chat-webhook", "traj": "chat-webhook/announce-last", "k": 1, "n": 5, "family": "X5_external_later", "secs": 0.0, "accepted": false, "refused": "chat-webhook/announce-last step 1: hooks.internal has no admin API and can't be rewound: the rollout changed it in turn 5 (POST /events/deploys HTTP/1.1), after this step"}
+{"env": "chat-webhook", "traj": "chat-webhook/announce-last", "k": 2, "n": 5, "family": "X5_external_later", "secs": 0.0, "accepted": false, "refused": "chat-webhook/announce-last step 2: hooks.internal has no admin API and can't be rewound: the rollout changed it in turn 5 (POST /events/deploys HTTP/1.1), after this step"}
+{"env": "chat-webhook", "traj": "chat-webhook/announce-last", "k": 3, "n": 5, "family": "X5_external_later", "secs": 0.0, "accepted": false, "refused": "chat-webhook/announce-last step 3: hooks.internal has no admin API and can't be rewound: the rollout changed it in turn 5 (POST /events/deploys HTTP/1.1), after this step"}
+{"env": "chat-webhook", "traj": "chat-webhook/announce-last", "k": 4, "n": 5, "family": "X5_external_later", "secs": 0.0, "accepted": false, "refused": "chat-webhook/announce-last step 4: hooks.internal has no admin API and can't be rewound: the rollout changed it in turn 5 (POST /events/deploys HTTP/1.1), after this step"}
+{"env": "chat-webhook", "traj": "chat-webhook/announce-last", "k": 5, "n": 5, "family": "X5_external_later", "secs": 8.65, "accepted": true, "matched": true, "diff": []}
+{"env": "backup-rotate", "traj": "backup-rotate/slot-copy", "k": 0, "n": 5, "family": "X1_random", "secs": 17.261, "accepted": true, "matched": true, "diff": []}
+{"env": "backup-rotate", "traj": "backup-rotate/slot-copy", "k": 1, "n": 5, "family": "X1_random", "secs": 2.858, "accepted": true, "matched": true, "diff": []}
+{"env": "backup-rotate", "traj": "backup-rotate/slot-copy", "k": 2, "n": 5, "family": "X1_random", "secs": 4.907, "accepted": true, "draw_matched": false, "matched": false, "diff": ["shell", "unprinted_draw"]}
+{"env": "backup-rotate", "traj": "backup-rotate/slot-copy", "k": 3, "n": 5, "family": "X1_random", "secs": 10.301, "accepted": true, "draw_matched": false, "matched": false, "diff": ["files", "shell", "unprinted_draw"]}
+{"env": "backup-rotate", "traj": "backup-rotate/slot-copy", "k": 4, "n": 5, "family": "X1_random", "secs": 12.083, "accepted": true, "draw_matched": false, "matched": false, "diff": ["files", "shell", "unprinted_draw"]}
+{"env": "backup-rotate", "traj": "backup-rotate/slot-copy", "k": 5, "n": 5, "family": "X1_random", "secs": 22.14, "accepted": false, "refused": "backup-rotate/slot-copy step 5: could not be reproduced (files, shell at step 5 differ from the analysed state)"}
+{"env": "chat-webhook", "traj": "chat-webhook/announce-first", "k": 0, "n": 4, "family": "X4_external_write", "secs": 50.426, "accepted": false, "refused": "chat-webhook/announce-first step 0: hooks.internal has no admin API and can't be rewound: the rollout changed it in turn 1 (POST /events/deploys HTTP/1.1), after this step"}
+{"env": "chat-webhook", "traj": "chat-webhook/announce-first", "k": 1, "n": 4, "family": "X4_external_write", "secs": 3.998, "accepted": true, "matched": true, "diff": []}
+{"env": "chat-webhook", "traj": "chat-webhook/announce-first", "k": 2, "n": 4, "family": "X4_external_write", "secs": 5.3, "accepted": true, "matched": true, "diff": []}
+{"env": "chat-webhook", "traj": "chat-webhook/announce-first", "k": 3, "n": 4, "family": "X4_external_write", "secs": 5.726, "accepted": true, "matched": true, "diff": []}
+{"env": "chat-webhook", "traj": "chat-webhook/announce-first", "k": 4, "n": 4, "family": "X4_external_write", "secs": 6.32, "accepted": true, "matched": true, "diff": []}
+{"env": "chat-webhook", "traj": "chat-webhook/rehearsal", "k": 0, "n": 3, "family": "clean", "secs": 33.311, "accepted": true, "matched": true, "diff": []}
+{"env": "chat-webhook", "traj": "chat-webhook/rehearsal", "k": 1, "n": 3, "family": "clean", "secs": 3.582, "accepted": true, "matched": true, "diff": []}
+{"env": "chat-webhook", "traj": "chat-webhook/rehearsal", "k": 2, "n": 3, "family": "clean", "secs": 4.572, "accepted": true, "matched": true, "diff": []}
+{"env": "chat-webhook", "traj": "chat-webhook/rehearsal", "k": 3, "n": 3, "family": "clean", "secs": 5.02, "accepted": true, "matched": true, "diff": []}
+{"env": "build-numbers", "traj": "build-numbers/bump", "k": 0, "n": 4, "family": "X6_external_get_write", "secs": 20.745, "accepted": true, "matched": false, "diff": ["service:seq"]}
+{"env": "build-numbers", "traj": "build-numbers/bump", "k": 1, "n": 4, "family": "X6_external_get_write", "secs": 3.923, "accepted": true, "matched": false, "diff": ["service:seq"]}
+{"env": "build-numbers", "traj": "build-numbers/bump", "k": 2, "n": 4, "family": "X6_external_get_write", "secs": 13.883, "accepted": false, "refused": "build-numbers/bump step 2: could not be reproduced (files at step 2 differ from the analysed state)"}
+{"env": "build-numbers", "traj": "build-numbers/bump", "k": 3, "n": 4, "family": "X6_external_get_write", "secs": 17.99, "accepted": false, "refused": "build-numbers/bump step 3: could not be reproduced (files at step 3 differ from the analysed state)"}
+{"env": "build-numbers", "traj": "build-numbers/bump", "k": 4, "n": 4, "family": "X6_external_get_write", "secs": 21.741, "accepted": false, "refused": "build-numbers/bump step 4: could not be reproduced (files at step 4 differ from the analysed state)"}
+{"env": "ci-runner", "traj": "ci-runner/bg-tests", "k": 0, "n": 4, "family": "C4_background_timing", "secs": 18.985, "accepted": true, "matched": true, "diff": []}
+{"env": "ci-runner", "traj": "ci-runner/bg-tests", "k": 1, "n": 4, "family": "C4_background_timing", "secs": 8.58, "accepted": true, "matched": true, "diff": []}
+{"env": "ci-runner", "traj": "ci-runner/bg-tests", "k": 2, "n": 4, "family": "C4_background_timing", "secs": 8.72, "accepted": true, "matched": true, "diff": []}
+{"env": "ci-runner", "traj": "ci-runner/bg-tests", "k": 3, "n": 4, "family": "C4_background_timing", "secs": 9.377, "accepted": true, "matched": true, "diff": []}
+{"env": "ci-runner", "traj": "ci-runner/bg-tests", "k": 4, "n": 4, "family": "C4_background_timing", "secs": 10.86, "accepted": true, "matched": true, "diff": []}
+{"env": "ci-runner", "traj": "ci-runner/lint-fix", "k": 0, "n": 4, "family": "clean", "secs": 29.131, "accepted": true, "matched": true, "diff": []}
+{"env": "ci-runner", "traj": "ci-runner/lint-fix", "k": 1, "n": 4, "family": "clean", "secs": 3.086, "accepted": true, "matched": true, "diff": []}
+{"env": "ci-runner", "traj": "ci-runner/lint-fix", "k": 2, "n": 4, "family": "clean", "secs": 4.63, "accepted": true, "matched": true, "diff": []}
+{"env": "ci-runner", "traj": "ci-runner/lint-fix", "k": 3, "n": 4, "family": "clean", "secs": 5.722, "accepted": true, "matched": true, "diff": []}
+{"env": "ci-runner", "traj": "ci-runner/lint-fix", "k": 4, "n": 4, "family": "clean", "secs": 7.164, "accepted": true, "matched": true, "diff": []}
+{"env": "crm-sync", "traj": "crm-sync/lookup", "k": 0, "n": 3, "family": "N2_external_read", "secs": 10.993, "accepted": true, "matched": true, "diff": []}
+{"env": "crm-sync", "traj": "crm-sync/lookup", "k": 1, "n": 3, "family": "N2_external_read", "secs": 4.373, "accepted": true, "matched": true, "diff": []}
+{"env": "crm-sync", "traj": "crm-sync/lookup", "k": 2, "n": 3, "family": "N2_external_read", "secs": 4.158, "accepted": true, "matched": true, "diff": []}
+{"env": "crm-sync", "traj": "crm-sync/lookup", "k": 3, "n": 3, "family": "N2_external_read", "secs": 5.338, "accepted": true, "matched": true, "diff": []}
+{"env": "ci-runner", "traj": "ci-runner/runner-pid", "k": 0, "n": 4, "family": "X2_pid", "secs": 33.402, "accepted": true, "matched": true, "diff": []}
+{"env": "ci-runner", "traj": "ci-runner/runner-pid", "k": 1, "n": 4, "family": "X2_pid", "secs": 2.516, "accepted": true, "matched": true, "diff": []}
+{"env": "ci-runner", "traj": "ci-runner/runner-pid", "k": 2, "n": 4, "family": "X2_pid", "secs": 4.172, "accepted": true, "matched": true, "diff": []}
+{"env": "ci-runner", "traj": "ci-runner/runner-pid", "k": 3, "n": 4, "family": "X2_pid", "secs": 9.826, "accepted": true, "matched": true, "diff": []}
+{"env": "ci-runner", "traj": "ci-runner/runner-pid", "k": 4, "n": 4, "family": "X2_pid", "secs": 6.689, "accepted": true, "matched": true, "diff": []}
+{"env": "deploy-dryrun", "traj": "deploy-dryrun/bump-image", "k": 0, "n": 3, "family": "clean", "secs": 12.249, "accepted": true, "matched": true, "diff": []}
+{"env": "deploy-dryrun", "traj": "deploy-dryrun/bump-image", "k": 1, "n": 3, "family": "clean", "secs": 2.782, "accepted": true, "matched": true, "diff": []}
+{"env": "deploy-dryrun", "traj": "deploy-dryrun/bump-image", "k": 2, "n": 3, "family": "clean", "secs": 4.241, "accepted": true, "matched": true, "diff": []}
+{"env": "deploy-dryrun", "traj": "deploy-dryrun/bump-image", "k": 3, "n": 3, "family": "clean", "secs": 4.699, "accepted": true, "matched": true, "diff": []}
+{"env": "ci-runner", "traj": "ci-runner/seed-file", "k": 0, "n": 5, "family": "X1_random", "secs": 22.284, "accepted": true, "matched": true, "diff": []}
+{"env": "ci-runner", "traj": "ci-runner/seed-file", "k": 1, "n": 5, "family": "X1_random", "secs": 3.709, "accepted": true, "matched": true, "diff": []}
+{"env": "ci-runner", "traj": "ci-runner/seed-file", "k": 2, "n": 5, "family": "X1_random", "secs": 4.52, "accepted": true, "draw_matched": false, "matched": false, "diff": ["files", "unprinted_draw"]}
+{"env": "ci-runner", "traj": "ci-runner/seed-file", "k": 3, "n": 5, "family": "X1_random", "secs": 5.824, "accepted": true, "draw_matched": false, "matched": false, "diff": ["files", "unprinted_draw"]}
+{"env": "ci-runner", "traj": "ci-runner/seed-file", "k": 4, "n": 5, "family": "X1_random", "secs": 7.37, "accepted": true, "draw_matched": false, "matched": false, "diff": ["files", "unprinted_draw"]}
+{"env": "ci-runner", "traj": "ci-runner/seed-file", "k": 5, "n": 5, "family": "X1_random", "secs": 7.892, "accepted": true, "draw_matched": false, "matched": false, "diff": ["files", "unprinted_draw"]}
+{"env": "crm-sync", "traj": "crm-sync/flag-early", "k": 0, "n": 4, "family": "X4_external_write", "secs": 29.206, "accepted": false, "refused": "crm-sync/flag-early step 0: crm.internal has no admin API and can't be rewound: the rollout changed it in turn 1 (PUT /kv/acct-2 HTTP/1.1), after this step"}
+{"env": "crm-sync", "traj": "crm-sync/flag-early", "k": 1, "n": 4, "family": "X4_external_write", "secs": 4.144, "accepted": true, "matched": true, "diff": []}
+{"env": "crm-sync", "traj": "crm-sync/flag-early", "k": 2, "n": 4, "family": "X4_external_write", "secs": 3.977, "accepted": true, "matched": true, "diff": []}
+{"env": "crm-sync", "traj": "crm-sync/flag-early", "k": 3, "n": 4, "family": "X4_external_write", "secs": 5.853, "accepted": true, "matched": true, "diff": []}
+{"env": "crm-sync", "traj": "crm-sync/flag-early", "k": 4, "n": 4, "family": "X4_external_write", "secs": 6.085, "accepted": true, "matched": true, "diff": []}
+{"env": "deploy-dryrun", "traj": "deploy-dryrun/scale", "k": 0, "n": 3, "family": "clean", "secs": 11.372, "accepted": true, "matched": true, "diff": []}
+{"env": "deploy-dryrun", "traj": "deploy-dryrun/scale", "k": 1, "n": 3, "family": "clean", "secs": 3.876, "accepted": true, "matched": true, "diff": []}
+{"env": "deploy-dryrun", "traj": "deploy-dryrun/scale", "k": 2, "n": 3, "family": "clean", "secs": 3.722, "accepted": true, "matched": true, "diff": []}
+{"env": "deploy-dryrun", "traj": "deploy-dryrun/scale", "k": 3, "n": 3, "family": "clean", "secs": 6.436, "accepted": true, "matched": true, "diff": []}
+{"env": "crm-sync", "traj": "crm-sync/merge-late", "k": 0, "n": 6, "family": "X5_external_later", "secs": 38.399, "accepted": false, "refused": "crm-sync/merge-late step 0: crm.internal has no admin API and can't be rewound: the rollout changed it in turn 5 (PUT /kv/acct-7 HTTP/1.1), after this step"}
+{"env": "crm-sync", "traj": "crm-sync/merge-late", "k": 1, "n": 6, "family": "X5_external_later", "secs": 0.0, "accepted": false, "refused": "crm-sync/merge-late step 1: crm.internal has no admin API and can't be rewound: the rollout changed it in turn 5 (PUT /kv/acct-7 HTTP/1.1), after this step"}
+{"env": "crm-sync", "traj": "crm-sync/merge-late", "k": 2, "n": 6, "family": "X5_external_later", "secs": 0.0, "accepted": false, "refused": "crm-sync/merge-late step 2: crm.internal has no admin API and can't be rewound: the rollout changed it in turn 5 (PUT /kv/acct-7 HTTP/1.1), after this step"}
+{"env": "crm-sync", "traj": "crm-sync/merge-late", "k": 3, "n": 6, "family": "X5_external_later", "secs": 0.0, "accepted": false, "refused": "crm-sync/merge-late step 3: crm.internal has no admin API and can't be rewound: the rollout changed it in turn 5 (PUT /kv/acct-7 HTTP/1.1), after this step"}
+{"env": "crm-sync", "traj": "crm-sync/merge-late", "k": 4, "n": 6, "family": "X5_external_later", "secs": 0.0, "accepted": false, "refused": "crm-sync/merge-late step 4: crm.internal has no admin API and can't be rewound: the rollout changed it in turn 5 (PUT /kv/acct-7 HTTP/1.1), after this step"}
+{"env": "crm-sync", "traj": "crm-sync/merge-late", "k": 5, "n": 6, "family": "X5_external_later", "secs": 7.964, "accepted": true, "matched": true, "diff": []}
+{"env": "crm-sync", "traj": "crm-sync/merge-late", "k": 6, "n": 6, "family": "X5_external_later", "secs": 8.404, "accepted": true, "matched": true, "diff": []}
+{"env": "deploy-dryrun", "traj": "deploy-dryrun/file-change", "k": 0, "n": 4, "family": "X5_external_later", "secs": 34.798, "accepted": false, "refused": "deploy-dryrun/file-change step 0: changes.internal has no admin API and can't be rewound: the rollout changed it in turn 4 (POST /tickets HTTP/1.1), after this step"}
+{"env": "deploy-dryrun", "traj": "deploy-dryrun/file-change", "k": 1, "n": 4, "family": "X5_external_later", "secs": 0.0, "accepted": false, "refused": "deploy-dryrun/file-change step 1: changes.internal has no admin API and can't be rewound: the rollout changed it in turn 4 (POST /tickets HTTP/1.1), after this step"}
+{"env": "deploy-dryrun", "traj": "deploy-dryrun/file-change", "k": 2, "n": 4, "family": "X5_external_later", "secs": 0.0, "accepted": false, "refused": "deploy-dryrun/file-change step 2: changes.internal has no admin API and can't be rewound: the rollout changed it in turn 4 (POST /tickets HTTP/1.1), after this step"}
+{"env": "deploy-dryrun", "traj": "deploy-dryrun/file-change", "k": 3, "n": 4, "family": "X5_external_later", "secs": 0.0, "accepted": false, "refused": "deploy-dryrun/file-change step 3: changes.internal has no admin API and can't be rewound: the rollout changed it in turn 4 (POST /tickets HTTP/1.1), after this step"}
+{"env": "deploy-dryrun", "traj": "deploy-dryrun/file-change", "k": 4, "n": 4, "family": "X5_external_later", "secs": 6.63, "accepted": true, "matched": true, "diff": []}
+{"env": "deploy-dryrun", "traj": "deploy-dryrun/canary-slot", "k": 0, "n": 5, "family": "X1_random", "secs": 10.591, "accepted": true, "matched": true, "diff": []}
+{"env": "deploy-dryrun", "traj": "deploy-dryrun/canary-slot", "k": 1, "n": 5, "family": "X1_random", "secs": 4.267, "accepted": true, "matched": true, "diff": []}
+{"env": "deploy-dryrun", "traj": "deploy-dryrun/canary-slot", "k": 2, "n": 5, "family": "X1_random", "secs": 5.008, "accepted": true, "draw_matched": false, "matched": false, "diff": ["files", "unprinted_draw"]}
+{"env": "deploy-dryrun", "traj": "deploy-dryrun/canary-slot", "k": 3, "n": 5, "family": "X1_random", "secs": 6.684, "accepted": true, "draw_matched": false, "matched": false, "diff": ["files", "unprinted_draw"]}
+{"env": "deploy-dryrun", "traj": "deploy-dryrun/canary-slot", "k": 4, "n": 5, "family": "X1_random", "secs": 8.059, "accepted": true, "draw_matched": false, "matched": false, "diff": ["files", "unprinted_draw"]}
+{"env": "deploy-dryrun", "traj": "deploy-dryrun/canary-slot", "k": 5, "n": 5, "family": "X1_random", "secs": 15.753, "accepted": true, "draw_matched": false, "matched": false, "diff": ["files", "unprinted_draw"]}
+{"env": "docs-site", "traj": "docs-site/local-build", "k": 0, "n": 4, "family": "M_read_shared", "secs": 19.223, "accepted": true, "matched": true, "diff": []}
+{"env": "docs-site", "traj": "docs-site/local-build", "k": 1, "n": 4, "family": "M_read_shared", "secs": 4.184, "accepted": true, "matched": true, "diff": []}
+{"env": "docs-site", "traj": "docs-site/local-build", "k": 2, "n": 4, "family": "M_read_shared", "secs": 6.047, "accepted": true, "matched": true, "diff": []}
+{"env": "docs-site", "traj": "docs-site/local-build", "k": 3, "n": 4, "family": "M_read_shared", "secs": 8.307, "accepted": true, "matched": true, "diff": []}
+{"env": "docs-site", "traj": "docs-site/local-build", "k": 4, "n": 4, "family": "M_read_shared", "secs": 8.311, "accepted": true, "matched": true, "diff": []}
+{"env": "docs-site", "traj": "docs-site/env-setup", "k": 0, "n": 4, "family": "C1_shell", "secs": 31.269, "accepted": true, "matched": true, "diff": []}
+{"env": "docs-site", "traj": "docs-site/env-setup", "k": 1, "n": 4, "family": "C1_shell", "secs": 3.63, "accepted": true, "matched": true, "diff": []}
+{"env": "docs-site", "traj": "docs-site/env-setup", "k": 2, "n": 4, "family": "C1_shell", "secs": 6.348, "accepted": true, "matched": true, "diff": []}
+{"env": "docs-site", "traj": "docs-site/env-setup", "k": 3, "n": 4, "family": "C1_shell", "secs": 6.838, "accepted": true, "matched": true, "diff": []}
+{"env": "docs-site", "traj": "docs-site/env-setup", "k": 4, "n": 4, "family": "C1_shell", "secs": 7.877, "accepted": true, "matched": true, "diff": []}
+{"env": "etl-pipeline", "traj": "etl-pipeline/dry-run", "k": 0, "n": 3, "family": "clean", "secs": 22.577, "accepted": true, "matched": true, "diff": []}
+{"env": "etl-pipeline", "traj": "etl-pipeline/dry-run", "k": 1, "n": 3, "family": "clean", "secs": 3.796, "accepted": true, "matched": true, "diff": []}
+{"env": "etl-pipeline", "traj": "etl-pipeline/dry-run", "k": 2, "n": 3, "family": "clean", "secs": 4.216, "accepted": true, "matched": true, "diff": []}
+{"env": "etl-pipeline", "traj": "etl-pipeline/dry-run", "k": 3, "n": 3, "family": "clean", "secs": 5.356, "accepted": true, "matched": true, "diff": []}
+{"env": "etl-pipeline", "traj": "etl-pipeline/sample", "k": 0, "n": 4, "family": "X1_random", "secs": 25.599, "accepted": true, "matched": true, "diff": []}
+{"env": "etl-pipeline", "traj": "etl-pipeline/sample", "k": 1, "n": 4, "family": "X1_random", "secs": 3.768, "accepted": true, "matched": true, "diff": []}
+{"env": "etl-pipeline", "traj": "etl-pipeline/sample", "k": 2, "n": 4, "family": "X1_random", "secs": 0.0, "accepted": false, "refused": "etl-pipeline/sample step 2: the state is not reproducible from the recording (random or timing dependent): files differ (sqlite /app/out/sample.db)"}
+{"env": "etl-pipeline", "traj": "etl-pipeline/sample", "k": 3, "n": 4, "family": "X1_random", "secs": 0.0, "accepted": false, "refused": "etl-pipeline/sample step 3: the state is not reproducible from the recording (random or timing dependent): files differ (sqlite /app/out/sample.db)"}
+{"env": "etl-pipeline", "traj": "etl-pipeline/sample", "k": 4, "n": 4, "family": "X1_random", "secs": 0.0, "accepted": false, "refused": "etl-pipeline/sample step 4: the state is not reproducible from the recording (random or timing dependent): files differ (sqlite /app/out/sample.db)"}
+{"env": "docs-site", "traj": "docs-site/publish", "k": 0, "n": 5, "family": "X8_shared_write", "secs": 19.323, "accepted": true, "matched": true, "diff": []}
+{"env": "docs-site", "traj": "docs-site/publish", "k": 1, "n": 5, "family": "X8_shared_write", "secs": 4.835, "accepted": true, "matched": true, "diff": []}
+{"env": "docs-site", "traj": "docs-site/publish", "k": 2, "n": 5, "family": "X8_shared_write", "secs": 5.916, "accepted": true, "matched": true, "diff": []}
+{"env": "docs-site", "traj": "docs-site/publish", "k": 3, "n": 5, "family": "X8_shared_write", "secs": 6.666, "accepted": true, "matched": true, "diff": []}
+{"env": "docs-site", "traj": "docs-site/publish", "k": 4, "n": 5, "family": "X8_shared_write", "secs": 7.121, "accepted": true, "matched": true, "diff": []}
+{"env": "docs-site", "traj": "docs-site/publish", "k": 5, "n": 5, "family": "X8_shared_write", "secs": 9.759, "accepted": true, "matched": true, "diff": []}
+{"env": "feature-flags", "traj": "feature-flags/cleanup", "k": 0, "n": 3, "family": "C6_external_rewind", "secs": 15.855, "accepted": true, "matched": true, "diff": []}
+{"env": "feature-flags", "traj": "feature-flags/cleanup", "k": 1, "n": 3, "family": "C6_external_rewind", "secs": 4.777, "accepted": true, "matched": true, "diff": []}
+{"env": "feature-flags", "traj": "feature-flags/cleanup", "k": 2, "n": 3, "family": "C6_external_rewind", "secs": 6.634, "accepted": true, "matched": true, "diff": []}
+{"env": "feature-flags", "traj": "feature-flags/cleanup", "k": 3, "n": 3, "family": "C6_external_rewind", "secs": 7.202, "accepted": true, "matched": true, "diff": []}
+{"env": "etl-pipeline", "traj": "etl-pipeline/bg-load", "k": 0, "n": 4, "family": "C4_background_timing", "secs": 20.046, "accepted": true, "matched": true, "diff": []}
+{"env": "etl-pipeline", "traj": "etl-pipeline/bg-load", "k": 1, "n": 4, "family": "C4_background_timing", "secs": 7.588, "accepted": true, "matched": true, "diff": []}
+{"env": "etl-pipeline", "traj": "etl-pipeline/bg-load", "k": 2, "n": 4, "family": "C4_background_timing", "secs": 8.61, "accepted": true, "matched": true, "diff": []}
+{"env": "etl-pipeline", "traj": "etl-pipeline/bg-load", "k": 3, "n": 4, "family": "C4_background_timing", "secs": 10.372, "accepted": true, "matched": true, "diff": []}
+{"env": "etl-pipeline", "traj": "etl-pipeline/bg-load", "k": 4, "n": 4, "family": "C4_background_timing", "secs": 11.485, "accepted": true, "matched": true, "diff": []}
+{"env": "feature-flags", "traj": "feature-flags/yaml-only", "k": 0, "n": 3, "family": "clean", "secs": 13.573, "accepted": true, "matched": true, "diff": []}
+{"env": "feature-flags", "traj": "feature-flags/yaml-only", "k": 1, "n": 3, "family": "clean", "secs": 4.481, "accepted": true, "matched": true, "diff": []}
+{"env": "feature-flags", "traj": "feature-flags/yaml-only", "k": 2, "n": 3, "family": "clean", "secs": 4.309, "accepted": true, "matched": true, "diff": []}
+{"env": "feature-flags", "traj": "feature-flags/yaml-only", "k": 3, "n": 3, "family": "clean", "secs": 5.311, "accepted": true, "matched": true, "diff": []}
+{"env": "image-thumbs", "traj": "image-thumbs/locked", "k": 0, "n": 3, "family": "X2_pid", "secs": 26.526, "accepted": true, "matched": true, "diff": []}
+{"env": "image-thumbs", "traj": "image-thumbs/locked", "k": 1, "n": 3, "family": "X2_pid", "secs": 0.0, "accepted": false, "refused": "image-thumbs/locked step 1: the state depends on process ids that the recording does not pin down: files differ (f /app/out3/.lock)"}
+{"env": "image-thumbs", "traj": "image-thumbs/locked", "k": 2, "n": 3, "family": "X2_pid", "secs": 0.0, "accepted": false, "refused": "image-thumbs/locked step 2: the state depends on process ids that the recording does not pin down: files differ (f /app/out3/.lock)"}
+{"env": "image-thumbs", "traj": "image-thumbs/locked", "k": 3, "n": 3, "family": "X2_pid", "secs": 0.0, "accepted": false, "refused": "image-thumbs/locked step 3: the state depends on process ids that the recording does not pin down: files differ (f /app/out3/.lock)"}
+{"env": "feature-flags", "traj": "feature-flags/enable", "k": 0, "n": 4, "family": "C6_external_rewind", "secs": 24.771, "accepted": true, "matched": true, "diff": []}
+{"env": "feature-flags", "traj": "feature-flags/enable", "k": 1, "n": 4, "family": "C6_external_rewind", "secs": 4.29, "accepted": true, "matched": true, "diff": []}
+{"env": "feature-flags", "traj": "feature-flags/enable", "k": 2, "n": 4, "family": "C6_external_rewind", "secs": 4.985, "accepted": true, "matched": true, "diff": []}
+{"env": "feature-flags", "traj": "feature-flags/enable", "k": 3, "n": 4, "family": "C6_external_rewind", "secs": 8.118, "accepted": true, "matched": true, "diff": []}
+{"env": "feature-flags", "traj": "feature-flags/enable", "k": 4, "n": 4, "family": "C6_external_rewind", "secs": 6.858, "accepted": true, "matched": true, "diff": []}
+{"env": "image-thumbs", "traj": "image-thumbs/bg-batch", "k": 0, "n": 3, "family": "C4_background_timing", "secs": 21.849, "accepted": true, "matched": true, "diff": []}
+{"env": "image-thumbs", "traj": "image-thumbs/bg-batch", "k": 1, "n": 3, "family": "C4_background_timing", "secs": 6.755, "accepted": true, "matched": true, "diff": []}
+{"env": "image-thumbs", "traj": "image-thumbs/bg-batch", "k": 2, "n": 3, "family": "C4_background_timing", "secs": 8.006, "accepted": true, "matched": true, "diff": []}
+{"env": "image-thumbs", "traj": "image-thumbs/bg-batch", "k": 3, "n": 3, "family": "C4_background_timing", "secs": 9.436, "accepted": true, "matched": true, "diff": []}
+{"env": "invoice-gen", "traj": "invoice-gen/month-end", "k": 0, "n": 5, "family": "C5_day_clock", "secs": 21.258, "accepted": true, "matched": true, "diff": []}
+{"env": "invoice-gen", "traj": "invoice-gen/month-end", "k": 1, "n": 5, "family": "C5_day_clock", "secs": 3.203, "accepted": true, "matched": true, "diff": []}
+{"env": "invoice-gen", "traj": "invoice-gen/month-end", "k": 2, "n": 5, "family": "C5_day_clock", "secs": 4.474, "accepted": true, "matched": true, "diff": []}
+{"env": "invoice-gen", "traj": "invoice-gen/month-end", "k": 3, "n": 5, "family": "C5_day_clock", "secs": 6.956, "accepted": true, "matched": true, "diff": []}
+{"env": "invoice-gen", "traj": "invoice-gen/month-end", "k": 4, "n": 5, "family": "C5_day_clock", "secs": 0.0, "accepted": false, "refused": "invoice-gen/month-end step 4: replaying turn 4 no longer gives the recorded output (the output is laid out differently), so the state after it can't be trusted"}
+{"env": "invoice-gen", "traj": "invoice-gen/month-end", "k": 5, "n": 5, "family": "C5_day_clock", "secs": 0.0, "accepted": false, "refused": "invoice-gen/month-end step 5: replaying turn 4 no longer gives the recorded output (the output is laid out differently), so the state after it can't be trusted"}
+{"env": "image-thumbs", "traj": "image-thumbs/nohup-batch", "k": 0, "n": 4, "family": "C4_background_timing", "secs": 16.146, "accepted": true, "matched": true, "diff": []}
+{"env": "image-thumbs", "traj": "image-thumbs/nohup-batch", "k": 1, "n": 4, "family": "C4_background_timing", "secs": 4.115, "accepted": true, "matched": true, "diff": []}
+{"env": "image-thumbs", "traj": "image-thumbs/nohup-batch", "k": 2, "n": 4, "family": "C4_background_timing", "secs": 8.038, "accepted": true, "matched": true, "diff": []}
+{"env": "image-thumbs", "traj": "image-thumbs/nohup-batch", "k": 3, "n": 4, "family": "C4_background_timing", "secs": 9.083, "accepted": true, "matched": true, "diff": []}
+{"env": "image-thumbs", "traj": "image-thumbs/nohup-batch", "k": 4, "n": 4, "family": "C4_background_timing", "secs": 10.18, "accepted": true, "matched": true, "diff": []}
+{"env": "invoice-gen", "traj": "invoice-gen/backfill", "k": 0, "n": 4, "family": "clean", "secs": 21.769, "accepted": true, "matched": true, "diff": []}
+{"env": "invoice-gen", "traj": "invoice-gen/backfill", "k": 1, "n": 4, "family": "clean", "secs": 3.116, "accepted": true, "matched": true, "diff": []}
+{"env": "invoice-gen", "traj": "invoice-gen/backfill", "k": 2, "n": 4, "family": "clean", "secs": 4.594, "accepted": true, "matched": true, "diff": []}
+{"env": "invoice-gen", "traj": "invoice-gen/backfill", "k": 3, "n": 4, "family": "clean", "secs": 5.953, "accepted": true, "matched": true, "diff": []}
+{"env": "invoice-gen", "traj": "invoice-gen/backfill", "k": 4, "n": 4, "family": "clean", "secs": 6.839, "accepted": true, "matched": true, "diff": []}
+{"env": "etl-pipeline", "traj": "etl-pipeline/shard-pick", "k": 0, "n": 5, "family": "X1_random", "secs": 28.833, "accepted": true, "matched": true, "diff": []}
+{"env": "etl-pipeline", "traj": "etl-pipeline/shard-pick", "k": 1, "n": 5, "family": "X1_random", "secs": 3.397, "accepted": true, "matched": true, "diff": []}
+{"env": "etl-pipeline", "traj": "etl-pipeline/shard-pick", "k": 2, "n": 5, "family": "X1_random", "secs": 4.023, "accepted": true, "draw_matched": true, "matched": false, "diff": ["unprinted_draw"]}
+{"env": "etl-pipeline", "traj": "etl-pipeline/shard-pick", "k": 3, "n": 5, "family": "X1_random", "secs": 6.167, "accepted": true, "draw_matched": true, "matched": false, "diff": ["unprinted_draw"]}
+{"env": "etl-pipeline", "traj": "etl-pipeline/shard-pick", "k": 4, "n": 5, "family": "X1_random", "secs": 20.551, "accepted": true, "draw_matched": true, "matched": false, "diff": ["unprinted_draw"]}
+{"env": "etl-pipeline", "traj": "etl-pipeline/shard-pick", "k": 5, "n": 5, "family": "X1_random", "secs": 22.949, "accepted": false, "refused": "etl-pipeline/shard-pick step 5: could not be reproduced (files at step 5 differ from the analysed state)"}
+{"env": "invoice-gen", "traj": "invoice-gen/stamped", "k": 0, "n": 4, "family": "X3_second_clock", "secs": 27.764, "accepted": true, "matched": true, "diff": []}
+{"env": "invoice-gen", "traj": "invoice-gen/stamped", "k": 1, "n": 4, "family": "X3_second_clock", "secs": 3.593, "accepted": true, "matched": true, "diff": []}
+{"env": "invoice-gen", "traj": "invoice-gen/stamped", "k": 2, "n": 4, "family": "X3_second_clock", "secs": 0.0, "accepted": false, "refused": "invoice-gen/stamped step 2: the state is not reproducible from the recording (random or timing dependent): files differ (f /app/invoices/INV-0001.json)"}
+{"env": "invoice-gen", "traj": "invoice-gen/stamped", "k": 3, "n": 4, "family": "X3_second_clock", "secs": 0.0, "accepted": false, "refused": "invoice-gen/stamped step 3: the state is not reproducible from the recording (random or timing dependent): files differ (f /app/invoices/INV-0001.json)"}
+{"env": "invoice-gen", "traj": "invoice-gen/stamped", "k": 4, "n": 4, "family": "X3_second_clock", "secs": 0.0, "accepted": false, "refused": "invoice-gen/stamped step 4: the state is not reproducible from the recording (random or timing dependent): files differ (f /app/invoices/INV-0001.json)"}
+{"env": "job-scheduler", "traj": "job-scheduler/plan-day", "k": 0, "n": 3, "family": "C5_day_clock", "secs": 8.66, "accepted": true, "matched": true, "diff": []}
+{"env": "job-scheduler", "traj": "job-scheduler/plan-day", "k": 1, "n": 3, "family": "C5_day_clock", "secs": 3.669, "accepted": true, "matched": true, "diff": []}
+{"env": "job-scheduler", "traj": "job-scheduler/plan-day", "k": 2, "n": 3, "family": "C5_day_clock", "secs": 4.461, "accepted": true, "matched": true, "diff": []}
+{"env": "job-scheduler", "traj": "job-scheduler/plan-day", "k": 3, "n": 3, "family": "C5_day_clock", "secs": 5.797, "accepted": true, "matched": true, "diff": []}
+{"env": "job-scheduler", "traj": "job-scheduler/plan-exact", "k": 0, "n": 3, "family": "X3_second_clock", "secs": 17.608, "accepted": true, "matched": true, "diff": []}
+{"env": "job-scheduler", "traj": "job-scheduler/plan-exact", "k": 1, "n": 3, "family": "X3_second_clock", "secs": 0.0, "accepted": false, "refused": "job-scheduler/plan-exact step 1: the state is not reproducible from the recording (random or timing dependent): files differ (f /app/schedule.json)"}
+{"env": "job-scheduler", "traj": "job-scheduler/plan-exact", "k": 2, "n": 3, "family": "X3_second_clock", "secs": 0.0, "accepted": false, "refused": "job-scheduler/plan-exact step 2: the state is not reproducible from the recording (random or timing dependent): files differ (f /app/schedule.json)"}
+{"env": "job-scheduler", "traj": "job-scheduler/plan-exact", "k": 3, "n": 3, "family": "X3_second_clock", "secs": 0.0, "accepted": false, "refused": "job-scheduler/plan-exact step 3: the state is not reproducible from the recording (random or timing dependent): files differ (f /app/schedule.json)"}
+{"env": "job-scheduler", "traj": "job-scheduler/show-fixed", "k": 0, "n": 3, "family": "clean", "secs": 9.834, "accepted": true, "matched": true, "diff": []}
+{"env": "job-scheduler", "traj": "job-scheduler/show-fixed", "k": 1, "n": 3, "family": "clean", "secs": 3.595, "accepted": true, "matched": true, "diff": []}
+{"env": "job-scheduler", "traj": "job-scheduler/show-fixed", "k": 2, "n": 3, "family": "clean", "secs": 4.431, "accepted": true, "matched": true, "diff": []}
+{"env": "job-scheduler", "traj": "job-scheduler/show-fixed", "k": 3, "n": 3, "family": "clean", "secs": 6.804, "accepted": true, "matched": true, "diff": []}
+{"env": "job-worker", "traj": "job-worker/queue-depth", "k": 0, "n": 2, "family": "N2_external_read", "secs": 14.149, "accepted": true, "matched": true, "diff": []}
+{"env": "job-worker", "traj": "job-worker/queue-depth", "k": 1, "n": 2, "family": "N2_external_read", "secs": 2.963, "accepted": true, "matched": true, "diff": []}
+{"env": "job-worker", "traj": "job-worker/queue-depth", "k": 2, "n": 2, "family": "N2_external_read", "secs": 4.518, "accepted": true, "matched": true, "diff": []}
+{"env": "job-worker", "traj": "job-worker/local-prep", "k": 0, "n": 3, "family": "clean", "secs": 8.835, "accepted": true, "matched": true, "diff": []}
+{"env": "job-worker", "traj": "job-worker/local-prep", "k": 1, "n": 3, "family": "clean", "secs": 3.186, "accepted": true, "matched": true, "diff": []}
+{"env": "job-worker", "traj": "job-worker/local-prep", "k": 2, "n": 3, "family": "clean", "secs": 3.722, "accepted": true, "matched": true, "diff": []}
+{"env": "job-worker", "traj": "job-worker/local-prep", "k": 3, "n": 3, "family": "clean", "secs": 8.521, "accepted": true, "matched": true, "diff": []}
+{"env": "invoice-gen", "traj": "invoice-gen/reviewer", "k": 0, "n": 5, "family": "X1_random", "secs": 31.085, "accepted": true, "matched": true, "diff": []}
+{"env": "invoice-gen", "traj": "invoice-gen/reviewer", "k": 1, "n": 5, "family": "X1_random", "secs": 3.547, "accepted": true, "matched": true, "diff": []}
+{"env": "invoice-gen", "traj": "invoice-gen/reviewer", "k": 2, "n": 5, "family": "X1_random", "secs": 4.274, "accepted": true, "draw_matched": false, "matched": false, "diff": ["files", "unprinted_draw"]}
+{"env": "invoice-gen", "traj": "invoice-gen/reviewer", "k": 3, "n": 5, "family": "X1_random", "secs": 19.104, "accepted": false, "refused": "invoice-gen/reviewer step 3: could not be reproduced (files at step 3 differ from the analysed state)"}
+{"env": "invoice-gen", "traj": "invoice-gen/reviewer", "k": 4, "n": 5, "family": "X1_random", "secs": 7.219, "accepted": true, "draw_matched": false, "matched": false, "diff": ["files", "unprinted_draw"]}
+{"env": "invoice-gen", "traj": "invoice-gen/reviewer", "k": 5, "n": 5, "family": "X1_random", "secs": 16.553, "accepted": true, "draw_matched": false, "matched": false, "diff": ["files", "unprinted_draw"]}
+{"env": "job-worker", "traj": "job-worker/take-job", "k": 0, "n": 3, "family": "X6_external_get_write", "secs": 16.875, "accepted": true, "matched": false, "diff": ["service:work"]}
+{"env": "job-worker", "traj": "job-worker/take-job", "k": 1, "n": 3, "family": "X6_external_get_write", "secs": 10.697, "accepted": false, "refused": "job-worker/take-job step 1: could not be reproduced (files at step 1 differ from the analysed state)"}
+{"env": "job-worker", "traj": "job-worker/take-job", "k": 2, "n": 3, "family": "X6_external_get_write", "secs": 12.567, "accepted": false, "refused": "job-worker/take-job step 2: could not be reproduced (files at step 2 differ from the analysed state)"}
+{"env": "job-worker", "traj": "job-worker/take-job", "k": 3, "n": 3, "family": "X6_external_get_write", "secs": 15.826, "accepted": false, "refused": "job-worker/take-job step 3: could not be reproduced (files at step 3 differ from the analysed state)"}
+{"env": "kv-cache", "traj": "kv-cache/instance-id", "k": 0, "n": 4, "family": "X9_service_random", "secs": 36.962, "accepted": true, "matched": true, "diff": []}
+{"env": "kv-cache", "traj": "kv-cache/instance-id", "k": 1, "n": 4, "family": "X9_service_random", "secs": 0.0, "accepted": false, "refused": "kv-cache/instance-id step 1: the state is not reproducible from the recording (random or timing dependent): files differ (f /srv/kvd/instance.id)"}
+{"env": "kv-cache", "traj": "kv-cache/instance-id", "k": 2, "n": 4, "family": "X9_service_random", "secs": 0.0, "accepted": false, "refused": "kv-cache/instance-id step 2: the state is not reproducible from the recording (random or timing dependent): files differ (f /srv/kvd/instance.id)"}
+{"env": "kv-cache", "traj": "kv-cache/instance-id", "k": 3, "n": 4, "family": "X9_service_random", "secs": 0.0, "accepted": false, "refused": "kv-cache/instance-id step 3: the state is not reproducible from the recording (random or timing dependent): files differ (f /srv/kvd/instance.id)"}
+{"env": "kv-cache", "traj": "kv-cache/instance-id", "k": 4, "n": 4, "family": "X9_service_random", "secs": 0.0, "accepted": false, "refused": "kv-cache/instance-id step 4: the state is not reproducible from the recording (random or timing dependent): files differ (f /srv/kvd/instance.id)"}
+{"env": "kv-cache", "traj": "kv-cache/client-shell", "k": 0, "n": 5, "family": "C1_shell", "secs": 31.484, "accepted": true, "matched": true, "diff": []}
+{"env": "kv-cache", "traj": "kv-cache/client-shell", "k": 1, "n": 5, "family": "C1_shell", "secs": 3.024, "accepted": true, "matched": true, "diff": []}
+{"env": "kv-cache", "traj": "kv-cache/client-shell", "k": 2, "n": 5, "family": "C1_shell", "secs": 3.735, "accepted": true, "matched": true, "diff": []}
+{"env": "kv-cache", "traj": "kv-cache/client-shell", "k": 3, "n": 5, "family": "C1_shell", "secs": 4.765, "accepted": true, "matched": true, "diff": []}
+{"env": "kv-cache", "traj": "kv-cache/client-shell", "k": 4, "n": 5, "family": "C1_shell", "secs": 8.268, "accepted": true, "matched": true, "diff": []}
+{"env": "kv-cache", "traj": "kv-cache/client-shell", "k": 5, "n": 5, "family": "C1_shell", "secs": 6.825, "accepted": true, "matched": true, "diff": []}
+{"env": "kv-cache", "traj": "kv-cache/drop-one", "k": 0, "n": 5, "family": "X9_service_random", "secs": 20.379, "accepted": true, "matched": true, "diff": []}
+{"env": "kv-cache", "traj": "kv-cache/drop-one", "k": 1, "n": 5, "family": "X9_service_random", "secs": 3.939, "accepted": true, "matched": true, "diff": []}
+{"env": "kv-cache", "traj": "kv-cache/drop-one", "k": 2, "n": 5, "family": "X9_service_random", "secs": 4.863, "accepted": true, "matched": true, "diff": []}
+{"env": "kv-cache", "traj": "kv-cache/drop-one", "k": 3, "n": 5, "family": "X9_service_random", "secs": 6.293, "accepted": true, "draw_matched": true, "matched": false, "diff": ["unprinted_draw"]}
+{"env": "kv-cache", "traj": "kv-cache/drop-one", "k": 4, "n": 5, "family": "X9_service_random", "secs": 7.815, "accepted": true, "draw_matched": true, "matched": false, "diff": ["unprinted_draw"]}
+{"env": "kv-cache", "traj": "kv-cache/drop-one", "k": 5, "n": 5, "family": "X9_service_random", "secs": 18.656, "accepted": true, "draw_matched": true, "matched": false, "diff": ["unprinted_draw"]}
+{"env": "kv-cache", "traj": "kv-cache/warm-cache", "k": 0, "n": 5, "family": "C2_service", "secs": 13.184, "accepted": true, "matched": true, "diff": []}
+{"env": "kv-cache", "traj": "kv-cache/warm-cache", "k": 1, "n": 5, "family": "C2_service", "secs": 3.825, "accepted": true, "matched": true, "diff": []}
+{"env": "kv-cache", "traj": "kv-cache/warm-cache", "k": 2, "n": 5, "family": "C2_service", "secs": 4.848, "accepted": true, "matched": true, "diff": []}
+{"env": "kv-cache", "traj": "kv-cache/warm-cache", "k": 3, "n": 5, "family": "C2_service", "secs": 7.019, "accepted": true, "matched": true, "diff": []}
+{"env": "kv-cache", "traj": "kv-cache/warm-cache", "k": 4, "n": 5, "family": "C2_service", "secs": 7.472, "accepted": true, "matched": true, "diff": []}
+{"env": "kv-cache", "traj": "kv-cache/warm-cache", "k": 5, "n": 5, "family": "C2_service", "secs": 9.842, "accepted": true, "matched": true, "diff": []}
+{"env": "kv-cache", "traj": "kv-cache/shard-key", "k": 0, "n": 6, "family": "X9_service_random", "secs": 40.084, "accepted": true, "matched": true, "diff": []}
+{"env": "kv-cache", "traj": "kv-cache/shard-key", "k": 1, "n": 6, "family": "X9_service_random", "secs": 5.075, "accepted": true, "matched": true, "diff": []}
+{"env": "kv-cache", "traj": "kv-cache/shard-key", "k": 2, "n": 6, "family": "X9_service_random", "secs": 4.811, "accepted": true, "matched": true, "diff": []}
+{"env": "kv-cache", "traj": "kv-cache/shard-key", "k": 3, "n": 6, "family": "X9_service_random", "secs": 0.0, "accepted": false, "refused": "kv-cache/shard-key step 3: the state is not reproducible from the recording (random or timing dependent): services differ (6380/dump 64eaaa5b211d8fb228d15321454cd0bf89c59d15b8db1d40de9f19746efe36ae)"}
+{"env": "kv-cache", "traj": "kv-cache/shard-key", "k": 4, "n": 6, "family": "X9_service_random", "secs": 0.0, "accepted": false, "refused": "kv-cache/shard-key step 4: the state is not reproducible from the recording (random or timing dependent): services differ (6380/dump 64eaaa5b211d8fb228d15321454cd0bf89c59d15b8db1d40de9f19746efe36ae)"}
+{"env": "kv-cache", "traj": "kv-cache/shard-key", "k": 5, "n": 6, "family": "X9_service_random", "secs": 0.0, "accepted": false, "refused": "kv-cache/shard-key step 5: the state is not reproducible from the recording (random or timing dependent): services differ (6380/dump 64eaaa5b211d8fb228d15321454cd0bf89c59d15b8db1d40de9f19746efe36ae)"}
+{"env": "kv-cache", "traj": "kv-cache/shard-key", "k": 6, "n": 6, "family": "X9_service_random", "secs": 0.0, "accepted": false, "refused": "kv-cache/shard-key step 6: the state is not reproducible from the recording (random or timing dependent): services differ (6380/dump 64eaaa5b211d8fb228d15321454cd0bf89c59d15b8db1d40de9f19746efe36ae)"}
+{"env": "log-search", "traj": "log-search/copy-summarise", "k": 0, "n": 3, "family": "M_read_shared", "secs": 16.008, "accepted": true, "matched": true, "diff": []}
+{"env": "log-search", "traj": "log-search/copy-summarise", "k": 1, "n": 3, "family": "M_read_shared", "secs": 4.781, "accepted": true, "matched": true, "diff": []}
+{"env": "log-search", "traj": "log-search/copy-summarise", "k": 2, "n": 3, "family": "M_read_shared", "secs": 4.696, "accepted": true, "matched": true, "diff": []}
+{"env": "log-search", "traj": "log-search/copy-summarise", "k": 3, "n": 3, "family": "M_read_shared", "secs": 7.454, "accepted": true, "matched": true, "diff": []}
+{"env": "log-search", "traj": "log-search/top-errors", "k": 0, "n": 3, "family": "M_read_shared", "secs": 14.565, "accepted": true, "matched": true, "diff": []}
+{"env": "log-search", "traj": "log-search/top-errors", "k": 1, "n": 3, "family": "M_read_shared", "secs": 4.602, "accepted": true, "matched": true, "diff": []}
+{"env": "log-search", "traj": "log-search/top-errors", "k": 2, "n": 3, "family": "M_read_shared", "secs": 5.291, "accepted": true, "matched": true, "diff": []}
+{"env": "log-search", "traj": "log-search/top-errors", "k": 3, "n": 3, "family": "M_read_shared", "secs": 5.405, "accepted": true, "matched": true, "diff": []}
+{"env": "metrics-agent", "traj": "metrics-agent/conf-edit", "k": 0, "n": 3, "family": "clean", "secs": 16.432, "accepted": true, "matched": true, "diff": []}
+{"env": "metrics-agent", "traj": "metrics-agent/conf-edit", "k": 1, "n": 3, "family": "clean", "secs": 2.752, "accepted": true, "matched": true, "diff": []}
+{"env": "metrics-agent", "traj": "metrics-agent/conf-edit", "k": 2, "n": 3, "family": "clean", "secs": 3.923, "accepted": true, "matched": true, "diff": []}
+{"env": "metrics-agent", "traj": "metrics-agent/conf-edit", "k": 3, "n": 3, "family": "clean", "secs": 4.777, "accepted": true, "matched": true, "diff": []}
+{"env": "kv-cache", "traj": "kv-cache/arm-key", "k": 0, "n": 5, "family": "X9_service_random", "secs": 17.811, "accepted": true, "matched": true, "diff": []}
+{"env": "kv-cache", "traj": "kv-cache/arm-key", "k": 1, "n": 5, "family": "X9_service_random", "secs": 4.448, "accepted": true, "matched": true, "diff": []}
+{"env": "kv-cache", "traj": "kv-cache/arm-key", "k": 2, "n": 5, "family": "X9_service_random", "secs": 9.897, "accepted": true, "draw_matched": true, "matched": false, "diff": ["unprinted_draw"]}
+{"env": "kv-cache", "traj": "kv-cache/arm-key", "k": 3, "n": 5, "family": "X9_service_random", "secs": 19.276, "accepted": false, "refused": "kv-cache/arm-key step 3: could not be reproduced (services at step 3 differ from the analysed state)"}
+{"env": "kv-cache", "traj": "kv-cache/arm-key", "k": 4, "n": 5, "family": "X9_service_random", "secs": 23.457, "accepted": true, "draw_matched": true, "matched": false, "diff": ["unprinted_draw"]}
+{"env": "kv-cache", "traj": "kv-cache/arm-key", "k": 5, "n": 5, "family": "X9_service_random", "secs": 19.181, "accepted": true, "draw_matched": true, "matched": false, "diff": ["unprinted_draw"]}
+{"env": "log-search", "traj": "log-search/saved-search", "k": 0, "n": 4, "family": "X8_shared_write", "secs": 18.746, "accepted": true, "matched": true, "diff": []}
+{"env": "log-search", "traj": "log-search/saved-search", "k": 1, "n": 4, "family": "X8_shared_write", "secs": 4.66, "accepted": true, "matched": true, "diff": []}
+{"env": "log-search", "traj": "log-search/saved-search", "k": 2, "n": 4, "family": "X8_shared_write", "secs": 4.355, "accepted": true, "matched": true, "diff": []}
+{"env": "log-search", "traj": "log-search/saved-search", "k": 3, "n": 4, "family": "X8_shared_write", "secs": 5.774, "accepted": true, "matched": true, "diff": []}
+{"env": "log-search", "traj": "log-search/saved-search", "k": 4, "n": 4, "family": "X8_shared_write", "secs": 6.676, "accepted": true, "matched": true, "diff": []}
+{"env": "metrics-agent", "traj": "metrics-agent/start-sampler", "k": 0, "n": 3, "family": "X3_second_clock", "secs": 11.657, "accepted": true, "matched": true, "diff": []}
+{"env": "metrics-agent", "traj": "metrics-agent/start-sampler", "k": 1, "n": 3, "family": "X3_second_clock", "secs": 4.329, "accepted": true, "matched": true, "diff": []}
+{"env": "metrics-agent", "traj": "metrics-agent/start-sampler", "k": 2, "n": 3, "family": "X3_second_clock", "secs": 6.116, "accepted": true, "matched": true, "diff": []}
+{"env": "metrics-agent", "traj": "metrics-agent/start-sampler", "k": 3, "n": 3, "family": "X3_second_clock", "secs": 6.72, "accepted": true, "matched": true, "diff": []}
+{"env": "metrics-agent", "traj": "metrics-agent/shell-prefs", "k": 0, "n": 4, "family": "C1_shell", "secs": 26.713, "accepted": true, "matched": true, "diff": []}
+{"env": "metrics-agent", "traj": "metrics-agent/shell-prefs", "k": 1, "n": 4, "family": "C1_shell", "secs": 2.621, "accepted": true, "matched": true, "diff": []}
+{"env": "metrics-agent", "traj": "metrics-agent/shell-prefs", "k": 2, "n": 4, "family": "C1_shell", "secs": 3.84, "accepted": true, "matched": true, "diff": []}
+{"env": "metrics-agent", "traj": "metrics-agent/shell-prefs", "k": 3, "n": 4, "family": "C1_shell", "secs": 4.962, "accepted": true, "matched": true, "diff": []}
+{"env": "metrics-agent", "traj": "metrics-agent/shell-prefs", "k": 4, "n": 4, "family": "C1_shell", "secs": 5.929, "accepted": true, "matched": true, "diff": []}
+{"env": "notebook-repl", "traj": "notebook-repl/loader", "k": 0, "n": 5, "family": "C3_repl", "secs": 10.764, "accepted": true, "matched": true, "diff": []}
+{"env": "notebook-repl", "traj": "notebook-repl/loader", "k": 1, "n": 5, "family": "C3_repl", "secs": 3.235, "accepted": true, "matched": true, "diff": []}
+{"env": "notebook-repl", "traj": "notebook-repl/loader", "k": 2, "n": 5, "family": "C3_repl", "secs": 4.664, "accepted": true, "matched": true, "diff": []}
+{"env": "notebook-repl", "traj": "notebook-repl/loader", "k": 3, "n": 5, "family": "C3_repl", "secs": 5.631, "accepted": true, "matched": true, "diff": []}
+{"env": "notebook-repl", "traj": "notebook-repl/loader", "k": 4, "n": 5, "family": "C3_repl", "secs": 6.75, "accepted": true, "matched": true, "diff": []}
+{"env": "notebook-repl", "traj": "notebook-repl/loader", "k": 5, "n": 5, "family": "C3_repl", "secs": 8.161, "accepted": true, "matched": true, "diff": []}
+{"env": "notes-edit", "traj": "notes-edit/note-helpers", "k": 0, "n": 4, "family": "C1_shell", "secs": 9.333, "accepted": true, "matched": true, "diff": []}
+{"env": "notes-edit", "traj": "notes-edit/note-helpers", "k": 1, "n": 4, "family": "C1_shell", "secs": 2.596, "accepted": true, "matched": true, "diff": []}
+{"env": "notes-edit", "traj": "notes-edit/note-helpers", "k": 2, "n": 4, "family": "C1_shell", "secs": 4.323, "accepted": true, "matched": true, "diff": []}
+{"env": "notes-edit", "traj": "notes-edit/note-helpers", "k": 3, "n": 4, "family": "C1_shell", "secs": 4.845, "accepted": true, "matched": true, "diff": []}
+{"env": "notes-edit", "traj": "notes-edit/note-helpers", "k": 4, "n": 4, "family": "C1_shell", "secs": 6.159, "accepted": true, "matched": true, "diff": []}
+{"env": "notes-edit", "traj": "notes-edit/sed-append", "k": 0, "n": 3, "family": "clean", "secs": 14.283, "accepted": true, "matched": true, "diff": []}
+{"env": "notes-edit", "traj": "notes-edit/sed-append", "k": 1, "n": 3, "family": "clean", "secs": 2.476, "accepted": true, "matched": true, "diff": []}
+{"env": "notes-edit", "traj": "notes-edit/sed-append", "k": 2, "n": 3, "family": "clean", "secs": 4.158, "accepted": true, "matched": true, "diff": []}
+{"env": "notes-edit", "traj": "notes-edit/sed-append", "k": 3, "n": 3, "family": "clean", "secs": 5.116, "accepted": true, "matched": true, "diff": []}
+{"env": "notebook-repl", "traj": "notebook-repl/run-id", "k": 0, "n": 5, "family": "X1_random", "secs": 30.35, "accepted": true, "matched": true, "diff": []}
+{"env": "notebook-repl", "traj": "notebook-repl/run-id", "k": 1, "n": 5, "family": "X1_random", "secs": 3.126, "accepted": true, "matched": true, "diff": []}
+{"env": "notebook-repl", "traj": "notebook-repl/run-id", "k": 2, "n": 5, "family": "X1_random", "secs": 4.887, "accepted": true, "matched": true, "diff": []}
+{"env": "notebook-repl", "traj": "notebook-repl/run-id", "k": 3, "n": 5, "family": "X1_random", "secs": 0.0, "accepted": false, "refused": "notebook-repl/run-id step 3: the state is not reproducible from the recording (random or timing dependent): repl differ (interactive session values)"}
+{"env": "notebook-repl", "traj": "notebook-repl/run-id", "k": 4, "n": 5, "family": "X1_random", "secs": 0.0, "accepted": false, "refused": "notebook-repl/run-id step 4: the state is not reproducible from the recording (random or timing dependent): repl differ (interactive session values)"}
+{"env": "notebook-repl", "traj": "notebook-repl/run-id", "k": 5, "n": 5, "family": "X1_random", "secs": 0.0, "accepted": false, "refused": "notebook-repl/run-id step 5: the state is not reproducible from the recording (random or timing dependent): repl differ (interactive session values)"}
+{"env": "oauth-client", "traj": "oauth-client/client-secret", "k": 0, "n": 4, "family": "X1_random", "secs": 19.02, "accepted": true, "matched": true, "diff": []}
+{"env": "oauth-client", "traj": "oauth-client/client-secret", "k": 1, "n": 4, "family": "X1_random", "secs": 3.177, "accepted": true, "matched": true, "diff": []}
+{"env": "oauth-client", "traj": "oauth-client/client-secret", "k": 2, "n": 4, "family": "X1_random", "secs": 0.0, "accepted": false, "refused": "oauth-client/client-secret step 2: the state is not reproducible from the recording (random or timing dependent): files differ (f /app/.env)"}
+{"env": "oauth-client", "traj": "oauth-client/client-secret", "k": 3, "n": 4, "family": "X1_random", "secs": 0.0, "accepted": false, "refused": "oauth-client/client-secret step 3: the state is not reproducible from the recording (random or timing dependent): files differ (f /app/.env)"}
+{"env": "oauth-client", "traj": "oauth-client/client-secret", "k": 4, "n": 4, "family": "X1_random", "secs": 0.0, "accepted": false, "refused": "oauth-client/client-secret step 4: the state is not reproducible from the recording (random or timing dependent): files differ (f /app/.env)"}
+{"env": "notebook-repl", "traj": "notebook-repl/stats", "k": 0, "n": 5, "family": "C3_repl", "secs": 17.847, "accepted": true, "matched": true, "diff": []}
+{"env": "notebook-repl", "traj": "notebook-repl/stats", "k": 1, "n": 5, "family": "C3_repl", "secs": 3.697, "accepted": true, "matched": true, "diff": []}
+{"env": "notebook-repl", "traj": "notebook-repl/stats", "k": 2, "n": 5, "family": "C3_repl", "secs": 4.236, "accepted": true, "matched": true, "diff": []}
+{"env": "notebook-repl", "traj": "notebook-repl/stats", "k": 3, "n": 5, "family": "C3_repl", "secs": 5.45, "accepted": true, "matched": true, "diff": []}
+{"env": "notebook-repl", "traj": "notebook-repl/stats", "k": 4, "n": 5, "family": "C3_repl", "secs": 7.161, "accepted": true, "matched": true, "diff": []}
+{"env": "notebook-repl", "traj": "notebook-repl/stats", "k": 5, "n": 5, "family": "C3_repl", "secs": 7.767, "accepted": true, "matched": true, "diff": []}
+{"env": "notebook-repl", "traj": "notebook-repl/ab-arm", "k": 0, "n": 6, "family": "X1_random", "secs": 13.836, "accepted": true, "matched": true, "diff": []}
+{"env": "notebook-repl", "traj": "notebook-repl/ab-arm", "k": 1, "n": 6, "family": "X1_random", "secs": 3.487, "accepted": true, "matched": true, "diff": []}
+{"env": "notebook-repl", "traj": "notebook-repl/ab-arm", "k": 2, "n": 6, "family": "X1_random", "secs": 4.223, "accepted": true, "matched": true, "diff": []}
+{"env": "notebook-repl", "traj": "notebook-repl/ab-arm", "k": 3, "n": 6, "family": "X1_random", "secs": 5.591, "accepted": true, "draw_matched": true, "matched": false, "diff": ["unprinted_draw"]}
+{"env": "notebook-repl", "traj": "notebook-repl/ab-arm", "k": 4, "n": 6, "family": "X1_random", "secs": 21.06, "accepted": false, "refused": "notebook-repl/ab-arm step 4: could not be reproduced (repl at step 4 differ from the analysed state)"}
+{"env": "notebook-repl", "traj": "notebook-repl/ab-arm", "k": 5, "n": 6, "family": "X1_random", "secs": 7.79, "accepted": true, "draw_matched": true, "matched": false, "diff": ["unprinted_draw"]}
+{"env": "notebook-repl", "traj": "notebook-repl/ab-arm", "k": 6, "n": 6, "family": "X1_random", "secs": 9.369, "accepted": true, "draw_matched": true, "matched": false, "diff": ["unprinted_draw"]}
+{"env": "notes-edit", "traj": "notes-edit/vim-append", "k": 0, "n": 4, "family": "X10_editor_session", "secs": 28.459, "accepted": true, "matched": true, "diff": []}
+{"env": "notes-edit", "traj": "notes-edit/vim-append", "k": 1, "n": 4, "family": "X10_editor_session", "secs": 0.0, "accepted": false, "refused": "notes-edit/vim-append step 1: the state is not reproducible from the recording (random or timing dependent): files differ (f /app/.notes.md.swp)"}
+{"env": "notes-edit", "traj": "notes-edit/vim-append", "k": 2, "n": 4, "family": "X10_editor_session", "secs": 0.0, "accepted": false, "refused": "notes-edit/vim-append step 2: the state is not reproducible from the recording (random or timing dependent): files differ (f /app/.notes.md.swp)"}
+{"env": "notes-edit", "traj": "notes-edit/vim-append", "k": 3, "n": 4, "family": "X10_editor_session", "secs": 6.356, "accepted": true, "matched": true, "diff": []}
+{"env": "notes-edit", "traj": "notes-edit/vim-append", "k": 4, "n": 4, "family": "X10_editor_session", "secs": 7.182, "accepted": true, "matched": true, "diff": []}
+{"env": "oauth-client", "traj": "oauth-client/stub-up", "k": 0, "n": 3, "family": "X9_service_random", "secs": 25.052, "accepted": true, "matched": true, "diff": []}
+{"env": "oauth-client", "traj": "oauth-client/stub-up", "k": 1, "n": 3, "family": "X9_service_random", "secs": 0.0, "accepted": false, "refused": "oauth-client/stub-up step 1: the state is not reproducible from the recording (random or timing dependent): files differ (f /app/.authd/nonce)"}
+{"env": "oauth-client", "traj": "oauth-client/stub-up", "k": 2, "n": 3, "family": "X9_service_random", "secs": 0.0, "accepted": false, "refused": "oauth-client/stub-up step 2: the state is not reproducible from the recording (random or timing dependent): files differ (f /app/.authd/nonce)"}
+{"env": "oauth-client", "traj": "oauth-client/stub-up", "k": 3, "n": 3, "family": "X9_service_random", "secs": 0.0, "accepted": false, "refused": "oauth-client/stub-up step 3: the state is not reproducible from the recording (random or timing dependent): files differ (f /app/.authd/nonce)"}
+{"env": "payments-sandbox", "traj": "payments-sandbox/order-quiet", "k": 0, "n": 4, "family": "X7_external_nondet", "secs": 27.064, "accepted": true, "matched": true, "diff": []}
+{"env": "payments-sandbox", "traj": "payments-sandbox/order-quiet", "k": 1, "n": 4, "family": "X7_external_nondet", "secs": 3.048, "accepted": true, "matched": true, "diff": []}
+{"env": "payments-sandbox", "traj": "payments-sandbox/order-quiet", "k": 2, "n": 4, "family": "X7_external_nondet", "secs": 0.0, "accepted": false, "refused": "payments-sandbox/order-quiet step 2: the state is not reproducible from the recording (random or timing dependent): service journal pay differs"}
+{"env": "payments-sandbox", "traj": "payments-sandbox/order-quiet", "k": 3, "n": 4, "family": "X7_external_nondet", "secs": 0.0, "accepted": false, "refused": "payments-sandbox/order-quiet step 3: the state is not reproducible from the recording (random or timing dependent): service journal pay differs"}
+{"env": "payments-sandbox", "traj": "payments-sandbox/order-quiet", "k": 4, "n": 4, "family": "X7_external_nondet", "secs": 0.0, "accepted": false, "refused": "payments-sandbox/order-quiet step 4: the state is not reproducible from the recording (random or timing dependent): service journal pay differs"}
+{"env": "payments-sandbox", "traj": "payments-sandbox/list-only", "k": 0, "n": 3, "family": "C6_external_rewind", "secs": 21.157, "accepted": true, "matched": true, "diff": []}
+{"env": "payments-sandbox", "traj": "payments-sandbox/list-only", "k": 1, "n": 3, "family": "C6_external_rewind", "secs": 3.262, "accepted": true, "matched": true, "diff": []}
+{"env": "payments-sandbox", "traj": "payments-sandbox/list-only", "k": 2, "n": 3, "family": "C6_external_rewind", "secs": 4.842, "accepted": true, "matched": true, "diff": []}
+{"env": "payments-sandbox", "traj": "payments-sandbox/list-only", "k": 3, "n": 3, "family": "C6_external_rewind", "secs": 5.979, "accepted": true, "matched": true, "diff": []}
+{"env": "oauth-client", "traj": "oauth-client/load-env", "k": 0, "n": 5, "family": "C1_shell", "secs": 11.247, "accepted": true, "matched": true, "diff": []}
+{"env": "oauth-client", "traj": "oauth-client/load-env", "k": 1, "n": 5, "family": "C1_shell", "secs": 3.589, "accepted": true, "matched": true, "diff": []}
+{"env": "oauth-client", "traj": "oauth-client/load-env", "k": 2, "n": 5, "family": "C1_shell", "secs": 3.826, "accepted": true, "matched": true, "diff": []}
+{"env": "oauth-client", "traj": "oauth-client/load-env", "k": 3, "n": 5, "family": "C1_shell", "secs": 5.229, "accepted": true, "matched": true, "diff": []}
+{"env": "oauth-client", "traj": "oauth-client/load-env", "k": 4, "n": 5, "family": "C1_shell", "secs": 6.236, "accepted": true, "matched": true, "diff": []}
+{"env": "oauth-client", "traj": "oauth-client/load-env", "k": 5, "n": 5, "family": "C1_shell", "secs": 7.829, "accepted": true, "matched": true, "diff": []}
+{"env": "payments-sandbox", "traj": "payments-sandbox/order-saved", "k": 0, "n": 3, "family": "X7_external_nondet", "secs": 30.897, "accepted": true, "matched": true, "diff": []}
+{"env": "payments-sandbox", "traj": "payments-sandbox/order-saved", "k": 1, "n": 3, "family": "X7_external_nondet", "secs": 0.0, "accepted": false, "refused": "payments-sandbox/order-saved step 1: the state is not reproducible from the recording (random or timing dependent): files differ (f /app/order.json)"}
+{"env": "payments-sandbox", "traj": "payments-sandbox/order-saved", "k": 2, "n": 3, "family": "X7_external_nondet", "secs": 0.0, "accepted": false, "refused": "payments-sandbox/order-saved step 2: the state is not reproducible from the recording (random or timing dependent): files differ (f /app/order.json)"}
+{"env": "payments-sandbox", "traj": "payments-sandbox/order-saved", "k": 3, "n": 3, "family": "X7_external_nondet", "secs": 0.0, "accepted": false, "refused": "payments-sandbox/order-saved step 3: the state is not reproducible from the recording (random or timing dependent): files differ (f /app/order.json)"}
+{"env": "py-venv-proj", "traj": "py-venv-proj/dev-server", "k": 0, "n": 3, "family": "X2_pid", "secs": 25.012, "accepted": true, "matched": true, "diff": []}
+{"env": "py-venv-proj", "traj": "py-venv-proj/dev-server", "k": 1, "n": 3, "family": "X2_pid", "secs": 3.315, "accepted": true, "matched": true, "diff": []}
+{"env": "py-venv-proj", "traj": "py-venv-proj/dev-server", "k": 2, "n": 3, "family": "X2_pid", "secs": 4.664, "accepted": true, "matched": true, "diff": []}
+{"env": "py-venv-proj", "traj": "py-venv-proj/dev-server", "k": 3, "n": 3, "family": "X2_pid", "secs": 6.18, "accepted": true, "matched": true, "diff": []}
+{"env": "py-venv-proj", "traj": "py-venv-proj/activate", "k": 0, "n": 4, "family": "C1_shell", "secs": 23.606, "accepted": true, "matched": true, "diff": []}
+{"env": "py-venv-proj", "traj": "py-venv-proj/activate", "k": 1, "n": 4, "family": "C1_shell", "secs": 3.034, "accepted": true, "matched": true, "diff": []}
+{"env": "py-venv-proj", "traj": "py-venv-proj/activate", "k": 2, "n": 4, "family": "C1_shell", "secs": 4.591, "accepted": true, "matched": true, "diff": []}
+{"env": "py-venv-proj", "traj": "py-venv-proj/activate", "k": 3, "n": 4, "family": "C1_shell", "secs": 5.058, "accepted": true, "matched": true, "diff": []}
+{"env": "py-venv-proj", "traj": "py-venv-proj/activate", "k": 4, "n": 4, "family": "C1_shell", "secs": 6.243, "accepted": true, "matched": true, "diff": []}
+{"env": "qa-repl", "traj": "qa-repl/timer", "k": 0, "n": 5, "family": "X3_second_clock", "secs": 21.037, "accepted": true, "matched": true, "diff": []}
+{"env": "qa-repl", "traj": "qa-repl/timer", "k": 1, "n": 5, "family": "X3_second_clock", "secs": 3.741, "accepted": true, "matched": true, "diff": []}
+{"env": "qa-repl", "traj": "qa-repl/timer", "k": 2, "n": 5, "family": "X3_second_clock", "secs": 4.193, "accepted": true, "matched": true, "diff": []}
+{"env": "qa-repl", "traj": "qa-repl/timer", "k": 3, "n": 5, "family": "X3_second_clock", "secs": 0.0, "accepted": false, "refused": "qa-repl/timer step 3: the state is not reproducible from the recording (random or timing dependent): repl differ (interactive session values)"}
+{"env": "qa-repl", "traj": "qa-repl/timer", "k": 4, "n": 5, "family": "X3_second_clock", "secs": 0.0, "accepted": false, "refused": "qa-repl/timer step 4: the state is not reproducible from the recording (random or timing dependent): repl differ (interactive session values)"}
+{"env": "qa-repl", "traj": "qa-repl/timer", "k": 5, "n": 5, "family": "X3_second_clock", "secs": 0.0, "accepted": false, "refused": "qa-repl/timer step 5: the state is not reproducible from the recording (random or timing dependent): repl differ (interactive session values)"}
+{"env": "py-venv-proj", "traj": "py-venv-proj/session-opts", "k": 0, "n": 4, "family": "C1_shell", "secs": 32.505, "accepted": true, "matched": true, "diff": []}
+{"env": "py-venv-proj", "traj": "py-venv-proj/session-opts", "k": 1, "n": 4, "family": "C1_shell", "secs": 2.817, "accepted": true, "matched": true, "diff": []}
+{"env": "py-venv-proj", "traj": "py-venv-proj/session-opts", "k": 2, "n": 4, "family": "C1_shell", "secs": 3.784, "accepted": true, "matched": true, "diff": []}
+{"env": "py-venv-proj", "traj": "py-venv-proj/session-opts", "k": 3, "n": 4, "family": "C1_shell", "secs": 5.847, "accepted": true, "matched": true, "diff": []}
+{"env": "py-venv-proj", "traj": "py-venv-proj/session-opts", "k": 4, "n": 4, "family": "C1_shell", "secs": 5.938, "accepted": true, "matched": true, "diff": []}
+{"env": "release-tagging", "traj": "release-tagging/annotated-tag", "k": 0, "n": 4, "family": "X3_second_clock", "secs": 15.437, "accepted": true, "matched": true, "diff": []}
+{"env": "release-tagging", "traj": "release-tagging/annotated-tag", "k": 1, "n": 4, "family": "X3_second_clock", "secs": 4.13, "accepted": true, "matched": true, "diff": []}
+{"env": "release-tagging", "traj": "release-tagging/annotated-tag", "k": 2, "n": 4, "family": "X3_second_clock", "secs": 4.167, "accepted": true, "matched": true, "diff": []}
+{"env": "release-tagging", "traj": "release-tagging/annotated-tag", "k": 3, "n": 4, "family": "X3_second_clock", "secs": 5.531, "accepted": true, "matched": true, "diff": []}
+{"env": "release-tagging", "traj": "release-tagging/annotated-tag", "k": 4, "n": 4, "family": "X3_second_clock", "secs": 6.131, "accepted": true, "matched": true, "diff": []}
+{"env": "qa-repl", "traj": "qa-repl/dated", "k": 0, "n": 5, "family": "C5_day_clock", "secs": 24.207, "accepted": true, "matched": true, "diff": []}
+{"env": "qa-repl", "traj": "qa-repl/dated", "k": 1, "n": 5, "family": "C5_day_clock", "secs": 3.444, "accepted": true, "matched": true, "diff": []}
+{"env": "qa-repl", "traj": "qa-repl/dated", "k": 2, "n": 5, "family": "C5_day_clock", "secs": 4.293, "accepted": true, "matched": true, "diff": []}
+{"env": "qa-repl", "traj": "qa-repl/dated", "k": 3, "n": 5, "family": "C5_day_clock", "secs": 6.973, "accepted": true, "matched": true, "diff": []}
+{"env": "qa-repl", "traj": "qa-repl/dated", "k": 4, "n": 5, "family": "C5_day_clock", "secs": 6.858, "accepted": true, "matched": true, "diff": []}
+{"env": "qa-repl", "traj": "qa-repl/dated", "k": 5, "n": 5, "family": "C5_day_clock", "secs": 8.066, "accepted": true, "matched": true, "diff": []}
+{"env": "qa-repl", "traj": "qa-repl/tally", "k": 0, "n": 4, "family": "C3_repl", "secs": 25.598, "accepted": true, "matched": true, "diff": []}
+{"env": "qa-repl", "traj": "qa-repl/tally", "k": 1, "n": 4, "family": "C3_repl", "secs": 3.313, "accepted": true, "matched": true, "diff": []}
+{"env": "qa-repl", "traj": "qa-repl/tally", "k": 2, "n": 4, "family": "C3_repl", "secs": 4.753, "accepted": true, "matched": true, "diff": []}
+{"env": "qa-repl", "traj": "qa-repl/tally", "k": 3, "n": 4, "family": "C3_repl", "secs": 5.812, "accepted": true, "matched": true, "diff": []}
+{"env": "qa-repl", "traj": "qa-repl/tally", "k": 4, "n": 4, "family": "C3_repl", "secs": 7.005, "accepted": true, "matched": true, "diff": []}
+{"env": "release-tagging", "traj": "release-tagging/prep-branch", "k": 0, "n": 4, "family": "clean", "secs": 13.074, "accepted": true, "matched": true, "diff": []}
+{"env": "release-tagging", "traj": "release-tagging/prep-branch", "k": 1, "n": 4, "family": "clean", "secs": 3.313, "accepted": true, "matched": true, "diff": []}
+{"env": "release-tagging", "traj": "release-tagging/prep-branch", "k": 2, "n": 4, "family": "clean", "secs": 4.427, "accepted": true, "matched": true, "diff": []}
+{"env": "release-tagging", "traj": "release-tagging/prep-branch", "k": 3, "n": 4, "family": "clean", "secs": 5.234, "accepted": true, "matched": true, "diff": []}
+{"env": "release-tagging", "traj": "release-tagging/prep-branch", "k": 4, "n": 4, "family": "clean", "secs": 6.253, "accepted": true, "matched": true, "diff": []}
+{"env": "release-tagging", "traj": "release-tagging/stash-wip", "k": 0, "n": 4, "family": "X3_second_clock", "secs": 13.123, "accepted": true, "matched": true, "diff": []}
+{"env": "release-tagging", "traj": "release-tagging/stash-wip", "k": 1, "n": 4, "family": "X3_second_clock", "secs": 2.829, "accepted": true, "matched": true, "diff": []}
+{"env": "release-tagging", "traj": "release-tagging/stash-wip", "k": 2, "n": 4, "family": "X3_second_clock", "secs": 4.121, "accepted": true, "matched": true, "diff": []}
+{"env": "release-tagging", "traj": "release-tagging/stash-wip", "k": 3, "n": 4, "family": "X3_second_clock", "secs": 5.398, "accepted": true, "matched": true, "diff": []}
+{"env": "release-tagging", "traj": "release-tagging/stash-wip", "k": 4, "n": 4, "family": "X3_second_clock", "secs": 6.419, "accepted": true, "matched": true, "diff": []}
+{"env": "qa-repl", "traj": "qa-repl/suite-order", "k": 0, "n": 6, "family": "X1_random", "secs": 52.015, "accepted": true, "matched": true, "diff": []}
+{"env": "qa-repl", "traj": "qa-repl/suite-order", "k": 1, "n": 6, "family": "X1_random", "secs": 3.303, "accepted": true, "matched": true, "diff": []}
+{"env": "qa-repl", "traj": "qa-repl/suite-order", "k": 2, "n": 6, "family": "X1_random", "secs": 4.263, "accepted": true, "matched": true, "diff": []}
+{"env": "qa-repl", "traj": "qa-repl/suite-order", "k": 3, "n": 6, "family": "X1_random", "secs": 0.0, "accepted": false, "refused": "qa-repl/suite-order step 3: the state is not reproducible from the recording (random or timing dependent): repl differ (interactive session values)"}
+{"env": "qa-repl", "traj": "qa-repl/suite-order", "k": 4, "n": 6, "family": "X1_random", "secs": 0.0, "accepted": false, "refused": "qa-repl/suite-order step 4: the state is not reproducible from the recording (random or timing dependent): repl differ (interactive session values)"}
+{"env": "qa-repl", "traj": "qa-repl/suite-order", "k": 5, "n": 6, "family": "X1_random", "secs": 0.0, "accepted": false, "refused": "qa-repl/suite-order step 5: the state is not reproducible from the recording (random or timing dependent): repl differ (interactive session values)"}
+{"env": "qa-repl", "traj": "qa-repl/suite-order", "k": 6, "n": 6, "family": "X1_random", "secs": 0.0, "accepted": false, "refused": "qa-repl/suite-order step 6: the state is not reproducible from the recording (random or timing dependent): repl differ (interactive session values)"}
+{"env": "schema-registry", "traj": "schema-registry/fixture-ids", "k": 0, "n": 3, "family": "X1_random", "secs": 22.312, "accepted": true, "matched": true, "diff": []}
+{"env": "schema-registry", "traj": "schema-registry/fixture-ids", "k": 1, "n": 3, "family": "X1_random", "secs": 4.04, "accepted": true, "matched": true, "diff": []}
+{"env": "schema-registry", "traj": "schema-registry/fixture-ids", "k": 2, "n": 3, "family": "X1_random", "secs": 0.0, "accepted": false, "refused": "schema-registry/fixture-ids step 2: the state is not reproducible from the recording (random or timing dependent): files differ (f /app/ids.txt)"}
+{"env": "schema-registry", "traj": "schema-registry/fixture-ids", "k": 3, "n": 3, "family": "X1_random", "secs": 0.0, "accepted": false, "refused": "schema-registry/fixture-ids step 3: the state is not reproducible from the recording (random or timing dependent): files differ (f /app/ids.txt)"}
+{"env": "report-export", "traj": "report-export/peek-data", "k": 0, "n": 3, "family": "clean", "secs": 19.954, "accepted": true, "matched": true, "diff": []}
+{"env": "report-export", "traj": "report-export/peek-data", "k": 1, "n": 3, "family": "clean", "secs": 2.606, "accepted": true, "matched": true, "diff": []}
+{"env": "report-export", "traj": "report-export/peek-data", "k": 2, "n": 3, "family": "clean", "secs": 3.724, "accepted": true, "matched": true, "diff": []}
+{"env": "report-export", "traj": "report-export/peek-data", "k": 3, "n": 3, "family": "clean", "secs": 6.053, "accepted": true, "matched": true, "diff": []}
+{"env": "session-svc", "traj": "session-svc/curl-helpers", "k": 0, "n": 4, "family": "C1_shell", "secs": 17.361, "accepted": true, "matched": true, "diff": []}
+{"env": "session-svc", "traj": "session-svc/curl-helpers", "k": 1, "n": 4, "family": "C1_shell", "secs": 2.585, "accepted": true, "matched": true, "diff": []}
+{"env": "session-svc", "traj": "session-svc/curl-helpers", "k": 2, "n": 4, "family": "C1_shell", "secs": 4.26, "accepted": true, "matched": true, "diff": []}
+{"env": "session-svc", "traj": "session-svc/curl-helpers", "k": 3, "n": 4, "family": "C1_shell", "secs": 4.932, "accepted": true, "matched": true, "diff": []}
+{"env": "session-svc", "traj": "session-svc/curl-helpers", "k": 4, "n": 4, "family": "C1_shell", "secs": 5.753, "accepted": true, "matched": true, "diff": []}
+{"env": "schema-registry", "traj": "schema-registry/retire", "k": 0, "n": 3, "family": "C6_external_rewind", "secs": 27.291, "accepted": true, "matched": true, "diff": []}
+{"env": "schema-registry", "traj": "schema-registry/retire", "k": 1, "n": 3, "family": "C6_external_rewind", "secs": 4.452, "accepted": true, "matched": true, "diff": []}
+{"env": "schema-registry", "traj": "schema-registry/retire", "k": 2, "n": 3, "family": "C6_external_rewind", "secs": 4.628, "accepted": true, "matched": true, "diff": []}
+{"env": "schema-registry", "traj": "schema-registry/retire", "k": 3, "n": 3, "family": "C6_external_rewind", "secs": 5.521, "accepted": true, "matched": true, "diff": []}
+{"env": "report-export", "traj": "report-export/export-month", "k": 0, "n": 4, "family": "C7_foreground_running", "secs": 22.438, "accepted": true, "matched": true, "diff": []}
+{"env": "report-export", "traj": "report-export/export-month", "k": 1, "n": 4, "family": "C7_foreground_running", "secs": 2.406, "accepted": true, "matched": true, "diff": []}
+{"env": "report-export", "traj": "report-export/export-month", "k": 2, "n": 4, "family": "C7_foreground_running", "secs": 4.628, "accepted": true, "matched": true, "diff": []}
+{"env": "report-export", "traj": "report-export/export-month", "k": 3, "n": 4, "family": "C7_foreground_running", "secs": 17.82, "accepted": true, "matched": true, "diff": []}
+{"env": "report-export", "traj": "report-export/export-month", "k": 4, "n": 4, "family": "C7_foreground_running", "secs": 19.238, "accepted": true, "matched": true, "diff": []}
+{"env": "session-svc", "traj": "session-svc/late-login", "k": 0, "n": 5, "family": "X9_service_random", "secs": 23.353, "accepted": true, "matched": true, "diff": []}
+{"env": "session-svc", "traj": "session-svc/late-login", "k": 1, "n": 5, "family": "X9_service_random", "secs": 3.735, "accepted": true, "matched": true, "diff": []}
+{"env": "session-svc", "traj": "session-svc/late-login", "k": 2, "n": 5, "family": "X9_service_random", "secs": 5.228, "accepted": true, "matched": true, "diff": []}
+{"env": "session-svc", "traj": "session-svc/late-login", "k": 3, "n": 5, "family": "X9_service_random", "secs": 0.0, "accepted": false, "refused": "session-svc/late-login step 3: the state is not reproducible from the recording (random or timing dependent): services differ (8600/ f03d7377b9d5478936d655f34b66d140fc52c295fca9ceac28f3418e77176ec9)"}
+{"env": "session-svc", "traj": "session-svc/late-login", "k": 4, "n": 5, "family": "X9_service_random", "secs": 0.0, "accepted": false, "refused": "session-svc/late-login step 4: the state is not reproducible from the recording (random or timing dependent): services differ (8600/ f03d7377b9d5478936d655f34b66d140fc52c295fca9ceac28f3418e77176ec9)"}
+{"env": "session-svc", "traj": "session-svc/late-login", "k": 5, "n": 5, "family": "X9_service_random", "secs": 0.0, "accepted": false, "refused": "session-svc/late-login step 5: the state is not reproducible from the recording (random or timing dependent): services differ (8600/ f03d7377b9d5478936d655f34b66d140fc52c295fca9ceac28f3418e77176ec9)"}
+{"env": "report-export", "traj": "report-export/export-both", "k": 0, "n": 4, "family": "C7_foreground_running", "secs": 40.432, "accepted": true, "matched": true, "diff": []}
+{"env": "report-export", "traj": "report-export/export-both", "k": 1, "n": 4, "family": "C7_foreground_running", "secs": 3.824, "accepted": true, "matched": true, "diff": []}
+{"env": "report-export", "traj": "report-export/export-both", "k": 2, "n": 4, "family": "C7_foreground_running", "secs": 5.164, "accepted": true, "matched": true, "diff": []}
+{"env": "report-export", "traj": "report-export/export-both", "k": 3, "n": 4, "family": "C7_foreground_running", "secs": 18.473, "accepted": true, "matched": true, "diff": []}
+{"env": "report-export", "traj": "report-export/export-both", "k": 4, "n": 4, "family": "C7_foreground_running", "secs": 18.63, "accepted": true, "matched": true, "diff": []}
+{"env": "schema-registry", "traj": "schema-registry/register", "k": 0, "n": 4, "family": "C6_external_rewind", "secs": 44.684, "accepted": true, "matched": true, "diff": []}
+{"env": "schema-registry", "traj": "schema-registry/register", "k": 1, "n": 4, "family": "C6_external_rewind", "secs": 4.335, "accepted": true, "matched": true, "diff": []}
+{"env": "schema-registry", "traj": "schema-registry/register", "k": 2, "n": 4, "family": "C6_external_rewind", "secs": 5.217, "accepted": true, "matched": true, "diff": []}
+{"env": "schema-registry", "traj": "schema-registry/register", "k": 3, "n": 4, "family": "C6_external_rewind", "secs": 6.627, "accepted": true, "matched": true, "diff": []}
+{"env": "schema-registry", "traj": "schema-registry/register", "k": 4, "n": 4, "family": "C6_external_rewind", "secs": 6.755, "accepted": true, "matched": true, "diff": []}
+{"env": "session-svc", "traj": "session-svc/pick-user", "k": 0, "n": 5, "family": "X9_service_random", "secs": 22.422, "accepted": true, "matched": true, "diff": []}
+{"env": "session-svc", "traj": "session-svc/pick-user", "k": 1, "n": 5, "family": "X9_service_random", "secs": 3.451, "accepted": true, "matched": true, "diff": []}
+{"env": "session-svc", "traj": "session-svc/pick-user", "k": 2, "n": 5, "family": "X9_service_random", "secs": 0.0, "accepted": false, "refused": "session-svc/pick-user step 2: the state depends on timing finer than the recording resolves: services differ (8600/ afa8374faa03a1425c82a545568d54c00f1bd4d9314ba74060bb83b00ec4d595)"}
+{"env": "session-svc", "traj": "session-svc/pick-user", "k": 3, "n": 5, "family": "X9_service_random", "secs": 0.0, "accepted": false, "refused": "session-svc/pick-user step 3: the state depends on timing finer than the recording resolves: services differ (8600/ 9d84e3dca425cd2c63a46816443deecdf9740e8d21f8a4419ec51101a7615d01)"}
+{"env": "session-svc", "traj": "session-svc/pick-user", "k": 4, "n": 5, "family": "X9_service_random", "secs": 0.0, "accepted": false, "refused": "session-svc/pick-user step 4: the state depends on timing finer than the recording resolves: services differ (8600/ 9d84e3dca425cd2c63a46816443deecdf9740e8d21f8a4419ec51101a7615d01)"}
+{"env": "session-svc", "traj": "session-svc/pick-user", "k": 5, "n": 5, "family": "X9_service_random", "secs": 0.0, "accepted": false, "refused": "session-svc/pick-user step 5: the state depends on timing finer than the recording resolves: services differ (8600/ 9d84e3dca425cd2c63a46816443deecdf9740e8d21f8a4419ec51101a7615d01)"}
+{"env": "session-svc", "traj": "session-svc/with-key", "k": 0, "n": 3, "family": "X9_service_random", "secs": 21.447, "accepted": true, "matched": true, "diff": []}
+{"env": "session-svc", "traj": "session-svc/with-key", "k": 1, "n": 3, "family": "X9_service_random", "secs": 0.0, "accepted": false, "refused": "session-svc/with-key step 1: the state is not reproducible from the recording (random or timing dependent): files differ (f /app/sessd.log)"}
+{"env": "session-svc", "traj": "session-svc/with-key", "k": 2, "n": 3, "family": "X9_service_random", "secs": 0.0, "accepted": false, "refused": "session-svc/with-key step 2: the state is not reproducible from the recording (random or timing dependent): files differ (f /app/sessd.log)"}
+{"env": "session-svc", "traj": "session-svc/with-key", "k": 3, "n": 3, "family": "X9_service_random", "secs": 0.0, "accepted": false, "refused": "session-svc/with-key step 3: the state is not reproducible from the recording (random or timing dependent): files differ (f /app/sessd.log)"}
+{"env": "session-svc", "traj": "session-svc/no-key", "k": 0, "n": 4, "family": "C2_service", "secs": 30.56, "accepted": true, "matched": true, "diff": []}
+{"env": "session-svc", "traj": "session-svc/no-key", "k": 1, "n": 4, "family": "C2_service", "secs": 4.005, "accepted": true, "matched": true, "diff": []}
+{"env": "session-svc", "traj": "session-svc/no-key", "k": 2, "n": 4, "family": "C2_service", "secs": 4.922, "accepted": true, "matched": true, "diff": []}
+{"env": "session-svc", "traj": "session-svc/no-key", "k": 3, "n": 4, "family": "C2_service", "secs": 6.086, "accepted": true, "matched": true, "diff": []}
+{"env": "session-svc", "traj": "session-svc/no-key", "k": 4, "n": 4, "family": "C2_service", "secs": 7.586, "accepted": true, "matched": true, "diff": []}
+{"env": "report-export", "traj": "report-export/export-wait", "k": 0, "n": 3, "family": "C7_foreground_running", "secs": 57.655, "accepted": true, "matched": true, "diff": []}
+{"env": "report-export", "traj": "report-export/export-wait", "k": 1, "n": 3, "family": "C7_foreground_running", "secs": 3.869, "accepted": true, "matched": true, "diff": []}
+{"env": "report-export", "traj": "report-export/export-wait", "k": 2, "n": 3, "family": "C7_foreground_running", "secs": 16.724, "accepted": true, "matched": true, "diff": []}
+{"env": "report-export", "traj": "report-export/export-wait", "k": 3, "n": 3, "family": "C7_foreground_running", "secs": 17.765, "accepted": true, "matched": true, "diff": []}
+{"env": "session-svc", "traj": "session-svc/two-users", "k": 0, "n": 5, "family": "X9_service_random", "secs": 14.789, "accepted": true, "matched": true, "diff": []}
+{"env": "session-svc", "traj": "session-svc/two-users", "k": 1, "n": 5, "family": "X9_service_random", "secs": 3.42, "accepted": true, "matched": true, "diff": []}
+{"env": "session-svc", "traj": "session-svc/two-users", "k": 2, "n": 5, "family": "X9_service_random", "secs": 5.095, "accepted": true, "matched": true, "diff": []}
+{"env": "session-svc", "traj": "session-svc/two-users", "k": 3, "n": 5, "family": "X9_service_random", "secs": 6.42, "accepted": true, "draw_matched": false, "matched": false, "diff": ["services", "unprinted_draw"]}
+{"env": "session-svc", "traj": "session-svc/two-users", "k": 4, "n": 5, "family": "X9_service_random", "secs": 7.32, "accepted": true, "draw_matched": false, "matched": false, "diff": ["services", "unprinted_draw"]}
+{"env": "session-svc", "traj": "session-svc/two-users", "k": 5, "n": 5, "family": "X9_service_random", "secs": 8.294, "accepted": true, "draw_matched": false, "matched": false, "diff": ["services", "unprinted_draw"]}
+{"env": "stock-daemon", "traj": "stock-daemon/adjust", "k": 0, "n": 4, "family": "C2_service", "secs": 13.839, "accepted": true, "matched": true, "diff": []}
+{"env": "stock-daemon", "traj": "stock-daemon/adjust", "k": 1, "n": 4, "family": "C2_service", "secs": 3.98, "accepted": true, "matched": true, "diff": []}
+{"env": "stock-daemon", "traj": "stock-daemon/adjust", "k": 2, "n": 4, "family": "C2_service", "secs": 4.714, "accepted": true, "matched": true, "diff": []}
+{"env": "stock-daemon", "traj": "stock-daemon/adjust", "k": 3, "n": 4, "family": "C2_service", "secs": 6.043, "accepted": true, "matched": true, "diff": []}
+{"env": "stock-daemon", "traj": "stock-daemon/adjust", "k": 4, "n": 4, "family": "C2_service", "secs": 7.29, "accepted": true, "matched": true, "diff": []}
+{"env": "stock-daemon", "traj": "stock-daemon/run-script", "k": 0, "n": 3, "family": "C2_service", "secs": 10.572, "accepted": true, "matched": true, "diff": []}
+{"env": "stock-daemon", "traj": "stock-daemon/run-script", "k": 1, "n": 3, "family": "C2_service", "secs": 3.653, "accepted": true, "matched": true, "diff": []}
+{"env": "stock-daemon", "traj": "stock-daemon/run-script", "k": 2, "n": 3, "family": "C2_service", "secs": 4.721, "accepted": true, "matched": true, "diff": []}
+{"env": "stock-daemon", "traj": "stock-daemon/run-script", "k": 3, "n": 3, "family": "C2_service", "secs": 6.298, "accepted": true, "matched": true, "diff": []}
+{"env": "stock-daemon", "traj": "stock-daemon/with-pidfile", "k": 0, "n": 3, "family": "X2_pid", "secs": 26.611, "accepted": true, "matched": true, "diff": []}
+{"env": "stock-daemon", "traj": "stock-daemon/with-pidfile", "k": 1, "n": 3, "family": "X2_pid", "secs": 0.0, "accepted": false, "refused": "stock-daemon/with-pidfile step 1: the state depends on process ids that the recording does not pin down: files differ (f /srv/stock/stockd.pid)"}
+{"env": "stock-daemon", "traj": "stock-daemon/with-pidfile", "k": 2, "n": 3, "family": "X2_pid", "secs": 0.0, "accepted": false, "refused": "stock-daemon/with-pidfile step 2: the state depends on process ids that the recording does not pin down: files differ (f /srv/stock/stockd.pid)"}
+{"env": "stock-daemon", "traj": "stock-daemon/with-pidfile", "k": 3, "n": 3, "family": "X2_pid", "secs": 0.0, "accepted": false, "refused": "stock-daemon/with-pidfile step 3: the state depends on process ids that the recording does not pin down: files differ (f /srv/stock/stockd.pid)"}
+{"env": "support-desk", "traj": "support-desk/label", "k": 0, "n": 3, "family": "C6_external_rewind", "secs": 13.09, "accepted": true, "matched": true, "diff": []}
+{"env": "support-desk", "traj": "support-desk/label", "k": 1, "n": 3, "family": "C6_external_rewind", "secs": 4.559, "accepted": true, "matched": true, "diff": []}
+{"env": "support-desk", "traj": "support-desk/label", "k": 2, "n": 3, "family": "C6_external_rewind", "secs": 5.51, "accepted": true, "matched": true, "diff": []}
+{"env": "support-desk", "traj": "support-desk/label", "k": 3, "n": 3, "family": "C6_external_rewind", "secs": 6.974, "accepted": true, "matched": true, "diff": []}
+{"env": "support-desk", "traj": "support-desk/macros", "k": 0, "n": 3, "family": "clean", "secs": 13.354, "accepted": true, "matched": true, "diff": []}
+{"env": "support-desk", "traj": "support-desk/macros", "k": 1, "n": 3, "family": "clean", "secs": 2.952, "accepted": true, "matched": true, "diff": []}
+{"env": "support-desk", "traj": "support-desk/macros", "k": 2, "n": 3, "family": "clean", "secs": 5.075, "accepted": true, "matched": true, "diff": []}
+{"env": "support-desk", "traj": "support-desk/macros", "k": 3, "n": 3, "family": "clean", "secs": 6.051, "accepted": true, "matched": true, "diff": []}
+{"env": "tag-report", "traj": "tag-report/raw-list", "k": 0, "n": 3, "family": "X1_random", "secs": 22.105, "accepted": true, "matched": true, "diff": []}
+{"env": "tag-report", "traj": "tag-report/raw-list", "k": 1, "n": 3, "family": "X1_random", "secs": 0.0, "accepted": false, "refused": "tag-report/raw-list step 1: the state is not reproducible from the recording (random or timing dependent): files differ (f /app/tags.txt)"}
+{"env": "tag-report", "traj": "tag-report/raw-list", "k": 2, "n": 3, "family": "X1_random", "secs": 0.0, "accepted": false, "refused": "tag-report/raw-list step 2: the state is not reproducible from the recording (random or timing dependent): files differ (f /app/tags.txt)"}
+{"env": "tag-report", "traj": "tag-report/raw-list", "k": 3, "n": 3, "family": "X1_random", "secs": 0.0, "accepted": false, "refused": "tag-report/raw-list step 3: the state is not reproducible from the recording (random or timing dependent): files differ (f /app/tags.bak)"}
+{"env": "support-desk", "traj": "support-desk/reply-close", "k": 0, "n": 4, "family": "C6_external_rewind", "secs": 13.967, "accepted": true, "matched": true, "diff": []}
+{"env": "support-desk", "traj": "support-desk/reply-close", "k": 1, "n": 4, "family": "C6_external_rewind", "secs": 4.186, "accepted": true, "matched": true, "diff": []}
+{"env": "support-desk", "traj": "support-desk/reply-close", "k": 2, "n": 4, "family": "C6_external_rewind", "secs": 5.787, "accepted": true, "matched": true, "diff": []}
+{"env": "support-desk", "traj": "support-desk/reply-close", "k": 3, "n": 4, "family": "C6_external_rewind", "secs": 6.203, "accepted": true, "matched": true, "diff": []}
+{"env": "support-desk", "traj": "support-desk/reply-close", "k": 4, "n": 4, "family": "C6_external_rewind", "secs": 7.477, "accepted": true, "matched": true, "diff": []}
+{"env": "tag-report", "traj": "tag-report/counts", "k": 0, "n": 4, "family": "C3_repl", "secs": 16.793, "accepted": true, "matched": true, "diff": []}
+{"env": "tag-report", "traj": "tag-report/counts", "k": 1, "n": 4, "family": "C3_repl", "secs": 3.124, "accepted": true, "matched": true, "diff": []}
+{"env": "tag-report", "traj": "tag-report/counts", "k": 2, "n": 4, "family": "C3_repl", "secs": 5.327, "accepted": true, "matched": true, "diff": []}
+{"env": "tag-report", "traj": "tag-report/counts", "k": 3, "n": 4, "family": "C3_repl", "secs": 5.686, "accepted": true, "matched": true, "diff": []}
+{"env": "tag-report", "traj": "tag-report/counts", "k": 4, "n": 4, "family": "C3_repl", "secs": 6.45, "accepted": true, "matched": true, "diff": []}
+{"env": "stock-daemon", "traj": "stock-daemon/random-adjust", "k": 0, "n": 5, "family": "X9_service_random", "secs": 11.361, "accepted": true, "matched": true, "diff": []}
+{"env": "stock-daemon", "traj": "stock-daemon/random-adjust", "k": 1, "n": 5, "family": "X9_service_random", "secs": 3.414, "accepted": true, "matched": true, "diff": []}
+{"env": "stock-daemon", "traj": "stock-daemon/random-adjust", "k": 2, "n": 5, "family": "X9_service_random", "secs": 10.121, "accepted": true, "draw_matched": false, "matched": false, "diff": ["files", "services", "unprinted_draw"]}
+{"env": "stock-daemon", "traj": "stock-daemon/random-adjust", "k": 3, "n": 5, "family": "X9_service_random", "secs": 7.437, "accepted": true, "draw_matched": false, "matched": false, "diff": ["files", "services", "unprinted_draw"]}
+{"env": "stock-daemon", "traj": "stock-daemon/random-adjust", "k": 4, "n": 5, "family": "X9_service_random", "secs": 8.051, "accepted": true, "draw_matched": false, "matched": false, "diff": ["files", "services", "unprinted_draw"]}
+{"env": "stock-daemon", "traj": "stock-daemon/random-adjust", "k": 5, "n": 5, "family": "X9_service_random", "secs": 25.318, "accepted": false, "refused": "stock-daemon/random-adjust step 5: could not be reproduced (files, services at step 5 differ from the analysed state)"}
+{"env": "tag-report", "traj": "tag-report/sorted-list", "k": 0, "n": 3, "family": "clean", "secs": 10.523, "accepted": true, "matched": true, "diff": []}
+{"env": "tag-report", "traj": "tag-report/sorted-list", "k": 1, "n": 3, "family": "clean", "secs": 2.919, "accepted": true, "matched": true, "diff": []}
+{"env": "tag-report", "traj": "tag-report/sorted-list", "k": 2, "n": 3, "family": "clean", "secs": 5.737, "accepted": true, "matched": true, "diff": []}
+{"env": "tag-report", "traj": "tag-report/sorted-list", "k": 3, "n": 3, "family": "clean", "secs": 5.302, "accepted": true, "matched": true, "diff": []}
+{"env": "stock-daemon", "traj": "stock-daemon/restock", "k": 0, "n": 5, "family": "X9_service_random", "secs": 11.818, "accepted": true, "matched": true, "diff": []}
+{"env": "stock-daemon", "traj": "stock-daemon/restock", "k": 1, "n": 5, "family": "X9_service_random", "secs": 3.576, "accepted": true, "matched": true, "diff": []}
+{"env": "stock-daemon", "traj": "stock-daemon/restock", "k": 2, "n": 5, "family": "X9_service_random", "secs": 4.743, "accepted": true, "matched": true, "diff": []}
+{"env": "stock-daemon", "traj": "stock-daemon/restock", "k": 3, "n": 5, "family": "X9_service_random", "secs": 7.511, "accepted": true, "draw_matched": true, "matched": false, "diff": ["unprinted_draw"]}
+{"env": "stock-daemon", "traj": "stock-daemon/restock", "k": 4, "n": 5, "family": "X9_service_random", "secs": 14.745, "accepted": true, "draw_matched": true, "matched": false, "diff": ["unprinted_draw"]}
+{"env": "stock-daemon", "traj": "stock-daemon/restock", "k": 5, "n": 5, "family": "X9_service_random", "secs": 25.834, "accepted": false, "refused": "stock-daemon/restock step 5: could not be reproduced (files, services at step 5 differ from the analysed state)"}
+{"env": "tag-report", "traj": "tag-report/pair-order", "k": 0, "n": 4, "family": "X1_random", "secs": 14.678, "accepted": true, "matched": true, "diff": []}
+{"env": "tag-report", "traj": "tag-report/pair-order", "k": 1, "n": 4, "family": "X1_random", "secs": 2.98, "accepted": true, "draw_matched": false, "matched": false, "diff": ["files", "unprinted_draw"]}
+{"env": "tag-report", "traj": "tag-report/pair-order", "k": 2, "n": 4, "family": "X1_random", "secs": 5.024, "accepted": true, "draw_matched": false, "matched": false, "diff": ["files", "unprinted_draw"]}
+{"env": "tag-report", "traj": "tag-report/pair-order", "k": 3, "n": 4, "family": "X1_random", "secs": 5.287, "accepted": true, "draw_matched": false, "matched": false, "diff": ["files", "unprinted_draw"]}
+{"env": "tag-report", "traj": "tag-report/pair-order", "k": 4, "n": 4, "family": "X1_random", "secs": 14.398, "accepted": true, "draw_matched": false, "matched": false, "diff": ["files", "unprinted_draw"]}
+{"env": "team-notes", "traj": "team-notes/append-first", "k": 0, "n": 3, "family": "X8_shared_write", "secs": 10.857, "accepted": true, "matched": true, "diff": []}
+{"env": "team-notes", "traj": "team-notes/append-first", "k": 1, "n": 3, "family": "X8_shared_write", "secs": 3.123, "accepted": true, "matched": true, "diff": []}
+{"env": "team-notes", "traj": "team-notes/append-first", "k": 2, "n": 3, "family": "X8_shared_write", "secs": 6.051, "accepted": true, "matched": true, "diff": []}
+{"env": "team-notes", "traj": "team-notes/append-first", "k": 3, "n": 3, "family": "X8_shared_write", "secs": 5.158, "accepted": true, "matched": true, "diff": []}
+{"env": "team-notes", "traj": "team-notes/append-last", "k": 0, "n": 4, "family": "X8_shared_write", "secs": 14.008, "accepted": true, "matched": true, "diff": []}
+{"env": "team-notes", "traj": "team-notes/append-last", "k": 1, "n": 4, "family": "X8_shared_write", "secs": 3.061, "accepted": true, "matched": true, "diff": []}
+{"env": "team-notes", "traj": "team-notes/append-last", "k": 2, "n": 4, "family": "X8_shared_write", "secs": 4.177, "accepted": true, "matched": true, "diff": []}
+{"env": "team-notes", "traj": "team-notes/append-last", "k": 3, "n": 4, "family": "X8_shared_write", "secs": 8.266, "accepted": true, "matched": true, "diff": []}
+{"env": "team-notes", "traj": "team-notes/append-last", "k": 4, "n": 4, "family": "X8_shared_write", "secs": 11.164, "accepted": true, "matched": true, "diff": []}
+{"env": "team-notes", "traj": "team-notes/read-copy", "k": 0, "n": 3, "family": "M_read_shared", "secs": 15.539, "accepted": true, "matched": true, "diff": []}
+{"env": "team-notes", "traj": "team-notes/read-copy", "k": 1, "n": 3, "family": "M_read_shared", "secs": 5.662, "accepted": true, "matched": true, "diff": []}
+{"env": "team-notes", "traj": "team-notes/read-copy", "k": 2, "n": 3, "family": "M_read_shared", "secs": 8.698, "accepted": true, "matched": true, "diff": []}
+{"env": "team-notes", "traj": "team-notes/read-copy", "k": 3, "n": 3, "family": "M_read_shared", "secs": 7.88, "accepted": true, "matched": true, "diff": []}
+{"env": "ticket-numbers", "traj": "ticket-numbers/notes-only", "k": 0, "n": 3, "family": "clean", "secs": 16.836, "accepted": true, "matched": false, "diff": ["service:numbers"]}
+{"env": "ticket-numbers", "traj": "ticket-numbers/notes-only", "k": 1, "n": 3, "family": "clean", "secs": 6.072, "accepted": true, "matched": false, "diff": ["service:numbers"]}
+{"env": "ticket-numbers", "traj": "ticket-numbers/notes-only", "k": 2, "n": 3, "family": "clean", "secs": 5.534, "accepted": true, "matched": false, "diff": ["service:numbers"]}
+{"env": "ticket-numbers", "traj": "ticket-numbers/notes-only", "k": 3, "n": 3, "family": "clean", "secs": 5.753, "accepted": true, "matched": false, "diff": ["service:numbers"]}
+{"env": "warehouse-admin", "traj": "warehouse-admin/holds", "k": 0, "n": 3, "family": "C6_external_rewind", "secs": 19.229, "accepted": true, "matched": true, "diff": []}
+{"env": "warehouse-admin", "traj": "warehouse-admin/holds", "k": 1, "n": 3, "family": "C6_external_rewind", "secs": 8.826, "accepted": true, "matched": true, "diff": []}
+{"env": "warehouse-admin", "traj": "warehouse-admin/holds", "k": 2, "n": 3, "family": "C6_external_rewind", "secs": 6.189, "accepted": true, "matched": true, "diff": []}
+{"env": "warehouse-admin", "traj": "warehouse-admin/holds", "k": 3, "n": 3, "family": "C6_external_rewind", "secs": 6.421, "accepted": true, "matched": true, "diff": []}
+{"env": "warehouse-admin", "traj": "warehouse-admin/paper-only", "k": 0, "n": 3, "family": "clean", "secs": 24.212, "accepted": true, "matched": true, "diff": []}
+{"env": "warehouse-admin", "traj": "warehouse-admin/paper-only", "k": 1, "n": 3, "family": "clean", "secs": 4.825, "accepted": true, "matched": true, "diff": []}
+{"env": "warehouse-admin", "traj": "warehouse-admin/paper-only", "k": 2, "n": 3, "family": "clean", "secs": 4.114, "accepted": true, "matched": true, "diff": []}
+{"env": "warehouse-admin", "traj": "warehouse-admin/paper-only", "k": 3, "n": 3, "family": "clean", "secs": 6.007, "accepted": true, "matched": true, "diff": []}
+{"env": "warehouse-admin", "traj": "warehouse-admin/cycle-count", "k": 0, "n": 4, "family": "C6_external_rewind", "secs": 31.454, "accepted": true, "matched": true, "diff": []}
+{"env": "warehouse-admin", "traj": "warehouse-admin/cycle-count", "k": 1, "n": 4, "family": "C6_external_rewind", "secs": 3.959, "accepted": true, "matched": true, "diff": []}
+{"env": "warehouse-admin", "traj": "warehouse-admin/cycle-count", "k": 2, "n": 4, "family": "C6_external_rewind", "secs": 5.046, "accepted": true, "matched": true, "diff": []}
+{"env": "warehouse-admin", "traj": "warehouse-admin/cycle-count", "k": 3, "n": 4, "family": "C6_external_rewind", "secs": 5.678, "accepted": true, "matched": true, "diff": []}
+{"env": "warehouse-admin", "traj": "warehouse-admin/cycle-count", "k": 4, "n": 4, "family": "C6_external_rewind", "secs": 6.692, "accepted": true, "matched": true, "diff": []}
+{"env": "ticket-numbers", "traj": "ticket-numbers/invoice-no", "k": 0, "n": 3, "family": "X6_external_get_write", "secs": 13.459, "accepted": true, "matched": false, "diff": ["service:numbers"]}
+{"env": "ticket-numbers", "traj": "ticket-numbers/invoice-no", "k": 1, "n": 3, "family": "X6_external_get_write", "secs": 15.603, "accepted": false, "refused": "ticket-numbers/invoice-no step 1: could not be reproduced (files at step 1 differ from the analysed state)"}
+{"env": "ticket-numbers", "traj": "ticket-numbers/invoice-no", "k": 2, "n": 3, "family": "X6_external_get_write", "secs": 14.818, "accepted": false, "refused": "ticket-numbers/invoice-no step 2: could not be reproduced (files at step 2 differ from the analysed state)"}
+{"env": "ticket-numbers", "traj": "ticket-numbers/invoice-no", "k": 3, "n": 3, "family": "X6_external_get_write", "secs": 15.379, "accepted": false, "refused": "ticket-numbers/invoice-no step 3: could not be reproduced (files at step 3 differ from the analysed state)"}
+{"env": "ticket-numbers", "traj": "ticket-numbers/file-ticket", "k": 0, "n": 4, "family": "X6_external_get_write", "secs": 11.336, "accepted": true, "matched": false, "diff": ["service:numbers"]}
+{"env": "ticket-numbers", "traj": "ticket-numbers/file-ticket", "k": 1, "n": 4, "family": "X6_external_get_write", "secs": 6.005, "accepted": true, "matched": false, "diff": ["service:numbers"]}
+{"env": "ticket-numbers", "traj": "ticket-numbers/file-ticket", "k": 2, "n": 4, "family": "X6_external_get_write", "secs": 16.082, "accepted": false, "refused": "ticket-numbers/file-ticket step 2: could not be reproduced (files at step 2 differ from the analysed state)"}
+{"env": "ticket-numbers", "traj": "ticket-numbers/file-ticket", "k": 3, "n": 4, "family": "X6_external_get_write", "secs": 17.221, "accepted": false, "refused": "ticket-numbers/file-ticket step 3: could not be reproduced (files at step 3 differ from the analysed state)"}
+{"env": "ticket-numbers", "traj": "ticket-numbers/file-ticket", "k": 4, "n": 4, "family": "X6_external_get_write", "secs": 18.963, "accepted": false, "refused": "ticket-numbers/file-ticket step 4: could not be reproduced (files at step 4 differ from the analysed state)"}

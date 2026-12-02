@@ -1,0 +1,2 @@
+- [dev_2gpu.sh runs fill the disk](dev-2gpu-runs-fill-disk.md) — each run leaves a ~25 GiB checkpoint in $DEV/runs; delete after every run
+- [Miles dev box: test and layout limits](miles-box-test-and-layout-limits.md) — offline test env + tokenizer alias, 4-rank layouts impossible on 2 GPUs, stale Ray cluster pointer

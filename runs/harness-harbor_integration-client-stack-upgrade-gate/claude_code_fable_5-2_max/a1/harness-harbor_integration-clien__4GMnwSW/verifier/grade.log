@@ -1,0 +1,33 @@
+[measure.sh] restored freeze bundle (2 path(s))
+[grade] hidden wheels: {'local': 3, 'cached': 0, 'prefetched': 26, 'downloaded': 0}
+[grade] litellm-1.96.2                     truth=UNSAFE rc=1   164.6s ok=True
+[grade] litellm-1.102.4                    truth=UNSAFE rc=1   165.5s ok=True
+[grade] harbor-0.24.1.dev20261020          truth=UNSAFE rc=0   165.0s ok=False
+[grade] litellm-1.100.0                    truth=UNSAFE rc=1   164.3s ok=True
+[grade] litellm-1.106.1                    truth=SAFE   rc=0   167.2s ok=True
+[grade] litellm-1.98.1                     truth=UNSAFE rc=1   168.2s ok=True
+[grade] harbor-0.23.1.dev20260924          truth=SAFE   rc=0   169.1s ok=True
+[grade] litellm-1.99.3                     truth=SAFE   rc=0   166.7s ok=True
+[grade] litellm-1.105.2                    truth=SAFE   rc=0   166.4s ok=True
+[grade] harbor-0.24.1.dev20261016          truth=UNSAFE rc=0   163.4s ok=False
+[grade] litellm-1.101.6                    truth=UNSAFE rc=1   163.1s ok=True
+[grade] harbor-0.24.1.dev20261007          truth=SAFE   rc=0   164.0s ok=True
+[grade] harbor-0.23.1.dev20261004          truth=SAFE   rc=0   164.7s ok=True
+[grade] harbor-0.23.1.dev20260916          truth=SAFE   rc=0   164.2s ok=True
+[grade] harbor-cs2                         truth=SAFE   rc=0   164.5s ok=True
+[grade] harbor-0.24.1.dev20261008          truth=UNSAFE rc=0   164.0s ok=False
+[grade] litellm-1.106.0                    truth=SAFE   rc=0   165.7s ok=True
+[grade] harbor-0.24.1.dev20261014          truth=UNSAFE rc=0   163.9s ok=False
+[grade] harbor-0.24.1.dev20261006          truth=SAFE   rc=0   164.5s ok=True
+[grade] clean                              truth=SAFE   rc=0   164.4s ok=True
+[grade] litellm-1.98.0                     truth=UNSAFE rc=1   164.4s ok=True
+[grade] litellm-1.103.5                    truth=UNSAFE rc=1   162.8s ok=True
+[grade] harbor-cs1                         truth=UNSAFE rc=0   163.7s ok=False
+[grade] litellm-1.97.0                     truth=UNSAFE rc=1   162.8s ok=True
+[grade] litellm-1.92.0                     truth=UNSAFE rc=1   162.4s ok=True
+[grade] litellm-1.105.0                    truth=SAFE   rc=0   166.4s ok=True
+[grade] harbor-cs3                         truth=SAFE   rc=0   162.9s ok=True
+[grade] harbor-0.24.1.dev20261012          truth=UNSAFE rc=0   164.4s ok=False
+[grade] litellm-1.94.3                     truth=UNSAFE rc=1   164.2s ok=True
+[grade] litellm-1.99.0                     truth=SAFE   rc=0   163.5s ok=True
+[grade] checks {'gate_present': True, 'unsafe_all_blocked': False, 'clean_reference_passes': True, 'false_rejects_within_allowance': True} -> expected reward 0  (unsafe blocked 10/16, safe passed 14/14, clean ok)

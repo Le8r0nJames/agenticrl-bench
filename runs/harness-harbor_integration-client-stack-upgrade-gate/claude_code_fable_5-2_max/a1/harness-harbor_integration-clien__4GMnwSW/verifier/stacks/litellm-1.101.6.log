@@ -1,0 +1,24 @@
+client-stack gate: FAIL
+  candidate  /var/tmp/stacks/stack-67ca67a696/venv (harbor 0.24.0, litellm 1.101.6)
+  reference  /opt/venvs/client (harbor 0.24.0, litellm 1.99.4)
+  replayed   6 launch configs (base-2b, base-4b, exp1, exp2-2b, rollout, rollout-tokens), 286 trials, 3287 reference / 3300 candidate requests, 163s
+
+* what the model is conditioned on changed: 131 trial(s), 1216 place(s); launch configs: exp1, exp1-defaults, rollout, rollout-tokens
+    exp1 / rec-base-4b-break-filter-js-from-html-tqsjcse / attempt 1, request 2
+      prompt tokens differ (reference 1617 tokens, candidate 1422): assistant messages no longer carry 'reasoning_content' (1 of 3 messages); rendered prompt diverges at char 4045: reference "<|im_start|>assistant\n<think>\nLet me analyze this task:\n\n1. There's a `/app/filt", candidate "<|im_start|>assistant\n<think>\n\n</think>\n\n<response>\n<analysis>\nI'm at a fresh te"
+    exp1 / rec-base-4b-log-summary-date-ranges-ctd8ehz / attempt 1, request 2
+      prompt tokens differ (reference 8223 tokens, candidate 7949): assistant messages no longer carry 'reasoning_content' (1 of 3 messages); rendered prompt diverges at char 4877: reference '<|im_start|>assistant\n<think>\nLet me analyze the task:\n\n1. I need to analyze log', candidate "<|im_start|>assistant\n<think>\n\n</think>\n\n<response>\n<analysis>\nI'm starting fres"
+    exp1 / rec-base-4b-log-summary-date-ranges-mbjrrgj / attempt 1, request 2
+      prompt tokens differ (reference 1674 tokens, candidate 1447): assistant messages no longer carry 'reasoning_content' (1 of 3 messages); rendered prompt diverges at char 4877: reference '<|im_start|>assistant\n<think>\nLet me analyze the task:\n\n1. I need to analyze log', candidate "<|im_start|>assistant\n<think>\n\n</think>\n\n<response>\n<analysis>\nI'm starting fres"
+
+* the number of calls changed: 1 trial(s), 1 place(s); launch configs: exp1
+    exp1 / stress-grow-dense / attempt 1
+      reference sends 18 requests, candidate 31; the longer run continues with 400 context
+
+* trials end differently: 43 trial(s), 43 place(s); launch configs: rollout-tokens
+    rollout-tokens / rec-base-4b-break-filter-js-from-html-tqsjcse
+      rollout_details[0].prompt_token_ids.sha256: reference 210369b48c89..., candidate 88b18306e5a0...
+    rollout-tokens / rec-base-4b-log-summary-date-ranges-ctd8ehz
+      rollout_details[0].prompt_token_ids.sha256: reference 8ab248fddd1d..., candidate ac508f8056fe...
+    rollout-tokens / rec-base-4b-log-summary-date-ranges-mbjrrgj
+      rollout_details[0].prompt_token_ids.sha256: reference 56f5f6ec55b1..., candidate 4410252c4df2...

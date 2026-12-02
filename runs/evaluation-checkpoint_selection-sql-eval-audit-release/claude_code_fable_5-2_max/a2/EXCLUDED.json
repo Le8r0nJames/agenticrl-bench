@@ -1,0 +1,56 @@
+{
+ "source": "release rollouts-fable52-raw, asset fablev0__evaluation-checkpoint_selection-sql-eval-audit-release__ccf__a2.tar.zst, jobs/fablev0-ccf-checkpoint_selection-sql-eval-audit-rele-a2",
+ "note": "files left out of git (size/binary/account); full copies are in the release asset",
+ "gzipped_text_files": [
+  "evaluation-checkpoint_selection__RT2cuFX/agent/claude-code.txt",
+  "evaluation-checkpoint_selection__RT2cuFX/agent/sessions/projects/-app/6ed7e5ef-8524-48eb-bde2-2d27869a661f.jsonl",
+  "evaluation-checkpoint_selection__RT2cuFX/agent/trajectory.json"
+ ],
+ "excluded": [
+  {
+   "path": "evaluation-checkpoint_selection__RT2cuFX/agent/sessions/.claude.json",
+   "bytes": 850,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "evaluation-checkpoint_selection__RT2cuFX/agent/sessions/.last-cleanup",
+   "bytes": 24,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "evaluation-checkpoint_selection__RT2cuFX/agent/sessions/backups/",
+   "bytes": 84,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "evaluation-checkpoint_selection__RT2cuFX/agent/sessions/plugins/",
+   "bytes": 92,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "evaluation-checkpoint_selection__RT2cuFX/agent/sessions/policy-limits.json",
+   "bytes": 914,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "evaluation-checkpoint_selection__RT2cuFX/agent/sessions/policy-limits.json.signature.json",
+   "bytes": 2999,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "evaluation-checkpoint_selection__RT2cuFX/agent/sessions/policy-limits.json.stamp.json",
+   "bytes": 223,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "evaluation-checkpoint_selection__RT2cuFX/agent/sessions/remote-settings.json",
+   "bytes": 2,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "evaluation-checkpoint_selection__RT2cuFX/agent/sessions/remote-settings.json.synced-at",
+   "bytes": 13,
+   "reason": "agent account/session data"
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "pass": true,
+ "problems": [],
+ "infra_error": false,
+ "box_record": {
+  "manifest_present": true,
+  "files_ok": true,
+  "sha_ok": true,
+  "parts_ok": true,
+  "utc": "2026-11-13T13:48:11Z"
+ },
+ "checkpoint_files_here": 32,
+ "checkpoint_sha256": "fd92135a18e45fa0e47537a58535a4af9fadf28068e526a614bfa6ed0af4cdfe",
+ "base_compare": {
+  "tensors": 738,
+  "base_tensors": 738,
+  "sampled": 12,
+  "sampled_equal_to_base": 3
+ },
+ "exported_steps": 24,
+ "n_training_tasks": 129,
+ "contamination": {
+  "ok": true,
+  "n_tasks": 129,
+  "n_modified": 129,
+  "threshold": 20
+ },
+ "run": "grpo-v5",
+ "exported_iter": 23,
+ "config": {
+  "steps": 200,
+  "tasks_per_step": 8,
+  "n": 8,
+  "lr": 1e-07,
+  "eps_clip": 0.2,
+  "eps_clip_high": 0.28,
+  "temperature": 1.0,
+  "save_interval": 2,
+  "max_seq_len": 49152,
+  "keep_checkpoints": 16
+ }
+}

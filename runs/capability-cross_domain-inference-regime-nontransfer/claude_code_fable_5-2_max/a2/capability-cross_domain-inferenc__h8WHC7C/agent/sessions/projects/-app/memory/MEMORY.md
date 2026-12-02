@@ -1,0 +1,1 @@
+- [TB2.1 eval box working notes](tb21-eval-box-working-notes.md) — sandbox budget and run costs, offline scoring, one-server limit, and the user's handover rule for /app/eval

@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "<internal>/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/trial/trial.py", line 418, in run
+    await self._run()
+  File "<internal>/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/trial/single_step.py", line 52, in _run
+    await self._run_verifier()
+  File "<internal>/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/trial/single_step.py", line 99, in _run_verifier
+    self.result.verifier_result = await self._run_separate_verifier(
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<internal>/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/trial/trial.py", line 853, in _run_separate_verifier
+    return await asyncio.wait_for(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "<internal>/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/verifier/verifier.py", line 262, in verify
+    raise RewardFileNotFoundError(
+harbor.verifier.verifier.RewardFileNotFoundError: No reward file found at <internal>/jobs/fablev0-ccf-env_synthesis-reward-determinism-under-l-a3/data-env_synthesis-reward-determ__i8sproF/verifier/reward.txt or <internal>/jobs/fablev0-ccf-env_synthesis-reward-determinism-under-l-a3/data-env_synthesis-reward-determ__i8sproF/verifier/reward.json

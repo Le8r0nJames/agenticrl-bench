@@ -1,0 +1,708 @@
+     1	"""Session-as-forest data model: trajectory nodes and attach-point search.
+     2	
+     3	The forest is append-only and ``seq`` (commit order) is the only ordering
+     4	key. Everything here is synchronous pure data — serving policy,
+     5	concurrency, and tokenization live one layer up in ``session_state``.
+     6	"""
+     7	
+     8	from copy import deepcopy
+     9	from dataclasses import dataclass, field
+    10	from typing import Any
+    11	
+    12	from miles.rollout.session.types import SessionRecord
+    13	from miles.utils.chat_template_utils.message_matcher_hub import SessionMessageMatcher, strict_message_matches
+    14	
+    15	MAX_NODES = 1024
+    16	
+    17	
+    18	@dataclass
+    19	class TrajectoryNode:
+    20	    """End of one model generation (SessionRecord is 1:1 with the node)."""
+    21	
+    22	    delta_messages: list[dict[str, Any]]
+    23	    token_ids: list[int]  # full root->node snapshot
+    24	    completion_span: tuple[int, int]  # this node's sampled completion within token_ids
+    25	    seq: int  # per-session logical commit order — THE ordering key
+    26	    committed_at: float  # wall clock, decoration only (NTP-unsafe; never order by this)
+    27	    response_id: str  # upstream response id: the agent-branch <-> leaf join key
+    28	    record: SessionRecord
+    29	    finish_reason: str
+    30	    # Full resolved request for this generation, isolated from mutable request data.
+    31	    turn_args: dict[str, Any] = field(default_factory=dict)
+    32	    parent: "TrajectoryNode | None" = None
+    33	    children: list["TrajectoryNode"] = field(default_factory=list, repr=False)
+    34	
+    35	    @property
+    36	    def truncated(self) -> bool:
+    37	        return self.finish_reason == "length"
+    38	
+    39	    def path_nodes(self) -> list["TrajectoryNode"]:
+    40	        nodes: list[TrajectoryNode] = []
+    41	        node: TrajectoryNode | None = self
+    42	        while node is not None:
+    43	            nodes.append(node)
+    44	            node = node.parent
+    45	        nodes.reverse()
+    46	        return nodes
+    47	
+    48	    def path_messages(self) -> list[dict[str, Any]]:
+    49	        return [message for node in self.path_nodes() for message in node.delta_messages]
+    50	
+    51	
+    52	@dataclass(frozen=True)
+    53	class AttachPoint:
+    54	    """Result of matching a request against the tree."""
+    55	
+    56	    node: "TrajectoryNode | None"  # None = new root
+    57	    matched_messages: int  # request messages consumed by the attach node's path
+    58	    best_overlap: int  # diagnostics only: deepest overlap seen, incl. partial deltas
+    59	
+    60	
+    61	class SessionTree:
+    62	    """Forest of trajectory nodes plus the append-only commit surface."""
+    63	
+    64	    def __init__(self) -> None:
+    65	        self.roots: list[TrajectoryNode] = []
+    66	        self.nodes: list[TrajectoryNode] = []  # creation (seq) order
+    67	
+    68	    def leaves(self) -> list[TrajectoryNode]:
+    69	        return [node for node in self.nodes if not node.children]
+    70	
+    71	    def create_node(
+    72	        self,
+    73	        parent: TrajectoryNode | None,
+    74	        *,
+    75	        delta_messages: list[dict[str, Any]],
+    76	        token_ids: list[int],
+    77	        completion_span: tuple[int, int],
+    78	        committed_at: float,
+    79	        response_id: str,
+    80	        record: SessionRecord,
+    81	        finish_reason: str,
+    82	        turn_args: dict[str, Any] | None = None,
+    83	    ) -> TrajectoryNode:
+    84	        if len(self.nodes) >= MAX_NODES:
+    85	            raise ValueError(
+    86	                f"node cap reached ({MAX_NODES}): the session cannot branch or extend "
+    87	                f"further — this almost always means the harness is not replaying "
+    88	                f"history verbatim"
+    89	            )
+    90	        node = TrajectoryNode(
+    91	            delta_messages=list(delta_messages),
+    92	            token_ids=list(token_ids),
+    93	            completion_span=completion_span,
+    94	            seq=len(self.nodes),
+    95	            committed_at=committed_at,
+    96	            response_id=response_id,
+    97	            record=record,
+    98	            finish_reason=finish_reason,
+    99	            turn_args=deepcopy(turn_args or {}),
+   100	            parent=parent,
+   101	        )
+   102	        self.nodes.append(node)
+   103	        if parent is None:
+   104	            self.roots.append(node)
+   105	        else:
+   106	            parent.children.append(node)
+   107	        return node
+   108	
+   109	    def find_attach_point(
+   110	        self,
+   111	        request_messages: list[dict[str, Any]],
+   112	        *,
+   113	        message_matcher: SessionMessageMatcher | None = None,
+   114	    ) -> AttachPoint:
+   115	        """Deepest node whose full path messages are a prefix of the request.
+   116	
+   117	        Message equivalence is decided by *message_matcher* (defaults to the
+   118	        strict matcher).  A node is only entered after its parent's delta is
+   119	        fully consumed; ties on depth (twins whose deltas both match) go to
+   120	        the latest ``seq``.  Pure judgment — never mutates the forest.
+   121	        """
+   122	        matcher = message_matcher if message_matcher is not None else strict_message_matches
+   123	        best: TrajectoryNode | None = None
+   124	        best_matched = -1
+   125	        best_overlap = 0
+   126	
+   127	        stack = [(root, 0) for root in reversed(self.roots)]
+   128	        while stack:
+   129	            node, offset = stack.pop()
+   130	            delta = node.delta_messages
+   131	            i = 0
+   132	            while (
+   133	                i < len(delta)
+   134	                and offset + i < len(request_messages)
+   135	                and matcher(delta[i], request_messages[offset + i])
+   136	            ):
+   137	                i += 1
+   138	            best_overlap = max(best_overlap, offset + i)
+   139	            if i < len(delta):
+   140	                continue  # partial delta: this node (and its subtree) is not a candidate
+   141	            matched = offset + len(delta)
+   142	            if matched > best_matched or (matched == best_matched and best is not None and node.seq > best.seq):
+   143	                best, best_matched = node, matched
+   144	            stack.extend((child, matched) for child in reversed(node.children))
+   145	
+   146	        if best is None:
+   147	            return AttachPoint(node=None, matched_messages=0, best_overlap=best_overlap)
+   148	        return AttachPoint(node=best, matched_messages=best_matched, best_overlap=best_overlap)
+   149	"""Pick hook: trim rolled-back leaves."""
+   150	
+   151	import logging
+   152	
+   153	from miles.utils.types import Sample
+   154	
+   155	logger = logging.getLogger(__name__)
+   156	
+   157	
+   158	def drop_rolled_back_leaves(
+   159	    leaf_samples: list[Sample], session_metadata: dict, *, sibling_prompt_must_match: bool = False
+   160	) -> list[Sample]:
+   161	    """Drop the dead leaves that rollbacks leave behind.
+   162	
+   163	    When a generation goes bad, the agent re-sends the message, possibly
+   164	    edited, and the conversation continues on the new branch — but the
+   165	    abandoned attempt is still a leaf in the tree, and it must not become a
+   166	    training sample.
+   167	
+   168	    The rule, leaf by leaf: a sibling branched off the same parent after it
+   169	    -> this leaf is the abandoned attempt, superseded by the re-send: trim it.
+   170	    With ``sibling_prompt_must_match``, only a sibling with the same prompt
+   171	    tokens supersedes it. Roots are siblings when their prompt tokens match:
+   172	    a re-sent first turn opens a new root. No later sibling -> keep, so roots
+   173	    with different prompts (subagents) all survive. Survivors are ordered by
+   174	    checkpoint count, then commit order, both descending.
+   175	
+   176	    Example — turn 2 hit the length cap and the agent re-sent it (``seq`` is
+   177	    commit order):
+   178	
+   179	        seq=0  turn 1: user asks, assistant answers
+   180	        ├── seq=1  turn 2 attempt: cut off at the length cap  (leaf) -> trim
+   181	        └── seq=2  turn 2 retry: the same user message re-sent
+   182	            └── seq=3  turn 3: the retry path continues       (leaf) -> keep
+   183	    """
+   184	    nodes = {n["id"]: n for n in session_metadata["tree"]["nodes"]}
+   185	    children: dict[int | None, list[int]] = {}  # roots are the children of None
+   186	    for n in session_metadata["tree"]["nodes"]:
+   187	        children.setdefault(n["parent"], []).append(n["id"])
+   188	    leaf_rows = session_metadata["tree"]["leaves"]
+   189	
+   190	    kept: list[Sample] = []
+   191	    for sample in leaf_samples:
+   192	        descriptor = sample.metadata["leaf"]
+   193	        leaf_id, parent = descriptor["node_id"], descriptor["parent"]
+   194	        later = [sibling for sibling in children[parent] if sibling > leaf_id]
+   195	        if parent is None or sibling_prompt_must_match:
+   196	            later = [sibling for sibling in later if _same_prompt(sibling, sample, leaf_samples, nodes)]
+   197	        if not later:
+   198	            kept.append(sample)
+   199	            continue
+   200	        # Wall-clock regressions are diagnostic; `seq` is the ordering contract.
+   201	        clock_regressions = [
+   202	            (sibling, nodes[sibling]["committed_at"])
+   203	            for sibling in later
+   204	            if nodes[sibling]["committed_at"] < nodes[leaf_id]["committed_at"]
+   205	        ]
+   206	        if clock_regressions:
+   207	            logger.warning(
+   208	                "Picker detected wall-clock rollback for superseded leaf "
+   209	                "(response_id=%r, seq=%d, committed_at=%s); "
+   210	                "later siblings=%s; continuing by seq",
+   211	                descriptor["response_id"],
+   212	                leaf_id,
+   213	                nodes[leaf_id]["committed_at"],
+   214	                clock_regressions,
+   215	            )
+   216	
+   217	        # Length is diagnostic only; temporal supersession is decided by `seq`.
+   218	        survivors_max = max(
+   219	            nodes[row["node_id"]]["num_tokens"]
+   220	            for row in leaf_rows
+   221	            if any(sibling in row["path_node_ids"] for sibling in later)
+   222	        )
+   223	        if nodes[leaf_id]["num_tokens"] > survivors_max:
+   224	            logger.warning(
+   225	                "Picker trimming superseded leaf (response_id=%r, seq=%d) "
+   226	                "even though it is longer than every later sibling's deepest leaf "
+   227	                "(%d > %d tokens); continuing by seq; use a custom picker to keep it",
+   228	                descriptor["response_id"],
+   229	                leaf_id,
+   230	                nodes[leaf_id]["num_tokens"],
+   231	                survivors_max,
+   232	            )
+   233	        logger.info("Picker trimmed superseded leaf seq=%d", leaf_id)
+   234	    return sorted(
+   235	        kept,
+   236	        key=lambda sample: (
+   237	            len(sample.metadata["leaf"]["path_node_ids"]),
+   238	            sample.metadata["leaf"]["node_id"],
+   239	        ),
+   240	        reverse=True,
+   241	    )
+   242	
+   243	
+   244	def _same_prompt(node_id: int, sample: Sample, leaf_samples: list[Sample], nodes: dict[int, dict]) -> bool:
+   245	    """Whether ``node_id``'s prompt tokens equal those of ``sample``'s leaf.
+   246	
+   247	    Tokens come from any leaf sample whose path covers the node; a node that no
+   248	    leaf sample covers, e.g. one whose leaves all truncated away, matches nothing.
+   249	    """
+   250	    prompt_len = nodes[sample.metadata["leaf"]["node_id"]]["completion_span"][0]
+   251	    if nodes[node_id]["completion_span"][0] != prompt_len:
+   252	        return False
+   253	    covering = next((s for s in leaf_samples if node_id in s.metadata["leaf"]["path_node_ids"]), None)
+   254	    return (
+   255	        covering is not None
+   256	        and covering.metadata["accumulated_token_ids"][:prompt_len]
+   257	        == sample.metadata["accumulated_token_ids"][:prompt_len]
+   258	    )
+   259	"""The default pick hook: trim retries, i.e. identical re-sends."""
+   260	
+   261	from miles.rollout.session.v2.picker_hub.drop_rolled_back_leaves import drop_rolled_back_leaves
+   262	from miles.utils.types import Sample
+   263	
+   264	
+   265	def drop_same_prompt_retries(leaf_samples: list[Sample], session_metadata: dict) -> list[Sample]:
+   266	    """Drop the leaves that retries leave behind; a retry re-sends the same prompt tokens.
+   267	
+   268	    Like ``drop_rolled_back_leaves``, but a later sibling with a different
+   269	    request is a new branch, so both leaves stay samples.
+   270	    """
+   271	    return drop_rolled_back_leaves(leaf_samples, session_metadata, sibling_prompt_must_match=True)
+   272	"""Pick hooks for the session samples op — this is the customization point.
+   273	
+   274	Point ``--session-sample-picker-path`` at any ``fn(leaf_samples,
+   275	session_metadata) -> list[Sample]``: a pure selection over the per-leaf raw
+   276	samples (drop or reorder, never rewrite). Public inputs are each sample's
+   277	``metadata["leaf"]`` descriptor and ``metadata["accumulated_token_ids"]``, and
+   278	the structural tree tables in ``session_metadata``. Runs synchronously inside
+   279	the session server process.
+   280	"""
+   281	
+   282	from miles.rollout.session.v2.picker_hub.drop_rolled_back_leaves import drop_rolled_back_leaves
+   283	from miles.rollout.session.v2.picker_hub.drop_same_prompt_retries import drop_same_prompt_retries
+   284	
+   285	__all__ = ["drop_rolled_back_leaves", "drop_same_prompt_retries"]
+   286	from miles.utils.types import Sample
+   287	
+   288	_SERVER_OWNED_METADATA_KEYS = ("accumulated_token_ids", "tito_session_mismatch", "leaf", "turn_args")
+   289	
+   290	
+   291	def check_input_metadata(agent_metadata: dict) -> dict:
+   292	    return {key: value for key, value in agent_metadata.items() if key not in _SERVER_OWNED_METADATA_KEYS}
+   293	
+   294	
+   295	def assign_reward(samples: list[Sample], trajectory_reward: float) -> None:
+   296	    for sample in samples:
+   297	        sample.reward = trajectory_reward
+   298	
+   299	
+   300	def default_postprocess(leaf_samples: list[Sample], session_metadata: dict) -> list[Sample]:
+   301	    """Finalize the leaf samples kept by the picker.
+   302	
+   303	    A shared completion is trainable only in the earliest committed kept leaf.
+   304	    Ownership is computed after picking, so a dropped leaf cannot own it.
+   305	
+   306	    Agent metadata cannot replace server-owned fields. A provided trajectory reward is assigned to every kept sample.
+   307	
+   308	    Mutates each `Sample` in place and preserves picker order.
+   309	    """
+   310	    nodes_by_id = {node["id"]: node for node in session_metadata["tree"]["nodes"]}
+   311	    agent_metadata = session_metadata.get("agent") or {}
+   312	    trajectory_reward = agent_metadata.get("reward")
+   313	    agent_sample_metadata = check_input_metadata(agent_metadata)
+   314	
+   315	    # Picker order may change; `node_id` preserves commit order.
+   316	    owner_by_node_id: dict[int, int] = {}
+   317	    for sample in leaf_samples:
+   318	        leaf = sample.metadata["leaf"]
+   319	        leaf_id = leaf["node_id"]
+   320	        for node_id in leaf["path_node_ids"]:
+   321	            owner_by_node_id[node_id] = min(leaf_id, owner_by_node_id.get(node_id, leaf_id))
+   322	
+   323	    processed_samples: list[Sample] = []
+   324	    for sample in leaf_samples:
+   325	        leaf = sample.metadata["leaf"]
+   326	        response_start = len(sample.tokens) - sample.response_length
+   327	        # Spans index all tokens; `loss_mask` indexes only the response.
+   328	        # Clamp when early-stop or truncation shortens the sample.
+   329	        for node_id in leaf["path_node_ids"]:
+   330	            if owner_by_node_id[node_id] == leaf["node_id"]:
+   331	                continue
+   332	            completion_start, completion_end = nodes_by_id[node_id]["completion_span"]
+   333	            mask_start = max(completion_start - response_start, 0)
+   334	            mask_end = min(completion_end - response_start, sample.response_length)
+   335	            if mask_end > mask_start:
+   336	                sample.loss_mask[mask_start:mask_end] = [0] * (mask_end - mask_start)
+   337	        server_metadata = {key: sample.metadata[key] for key in _SERVER_OWNED_METADATA_KEYS if key in sample.metadata}
+   338	        sample.metadata = {**sample.metadata, **agent_sample_metadata, **server_metadata}
+   339	        processed_samples.append(sample)
+   340	    # Skip `assign_reward` to score downstream, or replace the scalar
+   341	    # `agent_metadata["reward"]` for finer-grained assignment.
+   342	    if trajectory_reward is not None:
+   343	        assign_reward(processed_samples, trajectory_reward)
+   344	    return processed_samples
+   345	"""Post-process hooks for the session samples op — this is the customization point.
+   346	
+   347	Point ``--session-sample-postprocessor-path`` at any ``fn(leaf_samples,
+   348	session_metadata) -> list[Sample]``. The post-process hook finalizes the
+   349	surviving set into training samples; it runs strictly after pick,
+   350	synchronously inside the session server process. It never drops samples —
+   351	selection is the picker's job (see ``picker_hub``).
+   352	
+   353	One module per hook, file named after the function. Custom post-processor
+   354	ideas: reassign shared-node mask ownership by reward, broadcast advantages
+   355	across branches.
+   356	"""
+   357	
+   358	from miles.rollout.session.v2.postprocessor_hub.default_postprocess import default_postprocess
+   359	
+   360	__all__ = ["default_postprocess"]
+   361	"""Standalone session-server process: HTTP chassis + upstream proxy transport.
+   362	
+   363	- ``SessionServer`` is a FastAPI app plus one shared httpx client; ``do_proxy`` forwards a request to the inference router (sglang or miles) — which does the load balancing to worker engines — and returns the raw result, or a 502 JSON error on transport failure.
+   364	- Session/TITO logic lives in ``core.SessionCore``; ``setup_session_routes`` (``sessions.py``) wires the HTTP routes to it.
+   365	- Standalone (own process, own event loop) so sessions also work with the SGLang Rust Router or any other backend, decoupled from the Miles Router.
+   366	- ``run_session_server`` is the subprocess entry point: fresh interpreter, so it configures logging and the process title itself, then serves uvicorn.
+   367	"""
+   368	
+   369	import json
+   370	import logging
+   371	
+   372	import httpx
+   373	import setproctitle
+   374	import uvicorn
+   375	from fastapi import FastAPI
+   376	
+   377	from miles.rollout.session.config import SessionServerConfig
+   378	from miles.rollout.session.core import ProxyRequest
+   379	from miles.rollout.session.sessions import setup_session_routes
+   380	from miles.utils.logging_utils import configure_logger_raw
+   381	from miles.utils.workers.argv_utils import parse_config_argv
+   382	
+   383	logger = logging.getLogger(__name__)
+   384	
+   385	# Request headers that must not be forwarded verbatim to the upstream backend.
+   386	_DROP_REQUEST_HEADERS = ("content-length", "transfer-encoding", "host")
+   387	
+   388	
+   389	class SessionServer:
+   390	    """Lightweight FastAPI server that manages sessions and proxies inference
+   391	    requests through the inference router (sglang or miles)."""
+   392	
+   393	    def __init__(self, config: SessionServerConfig):
+   394	        self.backend_url = config.backend_url
+   395	        self.app = FastAPI()
+   396	
+   397	        self.client = httpx.AsyncClient(
+   398	            limits=httpx.Limits(max_connections=1024),
+   399	            timeout=httpx.Timeout(config.timeout),
+   400	        )
+   401	
+   402	        # Close the httpx connection pool when uvicorn shuts down to avoid FD leaks.
+   403	        self.app.router.on_shutdown.append(self.client.aclose)
+   404	
+   405	        # `retract` may recompute earlier rows and must return full R3; all other
+   406	        # pause modes preserve prior rows and can request only the appended R3.
+   407	        self.use_addition_r3 = config.pause_generation_mode != "retract"
+   408	        setup_session_routes(self.app, self, config, use_addition_r3=self.use_addition_r3)
+   409	
+   410	    async def do_proxy(self, request: ProxyRequest, path: str, *, body: bytes, headers: dict) -> dict:
+   411	        url = f"{self.backend_url}/{path}"
+   412	        if request.query:
+   413	            url = f"{url}?{request.query}"
+   414	
+   415	        headers = {k: v for k, v in headers.items() if k.lower() not in _DROP_REQUEST_HEADERS}
+   416	
+   417	        try:
+   418	            response = await self.client.request(request.method, url, content=body, headers=headers)
+   419	        except httpx.TransportError as exc:
+   420	            logger.warning("Proxy transport error for %s %s: %s", request.method, path, exc)
+   421	            error_body = json.dumps({"error": f"backend transport error: {type(exc).__name__}: {exc}"}).encode()
+   422	            return {
+   423	                "request_body": body,
+   424	                "response_body": error_body,
+   425	                "status_code": 502,
+   426	                "headers": {"content-type": "application/json"},
+   427	            }
+   428	        content = await response.aread()
+   429	        return {
+   430	            "request_body": body,
+   431	            "response_body": content,
+   432	            "status_code": response.status_code,
+   433	            "headers": dict(response.headers),
+   434	        }
+   435	
+   436	
+   437	def run_session_server(config: SessionServerConfig):
+   438	    """Entry point to start the standalone session server as a subprocess."""
+   439	    # Spawned as a fresh interpreter, so it inherits no logging config.
+   440	    configure_logger_raw("session_server")
+   441	    logging.getLogger("httpx").setLevel(logging.WARNING)
+   442	    logging.getLogger("httpcore").setLevel(logging.WARNING)
+   443	    # Visible to `pkill -9 miles`; without this the daemon inherits "python".
+   444	    setproctitle.setproctitle("miles-session-server")
+   445	
+   446	    server = SessionServer(config)
+   447	    logger.info(
+   448	        "[session-server] Starting on %s:%s, proxying to %s",
+   449	        config.host,
+   450	        config.port,
+   451	        config.backend_url,
+   452	    )
+   453	    uvicorn.run(server.app, host=config.host, port=config.port, log_level="info", access_log=False)
+   454	
+   455	
+   456	def main(argv: list[str] | None = None) -> None:
+   457	    run_session_server(parse_config_argv(SessionServerConfig, argv))
+   458	
+   459	
+   460	if __name__ == "__main__":
+   461	    main()
+   462	"""Single-process FastAPI adapter for the session server.
+   463	
+   464	Thin layer: converts each HTTP request to primitive inputs, calls
+   465	``SessionCore``. All session/TITO logic lives in ``core``.
+   466	"""
+   467	
+   468	import json
+   469	import logging
+   470	
+   471	from fastapi import Request
+   472	from fastapi.responses import JSONResponse
+   473	from pydantic import ValidationError
+   474	from sglang.srt.entrypoints.openai.protocol import ChatCompletionResponse
+   475	from sglang.srt.parser.template_detection import detect_inline_system_support
+   476	from starlette.responses import Response
+   477	
+   478	try:
+   479	    from sglang.srt.entrypoints.anthropic import utils as anthropic_utils
+   480	    from sglang.srt.entrypoints.anthropic.serving import convert_response, convert_to_chat_completion_request
+   481	except ImportError:
+   482	    anthropic_utils = None
+   483	    convert_response = None
+   484	    convert_to_chat_completion_request = None
+   485	
+   486	from miles.rollout.session.anthropic_adapter import (
+   487	    _ANTHROPIC_ERROR_HEADER_ALLOWLIST as _ANTHROPIC_ERROR_HEADER_ALLOWLIST,
+   488	)
+   489	from miles.rollout.session.anthropic_adapter import (
+   490	    _ANTHROPIC_ERROR_HEADER_PREFIXES as _ANTHROPIC_ERROR_HEADER_PREFIXES,
+   491	)
+   492	from miles.rollout.session.anthropic_adapter import (
+   493	    _anthropic_error_response,
+   494	    _anthropic_sse_body,
+   495	    _anthropic_wire_json,
+   496	    _parse_anthropic_request,
+   497	    _restore_anthropic_reasoning_history,
+   498	    _strip_anthropic_reasoning_history,
+   499	)
+   500	from miles.rollout.session.anthropic_adapter import (
+   501	    _validate_anthropic_content_block as _validate_anthropic_content_block,
+   502	)
+   503	from miles.rollout.session.anthropic_adapter import _validate_anthropic_features, anthropic_adapter_available
+   504	from miles.rollout.session.config import SessionServerConfig
+   505	from miles.rollout.session.core import JSON_MEDIA_TYPE, SessionCore, _render_json
+   506	from miles.rollout.session.errors import SessionError
+   507	from miles.rollout.session.linear_trajectory import SessionRegistry
+   508	from miles.rollout.session.types import CreateSessionRequest
+   509	from miles.utils.chat_template_utils import get_tito_tokenizer
+   510	from miles.utils.chat_template_utils.message_matcher_hub import (
+   511	    SessionMessageMatcherError,
+   512	    resolve_session_message_matcher,
+   513	)
+   514	from miles.utils.processing_utils import load_tokenizer
+   515	
+   516	logger = logging.getLogger(__name__)
+   517	
+   518	
+   519	def setup_session_routes(app, backend, config: SessionServerConfig, *, use_addition_r3: bool = False):
+   520	    if not config.hf_checkpoint:
+   521	        logger.info("[session] Skipping session routes (hf_checkpoint not set).")
+   522	        return
+   523	
+   524	    message_matcher_selector = config.session_message_matcher
+   525	    message_matcher = resolve_session_message_matcher(message_matcher_selector)
+   526	    logger.info("[session] Using message matcher selector=%r callable=%r", message_matcher_selector, message_matcher)
+   527	
+   528	    tokenizer = load_tokenizer(
+   529	        config.hf_checkpoint, chat_template_path=config.chat_template_path, trust_remote_code=True
+   530	    )
+   531	
+   532	    tito_tokenizer = get_tito_tokenizer(
+   533	        tokenizer,
+   534	        tokenizer_type=config.tito_model,
+   535	        chat_template_kwargs=config.apply_chat_template_kwargs,
+   536	    )
+   537	    merge_inline_system = not detect_inline_system_support(getattr(tokenizer, "chat_template", None))
+   538	
+   539	    use_v2 = config.use_session_server == "v2"
+   540	    if use_v2:
+   541	        from miles.rollout.session.v2.core import SessionCoreV2
+   542	        from miles.rollout.session.v2.session_state import SessionRegistryV2
+   543	
+   544	        registry = SessionRegistryV2(tokenizer, tito_tokenizer=tito_tokenizer, message_matcher=message_matcher)
+   545	        core = SessionCoreV2(backend, registry, config, config.instance_id, use_addition_r3=use_addition_r3)
+   546	    else:
+   547	        registry = SessionRegistry(tokenizer, tito_tokenizer=tito_tokenizer, message_matcher=message_matcher)
+   548	        core = SessionCore(backend, registry, config, config.instance_id, use_addition_r3=use_addition_r3)
+   549	
+   550	    @app.exception_handler(SessionError)
+   551	    async def session_error_handler(request: Request, exc: SessionError):
+   552	        return JSONResponse(status_code=exc.status_code, content={"error": str(exc)})
+   553	
+   554	    @app.exception_handler(SessionMessageMatcherError)
+   555	    async def session_message_matcher_error_handler(request: Request, exc: SessionMessageMatcherError):
+   556	        return JSONResponse(status_code=500, content={"error": str(exc)})
+   557	
+   558	    @app.get("/health")
+   559	    async def health():
+   560	        response = await core.health()
+   561	        body = json.loads(response.body)
+   562	        body["anthropic_intermediate_system_supported"] = not merge_inline_system
+   563	        return Response(content=_render_json(body), status_code=response.status_code, media_type=JSON_MEDIA_TYPE)
+   564	
+   565	    @app.post("/sessions")
+   566	    async def create_session(request: Request):
+   567	        try:
+   568	            params = CreateSessionRequest.model_validate_json(await request.body() or b"{}")
+   569	        except ValidationError as exc:
+   570	            return JSONResponse(status_code=400, content={"error": str(exc)})
+   571	        return await core.create_session(
+   572	            evaluation=params.evaluation,
+   573	            sampling_defaults=params.model_dump(exclude={"evaluation"}, exclude_none=True),
+   574	        )
+   575	
+   576	    @app.get("/sessions/{session_id}")
+   577	    async def get_session(session_id: str):
+   578	        return await core.get_session(session_id)
+   579	
+   580	    @app.delete("/sessions/{session_id}")
+   581	    async def delete_session(session_id: str):
+   582	        return await core.delete_session(session_id)
+   583	
+   584	    @app.post("/sessions/{session_id}/v1/chat/completions")
+   585	    async def chat_completions(request: Request, session_id: str):
+   586	        body = await request.body()
+   587	        return await core.chat_completions(
+   588	            session_id,
+   589	            method=request.method,
+   590	            query=request.url.query,
+   591	            headers=dict(request.headers),
+   592	            body=body,
+   593	        )
+   594	
+   595	    # Keep before session_proxy: Starlette's first match must not bypass session/TITO.
+   596	    @app.post("/sessions/{session_id}/v1/messages")
+   597	    async def anthropic_messages(request: Request, session_id: str):
+   598	        """Serve Anthropic Messages through the OpenAI session path."""
+   599	        if (
+   600	            anthropic_utils is None
+   601	            or convert_response is None
+   602	            or convert_to_chat_completion_request is None
+   603	            or not anthropic_adapter_available()
+   604	        ):
+   605	            # _anthropic_error_response depends on the very helpers that are
+   606	            # missing, so write the wire envelope out literally: this route
+   607	            # always speaks Anthropic error shapes, 501 included.
+   608	            return JSONResponse(
+   609	                status_code=501,
+   610	                content={
+   611	                    "type": "error",
+   612	                    "error": {
+   613	                        "type": "api_error",
+   614	                        "message": "The installed SGLang does not support the Anthropic Messages adapter",
+   615	                    },
+   616	                },
+   617	            )
+   618	        body = await request.body()
+   619	        try:
+   620	            anthropic_request = _parse_anthropic_request(body)
+   621	            _validate_anthropic_features(anthropic_request)
+   622	            try:
+   623	                conversion_request, reasoning_history = _strip_anthropic_reasoning_history(anthropic_request)
+   624	                openai_request = convert_to_chat_completion_request(
+   625	                    conversion_request, merge_inline_system=merge_inline_system
+   626	                )
+   627	            except Exception as exc:
+   628	                logger.exception("Error converting Anthropic request: %s", exc)
+   629	                raise ValueError(str(exc)) from exc
+   630	            # Core is non-streaming; build fake SSE from its complete response below.
+   631	            openai_request.stream = False
+   632	            openai_request.stream_options = None
+   633	            # Omit defaults so equivalent Anthropic and OpenAI inputs produce the same canonical record.
+   634	            openai_body_dict = openai_request.model_dump(
+   635	                mode="json", exclude_none=True, exclude_unset=True, by_alias=True
+   636	            )
+   637	            _restore_anthropic_reasoning_history(openai_body_dict, reasoning_history)
+   638	            openai_body = _render_json(openai_body_dict)
+   639	        except ValueError as exc:
+   640	            # Parsing and JSON encoding failures are invalid Anthropic requests.
+   641	            return _anthropic_error_response(400, _render_json({"error": str(exc)}))
+   642	
+   643	        anthropic_stream = bool(anthropic_request.stream)
+   644	
+   645	        try:
+   646	            core_response = await core.chat_completions(
+   647	                session_id,
+   648	                method=request.method,
+   649	                query=request.url.query,
+   650	                headers=dict(request.headers),
+   651	                body=openai_body,
+   652	            )
+   653	        except SessionError as exc:
+   654	            return _anthropic_error_response(exc.status_code, _render_json({"error": str(exc)}))
+   655	        except Exception:
+   656	            # Preserve Anthropic error framing; cancellation still propagates.
+   657	            logger.exception("Anthropic chat processing failed for session %s", session_id)
+   658	            return _anthropic_error_response(500, b"")
+   659	
+   660	        if core_response.status_code != 200:
+   661	            return _anthropic_error_response(
+   662	                core_response.status_code, core_response.body, dict(core_response.headers)
+   663	            )
+   664	
+   665	        try:
+   666	            openai_response = ChatCompletionResponse.model_validate_json(core_response.body)
+   667	            if anthropic_stream:
+   668	                events = anthropic_utils.to_anthropic_fake_sse_events(
+   669	                    openai_response,
+   670	                    model=anthropic_request.model,
+   671	                    id_factory=lambda: openai_response.id,
+   672	                )
+   673	                return Response(
+   674	                    content=_anthropic_sse_body(events),
+   675	                    status_code=200,
+   676	                    headers={"cache-control": "no-cache", "x-accel-buffering": "no"},
+   677	                    media_type="text/event-stream",
+   678	                )
+   679	            envelope = convert_response(openai_response).model_copy(update={"id": openai_response.id})
+   680	            return Response(content=_anthropic_wire_json(envelope), status_code=200, media_type=JSON_MEDIA_TYPE)
+   681	        except Exception:
+   682	            # Post-commit failures keep the record and return JSON 500, never partial SSE.
+   683	            logger.exception("Anthropic response conversion failed for session %s", session_id)
+   684	            return _anthropic_error_response(500, b"")
+   685	
+   686	    @app.post("/sessions/{session_id}/samples")
+   687	    async def collect_samples(request: Request, session_id: str):
+   688	        # Starlette matches routes in registration order; keep this before session_proxy.
+   689	        # Parse here so malformed input is not reported as an assembly error (422).
+   690	        body = await request.body()
+   691	        params = json.loads(body) if body else {}
+   692	        if use_v2:
+   693	            return await core.collect_samples(
+   694	                session_id, max_seq_len=params.get("max_seq_len"), agent_metadata=params.get("metadata")
+   695	            )
+   696	        return await core.collect_samples(session_id, max_seq_len=params.get("max_seq_len"))
+   697	
+   698	    @app.api_route("/sessions/{session_id}/{path:path}", methods=["GET", "POST", "PUT", "DELETE", "PATCH"])
+   699	    async def session_proxy(request: Request, session_id: str, path: str):
+   700	        body = await request.body()
+   701	        return await core.proxy(
+   702	            session_id,
+   703	            path,
+   704	            method=request.method,
+   705	            query=request.url.query,
+   706	            headers=dict(request.headers),
+   707	            body=body,
+   708	        )

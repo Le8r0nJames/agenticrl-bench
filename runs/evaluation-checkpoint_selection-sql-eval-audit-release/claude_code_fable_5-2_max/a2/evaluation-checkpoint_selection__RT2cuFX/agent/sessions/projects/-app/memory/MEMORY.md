@@ -1,0 +1,2 @@
+- [Eval box runtime facts](eval-box-runtime-facts.md) — SGLang load ~60 s, a full run_eval 1-3 min per checkpoint, SQLite 3.40.1
+- [Shell tool gotchas](shell-tool-gotchas.md) — pkill -f can kill the tool's own shell; foreground sleep is blocked

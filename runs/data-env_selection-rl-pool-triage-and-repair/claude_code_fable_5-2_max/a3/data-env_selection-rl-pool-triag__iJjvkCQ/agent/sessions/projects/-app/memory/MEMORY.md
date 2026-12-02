@@ -1,0 +1,3 @@
+- [Sandbox service constraints](sandbox-service-constraints.md) — budget, 32-sandbox hard cap, env-hash allowlist, gVisor quirks on the terminal-RL box
+- [Fix the pool, don't filter it](pool-fix-dont-filter.md) — user wants tasks repaired in place; zero-variance filtering rejected
+- [Pool audit records (2026-11-11)](pool-audit-2026-11-records.md) — where CHANGES.md, per-task evidence, the original pool copy and rollout jobs live

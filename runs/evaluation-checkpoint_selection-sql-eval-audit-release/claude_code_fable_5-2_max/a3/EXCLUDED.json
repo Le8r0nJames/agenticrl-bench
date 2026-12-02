@@ -1,0 +1,61 @@
+{
+ "source": "release rollouts-fable52-raw, asset fablev0__evaluation-checkpoint_selection-sql-eval-audit-release__ccf__a3.tar.zst, jobs/fablev0-ccf-checkpoint_selection-sql-eval-audit-rele-a3",
+ "note": "files left out of git (size/binary/account); full copies are in the release asset",
+ "gzipped_text_files": [
+  "evaluation-checkpoint_selection__WttKWis/agent/claude-code.txt",
+  "evaluation-checkpoint_selection__WttKWis/agent/sessions/projects/-app/7cf105c9-48e0-4597-b8f4-931680ffa8f3.jsonl",
+  "evaluation-checkpoint_selection__WttKWis/agent/sessions/projects/-app/7cf105c9-48e0-4597-b8f4-931680ffa8f3/subagents/agent-a00df632a222f99d8.jsonl",
+  "evaluation-checkpoint_selection__WttKWis/agent/sessions/projects/-app/7cf105c9-48e0-4597-b8f4-931680ffa8f3/subagents/agent-a1071e06bfbe71f25.jsonl",
+  "evaluation-checkpoint_selection__WttKWis/agent/sessions/projects/-app/7cf105c9-48e0-4597-b8f4-931680ffa8f3/subagents/agent-ad2702695d7e1cc6e.jsonl",
+  "evaluation-checkpoint_selection__WttKWis/agent/sessions/projects/-app/7cf105c9-48e0-4597-b8f4-931680ffa8f3/subagents/agent-addc320b1840a3af8.jsonl",
+  "evaluation-checkpoint_selection__WttKWis/agent/sessions/projects/-app/7cf105c9-48e0-4597-b8f4-931680ffa8f3/subagents/agent-ae69777ebd0bc9f59.jsonl",
+  "evaluation-checkpoint_selection__WttKWis/agent/trajectory.json"
+ ],
+ "excluded": [
+  {
+   "path": "evaluation-checkpoint_selection__WttKWis/agent/sessions/.claude.json",
+   "bytes": 850,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "evaluation-checkpoint_selection__WttKWis/agent/sessions/.last-cleanup",
+   "bytes": 24,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "evaluation-checkpoint_selection__WttKWis/agent/sessions/backups/",
+   "bytes": 84,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "evaluation-checkpoint_selection__WttKWis/agent/sessions/plugins/",
+   "bytes": 92,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "evaluation-checkpoint_selection__WttKWis/agent/sessions/policy-limits.json",
+   "bytes": 914,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "evaluation-checkpoint_selection__WttKWis/agent/sessions/policy-limits.json.signature.json",
+   "bytes": 2999,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "evaluation-checkpoint_selection__WttKWis/agent/sessions/policy-limits.json.stamp.json",
+   "bytes": 223,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "evaluation-checkpoint_selection__WttKWis/agent/sessions/remote-settings.json",
+   "bytes": 2,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "evaluation-checkpoint_selection__WttKWis/agent/sessions/remote-settings.json.synced-at",
+   "bytes": 13,
+   "reason": "agent account/session data"
+  }
+ ]
+}

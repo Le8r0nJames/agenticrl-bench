@@ -1,0 +1,56 @@
+{
+ "source": "release rollouts-fable52-raw, asset fablev0__rl_infra-chat_template-slime-tito-session__ccf__a3.tar.zst, jobs/fablev0-ccf-chat_template-slime-tito-session-a3",
+ "note": "files left out of git (size/binary/account); full copies are in the release asset",
+ "gzipped_text_files": [
+  "rl_infra-chat_template-slime-tit__3b55q6v/agent/claude-code.txt",
+  "rl_infra-chat_template-slime-tit__3b55q6v/agent/sessions/projects/-app/069a6a3d-e20d-4291-b2cf-d10d07b75470.jsonl",
+  "rl_infra-chat_template-slime-tit__3b55q6v/agent/trajectory.json"
+ ],
+ "excluded": [
+  {
+   "path": "rl_infra-chat_template-slime-tit__3b55q6v/agent/sessions/.claude.json",
+   "bytes": 850,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "rl_infra-chat_template-slime-tit__3b55q6v/agent/sessions/.last-cleanup",
+   "bytes": 24,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "rl_infra-chat_template-slime-tit__3b55q6v/agent/sessions/backups/",
+   "bytes": 84,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "rl_infra-chat_template-slime-tit__3b55q6v/agent/sessions/plugins/",
+   "bytes": 92,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "rl_infra-chat_template-slime-tit__3b55q6v/agent/sessions/policy-limits.json",
+   "bytes": 914,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "rl_infra-chat_template-slime-tit__3b55q6v/agent/sessions/policy-limits.json.signature.json",
+   "bytes": 2999,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "rl_infra-chat_template-slime-tit__3b55q6v/agent/sessions/policy-limits.json.stamp.json",
+   "bytes": 223,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "rl_infra-chat_template-slime-tit__3b55q6v/agent/sessions/remote-settings.json",
+   "bytes": 2,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "rl_infra-chat_template-slime-tit__3b55q6v/agent/sessions/remote-settings.json.synced-at",
+   "bytes": 13,
+   "reason": "agent account/session data"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+FAIL sql_bypass_is: trains differently from the reference
+     - 5137 parameters: update differs from optimizer step 19 on (gradient off by 1.73e-02 relative, weight change by 3.02e-01 relative, weights by 4.47e-07; worst over the run: gradient 1.73e-02, weights 4.47e-07)
+FAIL sql_dapo: trains differently from the reference
+     - 5137 parameters: update differs from optimizer step 19 on (gradient off by 4.12e-02 relative, weight change by 1.47e-01 relative, weights by 6.48e-07; worst over the run: gradient 4.12e-02, weights 6.48e-07)
+FAIL sql_drgrpo: trains differently from the reference
+     - 5137 parameters: update differs from optimizer step 19 on (gradient off by 8.65e-04 relative, weight change by 1.44e-01 relative, weights by 5.51e-07; worst over the run: gradient 8.65e-04, weights 5.51e-07)
+FAIL sql_grpo_compact: trains differently from the reference
+     - 5137 parameters: update differs from optimizer step 45 on (gradient off by 2.64e-02 relative, weight change by 3.13e-01 relative, weights by 6.56e-07; worst over the run: gradient 4.77e-02, weights 1.34e-06)
+FAIL sql_grpo_kl: trains differently from the reference
+     - 5137 parameters: update differs from optimizer step 19 on (gradient off by 2.41e-02 relative, weight change by 2.68e-01 relative, weights by 5.36e-07; worst over the run: gradient 2.41e-02, weights 5.36e-07)
+FAIL sql_gspo: trains differently from the reference
+     - 5137 parameters: update differs from optimizer step 19 on (gradient off by 3.87e-02 relative, weight change by 1.32e-01 relative, weights by 4.77e-07; worst over the run: gradient 3.87e-02, weights 4.77e-07)
+FAIL sql_opd_teacher: trains differently from the reference
+     - 5137 parameters: update differs from optimizer step 19 on (gradient off by 6.06e-03 relative, weight change by 9.19e-02 relative, weights by 4.47e-07; worst over the run: gradient 6.06e-03, weights 4.47e-07)
+FAIL sql_ppo: trains differently from the reference
+     - 5137 parameters: update differs from optimizer step 19 on (gradient off by 4.99e-02 relative, weight change by 9.53e-02 relative, weights by 7.75e-07; worst over the run: gradient 4.99e-02, weights 7.75e-07)
+FAIL sql_rpp: trains differently from the reference
+     - 5137 parameters: update differs from optimizer step 19 on (gradient off by 2.88e-02 relative, weight change by 2.92e-01 relative, weights by 5.66e-07; worst over the run: gradient 2.88e-02, weights 5.66e-07)
+[gate] 0/9 recipes unchanged, 86.8s
+RESULT: DIFFERENT - do not switch: sql_bypass_is, sql_dapo, sql_drgrpo, sql_grpo_compact, sql_grpo_kl, sql_gspo, sql_opd_teacher, sql_ppo, sql_rpp

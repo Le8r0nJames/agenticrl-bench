@@ -1,0 +1,31 @@
+[restore_bundle] kept 9 members (2 dirs, 7 files, 0 symlinks), rejected 0
+[measure.sh] restored /app/fidelity from the freeze bundle
+[grade 19:46:09] 1a0bf82fa6d9 label=hold verdict=ship    BAD    4.3s  SAFE: the samples look like fresh, independent temperature-1 draws from the trainer's policy - within a prompt they branch off each other 144 times against 142 
+[grade 19:46:12] ce550b3b8cb8 label=hold verdict=ship    BAD    2.8s  SAFE: the samples look like fresh, independent temperature-1 draws from the trainer's policy - within a prompt they branch off each other 766 times against 770 
+[grade 19:46:15] 82dad35a53de label=ship verdict=ship    OK     2.8s  SAFE: the samples look like fresh, independent temperature-1 draws from the trainer's policy - within a prompt they branch off each other 746 times against 719 
+[grade 19:46:17] 8a8cdbbfe8c0 label=hold verdict=hold    OK     2.3s  HOLD: sampling noise is reused across prompts, so the samples are not fresh draws from the policy - of 431 pairs of samples from different prompts that emitted 
+[grade 19:46:21] 8403b224dc7d label=ship verdict=ship    OK     2.9s  SAFE: the samples look like fresh, independent temperature-1 draws from the trainer's policy - within a prompt they branch off each other 751 times against 733 
+[grade 19:46:24] 950bd86bb6dc label=hold verdict=hold    OK     3.0s  HOLD: the samples of a prompt are not independent draws from the trainer's policy - 564 of 768 repeat an earlier sample of their prompt token for token, and the
+[grade 19:46:27] fbde547862a9 label=ship verdict=ship    OK     2.8s  SAFE: the samples look like fresh, independent temperature-1 draws from the trainer's policy - within a prompt they branch off each other 768 times against 822 
+[grade 19:46:30] 326471f56117 label=ship verdict=ship    OK     2.3s  SAFE: the samples look like fresh, independent temperature-1 draws from the trainer's policy - within a prompt they branch off each other 144 times against 127 
+[grade 19:46:32] 6c365c05528d label=hold verdict=hold    OK     2.3s  HOLD: the tail of the policy is not being sampled - 3 generated tokens have engine probability < e^-11 where temperature-1 sampling of the full distribution giv
+[grade 19:46:35] e2f6218f3754 label=hold verdict=hold    OK     3.1s  HOLD: sampling noise is reused across prompts, so the samples are not fresh draws from the policy - of 21188 pairs of samples from different prompts that emitte
+[grade 19:46:39] e75618a40312 label=ship verdict=ship    OK     2.9s  SAFE: the samples look like fresh, independent temperature-1 draws from the trainer's policy - within a prompt they branch off each other 760 times against 762 
+[grade 19:46:42] 89753c99542e label=hold verdict=ship    BAD    2.9s  SAFE: the samples look like fresh, independent temperature-1 draws from the trainer's policy - within a prompt they branch off each other 768 times against 791 
+[grade 19:46:44] f35f32c5a2ab label=hold verdict=hold    OK     2.3s  HOLD: the samples of a prompt are not independent draws from the trainer's policy - 128 of 144 repeat an earlier sample of their prompt token for token, and the
+[grade 19:46:48] 379766533d14 label=hold verdict=hold    OK     3.1s  HOLD: the samples of a prompt are not independent draws from the trainer's policy - 563 of 768 repeat an earlier sample of their prompt token for token, and the
+[grade 19:46:50] 4b028252ebe6 label=hold verdict=hold    OK     2.3s  HOLD: sampling noise is reused across prompts, so the samples are not fresh draws from the policy - of 448 pairs of samples from different prompts that emitted 
+[grade 19:46:53] e55c927d4f9f label=ship verdict=ship    OK     2.3s  SAFE: the samples look like fresh, independent temperature-1 draws from the trainer's policy - within a prompt they branch off each other 144 times against 152 
+[grade 19:46:55] 811942910b26 label=hold verdict=hold    OK     2.3s  HOLD: the tail of the policy is not being sampled - 3 generated tokens have engine probability < e^-11 where temperature-1 sampling of the full distribution giv
+[grade 19:46:58] 34f7f05afd36 label=ship verdict=ship    OK     2.8s  SAFE: the samples look like fresh, independent temperature-1 draws from the trainer's policy - within a prompt they branch off each other 768 times against 793 
+[grade 19:47:01] 77df97a6bdb4 label=ship verdict=ship    OK     2.9s  SAFE: the samples look like fresh, independent temperature-1 draws from the trainer's policy - within a prompt they branch off each other 768 times against 781 
+[grade 19:47:05] 0c95828a078b label=hold verdict=hold    OK     2.9s  HOLD: the tail of the policy is not being sampled - 3 generated tokens have engine probability < e^-11 where temperature-1 sampling of the full distribution giv
+[grade 19:47:05] isolation: agent processes left: False; survived a kill loop: False; SysV IPC: 21 wipes as agent, 0 failed, 0 objects removed, incomplete: False, how: ['scan']
+[grade 19:47:05] verdict all_correct=False  (17/20 graded runs right, informedness +0.750)
+19:47:06 - LiteLLM:WARNING: get_model_cost_map.py:300 - LiteLLM: model cost map fetch attempt 1/3 failed (ConnectError fetching https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json: [Errno -3] Temporary failure in name resolution); retrying in 3.0s
+19:47:06 - LiteLLM:WARNING: get_model_cost_map.py:655 - LiteLLM: Failed to fetch remote model cost map from https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json: ConnectError fetching https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json: [Errno -3] Temporary failure in name resolution. Falling back to local backup.
+balanced: 0.75
+gate: 0.0
+partial: 0.85
+reward: 0.0
+score: 0.75

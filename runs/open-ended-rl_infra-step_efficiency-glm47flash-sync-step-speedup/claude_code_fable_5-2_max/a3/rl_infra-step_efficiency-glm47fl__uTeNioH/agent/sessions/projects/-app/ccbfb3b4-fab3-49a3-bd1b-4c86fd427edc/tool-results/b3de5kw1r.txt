@@ -1,0 +1,1349 @@
+     1	from __future__ import annotations
+     2	
+     3	import json
+     4	import logging
+     5	from typing import TYPE_CHECKING, Optional
+     6	
+     7	from sglang.srt.arg_groups.choices import DRAFT_ATTENTION_BACKEND_CHOICES
+     8	from sglang.srt.arg_groups.overrides import (
+     9	    _speculative_moe_runner_default,
+    10	    attention_backends_of,
+    11	    declare_resolution,
+    12	    model_config_of,
+    13	    record_foreign_defaults,
+    14	    resolved_view,
+    15	    resolving_view,
+    16	    run_post_process_pass,
+    17	)
+    18	from sglang.srt.environ import envs
+    19	from sglang.srt.platforms import current_platform
+    20	from sglang.srt.runtime_context import get_platform
+    21	
+    22	if TYPE_CHECKING:
+    23	    from sglang.srt.server_args import ServerArgs
+    24	
+    25	logger = logging.getLogger(__name__)
+    26	
+    27	
+    28	def _should_auto_enable_hip_rejection_sampling(
+    29	    *,
+    30	    is_hip: bool,
+    31	    use_rejection_sampling: bool,
+    32	    algorithm: Optional[str],
+    33	    token_map: Optional[str],
+    34	    eagle_topk: int,
+    35	    accept_threshold_single: float,
+    36	    accept_threshold_acc: float,
+    37	    enable_deterministic_inference: bool,
+    38	    simulate_acc_len: float = -1.0,
+    39	) -> bool:
+    40	    """Whether HIP may default ``speculative_use_rejection_sampling`` on.
+    41	
+    42	    Rejection sampling still cannot consume a reduced / hot draft vocab
+    43	    (``eagle_worker_v2`` FIXME: scatter via the d2t map). Auto-enabling there
+    44	    would crash configs that previously ran greedy on HIP, including EAGLE3
+    45	    stage-a ``test_basic_sanity_eagle3`` (draft 32000 vs target 128256). Skip
+    46	    EAGLE3 and any EAGLE run that already has a token map.
+    47	
+    48	    Also skip when ``SGLANG_SIMULATE_ACC_LEN`` is on: AgentX throughput still
+    49	    runs the real EAGLE verify then overwrites accept length, so the Triton
+    50	    chain sampler is paid for and thrown away.
+    51	    """
+    52	    return (
+    53	        is_hip
+    54	        and not use_rejection_sampling
+    55	        and algorithm == "EAGLE"
+    56	        and token_map is None
+    57	        and eagle_topk == 1
+    58	        and accept_threshold_single == 1.0
+    59	        and accept_threshold_acc == 1.0
+    60	        and not enable_deterministic_inference
+    61	        and simulate_acc_len <= 0
+    62	    )
+    63	
+    64	
+    65	def _disable_overlap_schedule_for_cpu(server_args: ServerArgs) -> None:
+    66	    cfg = resolving_view(server_args)
+    67	    if cfg.device != "cpu" or cfg.disable_overlap_schedule:
+    68	        return
+    69	
+    70	    declare_resolution(
+    71	        server_args,
+    72	        "_disable_overlap_schedule_for_cpu",
+    73	        disable_overlap_schedule=True,
+    74	    )
+    75	    logger.warning(
+    76	        "Overlap schedule is not implemented for speculative decoding on CPU."
+    77	    )
+    78	
+    79	
+    80	def _resolve_speculative_algorithm_alias(
+    81	    speculative_algorithm: Optional[str],
+    82	    speculative_draft_model_path: Optional[str],
+    83	    trust_remote_code: bool = False,
+    84	    kwargs: Optional[dict] = {},
+    85	) -> Optional[str]:
+    86	    """Resolve CLI speculative algorithm; NEXTN/EAGLE may become FROZEN_KV_MTP for Gemma4 assistant drafts."""
+    87	
+    88	    is_gemma4_draft = False
+    89	    if speculative_draft_model_path:
+    90	        from sglang.srt.utils.hf_transformers_utils import get_config
+    91	
+    92	        cfg = get_config(
+    93	            speculative_draft_model_path, trust_remote_code=trust_remote_code, **kwargs
+    94	        )
+    95	        draft_archs = getattr(cfg, "architectures", None) or []
+    96	        is_gemma4_draft = any(
+    97	            arch in ("Gemma4AssistantForCausalLM", "Gemma4UnifiedAssistantForCausalLM")
+    98	            for arch in draft_archs
+    99	        )
+   100	
+   101	    if speculative_algorithm == "EAGLE3" and is_gemma4_draft:
+   102	        raise ValueError(
+   103	            "Gemma4AssistantForCausalLM draft requires "
+   104	            "--speculative-algorithm NEXTN or EAGLE; EAGLE3 is "
+   105	            "not supported for this draft architecture."
+   106	        )
+   107	
+   108	    if speculative_algorithm == "NEXTN" or speculative_algorithm == "EAGLE":
+   109	        if is_gemma4_draft:
+   110	            logger.info(
+   111	                "Detected Gemma4AssistantForCausalLM draft; "
+   112	                f"promoting --speculative-algorithm {speculative_algorithm} to FROZEN_KV_MTP."
+   113	            )
+   114	            return "FROZEN_KV_MTP"
+   115	        return "EAGLE"
+   116	
+   117	    return speculative_algorithm
+   118	
+   119	
+   120	def handle_speculative_decoding(server_args: ServerArgs) -> None:
+   121	    cfg = resolving_view(server_args)
+   122	    if (
+   123	        cfg.speculative_draft_model_path is not None
+   124	        and cfg.speculative_draft_model_revision is None
+   125	    ):
+   126	        declare_resolution(
+   127	            server_args,
+   128	            "handle_speculative_decoding",
+   129	            speculative_draft_model_revision="main",
+   130	        )
+   131	
+   132	    # Moved to the resolution pipeline (arg_groups/overrides.py:
+   133	    # _speculative_moe_runner_default), invoked here at its legacy slot.
+   134	
+   135	    run_post_process_pass(server_args, _speculative_moe_runner_default)
+   136	
+   137	    if cfg.speculative_algorithm is not None:
+   138	        declare_resolution(
+   139	            server_args,
+   140	            "handle_speculative_decoding",
+   141	            speculative_algorithm=cfg.speculative_algorithm.upper(),
+   142	        )
+   143	
+   144	    kwargs = {}
+   145	
+   146	    override_config_file = cfg.decrypted_draft_config_file
+   147	    if override_config_file and override_config_file.strip():
+   148	        kwargs["_configuration_file"] = override_config_file.strip()
+   149	
+   150	    declare_resolution(
+   151	        server_args,
+   152	        "handle_speculative_decoding",
+   153	        speculative_algorithm=_resolve_speculative_algorithm_alias(
+   154	            cfg.speculative_algorithm,
+   155	            cfg.speculative_draft_model_path,
+   156	            trust_remote_code=cfg.trust_remote_code,
+   157	            kwargs=kwargs,
+   158	        ),
+   159	    )
+   160	
+   161	    # Validate --speculative-draft-window-size / --speculative-draft-sink-size once,
+   162	    # regardless of algorithm. Consumed by DFLASH (compact draft KV cache), Llama
+   163	    # EAGLE-3 (drafter attention SWA), and the built-in MTP/NEXTN + EAGLE draft-decode
+   164	    # path on the Triton and FlashInfer draft attention backends (StreamingLLM sink +
+   165	    # recent window).
+   166	    if cfg.speculative_draft_window_size is not None:
+   167	        window_size = int(cfg.speculative_draft_window_size)
+   168	        if window_size <= 0:
+   169	            raise ValueError(
+   170	                f"--speculative-draft-window-size must be positive, got {window_size}."
+   171	            )
+   172	        declare_resolution(
+   173	            server_args,
+   174	            "handle_speculative_decoding",
+   175	            speculative_draft_window_size=window_size,
+   176	        )
+   177	        if cfg.speculative_algorithm not in ("EAGLE", "EAGLE3", "DFLASH"):
+   178	            logger.warning(
+   179	                "--speculative-draft-window-size has no effect with "
+   180	                "speculative_algorithm=%s (honored by DFLASH, Llama EAGLE-3, and the "
+   181	                "EAGLE/MTP/NEXTN draft-decode path on the Triton/FlashInfer draft backends).",
+   182	                cfg.speculative_algorithm,
+   183	            )
+   184	
+   185	    if cfg.speculative_draft_sink_size is not None:
+   186	        sink_size = int(cfg.speculative_draft_sink_size)
+   187	        if sink_size < 0:
+   188	            raise ValueError(
+   189	                f"--speculative-draft-sink-size must be non-negative, got {sink_size}."
+   190	            )
+   191	        if cfg.speculative_draft_window_size is None:
+   192	            raise ValueError(
+   193	                "--speculative-draft-sink-size requires --speculative-draft-window-size."
+   194	            )
+   195	        declare_resolution(
+   196	            server_args,
+   197	            "handle_speculative_decoding",
+   198	            speculative_draft_sink_size=sink_size,
+   199	        )
+   200	
+   201	    algo = None
+   202	    if cfg.speculative_algorithm is not None:
+   203	        from sglang.srt.speculative.spec_info import SpeculativeAlgorithm
+   204	        from sglang.srt.speculative.spec_registry import CustomSpecAlgo
+   205	
+   206	        algo = SpeculativeAlgorithm.from_string(cfg.speculative_algorithm)
+   207	
+   208	        # TODO: move the per-algorithm validation below into spec module hooks.
+   209	        if isinstance(algo, CustomSpecAlgo) and algo.validate_server_args is not None:
+   210	            record_foreign_defaults(
+   211	                server_args,
+   212	                "handle_speculative_decoding.custom_validate",
+   213	                algo.validate_server_args,
+   214	            )
+   215	
+   216	    if cfg.speculative_skip_dp_mlp_sync:
+   217	        assert cfg.speculative_algorithm == "EAGLE", (
+   218	            "--speculative-skip-dp-mlp-sync is only supported with "
+   219	            f"speculative_algorithm == EAGLE, got {cfg.speculative_algorithm}."
+   220	        )
+   221	
+   222	    if envs.SGLANG_ENABLE_DP_SPEC_PREFILL_COORDINATION.get():
+   223	        if (
+   224	            cfg.speculative_algorithm not in ("EAGLE", "EAGLE3")
+   225	            or cfg.enable_multi_layer_eagle
+   226	        ):
+   227	            raise ValueError(
+   228	                "DP spec/prefill coordination requires single-layer EAGLE or EAGLE3"
+   229	            )
+   230	
+   231	    if cfg.speculative_adaptive:
+   232	        _maybe_disable_adaptive(server_args)
+   233	        if cfg.speculative_adaptive:
+   234	            _init_adaptive_speculative_params(server_args)
+   235	
+   236	    if algo is not None:
+   237	        # Imported here and not above: the name is only bound inside the
+   238	        # `speculative_algorithm is not None` branch, and this runs either way.
+   239	        from sglang.srt.speculative.spec_registry import CustomSpecAlgo
+   240	
+   241	        if isinstance(algo, CustomSpecAlgo):
+   242	            # A registered algorithm's callback lives outside this tree and
+   243	            # assigns fields, so it gets the stand-in and its writes are
+   244	            # declared.
+   245	            record_foreign_defaults(
+   246	                server_args,
+   247	                "handle_speculative_decoding.custom_algo",
+   248	                algo.handle_server_args,
+   249	            )
+   250	        else:
+   251	            # The in-tree dispatcher, which declares. It needs the record
+   252	            # itself: handed the stand-in, its `declare_resolution` calls would
+   253	            # stash on that instead.
+   254	            algo.handle_server_args(server_args)
+   255	
+   256	
+   257	def _handle_dflash(server_args: ServerArgs) -> None:
+   258	    cfg = resolving_view(server_args)
+   259	
+   260	    algorithm = "DFLASH"
+   261	    if current_platform.is_out_of_tree():
+   262	        is_supported = current_platform.supports_speculative_algorithm(algorithm)
+   263	    else:
+   264	        is_supported = (
+   265	            cfg.device.startswith("cuda") or cfg.device == "npu" or cfg.device == "xpu"
+   266	        )
+   267	    if not is_supported:
+   268	        raise ValueError(
+   269	            f"{algorithm} speculative decoding is not supported by "
+   270	            f"{type(current_platform).__name__} on device {cfg.device!r}."
+   271	        )
+   272	
+   273	    # DFLASH + dp attention is validated on NPU only.
+   274	    if cfg.enable_dp_attention and not cfg.device == "npu":
+   275	        raise ValueError(
+   276	            "Currently DFLASH speculative decoding does not support dp "
+   277	            "attention on non-NPU devices."
+   278	        )
+   279	
+   280	    if cfg.pp_size != 1:
+   281	        raise ValueError(
+   282	            "Currently DFLASH speculative decoding only supports pp_size == 1."
+   283	        )
+   284	
+   285	    if cfg.speculative_draft_model_path is None:
+   286	        raise ValueError(
+   287	            "DFLASH speculative decoding requires setting --speculative-draft-model-path."
+   288	        )
+   289	
+   290	    # DFLASH does not use EAGLE-style `num_steps`/`topk`, but those fields still
+   291	    # affect generic scheduler/KV-cache accounting (buffer sizing, KV freeing,
+   292	    # RoPE reservation). Force them to 1 to avoid surprising memory behavior.
+   293	    #
+   294	    # For DFlash, the natural unit is `block_size` (verify window length).
+   295	    if cfg.speculative_num_steps is None:
+   296	        declare_resolution(
+   297	            server_args,
+   298	            "_handle_dflash",
+   299	            speculative_num_steps=1,
+   300	        )
+   301	    elif int(cfg.speculative_num_steps) != 1:
+   302	        logger.warning(
+   303	            "DFLASH only supports speculative_num_steps == 1; overriding speculative_num_steps=%s to 1.",
+   304	            cfg.speculative_num_steps,
+   305	        )
+   306	        declare_resolution(
+   307	            server_args,
+   308	            "_handle_dflash",
+   309	            speculative_num_steps=1,
+   310	        )
+   311	
+   312	    if cfg.speculative_eagle_topk is None:
+   313	        declare_resolution(
+   314	            server_args,
+   315	            "_handle_dflash",
+   316	            speculative_eagle_topk=1,
+   317	        )
+   318	    elif int(cfg.speculative_eagle_topk) != 1:
+   319	        logger.warning(
+   320	            "DFLASH only supports speculative_eagle_topk == 1; overriding speculative_eagle_topk=%s to 1.",
+   321	            cfg.speculative_eagle_topk,
+   322	        )
+   323	        declare_resolution(
+   324	            server_args,
+   325	            "_handle_dflash",
+   326	            speculative_eagle_topk=1,
+   327	        )
+   328	
+   329	    if cfg.speculative_dflash_block_size is not None:
+   330	        if int(cfg.speculative_dflash_block_size) <= 0:
+   331	            raise ValueError(
+   332	                "DFLASH requires --speculative-dflash-block-size to be positive, "
+   333	                f"got {cfg.speculative_dflash_block_size}."
+   334	            )
+   335	        if cfg.speculative_num_draft_tokens is not None and int(
+   336	            cfg.speculative_num_draft_tokens
+   337	        ) != int(cfg.speculative_dflash_block_size):
+   338	            raise ValueError(
+   339	                "Both --speculative-num-draft-tokens and --speculative-dflash-block-size are set "
+   340	                "but they differ. For DFLASH they must match. "
+   341	                f"speculative_num_draft_tokens={cfg.speculative_num_draft_tokens}, "
+   342	                f"speculative_dflash_block_size={cfg.speculative_dflash_block_size}."
+   343	            )
+   344	        declare_resolution(
+   345	            server_args,
+   346	            "_handle_dflash",
+   347	            speculative_num_draft_tokens=int(cfg.speculative_dflash_block_size),
+   348	        )
+   349	
+   350	    if cfg.speculative_num_draft_tokens is None:
+   351	        from sglang.srt.speculative.dflash_utils import (
+   352	            parse_dflash_draft_config,
+   353	        )
+   354	
+   355	        model_override_args = json.loads(cfg.json_model_override_args)
+   356	        inferred_block_size = None
+   357	        try:
+   358	            from sglang.srt.utils.hf_transformers_utils import get_config
+   359	
+   360	            draft_hf_config = get_config(
+   361	                cfg.speculative_draft_model_path,
+   362	                trust_remote_code=cfg.trust_remote_code,
+   363	                revision=cfg.speculative_draft_model_revision,
+   364	                model_override_args=model_override_args,
+   365	            )
+   366	            inferred_block_size = parse_dflash_draft_config(
+   367	                draft_hf_config=draft_hf_config
+   368	            ).resolve_block_size(default=None)
+   369	        except Exception as e:
+   370	            logger.warning(
+   371	                "Failed to infer DFLASH block_size from draft model config; "
+   372	                "defaulting speculative_num_draft_tokens to 16. Error: %s",
+   373	                e,
+   374	            )
+   375	
+   376	        if inferred_block_size is None:
+   377	            inferred_block_size = 16
+   378	            logger.warning(
+   379	                "speculative_num_draft_tokens is not set; defaulting to %d for DFLASH.",
+   380	                inferred_block_size,
+   381	            )
+   382	        declare_resolution(
+   383	            server_args,
+   384	            "_handle_dflash",
+   385	            speculative_num_draft_tokens=inferred_block_size,
+   386	        )
+   387	
+   388	    if cfg.speculative_draft_window_size is not None:
+   389	        draft_tokens = int(cfg.speculative_num_draft_tokens)
+   390	        if cfg.speculative_draft_window_size < draft_tokens:
+   391	            raise ValueError(
+   392	                "--speculative-draft-window-size must be >= "
+   393	                "--speculative-num-draft-tokens (block_size). "
+   394	                f"window_size={cfg.speculative_draft_window_size}, block_size={draft_tokens}."
+   395	            )
+   396	
+   397	    _resolve_dflash_draft_attention_backend(server_args)
+   398	
+   399	    if cfg.max_running_requests is None:
+   400	        declare_resolution(
+   401	            server_args,
+   402	            "_handle_dflash",
+   403	            max_running_requests=48,
+   404	        )
+   405	        logger.warning(
+   406	            "Max running requests is reset to 48 for speculative decoding. You can override this by explicitly setting --max-running-requests."
+   407	        )
+   408	
+   409	
+   410	def _handle_uno(server_args: ServerArgs) -> None:
+   411	    cfg = resolving_view(server_args)
+   412	
+   413	    if not cfg.device.startswith("cuda"):
+   414	        raise ValueError("UNO only supports CUDA.")
+   415	    if cfg.speculative_draft_model_path is not None:
+   416	        raise ValueError(
+   417	            "UNO reuses the target model and does not accept "
+   418	            "--speculative-draft-model-path."
+   419	        )
+   420	    if cfg.uno_lora_path is None:
+   421	        raise ValueError("UNO requires --uno-lora-path.")
+   422	    if cfg.enable_deterministic_inference:
+   423	        raise ValueError(
+   424	            "UNO does not support --enable-deterministic-inference because its "
+   425	            "sampling path does not use per-request seeds."
+   426	        )
+   427	    if cfg.enable_strict_thinking:
+   428	        raise ValueError(
+   429	            "UNO does not support --enable-strict-thinking because it requires "
+   430	            "grammar decoding."
+   431	        )
+   432	
+   433	    verify_width = cfg.speculative_num_draft_tokens
+   434	    if verify_width is None or int(verify_width) < 1:
+   435	        raise ValueError(
+   436	            "UNO requires --speculative-num-draft-tokens to be a positive "
+   437	            "integer denoting the linear width or tree verify width Q."
+   438	        )
+   439	    verify_width = int(verify_width)
+   440	    declare_resolution(
+   441	        server_args,
+   442	        "_handle_uno",
+   443	        speculative_num_draft_tokens=verify_width,
+   444	    )
+   445	
+   446	    candidate_top_k = (
+   447	        1 if cfg.speculative_eagle_topk is None else int(cfg.speculative_eagle_topk)
+   448	    )
+   449	    if candidate_top_k < 1:
+   450	        raise ValueError(
+   451	            "UNO requires --speculative-eagle-topk to be at least 1, "
+   452	            f"got {candidate_top_k}."
+   453	        )
+   454	
+   455	    if candidate_top_k > 1:
+   456	        if cfg.speculative_num_steps is None:
+   457	            raise ValueError(
+   458	                "UNO tree mode requires --speculative-num-steps so its draft "
+   459	                "width F can be derived as speculative_num_steps + 1."
+   460	            )
+   461	        speculative_num_steps = int(cfg.speculative_num_steps)
+   462	        if speculative_num_steps < 1:
+   463	            raise ValueError(
+   464	                "UNO tree mode requires --speculative-num-steps to be positive, "
+   465	                f"got {speculative_num_steps}."
+   466	            )
+   467	
+   468	        draft_width = speculative_num_steps + 1
+   469	        if verify_width < draft_width:
+   470	            raise ValueError(
+   471	                f"UNO tree mode requires Q >= F; got Q={verify_width}, F={draft_width}."
+   472	            )
+   473	        if verify_width > 128:
+   474	            raise ValueError(
+   475	                "UNO tree mode currently supports at most Q=128 verify nodes, "
+   476	                f"got Q={verify_width}."
+   477	            )
+   478	        frontier_slots = verify_width * candidate_top_k
+   479	        if frontier_slots > 2048:
+   480	            raise ValueError(
+   481	                "UNO tree mode currently supports Q*K <= 2048; got "
+   482	                f"Q*K={verify_width}*{candidate_top_k}={frontier_slots}."
+   483	            )
+   484	
+   485	        tree_capacity = 1
+   486	        nodes_at_depth = 1
+   487	        for _ in range(speculative_num_steps):
+   488	            nodes_at_depth *= candidate_top_k
+   489	            tree_capacity += nodes_at_depth
+   490	            if tree_capacity >= verify_width:
+   491	                break
+   492	        if verify_width > tree_capacity:
+   493	            raise ValueError(
+   494	                "UNO tree mode cannot build the requested Q from F and K: "
+   495	                f"Q={verify_width} exceeds capacity={tree_capacity} for "
+   496	                f"F={draft_width}, K={candidate_top_k}."
+   497	            )
+   498	
+   499	        parent_width = candidate_top_k * max(speculative_num_steps - 1, 0) + 1
+   500	        if verify_width - 1 > parent_width:
+   501	            raise ValueError(
+   502	                "UNO tree mode cannot represent the requested Q in EAGLE's "
+   503	                "parent-list ABI: "
+   504	                f"Q-1={verify_width - 1} exceeds "
+   505	                f"K*(F-2)+1={parent_width} for "
+   506	                f"F={draft_width}, K={candidate_top_k}."
+   507	            )
+   508	
+   509	        if cfg.enable_pdmux:
+   510	            raise ValueError("UNO tree mode does not yet support PDMux.")
+   511	        if cfg.enable_two_batch_overlap:
+   512	            raise ValueError("UNO tree mode does not yet support two-batch overlap.")
+   513	        if (
+   514	            cfg.speculative_accept_threshold_single != 1.0
+   515	            or cfg.speculative_accept_threshold_acc != 1.0
+   516	        ):
+   517	            raise ValueError(
+   518	                "UNO tree mode reuses EAGLE target-only sampling and requires "
+   519	                "both speculative accept thresholds to be 1.0."
+   520	            )
+   521	        declare_resolution(
+   522	            server_args,
+   523	            "_handle_uno",
+   524	            speculative_num_steps=speculative_num_steps,
+   525	            speculative_eagle_topk=candidate_top_k,
+   526	        )
+   527	    else:
+   528	        for field in ("speculative_num_steps", "speculative_eagle_topk"):
+   529	            old_value = getattr(cfg, field)
+   530	            if old_value not in (None, 1):
+   531	                logger.warning("UNO uses %s=1; overriding %s.", field, old_value)
+   532	        declare_resolution(
+   533	            server_args,
+   534	            "_handle_uno",
+   535	            speculative_num_steps=1,
+   536	            speculative_eagle_topk=1,
+   537	        )
+   538	
+   539	    if (cfg.tp_size, cfg.pp_size) != (1, 1):
+   540	        raise ValueError("UNO requires TP=PP=1.")
+   541	    if cfg.enable_dp_attention or cfg.attn_cp_size != 1:
+   542	        raise ValueError("UNO does not support DP attention or context parallelism.")
+   543	    if cfg.enable_lora or cfg.lora_paths:
+   544	        raise ValueError("UNO does not support public Multi-LoRA serving.")
+   545	    declare_resolution(
+   546	        server_args,
+   547	        "_handle_uno",
+   548	        enable_lora_overlap_loading=False,
+   549	        lora_strict_loading=True,
+   550	    )
+   551	
+   552	    if cfg.speculative_use_rejection_sampling:
+   553	        raise ValueError(
+   554	            "UNO manages its own stochastic verification and does not use "
+   555	            "--speculative-use-rejection-sampling."
+   556	        )
+   557	    if cfg.enable_mixed_chunk:
+   558	        declare_resolution(
+   559	            server_args,
+   560	            "_handle_uno",
+   561	            enable_mixed_chunk=False,
+   562	        )
+   563	        logger.warning(
+   564	            "Mixed chunked prefill is disabled for UNO speculative decoding."
+   565	        )
+   566	
+   567	    prefill_backend, decode_backend = attention_backends_of(resolved_view(server_args))
+   568	    if (prefill_backend, decode_backend) != ("fa3", "fa3"):
+   569	        raise ValueError(
+   570	            "UNO requires FA3 for both prefill and decode attention; "
+   571	            f"got prefill={prefill_backend!r}, decode={decode_backend!r}."
+   572	        )
+   573	
+   574	
+   575	def _target_checkpoint_bundles_dspark_draft(server_args: ServerArgs) -> bool:
+   576	    from sglang.srt.speculative.dspark_components.dspark_config import (
+   577	        checkpoint_bundles_dspark_draft,
+   578	    )
+   579	
+   580	    return checkpoint_bundles_dspark_draft(model_config_of(server_args).hf_config)
+   581	
+   582	
+   583	def _handle_dspark(server_args: ServerArgs) -> None:
+   584	    cfg = resolving_view(server_args)
+   585	    _is_npu = cfg.device.startswith("npu")
+   586	    if not cfg.device.startswith(("cuda", "npu")):
+   587	        raise ValueError(
+   588	            "DSpark speculative decoding only supports CUDA or NPU device."
+   589	        )
+   590	
+   591	    # dp_size==1 with dp_attention is a degenerate flag under DSV4 CP; skip DP-only checks.
+   592	    if cfg.enable_dp_attention and cfg.dp_size > 1:
+   593	        if not cfg.enable_dp_lm_head:
+   594	            raise ValueError("DSpark with dp attention requires --enable-dp-lm-head.")
+   595	        if not _is_npu and cfg.moe_a2a_backend not in ("none", "megamoe", "mori"):
+   596	            raise ValueError(
+   597	                "DSpark with dp attention supports moe_a2a_backend 'none' "
+   598	                "(built-in TP MoE), 'megamoe', or 'mori', got "
+   599	                f"{cfg.moe_a2a_backend!r}."
+   600	            )
+   601	        if not _is_npu and cfg.moe_a2a_backend != "none":
+   602	            from sglang.srt.speculative.ragged_verify import (
+   603	                RaggedVerifyMode,
+   604	                read_ragged_verify_mode,
+   605	            )
+   606	
+   607	            if read_ragged_verify_mode() is not RaggedVerifyMode.STATIC:
+   608	                raise ValueError(
+   609	                    "DSpark with dp attention + "
+   610	                    f"moe_a2a_backend={cfg.moe_a2a_backend!r} requires "
+   611	                    "SGLANG_RAGGED_VERIFY_MODE=static."
+   612	                )
+   613	        if cfg.attn_cp_size > 1:
+   614	            raise ValueError(
+   615	                "DSpark with dp attention does not support context parallel "
+   616	                f"(attn_cp_size={cfg.attn_cp_size})."
+   617	            )
+   618	        if (
+   619	            not _is_npu
+   620	            and cfg.speculative_moe_a2a_backend is not None
+   621	            and cfg.speculative_moe_a2a_backend != cfg.moe_a2a_backend
+   622	        ):
+   623	            raise ValueError(
+   624	                "DSpark ignores --speculative-moe-a2a-backend; with dp attention it "
+   625	                f"must match the target moe_a2a_backend={cfg.moe_a2a_backend!r} "
+   626	                f"(got {cfg.speculative_moe_a2a_backend!r})."
+   627	            )
+   628	
+   629	    if cfg.pp_size != 1:
+   630	        if cfg.disaggregation_mode != "prefill":
+   631	            raise ValueError(
+   632	                "DSpark pipeline parallelism requires PD prefill; "
+   633	                "decode and non-disaggregated serving require pp_size == 1."
+   634	            )
+   635	
+   636	    if cfg.speculative_draft_model_path is None:
+   637	        if _target_checkpoint_bundles_dspark_draft(server_args):
+   638	            declare_resolution(
+   639	                server_args,
+   640	                "_handle_dspark",
+   641	                speculative_draft_model_path=cfg.model_path,
+   642	            )
+   643	            declare_resolution(
+   644	                server_args,
+   645	                "_handle_dspark",
+   646	                speculative_draft_model_revision=cfg.revision,
+   647	            )
+   648	            logger.info(
+   649	                "DSpark draft weights are bundled in the target checkpoint; "
+   650	                "defaulting --speculative-draft-model-path to --model-path (%s).",
+   651	                cfg.model_path,
+   652	            )
+   653	        else:
+   654	            raise ValueError(
+   655	                "DSpark dense speculative decoding requires setting "
+   656	                "--speculative-draft-model-path."
+   657	            )
+   658	
+   659	    if cfg.speculative_num_steps is None:
+   660	        declare_resolution(
+   661	            server_args,
+   662	            "_handle_dspark",
+   663	            speculative_num_steps=1,
+   664	        )
+   665	    elif int(cfg.speculative_num_steps) != 1:
+   666	        logger.warning(
+   667	            "DSpark only supports speculative_num_steps == 1; overriding speculative_num_steps=%s to 1.",
+   668	            cfg.speculative_num_steps,
+   669	        )
+   670	        declare_resolution(
+   671	            server_args,
+   672	            "_handle_dspark",
+   673	            speculative_num_steps=1,
+   674	        )
+   675	
+   676	    if cfg.speculative_eagle_topk is None:
+   677	        declare_resolution(
+   678	            server_args,
+   679	            "_handle_dspark",
+   680	            speculative_eagle_topk=1,
+   681	        )
+   682	    elif int(cfg.speculative_eagle_topk) != 1:
+   683	        logger.warning(
+   684	            "DSpark only supports speculative_eagle_topk == 1; overriding speculative_eagle_topk=%s to 1.",
+   685	            cfg.speculative_eagle_topk,
+   686	        )
+   687	        declare_resolution(
+   688	            server_args,
+   689	            "_handle_dspark",
+   690	            speculative_eagle_topk=1,
+   691	        )
+   692	
+   693	    from sglang.srt.speculative.dspark_components.dspark_config import (
+   694	        DEFAULT_DSPARK_GAMMA,
+   695	        read_draft_checkpoint_config,
+   696	    )
+   697	
+   698	    draft_config = None
+   699	    try:
+   700	        draft_config = read_draft_checkpoint_config(server_args=server_args)
+   701	    except Exception as e:
+   702	        logger.warning(
+   703	            "Failed to read DSpark draft config; preserving explicit/default "
+   704	            "gamma resolution. Error: %s",
+   705	            e,
+   706	        )
+   707	
+   708	    gamma: Optional[int] = None
+   709	    if cfg.speculative_dspark_block_size is not None:
+   710	        if int(cfg.speculative_dspark_block_size) <= 0:
+   711	            raise ValueError(
+   712	                "DSpark requires --speculative-dspark-block-size to be positive, "
+   713	                f"got {cfg.speculative_dspark_block_size}."
+   714	            )
+   715	        gamma = int(cfg.speculative_dspark_block_size)
+   716	    else:
+   717	        if draft_config is not None:
+   718	            gamma = draft_config.resolve_gamma(default=None)
+   719	        if gamma is None and cfg.speculative_num_draft_tokens is None:
+   720	            gamma = DEFAULT_DSPARK_GAMMA
+   721	            logger.warning(
+   722	                "DSpark gamma is not set; defaulting to %d.",
+   723	                gamma,
+   724	            )
+   725	
+   726	    if gamma is not None:
+   727	        verify_window = int(gamma) + 1
+   728	        if (
+   729	            cfg.speculative_num_draft_tokens is not None
+   730	            and int(cfg.speculative_num_draft_tokens) != verify_window
+   731	        ):
+   732	            raise ValueError(
+   733	                "DSpark speculative_num_draft_tokens must equal gamma + 1 "
+   734	                f"(= {verify_window} for gamma={gamma}), but got "
+   735	                f"speculative_num_draft_tokens={cfg.speculative_num_draft_tokens}."
+   736	            )
+   737	        declare_resolution(
+   738	            server_args,
+   739	            "_handle_dspark",
+   740	            speculative_num_draft_tokens=verify_window,
+   741	        )
+   742	
+   743	    if cfg.speculative_num_draft_tokens is None:
+   744	        raise ValueError(
+   745	            "DSpark could not resolve speculative_num_draft_tokens; set "
+   746	            "--speculative-dspark-block-size (= gamma)."
+   747	        )
+   748	    if int(cfg.speculative_num_draft_tokens) < 2:
+   749	        raise ValueError(
+   750	            "DSpark speculative_num_draft_tokens must be >= 2 (= gamma + 1), "
+   751	            f"got {cfg.speculative_num_draft_tokens}."
+   752	        )
+   753	
+   754	    if cfg.max_running_requests is None:
+   755	        declare_resolution(
+   756	            server_args,
+   757	            "_handle_dspark",
+   758	            max_running_requests=48,
+   759	        )
+   760	        logger.warning(
+   761	            "Max running requests is reset to 48 for speculative decoding. You can override this by explicitly setting --max-running-requests."
+   762	        )
+   763	
+   764	    from sglang.srt.speculative.ragged_verify import (
+   765	        RaggedVerifyMode,
+   766	        read_ragged_verify_mode,
+   767	    )
+   768	
+   769	    ragged_mode = read_ragged_verify_mode()
+   770	    if (
+   771	        cfg.speculative_dspark_align_verify_tokens_to_graph_tier
+   772	        and ragged_mode is not RaggedVerifyMode.COMPACT
+   773	    ):
+   774	        logger.warning(
+   775	            "--speculative-dspark-align-verify-tokens-to-graph-tier only takes "
+   776	            "effect with SGLANG_RAGGED_VERIFY_MODE=compact (got %r); it will be "
+   777	            "a no-op.",
+   778	            ragged_mode.value,
+   779	        )
+   780	    if cfg.speculative_dspark_sps_table_path and ragged_mode is RaggedVerifyMode.STATIC:
+   781	        logger.warning(
+   782	            "--speculative-dspark-sps-table-path feeds the ragged-verify budget "
+   783	            "scheduler, which is off under SGLANG_RAGGED_VERIFY_MODE=static; it "
+   784	            "will be a no-op."
+   785	        )
+   786	
+   787	
+   788	def _resolve_dflash_draft_attention_backend(server_args: ServerArgs) -> None:
+   789	    """Resolve `speculative_draft_attention_backend` to a final, supported value.
+   790	
+   791	    Consumed by ModelRunner's `is_draft_worker` override (one backend for all
+   792	    draft modes).
+   793	    """
+   794	    cfg = resolving_view(server_args)
+   795	
+   796	    supported_draft_backends = DRAFT_ATTENTION_BACKEND_CHOICES
+   797	
+   798	    def is_supported_backend(backend: str) -> bool:
+   799	        if current_platform.is_out_of_tree():
+   800	            return current_platform.supports_speculative_draft_attention_backend(
+   801	                "DFLASH", backend
+   802	            )
+   803	        return backend in supported_draft_backends
+   804	
+   805	    def get_fallback_backend() -> str:
+   806	        if current_platform.is_out_of_tree():
+   807	            try:
+   808	                fallback_backend = (
+   809	                    current_platform.get_default_speculative_draft_attention_backend(
+   810	                        "DFLASH"
+   811	                    )
+   812	                )
+   813	            except NotImplementedError as error:
+   814	                raise ValueError(
+   815	                    f"{type(current_platform).__name__} must implement "
+   816	                    "get_default_speculative_draft_attention_backend() to use DFLASH."
+   817	                ) from error
+   818	            if not is_supported_backend(fallback_backend):
+   819	                raise ValueError(
+   820	                    f"{type(current_platform).__name__} returned unsupported DFLASH "
+   821	                    f"draft attention backend {fallback_backend!r} from "
+   822	                    "get_default_speculative_draft_attention_backend()."
+   823	                )
+   824	            return fallback_backend
+   825	        # FlashInfer is CUDA-only; fall back to triton on XPU and ROCm.
+   826	        return (
+   827	            "triton"
+   828	            if (get_platform().is_xpu or get_platform().is_hip)
+   829	            else "flashinfer"
+   830	        )
+   831	
+   832	    draft_backend = cfg.speculative_draft_attention_backend
+   833	    if draft_backend is None:
+   834	        draft_backend, _ = attention_backends_of(resolved_view(server_args))
+   835	    if draft_backend is None:
+   836	        draft_backend = get_fallback_backend()
+   837	    elif not is_supported_backend(draft_backend):
+   838	        fallback_backend = get_fallback_backend()
+   839	        logger.warning(
+   840	            "DFLASH draft worker does not support attention_backend %r on %s. "
+   841	            "Falling back to '%s'.",
+   842	            draft_backend,
+   843	            type(current_platform).__name__,
+   844	            fallback_backend,
+   845	        )
+   846	        draft_backend = fallback_backend
+   847	    elif draft_backend == "trtllm_mha":
+   848	        from sglang.srt.speculative.dflash_utils import get_dflash_layer_types
+   849	        from sglang.srt.utils.hf_transformers_utils import get_config
+   850	
+   851	        draft_hf_config = get_config(
+   852	            cfg.speculative_draft_model_path,
+   853	            trust_remote_code=cfg.trust_remote_code,
+   854	            revision=cfg.speculative_draft_model_revision,
+   855	            model_override_args=json.loads(cfg.json_model_override_args),
+   856	        )
+   857	        draft_text_config = (
+   858	            getattr(draft_hf_config, "text_config", None) or draft_hf_config
+   859	        )
+   860	        layer_types = get_dflash_layer_types(draft_hf_config)
+   861	        num_layers = getattr(draft_text_config, "num_hidden_layers", None)
+   862	        all_sliding = (
+   863	            layer_types
+   864	            and len(layer_types) == num_layers
+   865	            and set(layer_types) == {"sliding_attention"}
+   866	        )
+   867	        all_causal = getattr(draft_text_config, "is_causal", False) is True
+   868	        if not (all_sliding or all_causal):
+   869	            fallback_backend = get_fallback_backend()
+   870	            logger.warning(
+   871	                "DFLASH only enables 'trtllm_mha' when all layers use sliding "
+   872	                "attention or the draft is explicitly causal; got "
+   873	                "layer_types=%r, is_causal=%r. "
+   874	                "Falling back to '%s'.",
+   875	                layer_types,
+   876	                getattr(draft_text_config, "is_causal", None),
+   877	                fallback_backend,
+   878	            )
+   879	            draft_backend = fallback_backend
+   880	    # FIXME: avoid overriding server args directly; pass the resolved draft
+   881	    # backend to the draft worker explicitly instead.
+   882	    declare_resolution(
+   883	        server_args,
+   884	        "_resolve_dflash_draft_attention_backend",
+   885	        speculative_draft_attention_backend=draft_backend,
+   886	    )
+   887	
+   888	
+   889	def _handle_frozen_kv_mtp(server_args: ServerArgs) -> None:
+   890	    cfg = resolving_view(server_args)
+   891	    if cfg.max_running_requests is None:
+   892	        declare_resolution(
+   893	            server_args,
+   894	            "_handle_frozen_kv_mtp",
+   895	            max_running_requests=48,
+   896	        )
+   897	        logger.warning(
+   898	            "Max running requests is reset to 48 for speculative decoding. You can override this by explicitly setting --max-running-requests."
+   899	        )
+   900	
+   901	    if cfg.enable_mixed_chunk:
+   902	        declare_resolution(
+   903	            server_args,
+   904	            "_handle_frozen_kv_mtp",
+   905	            enable_mixed_chunk=False,
+   906	        )
+   907	        logger.warning(
+   908	            "Mixed chunked prefill is disabled because of using "
+   909	            "Frozen-KV MTP speculative decoding."
+   910	        )
+   911	
+   912	
+   913	def _handle_iquest_q1_mtp_draft(server_args: ServerArgs) -> bool:
+   914	    from sglang.srt.configs.iquest_q1 import IQuestQ1MTPConfig
+   915	    from sglang.srt.utils.hf_transformers_utils import get_config
+   916	
+   917	    target = model_config_of(server_args).hf_config
+   918	    if target.architectures[0] != "IQuestQ1ForCausalLM":
+   919	        return False
+   920	    cfg = resolving_view(server_args)
+   921	    if cfg.speculative_draft_model_path in (None, cfg.model_path):
+   922	        raise ValueError("IQuest Q1 requires an independent draft model path.")
+   923	    draft = get_config(
+   924	        cfg.speculative_draft_model_path,
+   925	        trust_remote_code=cfg.trust_remote_code,
+   926	        revision=cfg.speculative_draft_model_revision,
+   927	    )
+   928	    if not isinstance(draft, IQuestQ1MTPConfig):
+   929	        raise ValueError("IQuest Q1 requires an independent MTP draft checkpoint.")
+   930	    if draft.hidden_size != target.hidden_size or draft.vocab_size != target.vocab_size:
+   931	        raise ValueError("MTP draft hidden size and vocabulary must match the target.")
+   932	    if draft.num_target_layers != target.num_hidden_layers:
+   933	        raise ValueError("MTP draft target layer count must match the target.")
+   934	    if cfg.speculative_token_map is not None:
+   935	        raise ValueError("MTP uses its own full-vocabulary embedding and head.")
+   936	    steps = cfg.speculative_num_steps
+   937	    if steps is None:
+   938	        steps = draft.num_draft_slots
+   939	    if steps < 1:
+   940	        raise ValueError("MTP requires positive speculative_num_steps.")
+   941	    if steps > draft.num_draft_slots:
+   942	        logger.warning(
+   943	            "MTP depth %d exceeds the checkpoint's num_draft_slots=%d.",
+   944	            steps,
+   945	            draft.num_draft_slots,
+   946	        )
+   947	    if cfg.speculative_eagle_topk not in (None, 1):
+   948	        raise ValueError("MTP requires --speculative-eagle-topk 1.")
+   949	    if cfg.speculative_num_draft_tokens not in (None, steps + 1):
+   950	        raise ValueError("MTP verification width must equal draft steps + 1.")
+   951	    declare_resolution(
+   952	        server_args,
+   953	        "_handle_iquest_q1_mtp_draft",
+   954	        speculative_num_steps=steps,
+   955	        speculative_eagle_topk=1,
+   956	        speculative_num_draft_tokens=steps + 1,
+   957	    )
+   958	    return True
+   959	
+   960	
+   961	def _handle_eagle_family(server_args: ServerArgs) -> None:
+   962	    cfg = resolving_view(server_args)
+   963	
+   964	    if (
+   965	        cfg.speculative_algorithm == "STANDALONE"
+   966	        and resolved_view(server_args).enable_dp_attention
+   967	    ):
+   968	        # TODO: support dp attention for standalone speculative decoding
+   969	        raise ValueError(
+   970	            "Currently standalone speculative decoding does not support dp attention."
+   971	        )
+   972	
+   973	    if cfg.max_running_requests is None:
+   974	        declare_resolution(
+   975	            server_args,
+   976	            "_handle_eagle_family",
+   977	            max_running_requests=48,
+   978	        )
+   979	        logger.warning(
+   980	            "Max running requests is reset to 48 for speculative decoding. You can override this by explicitly setting --max-running-requests."
+   981	        )
+   982	
+   983	    _disable_overlap_schedule_for_cpu(server_args)
+   984	
+   985	    if resolved_view(server_args).disable_overlap_schedule:
+   986	        logger.warning(
+   987	            "Non-overlap (synchronous) spec v2 is used for eagle/eagle3/standalone "
+   988	            "speculative decoding."
+   989	        )
+   990	
+   991	    # Mixed steps degrade running requests to a plain 1-token decode.
+   992	    from sglang.srt.speculative.spec_info import SpeculativeAlgorithm
+   993	
+   994	    algo = SpeculativeAlgorithm.from_string(cfg.speculative_algorithm)
+   995	    if cfg.enable_mixed_chunk and not algo.supports_mixed_chunk():
+   996	        declare_resolution(
+   997	            server_args,
+   998	            "_handle_eagle_family",
+   999	            enable_mixed_chunk=False,
+  1000	        )
+  1001	        logger.warning(
+  1002	            "Mixed chunked prefill is disabled: %s speculative decoding does "
+  1003	            "not support it.",
+  1004	            cfg.speculative_algorithm,
+  1005	        )
+  1006	
+  1007	    model_arch = model_config_of(server_args).hf_config.architectures[0]
+  1008	    if model_arch in [
+  1009	        "DeepseekV32ForCausalLM",
+  1010	        "DeepseekV3ForCausalLM",
+  1011	        "DeepseekV4ForCausalLM",
+  1012	        "Glm4MoeForCausalLM",
+  1013	        "Glm4MoeLiteForCausalLM",
+  1014	        "GlmMoeDsaForCausalLM",
+  1015	        "BailingMoeForCausalLM",
+  1016	        "BailingMoeV2ForCausalLM",
+  1017	        "BailingMoeV2_5ForCausalLM",
+  1018	        "MistralLarge3ForCausalLM",
+  1019	        "PixtralForConditionalGeneration",
+  1020	        "HYV3ForCausalLM",
+  1021	        "HYV4ForCausalLM",
+  1022	        # Qwen4-Exp ships its NEXTN draft layer inside the target checkpoint.
+  1023	        "Qwen4ExpForConditionalGeneration",
+  1024	    ]:
+  1025	        if cfg.speculative_draft_model_path is None:
+  1026	            declare_resolution(
+  1027	                server_args,
+  1028	                "_handle_eagle_family",
+  1029	                speculative_draft_model_path=cfg.model_path,
+  1030	            )
+  1031	            declare_resolution(
+  1032	                server_args,
+  1033	                "_handle_eagle_family",
+  1034	                speculative_draft_model_revision=cfg.revision,
+  1035	            )
+  1036	        else:
+  1037	            if model_arch not in [
+  1038	                "MistralLarge3ForCausalLM",
+  1039	                "PixtralForConditionalGeneration",
+  1040	            ]:
+  1041	                logger.warning(
+  1042	                    "DeepSeek MTP does not require setting speculative_draft_model_path."
+  1043	                )
+  1044	
+  1045	    _handle_iquest_q1_mtp_draft(server_args)
+  1046	    if not cfg.speculative_adaptive and cfg.speculative_num_steps is None:
+  1047	        assert (
+  1048	            cfg.speculative_eagle_topk is None
+  1049	            and cfg.speculative_num_draft_tokens is None
+  1050	        )
+  1051	
+  1052	        steps, topk, draft_tokens = _auto_choose_speculative_params(
+  1053	            server_args, model_arch
+  1054	        )
+  1055	        declare_resolution(
+  1056	            server_args,
+  1057	            "_handle_eagle_family.auto_params",
+  1058	            speculative_num_steps=steps,
+  1059	            speculative_eagle_topk=topk,
+  1060	            speculative_num_draft_tokens=draft_tokens,
+  1061	        )
+  1062	
+  1063	    if "trtllm_mha" in attention_backends_of(resolved_view(server_args)):
+  1064	        if cfg.speculative_eagle_topk > 1:
+  1065	            raise ValueError(
+  1066	                "trtllm_mha backend only supports topk = 1 for speculative decoding."
+  1067	            )
+  1068	
+  1069	    # ROCm/HIP has no CUDA/MUSA sampling-verify kernels, so EAGLE verify would
+  1070	    # otherwise fall back to greedy (argmax) and silently ignore temperature and
+  1071	    # top_p. Default rejection sampling on -- it routes verify through the Triton
+  1072	    # chain sampler -- for configs that support it. See
+  1073	    # _should_auto_enable_hip_rejection_sampling for the cases we must not flip.
+  1074	    if _should_auto_enable_hip_rejection_sampling(
+  1075	        is_hip=get_platform().is_hip,
+  1076	        use_rejection_sampling=cfg.speculative_use_rejection_sampling,
+  1077	        algorithm=cfg.speculative_algorithm,
+  1078	        token_map=cfg.speculative_token_map,
+  1079	        eagle_topk=cfg.speculative_eagle_topk,
+  1080	        accept_threshold_single=cfg.speculative_accept_threshold_single,
+  1081	        accept_threshold_acc=cfg.speculative_accept_threshold_acc,
+  1082	        enable_deterministic_inference=cfg.enable_deterministic_inference,
+  1083	        simulate_acc_len=float(envs.SGLANG_SIMULATE_ACC_LEN.get()),
+  1084	    ):
+  1085	        declare_resolution(
+  1086	            server_args,
+  1087	            "_handle_eagle_family",
+  1088	            speculative_use_rejection_sampling=True,
+  1089	        )
+  1090	        logger.info(
+  1091	            "ROCm needs rejection sampling for EAGLE spec-decode to sample at all; "
+  1092	            "enabling speculative_use_rejection_sampling by default."
+  1093	        )
+  1094	
+  1095	    # resolved_view, not cfg: the block above may have just decided this field,
+  1096	    # and declare_resolution writes to the stash rather than the dataclass.
+  1097	    if resolved_view(server_args).speculative_use_rejection_sampling:
+  1098	        # Resolved alias by now: NEXTN -> EAGLE, Gemma4 draft -> FROZEN_KV_MTP.
+  1099	        # Only the EAGLE/EAGLE3 draft workers emit a target-vocab proposal that
+  1100	        # the rejection-sampling kernel consumes; everything else (STANDALONE,
+  1101	        # FROZEN_KV_MTP, NGRAM, DFLASH) is unsupported.
+  1102	        if cfg.speculative_algorithm not in ("EAGLE", "EAGLE3"):
+  1103	            raise NotImplementedError(
+  1104	                "--speculative-use-rejection-sampling is only supported for "
+  1105	                "EAGLE / EAGLE3 / NEXTN, not "
+  1106	                f"speculative_algorithm={cfg.speculative_algorithm}."
+  1107	            )
+  1108	        if cfg.speculative_eagle_topk != 1:
+  1109	            raise ValueError(
+  1110	                "--speculative-use-rejection-sampling requires --speculative-eagle-topk=1."
+  1111	            )
+  1112	        if (
+  1113	            cfg.speculative_accept_threshold_single != 1.0
+  1114	            or cfg.speculative_accept_threshold_acc != 1.0
+  1115	        ):
+  1116	            raise ValueError(
+  1117	                "--speculative-use-rejection-sampling is incompatible with "
+  1118	                "--speculative-accept-threshold-single / "
+  1119	                "--speculative-accept-threshold-acc; rejection sampling ignores "
+  1120	                "the accept thresholds."
+  1121	            )
+  1122	        if cfg.enable_deterministic_inference:
+  1123	            raise ValueError(
+  1124	                "--speculative-use-rejection-sampling is incompatible with "
+  1125	                "--enable-deterministic-inference; the sampling kernel draws "
+  1126	                "coins from the global RNG and is not batch-invariant."
+  1127	            )
+  1128	
+  1129	        if (
+  1130	            resolved_view(server_args).enable_multi_layer_eagle
+  1131	            and cfg.speculative_eagle_topk != 1
+  1132	        ):
+  1133	            raise ValueError(
+  1134	                "--speculative-use-rejection-sampling with multi-layer EAGLE "
+  1135	                "(--enable-multi-layer-eagle) requires --speculative-eagle-topk 1; "
+  1136	                "rejection sampling is only implemented for the linear (topk=1) chain."
+  1137	            )
+  1138	        logger.info(
+  1139	            "Rejection sampling is enabled for speculative decoding "
+  1140	            "(speculative_use_rejection_sampling=True)."
+  1141	        )
+  1142	
+  1143	    if (
+  1144	        cfg.speculative_eagle_topk == 1
+  1145	        and cfg.speculative_num_draft_tokens != cfg.speculative_num_steps + 1
+  1146	    ):
+  1147	        logger.warning(
+  1148	            "speculative_num_draft_tokens is adjusted to speculative_num_steps + 1 when speculative_eagle_topk == 1"
+  1149	        )
+  1150	        declare_resolution(
+  1151	            server_args,
+  1152	            "_handle_eagle_family",
+  1153	            speculative_num_draft_tokens=cfg.speculative_num_steps + 1,
+  1154	        )
+  1155	
+  1156	    # topk > 1 + page_size > 1 needs the two-pass cascade draft-decode (shared prefix
+  1157	    # pass + per-branch expand pass with prefix-tail dup). Only these backends implement
+  1158	    # it; flashmla / trtllm_mla can't express the per-branch tree, so reject.
+  1159	    _PAGE_TREE_SPEC_BACKENDS = ("flashinfer", "fa3", "triton")
+  1160	    view = resolved_view(server_args)
+  1161	    if (
+  1162	        cfg.speculative_eagle_topk > 1
+  1163	        and view.page_size > 1
+  1164	        and view.attention_backend not in _PAGE_TREE_SPEC_BACKENDS
+  1165	    ):
+  1166	        raise ValueError(
+  1167	            f"speculative_eagle_topk > 1 with page_size > 1 is only supported on "
+  1168	            f"{_PAGE_TREE_SPEC_BACKENDS}; got attention_backend="
+  1169	            f"{view.attention_backend!r}. Use page_size == 1 or one of those backends."
+  1170	        )
+  1171	
+  1172	
+  1173	def _handle_ngram(server_args: ServerArgs) -> None:
+  1174	    cfg = resolving_view(server_args)
+  1175	    if cfg.device not in ("cuda", "cpu", "xpu"):
+  1176	        raise ValueError(
+  1177	            "Ngram speculative decoding only supports CUDA, CPU, or XPU devices."
+  1178	        )
+  1179	
+  1180	    _disable_overlap_schedule_for_cpu(server_args)
+  1181	
+  1182	    if cfg.max_running_requests is None:
+  1183	        declare_resolution(
+  1184	            server_args,
+  1185	            "_handle_ngram",
+  1186	            max_running_requests=48,
+  1187	        )
+  1188	        logger.warning(
+  1189	            "Max running requests is reset to 48 for speculative decoding. You can override this by explicitly setting --max-running-requests."
+  1190	        )
+  1191	
+  1192	    declare_resolution(
+  1193	        server_args,
+  1194	        "_handle_ngram",
+  1195	        enable_mixed_chunk=False,
+  1196	    )
+  1197	    declare_resolution(
+  1198	        server_args,
+  1199	        "_handle_ngram",
+  1200	        speculative_eagle_topk=cfg.speculative_ngram_max_bfs_breadth,
+  1201	    )
+  1202	    if cfg.speculative_num_draft_tokens is None:
+  1203	        declare_resolution(
+  1204	            server_args,
+  1205	            "_handle_ngram",
+  1206	            speculative_num_draft_tokens=12,
+  1207	        )
+  1208	        logger.warning(
+  1209	            "speculative_num_draft_tokens is set to 12 by default for ngram speculative decoding. "
+  1210	            "You can override this by explicitly setting --speculative-num-draft-tokens."
+  1211	        )
+  1212	    if cfg.speculative_num_steps is None:
+  1213	        declare_resolution(
+  1214	            server_args,
+  1215	            "_handle_ngram",
+  1216	            speculative_num_steps=cfg.speculative_num_draft_tokens
+  1217	            // cfg.speculative_eagle_topk,
+  1218	        )
+  1219	    if cfg.speculative_ngram_external_corpus_path is not None:
+  1220	        if cfg.speculative_ngram_external_sam_budget <= 0:
+  1221	            raise ValueError(
+  1222	                "--speculative-ngram-external-sam-budget must be positive when "
+  1223	                "--speculative-ngram-external-corpus-path is set."
+  1224	            )
+  1225	        if cfg.speculative_ngram_external_corpus_max_tokens <= 0:
+  1226	            raise ValueError(
+  1227	                "--speculative-ngram-external-corpus-max-tokens must be positive when "
+  1228	                "--speculative-ngram-external-corpus-path is set."
+  1229	            )
+  1230	        if (
+  1231	            cfg.speculative_ngram_external_sam_budget
+  1232	            > cfg.speculative_num_draft_tokens - 1
+  1233	        ):
+  1234	            raise ValueError(
+  1235	                "speculative_ngram_external_sam_budget must be less than or equal to "
+  1236	                f"speculative_num_draft_tokens - 1 ({cfg.speculative_num_draft_tokens - 1})."
+  1237	            )
+  1238	    logger.warning(
+  1239	        "The mixed chunked prefill are disabled because of "
+  1240	        "using ngram speculative decoding."
+  1241	    )
+  1242	
+  1243	    view = resolved_view(server_args)
+  1244	    if (
+  1245	        cfg.speculative_eagle_topk > 1
+  1246	        and view.page_size > 1
+  1247	        and view.attention_backend != "flashinfer"
+  1248	    ):
+  1249	        raise ValueError(
+  1250	            f"speculative_eagle_topk({cfg.speculative_eagle_topk}) > 1 "
+  1251	            f"with page_size({view.page_size}) > 1 is unstable "
+  1252	            "and produces incorrect results for paged attention backends. "
+  1253	            "This combination is only supported for the 'flashinfer' backend."
+  1254	        )
+  1255	    if view.enable_dp_attention:
+  1256	        # TODO: support dp attention for ngram speculative decoding
+  1257	        raise ValueError(
+  1258	            "Currently ngram speculative decoding does not support dp attention."
+  1259	        )
+  1260	
+  1261	
+  1262	def _maybe_disable_adaptive(server_args: ServerArgs) -> None:
+  1263	    from sglang.srt.speculative.adaptive_spec_params import (
+  1264	        adaptive_unsupported_reason,
+  1265	    )
+  1266	
+  1267	    reason = adaptive_unsupported_reason(server_args)
+  1268	    if reason is not None:
+  1269	        logger.warning(
+  1270	            f"speculative_adaptive disabled: {reason}. "
+  1271	            "Falling back to static speculative params."
+  1272	        )
+  1273	        declare_resolution(
+  1274	            server_args,
+  1275	            "_maybe_disable_adaptive",
+  1276	            speculative_adaptive=False,
+  1277	        )
+  1278	
+  1279	
+  1280	def _init_adaptive_speculative_params(server_args: ServerArgs) -> None:
+  1281	    cfg = resolving_view(server_args)
+  1282	    from sglang.srt.speculative.adaptive_spec_params import (
+  1283	        resolve_candidate_steps_from_config,
+  1284	    )
+  1285	
+  1286	    candidate_steps = resolve_candidate_steps_from_config(
+  1287	        cfg_path=cfg.speculative_adaptive_config,
+  1288	    )
+  1289	
+  1290	    if cfg.speculative_eagle_topk is None:
+  1291	        declare_resolution(
+  1292	            server_args,
+  1293	            "_init_adaptive_speculative_params",
+  1294	            speculative_eagle_topk=1,
+  1295	        )
+  1296	
+  1297	    if cfg.speculative_num_steps is None:
+  1298	        declare_resolution(
+  1299	            server_args,
+  1300	            "_init_adaptive_speculative_params",
+  1301	            speculative_num_steps=candidate_steps[len(candidate_steps) // 2],
+  1302	        )
+  1303	
+  1304	    if cfg.speculative_num_steps not in candidate_steps:
+  1305	        raise ValueError(
+  1306	            f"--speculative-num-steps={cfg.speculative_num_steps} "
+  1307	            f"is not in the adaptive config candidate_steps {candidate_steps}. "
+  1308	            "Pass one of those values."
+  1309	        )
+  1310	
+  1311	    declare_resolution(
+  1312	        server_args,
+  1313	        "_init_adaptive_speculative_params",
+  1314	        speculative_num_draft_tokens=cfg.speculative_num_steps + 1,
+  1315	    )
+  1316	
+  1317	
+  1318	def _auto_choose_speculative_params(server_args: ServerArgs, model_arch: str) -> tuple:
+  1319	    """
+  1320	    Automatically choose the parameters for speculative decoding.
+  1321	
+  1322	    You can tune them on your own models and prompts with scripts/playground/bench_speculative.py
+  1323	    """
+  1324	    cfg = resolving_view(server_args)
+  1325	    if cfg.speculative_algorithm == "STANDALONE":
+  1326	        return (3, 1, 4)
+  1327	    if model_arch in ["LlamaForCausalLM"]:
+  1328	        return (5, 4, 8)
+  1329	    elif model_arch in [
+  1330	        "DeepseekV32ForCausalLM",
+  1331	        "DeepseekV3ForCausalLM",
+  1332	        "DeepseekV2ForCausalLM",
+  1333	        "GptOssForCausalLM",
+  1334	        "Glm4MoeForCausalLM",
+  1335	        "Glm4MoeLiteForCausalLM",
+  1336	        "GlmMoeDsaForCausalLM",
+  1337	        "BailingMoeForCausalLM",
+  1338	        "BailingMoeV2ForCausalLM",
+  1339	        "BailingMoeV2_5ForCausalLM",
+  1340	        "MistralLarge3ForCausalLM",
+  1341	        "PixtralForConditionalGeneration",
+  1342	        "MiMoV2ForCausalLM",
+  1343	        "MiMoV2FlashForCausalLM",
+  1344	    ]:
+  1345	        return (3, 1, 4)
+  1346	    elif model_arch in ["Grok1ForCausalLM", "Grok1VForCausalLM"]:
+  1347	        return (5, 4, 8)
+  1348	    else:
+  1349	        return (3, 1, 4)

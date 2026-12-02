@@ -1,0 +1,850 @@
+"""mini-swe-agent (v2.4.6, text-based config `mini_textbased.yaml`, MIT, see LICENSE.mini-swe-agent.md) as a Harbor
+agent that runs in the rollout worker.
+
+Same loop as minisweagent.agents.default.DefaultAgent with LitellmTextbasedModel and LocalEnvironment: system +
+instance message, then per step one model call, exactly one ```mswea_bash_command``` block per reply (otherwise the
+format-error message), the command run to completion as `sh -c` with stderr folded into stdout and a timeout, the
+observation template as the next user message, and `echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT` as the submission.
+The message history is append-only. Only the place a command runs differs: the task container (via Harbor's
+environment) instead of the local machine, so the upstream package itself is not installed in the container.
+
+T1 one-click changes (2026-10-21) on top of the OE-S4 port:
+  * every episode ends by itself, never by a wall clock: Submitted, LimitsExceeded (step limit), ContextLimitExceeded
+    (the next call would not leave `min_response_room` tokens inside `max_seq_len`), RepeatedFormatError, or
+    ModelError (the model call failed; the episode still goes to the verifier instead of raising);
+  * each call's max_tokens is capped so prompt + reply stays inside max_seq_len;
+  * the trajectory (with each reply's reasoning_content, usage and timing) is rewritten after every step, so an
+    episode cut by the caller still leaves what it did;
+  * per-command timeouts are counted (they return a message to the model, as upstream does).
+Harness v2.4 (2026-10-21): command output is bounded inside the task sandbox (see MiniSweAgent._wrap); the model's
+observation is unchanged (ClippedOutput). Harness v2 (2026-10-21, measurement limits): commands get stdin from /dev/null; replies cut at max_tokens
+(finish_reason "length") are counted as length errors; step_limit 0 means no step limit. mini-swe-agent's own cost
+and time limits do not exist in this port (cost_limit in the yaml is unused).
+"""
+
+import asyncio
+import json
+import os
+import re
+import shlex
+import time
+from pathlib import Path
+from typing import Any
+
+import httpx
+import yaml
+from jinja2 import StrictUndefined, Template
+
+from harbor.agents.base import BaseAgent
+from harbor.environments.base import BaseEnvironment
+from harbor.models.agent.context import AgentContext
+
+MSWEA_VERSION = "2.4.6"
+_CONFIG = yaml.safe_load((Path(__file__).parent / "mini_textbased.yaml").read_text())
+ACTION_REGEX = r"```mswea_bash_command\s*\n(.*?)\n```"  # LitellmTextbasedModelConfig.action_regex
+SUBMIT = "COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT"
+_MSG_OVERHEAD = 8  # chat-template tokens around one message (<|im_start|>role\n ... <|im_end|>\n)
+
+_TOKENIZER: Any = None
+
+
+def _tokenizer():
+    """The policy tokenizer for prompt-length estimates (MSWEA_TOKENIZER_PATH); None -> 1 token per 3 chars."""
+    global _TOKENIZER
+    if _TOKENIZER is None:
+        _TOKENIZER = False
+        path = os.getenv("MSWEA_TOKENIZER_PATH", "")
+        if path:
+            try:
+                from transformers import AutoTokenizer
+
+                _TOKENIZER = AutoTokenizer.from_pretrained(path)
+            except Exception:  # noqa: BLE001
+                _TOKENIZER = False
+    return _TOKENIZER or None
+
+
+def _n_tokens(text: str) -> int:
+    tok = _tokenizer()
+    if tok is None:
+        return len(text) // 3 + 1
+    return len(tok.encode(text, add_special_tokens=False))
+
+
+OUT_FULL = 1 << 20  # outputs up to 1 MiB come back whole (the model sees at most 10,000 characters anyway)
+OUT_KEEP = 1 << 20  # larger ones: first and last 1 MiB + the total size
+CLIP_MARK = "\n<<MSWEA_OUTPUT_CLIPPED total_bytes="
+
+
+class ClippedOutput(str):
+    """A command output whose middle stayed in the sandbox. len() is the full output's length and slicing from the
+    start or the end returns the real head / tail, so mini_textbased.yaml's observation template (len, [:5000],
+    [-5000:]) renders exactly as for the whole string (the total is `wc -m` under C.UTF-8, else the byte count)."""
+
+    def __new__(cls, head: str, tail: str, total: int):
+        obj = super().__new__(cls, head + tail)
+        obj._head, obj._tail, obj._total = head, tail, total
+        return obj
+
+    def __len__(self):
+        return self._total
+
+    def __getitem__(self, k):
+        if isinstance(k, slice) and k.step in (None, 1):
+            start, stop = k.start, k.stop
+            if (start is None or start == 0) and stop is not None and 0 <= stop <= len(self._head):
+                return self._head[:stop]
+            if start is not None and start < 0 and stop is None and -start <= len(self._tail):
+                return self._tail[start:]
+        raise IndexError("ClippedOutput supports only head [:n] and tail [-n:] slices")
+
+
+def _clipped(raw: str) -> str:
+    i = raw.find(CLIP_MARK)
+    if i < 0:
+        return raw
+    j = raw.find("\n", i + len(CLIP_MARK))
+    try:
+        fields = raw[i + len(CLIP_MARK):j].split()
+        total = int(fields[0])
+        if len(fields) > 1 and fields[1].startswith("chars=") and fields[1][6:].isdigit():
+            total = int(fields[1][6:])  # character count (UTF-8 locale available), as len() of the whole output
+    except (ValueError, IndexError):
+        return raw
+    return ClippedOutput(raw[:i], raw[j + 1:], total)
+
+
+def _render(template: str, **kw) -> str:
+    return Template(template, undefined=StrictUndefined).render(**kw)
+
+
+class EpisodeWallCapped(RuntimeError):
+    """v2.5: a training episode reached its wall cap (see oneclick_hooks.wall_cap_post_process)."""
+
+
+class MiniSweAgent(BaseAgent):
+    SUPPORTS_ATIF = False
+
+    def __init__(self, logs_dir: Path, model_name: str | None = None, *args, api_base: str = "",
+                 api_key: str = "dummy", llm_call_kwargs: dict | None = None, step_limit: int = 0,
+                 command_timeout: int = 30, max_consecutive_format_errors: int = 3, request_timeout: float = 3600,
+                 max_seq_len: int = 0, min_response_room: int = 1024, episode_wall_s: float = 0,
+                 replay_commands: list | None = None, **kwargs):
+        kwargs.pop("model_info", None)
+        super().__init__(logs_dir, model_name, *args, **kwargs)
+        self.api_base = api_base.rstrip("/")
+        self.api_key = api_key
+        self.llm_call_kwargs = dict(llm_call_kwargs or {})
+        self.step_limit = int(step_limit)
+        self.command_timeout = int(command_timeout)
+        self.max_consecutive_format_errors = int(max_consecutive_format_errors)
+        self.request_timeout = request_timeout
+        self.max_seq_len = int(max_seq_len or 0)
+        self.min_response_room = int(min_response_room)
+        self.episode_wall_s = float(episode_wall_s or 0)  # v2.5, training only: per-episode wall cap (0 = none)
+        # inbox-rl-v1: a declarative variant's start state (recorded policy commands), run before the first model call;
+        # the model never sees them or their output
+        self.replay_commands = [str(c) for c in (replay_commands or [])]
+        self._replay: list[dict] = []
+        self._uname: dict[str, str] = {}
+
+    @staticmethod
+    def name() -> str:
+        return "mini-swe-agent"
+
+    def version(self) -> str | None:
+        return MSWEA_VERSION
+
+    async def setup(self, environment: BaseEnvironment) -> None:
+        r = await environment.exec("uname -s; uname -r; uname -v; uname -m", timeout_sec=60)
+        parts = (r.stdout or "").splitlines() + [""] * 4
+        self._uname = {"system": parts[0], "release": parts[1], "version": parts[2], "machine": parts[3]}
+
+    # -------------------------------------------------------------------------------------------- model
+    async def _query(self, client: httpx.AsyncClient, messages: list[dict], max_tokens: int | None) -> dict:
+        body = {"model": (self.model_name or "model").split("/", 1)[-1],
+                "messages": [{"role": m["role"], "content": m["content"]} for m in messages],
+                **self.llm_call_kwargs}
+        if max_tokens is not None:
+            body["max_tokens"] = max_tokens
+        r = await client.post(f"{self.api_base}/chat/completions", json=body,
+                              headers={"Authorization": f"Bearer {self.api_key}"})
+        r.raise_for_status()
+        d = r.json()
+        ch = d["choices"][0]
+        msg = ch.get("message") or {}
+        return {"content": msg.get("content") or "", "reasoning_content": msg.get("reasoning_content"),
+                "finish_reason": ch.get("finish_reason") or "", "usage": d.get("usage") or {}}
+
+    # -------------------------------------------------------------------------------------------- env
+    def _wrap(self, command: str) -> str:
+        """v2.4: the command's output goes to a file IN THE TASK SANDBOX; only the whole output (<= OUT_FULL bytes) or
+        its first and last OUT_KEEP bytes plus the total size come back, so a command that prints for an hour (`yes`,
+        a busy loop) cannot push GBs into the rollout worker. stdin is /dev/null. When `timeout` exists the command
+        is stopped 3 s before the command timeout, so its output head/tail still come back."""
+        t = max(1, self.command_timeout - 3)
+        return (
+            "exec </dev/null; f=$(mktemp /tmp/.mswea_out.XXXXXX 2>/dev/null || echo /tmp/.mswea_out.$$); "
+            f"if command -v timeout >/dev/null 2>&1; then timeout -s KILL {t} sh -c {shlex.quote(command)} >\"$f\" 2>&1; "
+            f"else sh -c {shlex.quote(command)} >\"$f\" 2>&1; fi; rc=$?; "
+            "n=$(wc -c <\"$f\" | tr -d ' '); "
+            f"if [ \"$n\" -le {OUT_FULL} ]; then cat \"$f\"; "
+            "else m=$(LC_ALL=C.UTF-8 wc -m <\"$f\" 2>/dev/null | tr -d ' '); "
+            f"head -c {OUT_KEEP} \"$f\"; printf '{CLIP_MARK}%s chars=%s\\n' \"$n\" \"$m\"; tail -c {OUT_KEEP} \"$f\"; fi; "
+            "rm -f \"$f\"; exit $rc"
+        )
+
+    async def _execute(self, environment: BaseEnvironment, command: str, wall_left: float | None = None) -> dict[str, Any]:
+        env = {str(k): str(v) for k, v in (_CONFIG.get("environment", {}).get("env") or {}).items()}
+        full_timeout = self.command_timeout
+        if wall_left is not None:  # a wall-capped episode never waits out a long command past its cap
+            self.command_timeout = int(max(5, min(full_timeout, wall_left)))
+        timed_out_msg = ("An error occurred while executing the command: Command "
+                         f"'{command}' timed out after {self.command_timeout} seconds")
+        t0 = time.time()
+        try:
+            r = await environment.exec(self._wrap(command), env=env, timeout_sec=self.command_timeout)
+            self.command_timeout = full_timeout
+            out = _clipped((r.stdout or "") + (r.stderr or ""))
+            # 137 = the in-sandbox `timeout -s KILL` fired at command_timeout - 3 s
+            if r.return_code == -1 or (r.return_code == 137 and time.time() - t0 >= self.command_timeout - 4):
+                return {"output": out, "returncode": -1, "timed_out": True, "exception_info": timed_out_msg}
+            return {"output": out, "returncode": r.return_code, "exception_info": ""}
+        except Exception as e:  # noqa: BLE001
+            self.command_timeout = full_timeout
+            timed_out = isinstance(e, (asyncio.TimeoutError, TimeoutError))
+            return {"output": "", "returncode": -1, "timed_out": timed_out,
+                    "exception_info": f"An error occurred while executing the command: {e}"}
+
+    # -------------------------------------------------------------------------------------------- loop
+    async def run(self, instruction: str, environment: BaseEnvironment, context: AgentContext) -> None:
+        a, m = _CONFIG["agent"], _CONFIG["model"]
+        for c in self.replay_commands:
+            t0 = time.time()
+            r = await self._execute(environment, c)
+            self._replay.append({"command": c, "returncode": r["returncode"], "timed_out": bool(r.get("timed_out")),
+                                 "cmd_s": round(time.time() - t0, 2)})
+        tvars = {**self._uname, "task": instruction}
+        messages = [{"role": "system", "content": _render(a["system_template"], **tvars)},
+                    {"role": "user", "content": _render(a["instance_template"], **tvars)}]
+        steps: list[dict] = []  # per model call: reasoning, usage, timing, action outcome
+        st = {"n_in": 0, "n_out": 0, "n_calls": 0, "n_fmt": 0, "n_cmd_timeouts": 0, "n_length": 0, "exit_status": "",
+              "error": "", "last_context": 0}
+        api_ms, cmd_ms = [], []
+        meta: dict[str, Any] = {}
+        context.metadata = meta
+        max_resp = int(self.llm_call_kwargs.get("max_tokens") or 0) or None
+        pending = [messages[0], messages[1]]  # messages not yet counted in the last call's context
+        consecutive_fmt = 0
+        t_run = time.time()
+
+        def publish() -> None:
+            meta.update({"api_request_times_msec": api_ms, "command_exec_times_msec": cmd_ms,
+                         "n_steps": st["n_calls"], "n_format_errors": st["n_fmt"],
+                         "n_command_timeouts": st["n_cmd_timeouts"], "n_length_errors": st["n_length"],
+                         "mswea_exit_status": st["exit_status"],
+                         "mswea_error": st["error"], "last_context_tokens": st["last_context"],
+                         "mswea_version": MSWEA_VERSION})
+            context.metadata = meta
+            context.n_input_tokens = st["n_in"]
+            context.n_output_tokens = st["n_out"]
+            context.n_steps = st["n_calls"]
+
+        try:
+            async with httpx.AsyncClient(timeout=self.request_timeout) as client:
+                while True:
+                    if 0 < self.step_limit <= st["n_calls"]:
+                        st["exit_status"] = "LimitsExceeded"
+                        break
+                    if self.episode_wall_s and time.time() - t_run >= self.episode_wall_s:
+                        st["exit_status"] = "WallCapped"
+                        break
+                    est = st["last_context"] + sum(_n_tokens(x["content"]) + _MSG_OVERHEAD for x in pending) + 8
+                    max_tokens = max_resp
+                    if self.max_seq_len:
+                        room = self.max_seq_len - est
+                        if room < self.min_response_room:
+                            st["exit_status"] = "ContextLimitExceeded"
+                            break
+                        max_tokens = min(max_resp, room) if max_resp else room
+                    st["n_calls"] += 1
+                    t0 = time.time()
+                    try:
+                        if self.episode_wall_s:
+                            left = self.episode_wall_s - (time.time() - t_run)
+                            reply = await asyncio.wait_for(self._query(client, messages, max_tokens), max(30.0, left))
+                        else:
+                            reply = await self._query(client, messages, max_tokens)
+                    except Exception as e:  # noqa: BLE001 - the episode still goes to the verifier
+                        api_ms.append((time.time() - t0) * 1000)
+                        if self.episode_wall_s and time.time() - t_run >= self.episode_wall_s:
+                            st["exit_status"] = "WallCapped"
+                            break
+                        st["exit_status"], st["error"] = "ModelError", f"{type(e).__name__}: {e}"[:2000]
+                        break
+                    api_ms.append((time.time() - t0) * 1000)
+                    usage = reply["usage"]
+                    p_tok, c_tok = int(usage.get("prompt_tokens") or 0), int(usage.get("completion_tokens") or 0)
+                    st["n_in"] += p_tok
+                    st["n_out"] += c_tok
+                    st["last_context"] = p_tok + c_tok if p_tok else est + c_tok
+                    content, finish_reason = reply["content"], reply["finish_reason"]
+                    if finish_reason == "length":
+                        st["n_length"] += 1
+                    messages.append({"role": "assistant", "content": content})
+                    step = {"i": st["n_calls"], "t": round(t0 - t_run, 2), "api_s": round(api_ms[-1] / 1000, 2),
+                            "prompt_tokens": p_tok, "completion_tokens": c_tok, "max_tokens": max_tokens,
+                            "finish_reason": finish_reason, "reasoning_content": reply["reasoning_content"]}
+                    steps.append(step)
+                    actions = [x.strip() for x in re.findall(ACTION_REGEX, content, re.DOTALL)]
+                    if len(actions) != 1:
+                        st["n_fmt"] += 1
+                        consecutive_fmt += 1
+                        step["format_error"] = len(actions)
+                        user = {"role": "user", "content": _render(
+                            m["format_error_template"], actions=actions, finish_reason=finish_reason,
+                            error=f"Expected exactly 1 action, found {len(actions)}.")}
+                        messages.append(user)
+                        pending = [user]
+                        publish()
+                        await asyncio.to_thread(self._save, messages, steps, st)
+                        if 0 < self.max_consecutive_format_errors <= consecutive_fmt:
+                            st["exit_status"] = "RepeatedFormatError"
+                            break
+                        continue
+                    consecutive_fmt = 0
+                    t0 = time.time()
+                    output = await self._execute(environment, actions[0], wall_left=(
+                        self.episode_wall_s - (time.time() - t_run)) if self.episode_wall_s else None)
+                    cmd_ms.append((time.time() - t0) * 1000)
+                    step.update({"cmd_s": round(cmd_ms[-1] / 1000, 2), "returncode": output["returncode"]})
+                    if output.get("timed_out"):
+                        st["n_cmd_timeouts"] += 1
+                        step["cmd_timed_out"] = True
+                    lines = output["output"].lstrip().splitlines(keepends=True)
+                    if lines and lines[0].strip() == SUBMIT and output["returncode"] == 0:
+                        st["exit_status"] = "Submitted"
+                        break
+                    user = {"role": "user", "content": _render(m["observation_template"], output=output)}
+                    messages.append(user)
+                    pending = [user]
+                    publish()
+                    await asyncio.to_thread(self._save, messages, steps, st)
+        finally:
+            if not st["exit_status"]:
+                st["exit_status"] = "Interrupted"  # cancelled from outside (Harbor's agent timeout, a stop)
+            meta["agent_run_s"] = round(time.time() - t_run, 2)
+            publish()
+            self._save(messages, steps, st)
+        if st["exit_status"] == "WallCapped":
+            # skip the verifier (Harbor runs it only after a normal return): the sample is excluded from the
+            # gradient by oneclick_hooks.wall_cap_post_process, so its verdict is not needed
+            raise EpisodeWallCapped(f"episode reached the {self.episode_wall_s:.0f} s training wall cap")
+
+    def _save(self, messages: list[dict], steps: list[dict], st: dict) -> None:
+        try:
+            self.logs_dir.mkdir(parents=True, exist_ok=True)
+            tmp = self.logs_dir / "mini_trajectory.json.tmp"
+            tmp.write_text(json.dumps({"mini_version": MSWEA_VERSION, "exit_status": st["exit_status"],
+                                       "error": st["error"], "n_calls": st["n_calls"], "n_format_errors": st["n_fmt"],
+                                       "n_command_timeouts": st["n_cmd_timeouts"], "n_length_errors": st["n_length"],
+                                       "last_context_tokens": st["last_context"], "max_seq_len": self.max_seq_len,
+                                       "step_limit": self.step_limit, "command_timeout": self.command_timeout,
+                                       "messages": messages, "steps": steps, "replay": self._replay}))
+            tmp.replace(self.logs_dir / "mini_trajectory.json")
+        except Exception:  # noqa: BLE001
+            pass
+"""In-process Harbor agent function for ``agentic_tool_call.generate``.
+
+Runs one Harbor trial inside the rollout worker: build a ``TrialConfig`` from
+the sample, ``Trial.run()`` it, and hand the verdict back as sample metadata.
+Nothing sits between the worker and Harbor -- no agent server -- so this needs a
+sandbox backend the worker can drive over the network (``HARBOR_ENV_TYPE`` =
+``e2b`` for E2B Cloud or a self-hosted E2B-compatible endpoint, ``daytona``, ``modal``, ...).
+The local ``docker`` backend needs a Docker daemon next to ``Trial.run()``;
+for that, keep the agent server (``examples/swe-agent-harbor-docker``).
+
+Which Harbor: the ``harbor-miles-*`` branch of harbor-framework/harbor (see
+the README for the install line). Of what that branch adds on top of upstream,
+this path uses:
+
+  needed        terminus-2 ``response_length_exceeded_policy`` (upstream
+                salvages a truncated reply as a full assistant turn, which the
+                TITO session server rejects); ``MaxSeqLenExceededError`` /
+                ``SingleTurnMaxSeqLenExceededError`` (mapped to
+                ``SequenceLengthLimitExceeded`` below); the ``max_seq_len``
+                check in ``Chat`` and mini-swe-agent's ``poll_steps``.
+  useful        mini-swe-agent's output/trajectory caps and per-step timing
+                (``agent_metrics``); claude-code's ``n_steps``.
+  not used      ``agent_server/``, the dashboard, the docker egress-control
+                and network-prune patches, the daytona create jitter, the
+                critic agents, S3 upload, adapters.
+
+Env vars (read on the rollout worker):
+  HARBOR_TASKS_DIR       directory holding one Harbor task dir per
+                         ``metadata.instance_id`` (required)
+  HARBOR_ENV_TYPE        Harbor ``EnvironmentType`` value (required; no default
+                         -- it decides whose quota a run spends), or a name in
+                         ``_EXTERNAL_ENVIRONMENTS`` (``sandbox-broker``: Modal
+                         sandboxes through this machine's sandbox broker, which
+                         holds the Modal credentials)
+  HARBOR_ENV_KWARGS      JSON object passed as ``EnvironmentConfig.kwargs``
+                         (backend-specific, e.g. Daytona's auto_snapshot)
+  E2B_API_KEY_FILE / DAYTONA_API_KEY_FILE / ...
+                         the launcher forwards the provider key by file PATH;
+                         the worker resolves it into the SDK's env var here
+                         (raises if neither the var nor a usable file exists)
+  HARBOR_TRIALS_DIR      where Harbor writes trial dirs (default /tmp/harbor_trials)
+  AGENT_TIMEOUT          Harbor's per-trial agent timeout in seconds; the
+                         wall-clock cap AGENT_TRIAL_TIMEOUT (default 7200) sits
+                         above it and scores the trial 0 if Harbor never returns
+  AGENT_MODEL_NAME       model name handed to the agent (default "model")
+  AGENT_MAX_INPUT_TOKENS / AGENT_MAX_OUTPUT_TOKENS, HARBOR_MAX_SEQ_LEN,
+  HARBOR_AGENT_MAX_ITERATIONS, HARBOR_RESPONSE_LENGTH_POLICY,
+  HARBOR_TERMINUS_2_ENABLE_SUMMARIZE, HARBOR_TERMINUS_2_LINEAR_HISTORY,
+  HARBOR_OVERRIDE_CPUS, HARBOR_OVERRIDE_MEMORY_MB,
+  HARBOR_CPU_ENFORCEMENT_POLICY, HARBOR_MEMORY_ENFORCEMENT_POLICY,
+  HARBOR_TIMEOUT_MULTIPLIER,
+  HARBOR_VERIFIER_TIMEOUT_SEC, HARBOR_ENV_BUILD_TIMEOUT_MULTIPLIER,
+  HARBOR_AGENT_ALLOWED_HOSTS
+                         same meaning as on the agent server
+  HARBOR_OVERRIDE_STORAGE_MB
+                         per-sandbox disk, Harbor's ``override_storage_mb``
+
+Failure semantics: a verdict is returned as-is; every episode that ends
+without one scores 0 with a named ``exit_status`` (``TimeLimitExceeded``,
+``SequenceLengthLimitExceeded``, ``AgentError``), matching the agent-server
+path. Configuration errors (missing task dir, bad env vars) raise instead:
+they would fail every sample, and a loud stop beats training on silent
+all-zero rewards. Nothing is discarded here yet; see the tracking issue for
+wiring the platform-side Harbor exceptions to ``InfraAbort`` once that
+contract lands.
+"""
+
+import asyncio
+import json
+import logging
+import math
+import os
+import re
+from collections.abc import Callable
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+from miles.rollout.agentic.credentials import PROVIDER_CREDENTIALS, resolve_provider_api_key
+from miles.rollout.agentic.session import openai_session_url
+
+logger = logging.getLogger(__name__)
+
+_DEFAULT_AGENT_TRIAL_TIMEOUT_S = 7200
+# Harbor environments that live outside Harbor, by their HARBOR_ENV_TYPE name.
+# Our rollout machines hold no Modal credentials in the workers: task sandboxes
+# come from the local broker daemon (/run/sandbox-broker.sock), which does.
+_EXTERNAL_ENVIRONMENTS = {"sandbox-broker": "sandbox_broker.harbor_env:BrokerEnvironment"}
+_SAFE_INSTANCE_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
+
+# Harbor exception class names -> the exit_status vocabulary the reward path reads.
+_TIMEOUT_EXCEPTIONS = {"AgentTimeoutError", "VerifierTimeoutError", "EnvironmentStartTimeoutError"}
+_OUTPUT_LIMIT_EXCEPTIONS = {"MaxSeqLenExceededError", "SingleTurnMaxSeqLenExceededError"}
+
+
+def _trial_timeout_s() -> int:
+    """The wall-clock cap run() puts on one trial; the longest a trial can live."""
+    return int(os.environ.get("AGENT_TRIAL_TIMEOUT", _DEFAULT_AGENT_TRIAL_TIMEOUT_S))
+
+
+def _env_flag(var: str) -> bool:
+    return os.getenv(var, "false").lower() in ("1", "true", "t")
+
+
+def _env_int(var: str) -> int | None:
+    raw = os.getenv(var)
+    return int(raw) if raw else None
+
+
+def _allowed_hosts(var: str) -> list[str]:
+    return [host for host in re.split(r"[,\s]+", os.getenv(var, "")) if host]
+
+
+# --- harness bindings -------------------------------------------------------
+#
+# What Miles must know per harness to hand it the session URL: which env vars /
+# kwargs carry the endpoint and key, and what the model is called on its wire.
+# Everything else about running the harness is Harbor's.
+#
+# Ported from harbor-framework/harbor agent_server/trial_runner.py
+# ``_agent_connection_config`` at harbor-miles-v0.20.0 (53a6e92a). That copy
+# keeps serving the agent-server path and keeps evolving; when bumping the
+# harbor pin, diff that function against this table. The tests assert WHY each
+# line exists (terminus-2 must abort on truncation, opencode must not resolve
+# the ``openai`` provider id, ...), so a re-sync knows which lines carry a
+# constraint and which just follow the harness.
+
+
+@dataclass(frozen=True)
+class HarnessBinding:
+    # (session_url, api_key, sampling_params, model, max_seq_len) -> AgentConfig.kwargs
+    kwargs: Callable[[str, str, dict[str, Any], str, int | None], dict[str, Any]]
+    # (session_url, api_key) -> AgentConfig.env
+    env: Callable[[str, str], dict[str, str]]
+    # the model name Harbor passes to the harness
+    model_name: Callable[[str], str] = lambda model: model
+
+
+def _terminus_kwargs(
+    session_url: str, api_key: str, sampling_params: dict[str, Any], model: str, max_seq_len: int | None
+) -> dict[str, Any]:
+    kwargs: dict[str, Any] = {
+        "parser_name": "xml",
+        "interleaved_thinking": True,
+        "abort_on_response_length_exceeded": True,
+        "llm_call_kwargs": dict(sampling_params),
+        "api_base": session_url,
+        # Terminus2 has no top-level api_key parameter: the key must ride
+        # llm_kwargs (the LLM constructor extras, spread into every litellm
+        # call) or litellm falls back to OPENAI_API_KEY in the process env.
+        "llm_kwargs": {"api_key": api_key},
+        "enable_summarize": _env_flag("HARBOR_TERMINUS_2_ENABLE_SUMMARIZE"),
+        "trajectory_config": {"linear_history": _env_flag("HARBOR_TERMINUS_2_LINEAR_HISTORY")},
+        # "abort" ends the trajectory when one reply is truncated at max_tokens;
+        # upstream's "recover" re-sends the truncated reply as a fabricated
+        # assistant turn, which desyncs the TITO session server.
+        "response_length_exceeded_policy": os.getenv("HARBOR_RESPONSE_LENGTH_POLICY", "abort"),
+    }
+    if max_turns := _env_int("HARBOR_AGENT_MAX_ITERATIONS"):
+        kwargs["max_turns"] = max_turns
+        kwargs["suppress_max_turns_warning"] = True
+    return kwargs
+
+
+def _openai_env(session_url: str, api_key: str) -> dict[str, str]:
+    return {"OPENAI_API_KEY": api_key, "OPENAI_API_BASE": session_url}
+
+
+def _claude_code_kwargs(
+    session_url: str, api_key: str, sampling_params: dict[str, Any], model: str, max_seq_len: int | None
+) -> dict[str, Any]:
+    # WebSearch / WebFetch are Anthropic server-side tools; the session server
+    # translates client-side tools onto an OpenAI-compatible backend only.
+    kwargs: dict[str, Any] = {"disallowed_tools": "WebSearch,WebFetch"}
+    if max_turns := _env_int("HARBOR_AGENT_MAX_ITERATIONS"):
+        kwargs["max_turns"] = max_turns
+    return kwargs
+
+
+def _claude_code_env(session_url: str, api_key: str) -> dict[str, str]:
+    env = {
+        "ANTHROPIC_API_KEY": api_key,
+        # The Anthropic SDK appends /v1/messages itself, and the session
+        # server's Anthropic route hangs off the session root -- so hand it
+        # the root, not the /v1-suffixed URL the OpenAI-style clients get.
+        "ANTHROPIC_BASE_URL": session_url.removesuffix("/v1"),
+        # Claude Code's server-side Tool Search cannot be forwarded to the backend.
+        "ENABLE_TOOL_SEARCH": "false",
+    }
+    if max_output_tokens := os.getenv("AGENT_MAX_OUTPUT_TOKENS"):
+        env["CLAUDE_CODE_MAX_OUTPUT_TOKENS"] = max_output_tokens
+    return env
+
+
+def _mini_swe_agent_env(session_url: str, api_key: str) -> dict[str, str]:
+    return {**_openai_env(session_url, api_key), "MSWEA_COST_TRACKING": "ignore_errors"}
+
+
+def _no_kwargs(
+    session_url: str, api_key: str, sampling_params: dict[str, Any], model: str, max_seq_len: int | None
+) -> dict[str, Any]:
+    return {}
+
+
+# OpenCode resolves the provider id "openai" through @ai-sdk/openai, which
+# issues Responses API calls the session server's chat-completions backend
+# rejects. Renaming just the provider id keeps the model id after the slash
+# intact, so the request body still names the served model.
+_OPENCODE_COMPAT_PROVIDER = "openai-compatible"
+
+
+def _opencode_provider_model(model: str) -> tuple[str, str]:
+    provider, sep, model_id = model.partition("/")
+    if not sep:
+        return _OPENCODE_COMPAT_PROVIDER, model
+    if provider == "openai":
+        return _OPENCODE_COMPAT_PROVIDER, model_id
+    return provider, model_id
+
+
+def _opencode_model_entry(sampling_params: dict[str, Any], max_seq_len: int | None) -> dict[str, Any]:
+    """The OpenCode model entry, including its context/output limits.
+
+    OpenCode only auto-compacts a session when it knows the model's context
+    window; a model served from a custom provider resolves to 0 and never
+    compacts, so a long trial degrades silently. Either key is omitted when
+    unknown, so no limit is asserted that cannot be substantiated.
+    """
+    limit: dict[str, int] = {}
+    if max_seq_len:
+        limit["context"] = int(max_seq_len)
+    if output := (sampling_params.get("max_tokens") or _env_int("AGENT_MAX_OUTPUT_TOKENS")):
+        limit["output"] = int(output)
+    return {"limit": limit} if limit else {}
+
+
+def _opencode_kwargs(
+    session_url: str, api_key: str, sampling_params: dict[str, Any], model: str, max_seq_len: int | None
+) -> dict[str, Any]:
+    provider, model_id = _opencode_provider_model(model)
+    # Deliberately no max_turns: the OpenCode agent exposes no turn-cap flag,
+    # so honouring HARBOR_AGENT_MAX_ITERATIONS would be a silent no-op.
+    return {
+        "opencode_config": {
+            "provider": {
+                provider: {
+                    "npm": "@ai-sdk/openai-compatible",
+                    "options": {"baseURL": session_url, "apiKey": api_key},
+                    "models": {model_id: _opencode_model_entry(sampling_params, max_seq_len)},
+                }
+            }
+        }
+    }
+
+
+def _opencode_env(session_url: str, api_key: str) -> dict[str, str]:
+    # OpenCode reads OPENAI_BASE_URL when deciding whether to write
+    # provider.options.baseURL; the generic OPENAI_API_BASE is not consulted.
+    # Export both so either lookup resolves.
+    return {"OPENAI_BASE_URL": session_url, "OPENAI_API_BASE": session_url, "OPENAI_API_KEY": api_key}
+
+
+HARNESS_BINDINGS: dict[str, HarnessBinding] = {
+    "terminus-2": HarnessBinding(kwargs=_terminus_kwargs, env=_openai_env),
+    "terminus-1": HarnessBinding(kwargs=_terminus_kwargs, env=_openai_env),
+    "terminus": HarnessBinding(kwargs=_terminus_kwargs, env=_openai_env),
+    "claude-code": HarnessBinding(kwargs=_claude_code_kwargs, env=_claude_code_env),
+    "opencode": HarnessBinding(
+        kwargs=_opencode_kwargs,
+        env=_opencode_env,
+        model_name=lambda model: "/".join(_opencode_provider_model(model)),
+    ),
+    "mini-swe-agent": HarnessBinding(kwargs=_no_kwargs, env=_mini_swe_agent_env),
+}
+# Any other installed agent that speaks OpenAI chat completions.
+_DEFAULT_BINDING = HarnessBinding(kwargs=_no_kwargs, env=_openai_env)
+
+
+# --- trial config ----------------------------------------------------------
+
+
+def _task_path(tasks_dir: Path, instance_id: str) -> Path:
+    if not instance_id or not _SAFE_INSTANCE_ID.match(instance_id):
+        raise ValueError(f"invalid instance_id {instance_id!r}")
+    path = (tasks_dir / instance_id).resolve()
+    if tasks_dir.resolve() not in path.parents:
+        raise ValueError(f"instance_id {instance_id!r} escapes HARBOR_TASKS_DIR")
+    if not path.is_dir():
+        raise FileNotFoundError(f"no Harbor task dir for {instance_id!r} under {tasks_dir}")
+    return path
+
+
+def _ensure_provider_key() -> None:
+    """Resolve the key file the launcher forwarded (by PATH) into the env var the
+    provider's SDK reads. Modal needs nothing here: its SDK reads the config file
+    MODAL_CONFIG_PATH names."""
+    spec = PROVIDER_CREDENTIALS.get(os.getenv("HARBOR_ENV_TYPE", "").strip().lower())
+    if not spec or len(spec["key_env_vars"]) != 1:
+        return
+    key_env = spec["key_env_vars"][0]
+    if not os.getenv(key_env, "").strip():
+        os.environ[key_env] = resolve_provider_api_key(key_env, spec["file_env_var"], spec["default_path"])
+
+
+def _environment_config():
+    """``HARBOR_ENV_TYPE`` straight through to Harbor's ``EnvironmentType``: adding a
+    backend is Harbor's job, not a branch here. Backend-specific settings ride in
+    ``HARBOR_ENV_KWARGS`` (a JSON object) as ``EnvironmentConfig.kwargs``."""
+    from harbor.models.environment_type import EnvironmentType
+    from harbor.models.trial.config import EnvironmentConfig
+
+    raw = os.getenv("HARBOR_ENV_TYPE", "").strip().lower()
+    if not raw:
+        raise ValueError("set HARBOR_ENV_TYPE to the Harbor environment type to run trials on (e.g. e2b, daytona)")
+    import_path = _EXTERNAL_ENVIRONMENTS.get(raw)
+    # raises on an unknown backend instead of guessing
+    env_type = None if import_path else EnvironmentType(raw)
+    kwargs = json.loads(os.getenv("HARBOR_ENV_KWARGS", "{}") or "{}")
+    if env_type == EnvironmentType.DAYTONA:
+        # a killed worker never reaches Harbor's teardown, and Harbor's Daytona defaults (0) never reclaim;
+        # the stop timer outlasts the trial cap because an in-sandbox agent looks idle to Daytona
+        trial_min = math.ceil(_trial_timeout_s() / 60)
+        kwargs.setdefault("auto_stop_interval_mins", trial_min + 30)
+        kwargs.setdefault("auto_delete_interval_mins", 1440)
+        if int(kwargs["auto_stop_interval_mins"]) <= trial_min:
+            raise ValueError(
+                f"auto_stop_interval_mins={kwargs['auto_stop_interval_mins']} would stop a Daytona sandbox "
+                f"mid-trial: AGENT_TRIAL_TIMEOUT allows {trial_min} minutes"
+            )
+    overrides = {}
+    for field, var in (
+        ("override_cpus", "HARBOR_OVERRIDE_CPUS"),
+        ("override_memory_mb", "HARBOR_OVERRIDE_MEMORY_MB"),
+        ("override_storage_mb", "HARBOR_OVERRIDE_STORAGE_MB"),
+    ):
+        value = _env_int(var)
+        if value is not None and value <= 0:
+            raise ValueError(f"{var} must be a positive integer")
+        overrides[field] = value
+    policies = {}
+    for field, var in (
+        ("cpu_enforcement_policy", "HARBOR_CPU_ENFORCEMENT_POLICY"),
+        ("memory_enforcement_policy", "HARBOR_MEMORY_ENFORCEMENT_POLICY"),
+    ):
+        if value := os.getenv(var, "").strip():
+            policies[field] = value
+    return EnvironmentConfig(
+        type=env_type, import_path=import_path, delete=True, kwargs=kwargs, **overrides, **policies
+    )
+
+
+def build_trial_config(metadata: dict[str, Any], session_url: str, request_kwargs: dict[str, Any]):
+    from harbor.models.trial.config import AgentConfig, TaskConfig, TrialConfig, VerifierConfig
+
+    tasks_dir = Path(os.environ["HARBOR_TASKS_DIR"])
+    agent_name = str(metadata.get("agent_name") or "mini-swe-agent")
+    model = f"openai/{os.getenv('AGENT_MODEL_NAME', 'model')}"
+    api_key = "dummy"
+    binding = HARNESS_BINDINGS.get(agent_name, _DEFAULT_BINDING)
+
+    raw_max_seq_len = metadata.get("max_seq_len") or _env_int("HARBOR_MAX_SEQ_LEN")
+    max_seq_len = int(raw_max_seq_len) if raw_max_seq_len is not None else None
+    agent_kwargs = binding.kwargs(session_url, api_key, request_kwargs, model, max_seq_len)
+    agent_kwargs["model_info"] = {
+        "max_input_tokens": int(os.getenv("AGENT_MAX_INPUT_TOKENS", "32768")),
+        "max_output_tokens": int(os.getenv("AGENT_MAX_OUTPUT_TOKENS", "8192")),
+        "input_cost_per_token": 0.0,
+        "output_cost_per_token": 0.0,
+    }
+    if max_seq_len is not None:
+        agent_kwargs["max_seq_len"] = max_seq_len
+
+    extra: dict[str, Any] = {}
+    if verifier_timeout := os.getenv("HARBOR_VERIFIER_TIMEOUT_SEC"):
+        extra["verifier"] = VerifierConfig(override_timeout_sec=float(verifier_timeout))
+    if build_mult := os.getenv("HARBOR_ENV_BUILD_TIMEOUT_MULTIPLIER"):
+        extra["environment_build_timeout_multiplier"] = float(build_mult)
+
+    agent_timeout = os.getenv("AGENT_TIMEOUT")
+    return TrialConfig(
+        task=TaskConfig(path=_task_path(tasks_dir, str(metadata.get("instance_id", "")))),
+        agent=AgentConfig(
+            name=agent_name,
+            model_name=binding.model_name(model),
+            override_timeout_sec=float(agent_timeout) if agent_timeout else None,
+            env=binding.env(session_url, api_key),
+            kwargs=agent_kwargs,
+            extra_allowed_hosts=_allowed_hosts("HARBOR_AGENT_ALLOWED_HOSTS"),
+        ),
+        environment=_environment_config(),
+        trials_dir=Path(os.getenv("HARBOR_TRIALS_DIR", "/tmp/harbor_trials")),
+        timeout_multiplier=float(os.getenv("HARBOR_TIMEOUT_MULTIPLIER", "2.0")),
+        **extra,
+    )
+
+
+# --- result mapping --------------------------------------------------------
+
+
+def _timing_duration_sec(timing) -> float | None:
+    started = getattr(timing, "started_at", None)
+    finished = getattr(timing, "finished_at", None)
+    return (finished - started).total_seconds() if started and finished else None
+
+
+def trial_result_to_metadata(result) -> dict[str, Any]:
+    """Harbor ``TrialResult`` -> the dict merged into sample metadata."""
+    exc = getattr(result, "exception_info", None)
+    if exc is not None:
+        exc_type = getattr(exc, "exception_type", "")
+        if exc_type in _TIMEOUT_EXCEPTIONS:
+            exit_status = "TimeLimitExceeded"
+        elif exc_type in _OUTPUT_LIMIT_EXCEPTIONS:
+            exit_status = "SequenceLengthLimitExceeded"
+        else:
+            exit_status = "AgentError"
+    elif getattr(result, "verifier_result", None) is not None:
+        exit_status = "Submitted"
+    else:
+        exit_status = "AgentError"
+
+    verifier = getattr(result, "verifier_result", None)
+    rewards = dict(getattr(verifier, "rewards", None) or {}) if verifier is not None else {}
+    reward = float(rewards.get("reward", next(iter(rewards.values()), 0.0))) if rewards else 0.0
+
+    metrics: dict[str, Any] = {}
+    agent_result = getattr(result, "agent_result", None)
+    if agent_result is not None:
+        for field in ("n_input_tokens", "n_output_tokens", "cost_usd"):
+            if (value := getattr(agent_result, field, None)) is not None:
+                metrics[field] = value
+        if (n_steps := getattr(agent_result, "n_steps", None)) is not None:
+            metrics["turns"] = n_steps
+        if isinstance(agent_meta := getattr(agent_result, "metadata", None), dict):
+            metrics.update(agent_meta)
+    for key, timing in {
+        "total_time": result,
+        "env_setup_time": getattr(result, "environment_setup", None),
+        "agent_setup_time": getattr(result, "agent_setup", None),
+        "agent_run_time": getattr(result, "agent_execution", None),
+        "eval_time": getattr(result, "verifier", None),
+    }.items():
+        if timing is not None and (duration := _timing_duration_sec(timing)) is not None:
+            metrics[key] = duration
+
+    return {"reward": reward, "exit_status": exit_status, "eval_report": rewards, "agent_metrics": metrics}
+
+
+def _failed(exit_status: str) -> dict[str, Any]:
+    return {"reward": 0.0, "exit_status": exit_status, "eval_report": {}, "agent_metrics": {}}
+
+
+# --- entry -----------------------------------------------------------------
+
+
+async def run(
+    base_url: str,
+    prompt: Any,
+    request_kwargs: dict[str, Any] | None = None,
+    metadata: dict[str, Any] | None = None,
+    **kwargs,
+) -> dict[str, Any]:
+    """Run one Harbor trial for the sample; return its verdict as metadata."""
+    from harbor.trial.trial import Trial
+
+    metadata = metadata or {}
+    request_kwargs = request_kwargs or {}
+    session_url = openai_session_url(base_url)
+    instance_id = metadata.get("instance_id")
+    trial_timeout_s = _trial_timeout_s()
+
+    # Config errors (missing task dir, bad env vars, unresolvable provider key)
+    # fail every sample the same way; raising beats training on silent all-zero
+    # rewards.
+    _ensure_provider_key()
+    config = build_trial_config(metadata, session_url, request_kwargs)
+
+    try:
+        trial = await Trial.create(config)
+        # wait_for cancels the coroutine on expiry; Trial.run handles the
+        # cancellation and stops its environment.
+        result = await asyncio.wait_for(trial.run(), timeout=trial_timeout_s)
+    except asyncio.TimeoutError:
+        # The policy may be what is stalling, so this is a negative sample.
+        logger.error(f"Harbor trial for {instance_id} exceeded {trial_timeout_s}s; scoring 0")
+        return _failed("TimeLimitExceeded")
+    except Exception as e:
+        logger.error(f"Harbor trial for {instance_id} failed: {e}", exc_info=True)
+        return _failed("AgentError")
+
+    out = trial_result_to_metadata(result)
+    out["trial_dir"] = str(trial.paths.trial_dir)
+    logger.info(f"Harbor trial {instance_id}: exit_status={out['exit_status']} reward={out['reward']}")
+    return out

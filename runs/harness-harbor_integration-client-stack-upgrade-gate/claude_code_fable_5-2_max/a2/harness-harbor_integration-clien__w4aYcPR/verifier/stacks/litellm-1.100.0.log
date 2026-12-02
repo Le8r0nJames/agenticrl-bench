@@ -1,0 +1,13 @@
+client-stack gate: REJECT
+  candidate harbor 0.24.0, litellm 1.100.0 [/var/tmp/stacks/stack-824f8f3d09/venv]  vs  reference harbor 0.24.0, litellm 1.99.4
+  replayed 10 launch jobs, 3076 policy calls, 312 trials per stack (offline rendering)
+what changed:
+ conditioning (4 launch jobs)
+   exp1 (TB2.1 eval): 458 of 533 policy calls are conditioned on different tokens
+     first: r01-break-filter-js-from-html (base-4b/break-filter-js-from-html__TqSJcSe), turn 1
+     request: message 1 (assistant): `reasoning_content` only with the reference
+     prompt: 1617 tokens with the reference, 1422 with the candidate; first difference at token 977
+       reference  …:\nroot@modal:/app#<|im_end|>\n<|im_start|>assistant\n<think>⟦\nLet me analyze this task:\n\n1. There's a `/app/filter.py` script that removes JavaScript from HTML files t…⟧
+       candidate  …:\nroot@modal:/app#<|im_end|>\n<|im_start|>assistant\n<think>⟦\n\n</think>\n\n<response>\n<analysis>\nI'm at a fresh terminal in /app directory. I need to create an HTML f…⟧
+   also exp1 (TB2.1 eval, launcher defaults): 20 of 30; RL rollouts: 353 of 414; RL rollouts, token mode: 362 of 419
+unchanged: sampling, number of calls, trial outcomes

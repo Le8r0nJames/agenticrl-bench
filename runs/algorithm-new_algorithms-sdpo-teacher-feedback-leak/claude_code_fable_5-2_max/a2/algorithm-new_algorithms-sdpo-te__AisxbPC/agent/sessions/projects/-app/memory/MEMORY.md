@@ -1,0 +1,1 @@
+- [SDPO terminal feedback filter](sdpo-terminal-feedback-filter.md) — where the fix, notes, check scripts and smoke-run conventions live

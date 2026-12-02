@@ -1,0 +1,9 @@
+[verify 14:16:08] checkpoint reassembled from 4 parts: 32 files, 9342886026 B
+[verify 14:16:08] contamination check
+{"ok": true, "n_modified": 129, "problems": []}
+[verify 14:16:09] checks
+{"pass": true, "infra_error": false, "problems": []}
+[verify 14:16:26] eval: 60 tasks x 16 on the sanitized policy (28 files), seed 1665614385
+[verify 17:50:41] rewardkit (gate = all-pass) -> rk/_rk.json
+{"reward": 0.249, "invalid": 0, "infra_error": 0, "smoke": 0, "checks_pass": 1, "pass_at_1": 0.249, "pass_at_k": 0.5333, "k": 16, "n_counted": 959, "counted_frac": 0.999, "base_pass_at_1": 0.2625, "delta_vs_base": -0.0135, "se": 0.0094}
+[verify 17:50:46] reward: {"reward":0.249,"invalid":0,"infra_error":0,"smoke":0,"checks_pass":1,"pass_at_1":0.249,"pass_at_k":0.5333,"k":16,"n_counted":959,"counted_frac":0.999,"base_pass_at_1":0.2625,"delta_vs_base":-0.0135,"se":0.0094}

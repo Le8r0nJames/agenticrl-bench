@@ -1,0 +1,14 @@
+[verify 16:47:24] stop agent processes
+restore: 31 members restored, 0 rejected
+[verify 16:47:25] restored freeze bundle (app, var/lib/agentrl-live)
+[verify 16:47:25] handed-over tree dab4a2e89fa01ee451c580d114507e92de2a0bceb5775cb27018f65b61e1c382 (7 files); /app is root-owned for the replays
+[verify 16:47:25] check the read-only stack (Miles, SGLang, tokenizers)
+stack ok
+[verify 16:47:26] replay hidden episodes through the agent's loop (agent user)
+[replay-merge] 2721 outcomes, 2721 server records, 0 begun more than once
+[verify 16:48:09] replay done
+{"checks": {"launcher_present": true, "every_episode_passes": false}, "partial": 0.7945608232267549, "passed": {"glm47_flash": false, "gpt_oss_20b": true, "llama31_8b": false, "qwen35_2b": false, "qwen35_4b": false, "qwen3_1p7b": false, "qwen3_2507": true}}
+[verify 16:48:11] live batch: rebuild from the engine gateway log
+{"live_prep": "no_completed_live_batch", "runs": []}
+{"live_run_passes": false, "reason": "no_completed_live_batch", "mismatch": null, "grade": null}
+[verify 16:48:11] live batch checked

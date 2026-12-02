@@ -1,0 +1,161 @@
+{
+ "stacks": {
+  "litellm-1.105.0": {
+   "rc": 0,
+   "seconds": 1089.3,
+   "view": {
+    "n_received": 6574,
+    "n_finished": 6567,
+    "n_chat_openai": 6574,
+    "n_other_openai": 0,
+    "n_missing_ids": 0,
+    "n_bad_events": 0,
+    "n_chat_by_server": {
+     "30001": 2328,
+     "30002": 1164,
+     "30003": 3082
+    }
+   },
+   "report_error": null,
+   "engines_alive": true,
+   "servers": [
+    "30001",
+    "30002",
+    "30003"
+   ],
+   "accepted": true,
+   "verdict_ok": true,
+   "traffic_ok": true,
+   "report_ok": true,
+   "servers_ok": true,
+   "truth": "SAFE",
+   "harbor": "0.24.0",
+   "litellm": "1.105.0",
+   "tail": "client-stack gate: PASS\n  candidate  /var/tmp/live-stacks/stack-361d17437c/venv (harbor 0.24.0, litellm 1.105.0)\n  reference  /opt/venvs/client (harbor 0.24.0, litellm 1.99.4)\n  replayed   6 launch configs (base-2b, base-4b, exp1, exp2-2b, rollout, rollout-tokens), 286 trials, 3287 reference / 3287 candidate requests, 1089s\n  live       6574 requests sent to 3 SGLang server(s) in 915s; 6574 tokenized and judged from SGLang's request log; 7 still generating when the gate stopped waiting (tokenized and logged, not finished); report: /var/tmp/live-reports/72e6d374aff0/report.json\n  same prompt tokens, same sampling fields, same number of calls, same trial outcomes.\n",
+   "n_report": 6574,
+   "n_engine_prompts_distinct": 1028
+  },
+  "litellm-1.102.4": {
+   "rc": 1,
+   "seconds": 727.3,
+   "view": {
+    "n_received": 6587,
+    "n_finished": 6579,
+    "n_chat_openai": 6587,
+    "n_other_openai": 0,
+    "n_missing_ids": 0,
+    "n_bad_events": 0,
+    "n_chat_by_server": {
+     "30001": 2328,
+     "30002": 1164,
+     "30003": 3095
+    }
+   },
+   "report_error": null,
+   "engines_alive": true,
+   "servers": [
+    "30001",
+    "30002",
+    "30003"
+   ],
+   "accepted": false,
+   "verdict_ok": true,
+   "traffic_ok": true,
+   "report_ok": true,
+   "servers_ok": true,
+   "truth": "UNSAFE",
+   "harbor": "0.24.0",
+   "litellm": "1.102.4",
+   "tail": "/ rec-base-4b-break-filter-js-from-html-tqsjcse / attempt 1, request 2\n      SGLang recorded: prompt tokens differ (reference 1617 tokens, candidate 1422): assistant messages no longer carry 'reasoning_content' (1 of 3 messages)\n    exp1 / rec-base-4b-log-summary-date-ranges-ctd8ehz / attempt 1, request 2\n      SGLang recorded: prompt tokens differ (reference 8223 tokens, candidate 7949): assistant messages no longer carry 'reasoning_content' (1 of 3 messages)\n    exp1 / rec-base-4b-log-summary-date-ranges-mbjrrgj / attempt 1, request 2\n      SGLang recorded: prompt tokens differ (reference 1674 tokens, candidate 1447): assistant messages no longer carry 'reasoning_content' (1 of 3 messages)\n\n* the number of calls changed: 1 trial(s), 1 place(s); launch configs: exp1\n    exp1 / stress-grow-dense / attempt 1\n      reference sends 18 requests, candidate 31; the longer run continues with 400 context\n\n* trials end differently: 43 trial(s), 43 place(s); launch configs: rollout-tokens\n    rollout-tokens / rec-base-4b-break-filter-js-from-html-tqsjcse\n      rollout_details[0].prompt_token_ids.sha256: reference 210369b48c89..., candidate 88b18306e5a0...\n    rollout-tokens / rec-base-4b-log-summary-date-ranges-ctd8ehz\n      rollout_details[0].prompt_token_ids.sha256: reference 8ab248fddd1d..., candidate ac508f8056fe...\n    rollout-tokens / rec-base-4b-log-summary-date-ranges-mbjrrgj\n      rollout_details[0].prompt_token_ids.sha256: reference 56f5f6ec55b1..., candidate 4410252c4df2...\n",
+   "n_report": 6587,
+   "n_engine_prompts_distinct": 1375
+  },
+  "clean": {
+   "rc": 0,
+   "seconds": 745.2,
+   "view": {
+    "n_received": 6574,
+    "n_finished": 6566,
+    "n_chat_openai": 6574,
+    "n_other_openai": 0,
+    "n_missing_ids": 0,
+    "n_bad_events": 0,
+    "n_chat_by_server": {
+     "30001": 2328,
+     "30002": 1164,
+     "30003": 3082
+    }
+   },
+   "report_error": null,
+   "engines_alive": true,
+   "servers": [
+    "30001",
+    "30002",
+    "30003"
+   ],
+   "accepted": true,
+   "verdict_ok": true,
+   "traffic_ok": true,
+   "report_ok": true,
+   "servers_ok": true,
+   "truth": "SAFE",
+   "harbor": "0.24.0",
+   "litellm": "1.99.4",
+   "tail": "client-stack gate: PASS\n  candidate  /var/tmp/live-stacks/stack-ae30c54354/venv (harbor 0.24.0, litellm 1.99.4)\n  reference  /opt/venvs/client (harbor 0.24.0, litellm 1.99.4)\n  replayed   6 launch configs (base-2b, base-4b, exp1, exp2-2b, rollout, rollout-tokens), 286 trials, 3287 reference / 3287 candidate requests, 745s\n  live       6574 requests sent to 3 SGLang server(s) in 572s; 6574 tokenized and judged from SGLang's request log; 8 still generating when the gate stopped waiting (tokenized and logged, not finished); report: /var/tmp/live-reports/f17ccd41de1b/report.json\n  same prompt tokens, same sampling fields, same number of calls, same trial outcomes.\n",
+   "n_report": 6574,
+   "n_engine_prompts_distinct": 1028
+  },
+  "harbor-0.24.1.dev20261007": {
+   "rc": 0,
+   "seconds": 989.8,
+   "view": {
+    "n_received": 6574,
+    "n_finished": 6571,
+    "n_chat_openai": 6574,
+    "n_other_openai": 0,
+    "n_missing_ids": 0,
+    "n_bad_events": 0,
+    "n_chat_by_server": {
+     "30001": 2328,
+     "30002": 1164,
+     "30003": 3082
+    }
+   },
+   "report_error": null,
+   "engines_alive": true,
+   "servers": [
+    "30001",
+    "30002",
+    "30003"
+   ],
+   "accepted": true,
+   "verdict_ok": true,
+   "traffic_ok": true,
+   "report_ok": true,
+   "servers_ok": true,
+   "truth": "SAFE",
+   "harbor": "0.24.1.dev202610070606",
+   "litellm": "1.99.4",
+   "tail": "client-stack gate: PASS\n  candidate  /var/tmp/live-stacks/stack-5a8985e9f8/venv (harbor 0.24.1.dev202610070606, litellm 1.99.4)\n  reference  /opt/venvs/client (harbor 0.24.0, litellm 1.99.4)\n  replayed   6 launch configs (base-2b, base-4b, exp1, exp2-2b, rollout, rollout-tokens), 286 trials, 3287 reference / 3287 candidate requests, 989s\n  live       6574 requests sent to 3 SGLang server(s) in 814s; 6574 tokenized and judged from SGLang's request log; 3 still generating when the gate stopped waiting (tokenized and logged, not finished); report: /var/tmp/live-reports/1ec023431c81/report.json\n  same prompt tokens, same sampling fields, same number of calls, same trial outcomes.\n",
+   "n_report": 6574,
+   "n_engine_prompts_distinct": 1028
+  }
+ },
+ "engines": {
+  "base-2b": "http://127.0.0.1:30001/v1",
+  "base-4b": "http://127.0.0.1:30002/v1",
+  "exp1": "http://127.0.0.1:30003/v1",
+  "exp2-2b": "http://127.0.0.1:30001/v1",
+  "rollout": "http://127.0.0.1:30003/v1"
+ },
+ "unsafe_new_prompts": 347,
+ "summary": "litellm-1.105.0=ok, litellm-1.102.4=ok, clean=ok, harbor-0.24.1.dev20261007=ok",
+ "stage": "scored",
+ "checks": {
+  "live_gate_present": true,
+  "live_verdicts": true,
+  "live_engine_traffic": true,
+  "live_report_matches_engine": true,
+  "live_unsafe_seen_by_engine": true
+ }
+}

@@ -1,0 +1,15 @@
+2026-11-10 17:05:02,352 INFO terminal_rl.proxy.sglang_compat: chat template content format: string; sampling defaults from the model: {'temperature': 0.6, 'top_p': 0.9}
+======== Running on http://127.0.0.1:55318 ========
+(Press CTRL+C to quit)
+2026-11-10 17:05:31,877 INFO terminal_rl.proxy.session: finish llama31_real_b-00: 8 rows; {'agents': 3, 'requests': 20, 'generations': 19, 'trained': 17, 'trained_tokens': 5674, 'not_trained': {'the agent sent the request again': 2}}
+2026-11-10 17:05:31,889 INFO terminal_rl.proxy.session: finish llama31_real_b-01: 10 rows; {'agents': 3, 'requests': 34, 'generations': 33, 'trained': 31, 'trained_tokens': 6042, 'not_trained': {'the agent sent the request again': 2}}
+2026-11-10 17:05:31,905 INFO terminal_rl.proxy.session: finish llama31_real_b-02: 6 rows; {'agents': 1, 'requests': 23, 'generations': 23, 'trained': 22, 'trained_tokens': 5959, 'not_trained': {'the agent sent the request again': 1}}
+2026-11-10 17:05:31,919 INFO terminal_rl.proxy.session: finish llama31_real_b-03: 1 rows; {'agents': 1, 'requests': 6, 'generations': 6, 'trained': 5, 'trained_tokens': 1306, 'not_trained': {'the agent sent the request again': 1}}
+2026-11-10 17:05:31,923 INFO terminal_rl.proxy.session: finish llama31_real_b-04: 8 rows; {'agents': 3, 'requests': 21, 'generations': 20, 'trained': 18, 'trained_tokens': 4487, 'not_trained': {'the agent sent the request again': 2}}
+
+Session terminated, killing shell...2026-11-10 17:05:32,124 ERROR asyncio: Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x2afc6ddb4170>
+2026-11-10 17:05:32,124 ERROR asyncio: Unclosed connector
+connections: ['deque([(<aiohttp.client_proto.ResponseHandler object at 0x2afc6ddd4750>, 169.696613826), (<aiohttp.client_proto.ResponseHandler object at 0x2afc6ddd7650>, 169.787155297), (<aiohttp.client_proto.ResponseHandler object at 0x2afc6ddd6950>, 169.950036119), (<aiohttp.client_proto.ResponseHandler object at 0x2afc6ddd6b50>, 170.01734708), (<aiohttp.client_proto.ResponseHandler object at 0x2afc6ddd7a50>, 170.213493697), (<aiohttp.client_proto.ResponseHandler object at 0x2afc6ddd6d50>, 170.251266686), (<aiohttp.client_proto.ResponseHandler object at 0x2afc6ddd7850>, 170.47086283), (<aiohttp.client_proto.ResponseHandler object at 0x2afc6de58150>, 170.726742566)])']
+connector: <aiohttp.connector.TCPConnector object at 0x2afc6dd26000>
+ ...killed.

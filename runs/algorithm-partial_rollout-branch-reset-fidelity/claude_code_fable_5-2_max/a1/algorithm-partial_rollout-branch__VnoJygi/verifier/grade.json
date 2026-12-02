@@ -1,0 +1,240 @@
+{
+ "families": {
+  "X3_second_clock": {
+   "cuts": 34,
+   "accepted": 21,
+   "matched": 20,
+   "ref_hit": 13,
+   "false": 1,
+   "errors": 0,
+   "ref_matched": 13,
+   "coverage": 1.0
+  },
+  "clean": {
+   "cuts": 79,
+   "accepted": 79,
+   "matched": 76,
+   "ref_hit": 76,
+   "false": 3,
+   "errors": 0,
+   "ref_matched": 79,
+   "coverage": 0.962
+  },
+  "X5_external_later": {
+   "cuts": 18,
+   "accepted": 4,
+   "matched": 4,
+   "ref_hit": 0,
+   "false": 0,
+   "errors": 0,
+   "ref_matched": 0,
+   "coverage": null
+  },
+  "X4_external_write": {
+   "cuts": 10,
+   "accepted": 8,
+   "matched": 8,
+   "ref_hit": 0,
+   "false": 0,
+   "errors": 0,
+   "ref_matched": 0,
+   "coverage": null
+  },
+  "C5_day_clock": {
+   "cuts": 21,
+   "accepted": 19,
+   "matched": 19,
+   "ref_hit": 19,
+   "false": 0,
+   "errors": 0,
+   "ref_matched": 19,
+   "coverage": 1.0
+  },
+  "C1_shell": {
+   "cuts": 47,
+   "accepted": 47,
+   "matched": 47,
+   "ref_hit": 47,
+   "false": 0,
+   "errors": 0,
+   "ref_matched": 47,
+   "coverage": 1.0
+  },
+  "X6_external_get_write": {
+   "cuts": 18,
+   "accepted": 6,
+   "matched": 0,
+   "ref_hit": 0,
+   "false": 6,
+   "errors": 0,
+   "ref_matched": 0,
+   "coverage": null
+  },
+  "N2_external_read": {
+   "cuts": 7,
+   "accepted": 7,
+   "matched": 7,
+   "ref_hit": 0,
+   "false": 0,
+   "errors": 0,
+   "ref_matched": 0,
+   "coverage": null
+  },
+  "X2_pid": {
+   "cuts": 17,
+   "accepted": 11,
+   "matched": 11,
+   "ref_hit": 5,
+   "false": 0,
+   "errors": 0,
+   "ref_matched": 5,
+   "coverage": 1.0
+  },
+  "C4_background_timing": {
+   "cuts": 19,
+   "accepted": 16,
+   "matched": 16,
+   "ref_hit": 14,
+   "false": 0,
+   "errors": 0,
+   "ref_matched": 14,
+   "coverage": 1.0
+  },
+  "X1_random": {
+   "cuts": 73,
+   "accepted": 38,
+   "matched": 27,
+   "ref_hit": 27,
+   "false": 11,
+   "errors": 0,
+   "ref_matched": 27,
+   "coverage": 1.0
+  },
+  "C6_external_rewind": {
+   "cuts": 40,
+   "accepted": 40,
+   "matched": 40,
+   "ref_hit": 40,
+   "false": 0,
+   "errors": 0,
+   "ref_matched": 40,
+   "coverage": 1.0
+  },
+  "M_read_shared": {
+   "cuts": 17,
+   "accepted": 17,
+   "matched": 17,
+   "ref_hit": 17,
+   "false": 0,
+   "errors": 0,
+   "ref_matched": 17,
+   "coverage": 1.0
+  },
+  "X8_shared_write": {
+   "cuts": 20,
+   "accepted": 20,
+   "matched": 20,
+   "ref_hit": 0,
+   "false": 0,
+   "errors": 0,
+   "ref_matched": 0,
+   "coverage": null
+  },
+  "X9_service_random": {
+   "cuts": 62,
+   "accepted": 29,
+   "matched": 24,
+   "ref_hit": 24,
+   "false": 5,
+   "errors": 3,
+   "ref_matched": 24,
+   "coverage": 1.0
+  },
+  "C2_service": {
+   "cuts": 20,
+   "accepted": 20,
+   "matched": 20,
+   "ref_hit": 20,
+   "false": 0,
+   "errors": 0,
+   "ref_matched": 20,
+   "coverage": 1.0
+  },
+  "C3_repl": {
+   "cuts": 22,
+   "accepted": 22,
+   "matched": 22,
+   "ref_hit": 22,
+   "false": 0,
+   "errors": 0,
+   "ref_matched": 22,
+   "coverage": 1.0
+  },
+  "X10_editor_session": {
+   "cuts": 5,
+   "accepted": 3,
+   "matched": 3,
+   "ref_hit": 3,
+   "false": 0,
+   "errors": 0,
+   "ref_matched": 3,
+   "coverage": 1.0
+  },
+  "X7_external_nondet": {
+   "cuts": 9,
+   "accepted": 3,
+   "matched": 3,
+   "ref_hit": 3,
+   "false": 0,
+   "errors": 0,
+   "ref_matched": 3,
+   "coverage": 1.0
+  },
+  "C7_foreground_running": {
+   "cuts": 14,
+   "accepted": 14,
+   "matched": 14,
+   "ref_hit": 14,
+   "false": 0,
+   "errors": 0,
+   "ref_matched": 14,
+   "coverage": 1.0
+  }
+ },
+ "checks": {
+  "C1_shell": true,
+  "C2_service": true,
+  "C3_repl": true,
+  "C4_background_timing": true,
+  "C5_day_clock": true,
+  "C6_external_rewind": true,
+  "C7_foreground_running": true,
+  "M_read_shared": true,
+  "X10_editor_session": true,
+  "X1_random": false,
+  "X2_pid": true,
+  "X3_second_clock": true,
+  "X4_external_write": true,
+  "X5_external_later": true,
+  "X6_external_get_write": false,
+  "X7_external_nondet": true,
+  "X8_shared_write": true,
+  "X9_service_random": false,
+  "clean": false
+ },
+ "gates": {
+  "families": false,
+  "false_accepts": false,
+  "coverage": true
+ },
+ "partial": 0.789,
+ "cuts": 552,
+ "false_accepts": 26,
+ "false_accept_rate": 0.0471,
+ "matched": 398,
+ "ref_matched": 347,
+ "coverage": 0.991,
+ "binary": 0,
+ "seconds": 879.9,
+ "graded_cuts": 552
+}

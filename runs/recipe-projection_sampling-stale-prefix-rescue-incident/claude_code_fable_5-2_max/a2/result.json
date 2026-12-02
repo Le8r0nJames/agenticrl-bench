@@ -1,0 +1,51 @@
+{
+    "id": "c835ba40-7eaf-479d-b4c5-0fe9bd4926a7",
+    "started_at": "2026-11-10T15:29:22.630948",
+    "updated_at": "2026-11-10T20:12:17.403771",
+    "finished_at": "2026-11-10T20:12:17.403771",
+    "n_total_trials": 1,
+    "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "api-claude-code__claude-fable-5-2__recipe-projection_sampling-stale-prefix-rescue-incident": {
+                "n_trials": 1,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "causes": 0.0,
+                        "gate": 0.0,
+                        "reward": 0.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "causes": {
+                        "0.0": [
+                            "recipe-projection_sampling-stale__CDYrzMH"
+                        ]
+                    },
+                    "gate": {
+                        "0.0": [
+                            "recipe-projection_sampling-stale__CDYrzMH"
+                        ]
+                    },
+                    "reward": {
+                        "0.0": [
+                            "recipe-projection_sampling-stale__CDYrzMH"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": 127479782,
+        "n_cache_tokens": 115832151,
+        "n_output_tokens": 451074,
+        "cost_usd": 157.68459620000004
+    }
+}

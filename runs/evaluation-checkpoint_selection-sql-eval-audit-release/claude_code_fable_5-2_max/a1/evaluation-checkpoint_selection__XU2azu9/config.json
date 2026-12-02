@@ -1,0 +1,55 @@
+{
+    "task": {
+        "path": "<internal>/ds_fablev0/evaluation-checkpoint_selection-sql-eval-audit-release/evaluation-checkpoint_selection-sql-eval-audit-release",
+        "source": "evaluation-checkpoint_selection-sql-eval-audit-release"
+    },
+    "trial_name": "evaluation-checkpoint_selection__XU2azu9",
+    "trials_dir": "<internal>/jobs/fablev0-ccf-checkpoint_selection-sql-eval-audit-rele-a1",
+    "agent": {
+        "name": "api_claude_code:ApiClaudeCode",
+        "model_name": "claude-fable-5-2",
+        "extra_allowed_hosts": [
+            "api.anthropic.com",
+            "claude.ai"
+        ],
+        "kwargs": {
+            "reasoning_effort": "max",
+            "version": "2.1.321"
+        },
+        "env": {
+            "ANTHROPIC_API_KEY": "<redacted>"
+        }
+    },
+    "environment": {
+        "type": "modal",
+        "extra_allowed_hosts": [
+            "pypi.org",
+            "files.pythonhosted.org",
+            "astral.sh",
+            "github.com",
+            "objects.githubusercontent.com",
+            "release-assets.githubusercontent.com",
+            "raw.githubusercontent.com",
+            "deb.debian.org",
+            "security.debian.org",
+            "archive.ubuntu.com",
+            "security.ubuntu.com",
+            "registry.npmjs.org",
+            "nodejs.org",
+            "deb.nodesource.com",
+            "storage.googleapis.com",
+            "downloads.claude.ai",
+            "claude.ai",
+            "x.ai",
+            "antigravity.google",
+            "antigravity-cli-auto-updater-974169037036.us-central1.run.app",
+            "internal-host.invalid",
+            "*.archive.ubuntu.com",
+            "ports.ubuntu.com",
+            "dev.meta.ai",
+            "api.meta.ai",
+            "lookaside.facebook.com"
+        ]
+    },
+    "job_id": "b5222bed-66bf-47db-a76e-56f6cd4427ed"
+}

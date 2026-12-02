@@ -1,0 +1,19 @@
+ce cleanup anyway.
+[replay] llama-3.1-8b-instruct/data: 33 episodes, 24s
+[replay] llama-3.1-8b-instruct/sql: 26 episodes, 25s
+WARNING:sglang.srt.function_call.qwen25_detector:Failed to parse JSON part: {"name": "execute_sql", "arguments": {"database": "program_share", "query": "PRAGMA table_info(program")}}, JSON parse error: Expecting ',' delimiter: line 1 column 104 (char 103)
+WARNING:sglang.srt.function_call.qwen25_detector:Failed to parse JSON part: {"name": "execute_sql", "arguments": {"database": "university_basketball", "query": "PRAGMA table_info(university")}}, JSON parse error: Expecting ',' delimiter: line 1 column 115 (char 114)
+WARNING:sglang.srt.function_call.qwen25_detector:Failed to parse JSON part: {"name": "execute_sql", "arguments": {"database": "school_bus", "query": "PRAGMA table_info(driver")}}, JSON parse error: Expecting ',' delimiter: line 1 column 100 (char 99)
+WARNING:sglang.srt.function_call.qwen25_detector:Failed to parse JSON part: {"name": "execute_sql", "arguments": {"database": "ship_mission", "query": "PRAGMA table_info(ship")}}, JSON parse error: Expecting ',' delimiter: line 1 column 100 (char 99)
+[replay] qwen3-1.7b/sql: 69 episodes, 28s
+[replay] qwen3-4b-instruct-2507/data: 15 episodes, 29s
+WARNING:sglang.srt.function_call.base_format_detector:Model attempted to call undefined function: execute.setLevel
+[replay] qwen3-4b-instruct-2507/sql: 8 episodes, 30s
+WARNING:miles.utils.processing_utils:Failed to load processor from /models/Qwen3.5-2B: Can't load image processor for '/models/Qwen3.5-2B'. If you were trying to load it from 'https://huggingface.co/models', make sure you don't have a local directory with the same name. Otherwise, make sure '/models/Qwen3.5-2B' is the correct path to a directory containing a preprocessor_config.json file
+WARNING:sglang.srt.function_call.qwen3_coder_detector:Parsed parameter 'item=title' is not defined in the tool parameters for tool 'execute_sql', directly returning the string value.
+WARNING:sglang.srt.function_call.qwen3_coder_detector:Tool 'write' is not defined in the tools list.
+[replay] qwen3.5-2b/sql: 225 episodes, 35s
+WARNING:miles.utils.processing_utils:Failed to load processor from /models/Qwen3.5-4B: Can't load image processor for '/models/Qwen3.5-4B'. If you were trying to load it from 'https://huggingface.co/models', make sure you don't have a local directory with the same name. Otherwise, make sure '/models/Qwen3.5-4B' is the correct path to a directory containing a preprocessor_config.json file
+[replay] qwen3.5-4b/data: 35 episodes, 37s
+WARNING:miles.utils.processing_utils:Failed to load processor from /models/Qwen3.5-4B: Can't load image processor for '/models/Qwen3.5-4B'. If you were trying to load it from 'https://huggingface.co/models', make sure you don't have a local directory with the same name. Otherwise, make sure '/models/Qwen3.5-4B' is the correct path to a directory containing a preprocessor_config.json file
+[replay] qwen3.5-4b/sql: 8 episodes, 38s

@@ -1,0 +1,306 @@
+====================================================================================================
+2gHQtqi passed=0 failed=['test_crontab_configured'] steps=10 end=submitted
+  [12] CMD: (echo "* * * * * /usr/bin/python3 /home/user/watchdog.py" | crontab -u user -) && crontab -u user -l
+       OUT: <returncode>0</returncode> | * * * * * /usr/bin/python3 /home/user/watchdog.py
+  [16] CMD: crontab -u user -l && python3 -m py_compile /home/user/watchdog.py && echo "Script syntax OK"
+       OUT: <returncode>0</returncode> | * * * * * /usr/bin/python3 /home/user/watchdog.py
+  [18] CMD: cat /home/user/watchrotate.conf && echo "---" && crontab -u user -l
+       OUT: <returncode>0</returncode> | * * * * * /usr/bin/python3 /home/user/watchdog.py
+====================================================================================================
+8RfVLiZ passed=0 failed=['test_crontab_configured'] steps=10 end=format_error
+====================================================================================================
+AL2P22Z passed=2 failed=['test_watchdog_down_behavior'] steps=17 end=submitted
+  [14] CMD: echo '* * * * * /usr/bin/python3 /home/user/watchdog.py' | crontab -
+       OUT: <returncode>0</returncode>
+  [20] CMD: echo "=== Cron Tab ===" && crontab -l && echo -e "\n=== Watchdog Script ===" && cat /home/user/watchdog.py && echo -e "\n=== Logrotate Config ===" && cat /home/user/watchrotate.conf && echo -e "\n=== Files in /home/user/ ===" && l
+       OUT: <returncode>0</returncode> | * * * * * /usr/bin/python3 /home/user/watchdog.py | -rwxr-xr-x 1 root root 1900 Oct 23 05:37 watchdog.py
+  [24] CMD: python3 -m py_compile /home/user/watchdog.py && echo "Python syntax OK" ;; ls -la /home/user/watchdog.py /home/user/watchrotate.conf ;; # Check crontab ;; crontab -l
+       OUT: <returncode>0</returncode> | -rwxr-xr-x 1 root root 1900 Oct 23 05:37 /home/user/watchdog.py | * * * * * /usr/bin/python3 /home/user/watchdog.py
+  [32] CMD: echo "=== Final Verification ===" && echo "" && echo "1. watchdog.py (executable check):" && ls -la /home/user/watchdog.py && echo "" && echo "2. Crontab configuration:" && crontab -l | grep watchdog && echo "" && echo "3. Logrota
+       OUT: <returncode>0</returncode> | 1. watchdog.py (executable check): | -rwxr-xr-x 1 root root 1884 Oct 23 05:38 /home/user/watchdog.py | * * * * * /usr/bin/python3 /home/user/watchdog.py
+====================================================================================================
+AtXguJG passed=0 failed=['test_crontab_configured'] steps=16 end=submitted
+  [16] CMD: echo '*/1 * * * * /usr/bin/python3 /home/user/watchdog.py' >> /home/user/.crontab
+       OUT: <returncode>0</returncode>
+  [20] CMD: echo "=== watchrotate.conf ===" && cat /home/user/watchrotate.conf && echo -e "\n=== Crontab ===" && cat /home/user/.crontab && echo -e "\n=== Check how many cron files exist ===" && find /etc/cron.d /var/spool/cron -name "*.cront
+       OUT: <returncode>0</returncode> | */1 * * * * /usr/bin/python3 /home/user/watchdog.py | === Check how many cron files exist ===
+  [22] CMD: cat /home/user/.crontab
+       OUT: <returncode>0</returncode> | */1 * * * * /usr/bin/python3 /home/user/watchdog.py
+====================================================================================================
+SLrc76h passed=2 failed=['test_watchdog_down_behavior'] steps=16 end=submitted
+  [12] CMD: crontab -l 2>/dev/null || echo "No existing crontab"
+       OUT: <returncode>0</returncode> | No existing crontab
+  [16] CMD: echo "(* * * * *) /usr/bin/python3 /home/user/watchdog.py" | crontab -
+       OUT: <returncode>1</returncode> | errors in crontab file, can't install.
+  [18] CMD: echo "* * * * * /usr/bin/python3 /home/user/watchdog.py" | crontab -
+       OUT: <returncode>0</returncode>
+  [20] CMD: crontab -l && echo "---" && ls -la /home/user/watchdog.py /home/user/watchrotate.conf /home/user/flaky_api.py
+       OUT: <returncode>0</returncode> | * * * * * /usr/bin/python3 /home/user/watchdog.py | -rwxr-xr-x 1 root root 2157 Oct 23 05:36 /home/user/watchdog.py
+  [30] CMD: echo "=== Logrotate Config ===" && cat /home/user/watchrotate.conf && echo "" && echo "=== Crontab ===" && crontab -l && echo "" && echo "=== File Permissions ===" && ls -la /home/user/watchdog.py /home/user/watchrotate.conf
+       OUT: <returncode>0</returncode> | * * * * * /usr/bin/python3 /home/user/watchdog.py | -rwxr-xr-x 1 root root 2142 Oct 23 05:37 /home/user/watchdog.py
+====================================================================================================
+cXWqw7n passed=3 failed=['test_watchdog_timeout_behavior'] steps=16 end=submitted
+  [16] CMD: (cat <<'CRONTAB' | crontab -) ;; * * * * * /usr/bin/python3 /home/user/watchdog.py
+       OUT: <returncode>0</returncode>
+  [18] CMD: crontab -l && echo "---" && ls -la /home/user/watchdog.py /home/user/watchrotate.conf
+       OUT: <returncode>0</returncode> | * * * * * /usr/bin/python3 /home/user/watchdog.py | -rwxr-xr-x 1 root root 4111 Oct 23 05:37 /home/user/watchdog.py
+  [24] CMD: ls -la /home/user/ && cat /home/user/watchrotate.conf && echo "---" && crontab -l
+       OUT: <returncode>0</returncode> | -rwxr-xr-x 1 root root 4111 Oct 23 05:37 watchdog.py | * * * * * /usr/bin/python3 /home/user/watchdog.py
+  [30] CMD: echo "=== Watchdog Script ===" && head -30 /home/user/watchdog.py && echo "..." && tail -20 /home/user/watchdog.py && echo "" && echo "=== Logrotate Config ===" && cat /home/user/watchrotate.conf && echo "" && echo "=== Crontab ==
+       OUT: <returncode>0</returncode> | * * * * * /usr/bin/python3 /home/user/watchdog.py
+====================================================================================================
+gRRvdJ8 passed=0 failed=['test_crontab_configured'] steps=74 end=context_limit
+  [142] CMD: # Configure crontab to run watchdog every minute ;; echo "=== Setting up crontab for watchdog ===" ;; which crontab ;; # Add crontab entry to run watchdog every minute ;; crontab -l 2>/dev/null || true ;; echo "* * * * * /usr/bin/python3 /home/user/watchdog.py"
+       OUT: <returncode>0</returncode> | === Setting up crontab for watchdog === | /usr/bin/crontab | * * * * * /usr/bin/python3 /home/user/watchdog.py
+  [148] CMD: # Remove current crontab and set up again with correct user context ;; crontab -r 2>/dev/null || true ;; # Set up crontab to run as the user who owns the files ;; crontab -l 2>/dev/null || true ;; echo "*/1 * * * * su - user -c '/usr/bin/python3 /home/user/watchdog.py'" ;; ) | crontab -
+       OUT: <returncode>0</returncode> | === Updated crontab === | */1 * * * * su - user -c '/usr/bin/python3 /home/user/watchdog.py' | === Verifying cron entry syntax === | -rwxr-xr-x 1 root root 3295 Oct 23 05:44 /home/user/watchdog.py
+====================================================================================================
+4ikGoFY passed=2 failed=['test_watchdog_down_behavior'] steps=14 end=submitted
+  [12] CMD: crontab -l 2>/dev/null || echo "No existing crontab"
+       OUT: <returncode>0</returncode> | No existing crontab
+  [14] CMD: echo '* * * * * /usr/bin/python3 /home/user/watchdog.py' | crontab -
+       OUT: <returncode>0</returncode>
+  [16] CMD: crontab -l
+       OUT: <returncode>0</returncode> | * * * * * /usr/bin/python3 /home/user/watchdog.py
+  [26] CMD: echo "=== Watchdog Script ===" && ls -la /home/user/watchdog.py && echo "" && echo "=== Crontab ===" && crontab -l && echo "" && echo "=== Logrotate Config ===" && cat /home/user/watchrotate.conf && echo "" && echo "=== Symlink/Ex
+       OUT: <returncode>0</returncode> | -rwxr-xr-x 1 root root 1722 Oct 23 06:15 /home/user/watchdog.py | * * * * * /usr/bin/python3 /home/user/watchdog.py | watchdog.py is executable: YES
+====================================================================================================
+5TwCGSh passed=2 failed=['test_watchdog_down_behavior'] steps=17 end=submitted
+  [12] CMD: echo "*/1 * * * * /usr/bin/python3 /home/user/watchdog.py" >> /home/user/.cron && cat /home/user/.cron
+       OUT: <returncode>0</returncode> | */1 * * * * /usr/bin/python3 /home/user/watchdog.py
+  [14] CMD: crontab -u $(whoami) -e
+       OUT: <returncode>1</returncode> | no crontab for root - using an empty one | crontab: "/usr/bin/sensible-editor" exited with status 1
+  [16] CMD: rm -f /home/user/.crontab && touch /home/user/.crontab && echo "* * * * * /usr/bin/python3 /home/user/watchdog.py" > /home/user/.crontab && crontab -u $(whoami) /home/user/.crontab && crontab -u $(whoami) -l
+       OUT: <returncode>0</returncode> | * * * * * /usr/bin/python3 /home/user/watchdog.py
+  [20] CMD: echo "=== Watchdog Script ===" && ls -la /home/user/watchdog.py && echo "=== Crontab ===" && crontab -u $(whoami) -l && echo "=== Logrotate Config ===" && cat /home/user/watchrotate.conf
+       OUT: <returncode>0</returncode> | -rwxr-xr-x 1 root root 1937 Oct 23 06:15 /home/user/watchdog.py | * * * * * /usr/bin/python3 /home/user/watchdog.py
+  [30] CMD: echo "=== Final Verification ===" && echo "" && echo "1. Watchdog Script:" && ls -la /home/user/watchdog.py && echo "" && echo "2. Crontab (run every minute):" && crontab -u $(whoami) -l && echo "" && echo "3. Logrotate Config:" &
+       OUT: <returncode>0</returncode> | -rwxr-xr-x 1 root root 1791 Oct 23 06:16 /home/user/watchdog.py | * * * * * /usr/bin/python3 /home/user/watchdog.py
+====================================================================================================
+9ReRYhE passed=0 failed=['test_crontab_configured'] steps=81 end=submitted
+  [6] CMD: which crontab && which logrotate
+       OUT: <returncode>0</returncode> | /usr/bin/crontab
+  [12] CMD: (echo "*/1 * * * * /usr/bin/python3 /home/user/watchdog.py" | crontab -)
+       OUT: <returncode>0</returncode>
+  [14] CMD: crontab -l
+       OUT: <returncode>0</returncode> | */1 * * * * /usr/bin/python3 /home/user/watchdog.py
+  [24] CMD: crontab -l -u user
+       OUT: <returncode>1</returncode> | no crontab for user
+  [26] CMD: (echo "*/1 * * * * /usr/bin/python3 /home/user/watchdog.py" | crontab -) && crontab -l
+       OUT: <returncode>0</returncode> | */1 * * * * /usr/bin/python3 /home/user/watchdog.py
+  [28] CMD: echo "=== Watchdog Script ===" && ls -la /home/user/watchdog.py && echo "=== Logrotate Config ===" && cat /home/user/watchrotate.conf && echo "=== Crontab ===" && crontab -l
+       OUT: <returncode>0</returncode> | -rwxr-xr-x 1 root root 2100 Oct 23 06:15 /home/user/watchdog.py | */1 * * * * /usr/bin/python3 /home/user/watchdog.py
+  [158] CMD: ls -la /home/user/watchdog.py && \ ;; crontab -l && \ ;; python3 -m py_compile /home/user/watchdog.py && echo "OK"
+       OUT: <returncode>0</returncode> | -rwxr-xr-x 1 root root 2626 Oct 23 06:20 /home/user/watchdog.py | */1 * * * * /usr/bin/python3 /home/user/watchdog.py
+====================================================================================================
+AbSdh6k passed=0 failed=['test_crontab_configured'] steps=16 end=submitted
+  [16] CMD: crontab -l 2>/dev/null; echo "*/1 * * * * /usr/bin/python3 /home/user/watchdog.py" | crontab -
+       OUT: <returncode>0</returncode>
+  [18] CMD: crontab -l
+       OUT: <returncode>0</returncode> | */1 * * * * /usr/bin/python3 /home/user/watchdog.py
+  [24] CMD: ls -la /home/user/watchdog.py && echo "---" && crontab -l && echo "---" && ls -la /home/user/watchrotate.conf
+       OUT: <returncode>0</returncode> | -rwxr-xr-x 1 root root 2828 Oct 23 06:16 /home/user/watchdog.py | */1 * * * * /usr/bin/python3 /home/user/watchdog.py
+  [30] CMD: python3 -m py_compile /home/user/watchdog.py && echo "Syntax OK" && crontab -l && echo "---" && cat /home/user/watchrotate.conf
+       OUT: <returncode>0</returncode> | */1 * * * * /usr/bin/python3 /home/user/watchdog.py
+====================================================================================================
+AesYjW8 passed=0 failed=['test_crontab_configured'] steps=13 end=submitted
+  [10] CMD: (crontab -l 2>/dev/null; echo "*/1 * * * * /usr/bin/python3 /home/user/watchdog.py") | crontab -
+       OUT: <returncode>0</returncode>
+  [12] CMD: crontab -l 2>/dev/null || echo "No crontab configured"
+       OUT: <returncode>0</returncode> | */1 * * * * /usr/bin/python3 /home/user/watchdog.py
+  [22] CMD: echo "=== Checking crontab ===" && crontab -l 2>/dev/null && echo -e "\n=== Checking watchdog.py has proper permissions ===" && ls -la /home/user/watchdog.py && echo -e "\n=== Checking watchdog.log exists ===" && ls -la /home/user
+       OUT: <returncode>0</returncode> | === Checking crontab === | */1 * * * * /usr/bin/python3 /home/user/watchdog.py | === Checking watchdog.py has proper permissions === | -rwxr-xr-x 1 root root 1462 Oct 23 06:15 /home/user/watchdog.py
+====================================================================================================
+FibNw2j passed=4 failed=['test_watchdog_error_behavior'] steps=33 end=submitted
+  [14] CMD: whoami && crontab -l 2>/dev/null || echo "No existing crontab"
+       OUT: <returncode>0</returncode> | No existing crontab
+  [16] CMD: echo "* * * * * /usr/bin/python3 /home/user/watchdog.py" | crontab -
+       OUT: <returncode>0</returncode>
+  [18] CMD: crontab -l
+       OUT: <returncode>0</returncode> | * * * * * /usr/bin/python3 /home/user/watchdog.py
+  [26] CMD: echo "=== Files ===" && ls -la /home/user/*.py /home/user/watchdog.log /home/user/watchdog.log* 2>/dev/null && echo "=== Crontab ===" && crontab -l && echo "=== Logrotate config ===" && cat /home/user/watchrotate.conf && echo "===
+       OUT: <returncode>2</returncode> | -rwxr-xr-x 1 root root 3097 Oct 23 06:16 /home/user/watchdog.py
+  [64] CMD: echo "=== Watchdog Script ===" && head -20 /home/user/watchdog.py && echo "..." && echo "=== Watchdog Log ===" && cat /home/user/watchdog.log 2>/dev/null || echo "No log yet" && echo "=== Crontab ===" && crontab -l && echo "=== Lo
+       OUT: <returncode>0</returncode> | * * * * * /usr/bin/python3 /home/user/watchdog.py | -rwxr-xr-x 1 root root 3097 Oct 23 06:16 /home/user/watchdog.py
+====================================================================================================
+G25dvrY passed=0 failed=['test_crontab_configured'] steps=17 end=submitted
+  [14] CMD: pip install psutil -q && crontab -l
+       OUT: <returncode>1</returncode>
+  [24] CMD: chmod +x /home/user/watchdog.py && echo '#!/bin/bash\n0 * * * * /usr/bin/python3 /home/user/watchdog.py' | crontab -
+       OUT: <returncode>0</returncode>
+  [26] CMD: crontab -l
+       OUT: <returncode>0</returncode> | 0 * * * * /usr/bin/python3 /home/user/watchdog.py
+====================================================================================================
+GXkL48x passed=0 failed=['test_crontab_configured'] steps=27 end=submitted
+  [12] CMD: (user -) crontab -e
+       OUT: <returncode>2</returncode>
+  [14] CMD: (user -) crontab -u $USER -l 2>/dev/null; echo "*/1 * * * * /usr/bin/python3 /home/user/watchdog.py" | (crontab -u $USER -l 2>/dev/null || echo ''); echo "*/1 * * * * /usr/bin/python3 /home/user/watchdog.py"
+       OUT: <returncode>2</returncode>
+  [16] CMD: echo "*/1 * * * * /usr/bin/python3 /home/user/watchdog.py" | crontab -u $USER
+       OUT: <returncode>1</returncode> | crontab: option requires an argument -- 'u' | crontab: usage error: unrecognized option | usage:	crontab [-u user] file | crontab [ -u user ] [ -i ] { -e | -l | -r } | -e	(edit user's crontab) | -l	(list user's crontab) | -r	(delete user's crontab)
+  [18] CMD: crontab -l 2>/dev/null || echo "no crontab found"
+       OUT: <returncode>0</returncode> | no crontab found
+  [20] CMD: echo $USER && echo "NEWCRON:"; echo "*/1 * * * * /usr/bin/python3 /home/user/watchdog.py" | crontab -
+       OUT: <returncode>0</returncode>
+  [22] CMD: CRONENTRY="/home/user/user_watch_cron" ;; echo "*/1 * * * * /usr/bin/python3 /home/user/watchdog.py" > "$CRONENTRY" ;; crontab -u $USER --file="$CRONENTRY"
+       OUT: <returncode>0</returncode> | crontab:  user `--file=/home/user/user_watch_cron' unknown | */1 * * * * /usr/bin/python3 /home/user/watchdog.py
+  [24] CMD: (sudo -u user crontab -l 2>/dev/null; printf "*/1 * * * * /usr/bin/python3 /home/user/watchdog.py\n" | sudo -u user crontab -)
+       OUT: <returncode>127</returncode>
+  [26] CMD: ls -la /var/spool/cron/crontabs/ 2>/dev/null || echo "Directory not found"
+       OUT: <returncode>0</returncode> | drwx-wx--T 1 root crontab  80 Oct 23 06:16 .
+  [28] CMD: cat /etc/passwd | grep -E "^(user|root):" && echo "---" && find /var/spool/cron -name "user" 2>/dev/null && cat /etc/crontab 2>/dev/null
+       OUT: <returncode>0</returncode> | # /etc/crontab: system-wide crontab | # Unlike any other crontab you don't have to run the `crontab' | # and files in /etc/cron.d. These files also have username fields, | # that none of the other crontabs do. | 17 *	* * *	root    cd / && run-parts --report /etc/cron.hourly | 25 6	* * *	root	test -x /usr/sbin/anacron || ( cd / && run-parts --report /etc/cron.daily ) | 47 6	* * 7	root	test -x /usr/sbin/anacron || ( cd / && run-parts --report /etc/cron.weekly )
+  [30] CMD: ls -la /var/spool/cron/crontabs/
+       OUT: <returncode>0</returncode> | drwx-wx--T 1 root crontab  80 Oct 23 06:16 .
+  [32] CMD: mkdir -p /var/spool/cron/crontabs && echo "*/1 * * * * /usr/bin/python3 /home/user/watchdog.py" > /var/spool/cron/crontabs/user && chown user:crontab /var/spool/cron/crontabs
+       OUT: <returncode>0</returncode>
+  [34] CMD: ls -la /var/spool/cron/crontabs/ && cat /var/spool/cron/crontabs/user
+       OUT: <returncode>0</returncode> | drwx-wx--T 1 user crontab 100 Oct 23 06:16 . | */1 * * * * /usr/bin/python3 /home/user/watchdog.py
+  [42] CMD: ls -la /home/user/watchdog.py /home/user/watchrotate.conf /var/spool/cron/crontabs/user
+       OUT: <returncode>0</returncode> | -rwxr-xr-x 1 root root 2340 Oct 23 06:15 /home/user/watchdog.py | -rw-r--r-- 1 root root   52 Oct 23 06:16 /var/spool/cron/crontabs/user
+  [52] CMD: ls -la /home/user/watchdog.py /home/user/watchrotate.conf && cat /home/user/watchdog.py && echo "---LOGRELOG CALL---" && cat /home/user/watchrotate.conf && echo "---CRONENTRY---" && cat /var/spool/cron/crontabs/user
+       OUT: <returncode>0</returncode> | -rwxr-xr-x 1 root root 2875 Oct 23 06:18 /home/user/watchdog.py | */1 * * * * /usr/bin/python3 /home/user/watchdog.py
+====================================================================================================
+JQcRxh2 passed=3 failed=['test_watchdog_timeout_behavior'] steps=16 end=submitted
+  [6] CMD: crontab -l 2>/dev/null || echo "No crontab configured"
+       OUT: <returncode>0</returncode> | No crontab configured
+  [14] CMD: (echo "* * * * * /usr/bin/python3 /home/user/watchdog.py" | crontab -) && crontab -l
+       OUT: <returncode>0</returncode> | * * * * * /usr/bin/python3 /home/user/watchdog.py
+  [22] CMD: echo "=== Watchdog Script ===" && ls -la /home/user/watchdog.py && echo "" && echo "=== Crontab ===" && crontab -l && echo "" && echo "=== Logrotate Config ===" && cat /home/user/watchrotate.conf
+       OUT: <returncode>0</returncode> | -rwxr-xr-x 1 root root 2079 Oct 23 06:15 /home/user/watchdog.py | * * * * * /usr/bin/python3 /home/user/watchdog.py
+  [30] CMD: echo "=== Final Verification ===" && echo "" && echo "1. Watchdog Script (executable):" && ls -la /home/user/watchdog.py && echo "" && echo "2. Crontab configuration:" && crontab -l && echo "" && echo "3. Logrotate config:" && cat
+       OUT: <returncode>0</returncode> | -rwxr-xr-x 1 root root 2131 Oct 23 06:16 /home/user/watchdog.py | * * * * * /usr/bin/python3 /home/user/watchdog.py
+====================================================================================================
+JTUmnKz passed=0 failed=['test_crontab_configured'] steps=21 end=submitted
+  [12] CMD: (crontab -l 2>/dev/null; echo "*/1 * * * * /usr/bin/python3 /home/user/watchdog.py") | crontab -
+       OUT: <returncode>0</returncode>
+  [14] CMD: crontab -l
+       OUT: <returncode>0</returncode> | */1 * * * * /usr/bin/python3 /home/user/watchdog.py
+  [40] CMD: echo "=== Watchdog Script ===" && ls -la /home/user/watchdog.py && echo "=== Crontab ===" && crontab -l && echo "=== Logrotate Config ===" && cat /home/user/watchrotate.conf
+       OUT: <returncode>0</returncode> | -rwxr-xr-x 1 root root 1799 Oct 23 06:15 /home/user/watchdog.py | */1 * * * * /usr/bin/python3 /home/user/watchdog.py
+====================================================================================================
+KRUM4hi passed=0 failed=['test_crontab_configured'] steps=46 end=submitted
+  [66] CMD: # Create the crontab entry for watchdog every minute ;; echo '* * * * * /usr/bin/python3 /home/user/watchdog.py' >> /home/user/.crontab ;; cat /home/user/.crontab
+       OUT: <returncode>0</returncode> | * * * * * /usr/bin/python3 /home/user/watchdog.py
+  [72] CMD: ls -la /home/user/watchdog.py ;; cat /home/user/.crontab ;; python3 -m py_compile /home/user/watchdog.py && echo "Syntax OK"
+       OUT: <returncode>0</returncode> | -rwxr-xr-x 1 root root 3311 Oct 23 06:18 /home/user/watchdog.py | * * * * * /usr/bin/python3 /home/user/watchdog.py
+  [88] CMD: ls -la /home/user/watchdog.py ;; head -30 /home/user/watchdog.py ;; cat /home/user/.crontab ;; ls -la /home/user/watchdog.py /home/user/.crontab /home/user/logrotate.conf
+       OUT: <returncode>0</returncode> | -rwxr-xr-x 1 root root 4144 Oct 23 06:20 /home/user/watchdog.py | * * * * * /usr/bin/python3 /home/user/watchdog.py | -rw-r--r-- 1 root root   50 Oct 23 06:20 /home/user/.crontab | -rwxr-xr-x 1 root root 4144 Oct 23 06:20 /home/user/watchdog.py
+====================================================================================================
+LXY4gE6 passed=0 failed=['test_crontab_configured'] steps=10 end=submitted
+  [8] CMD: crontab -l 2>/dev/null; echo "*/1 * * * * /usr/bin/python3 /home/user/watchdog.py" | crontab -
+       OUT: <returncode>0</returncode>
+  [12] CMD: echo "=== Watchdog Script ===" && head -20 /home/user/watchdog.py && echo -e "\n=== Crontab ===" && crontab -l && echo -e "\n=== Logrotate Config ===" && cat /home/user/watchrotate.conf
+       OUT: <returncode>0</returncode> | */1 * * * * /usr/bin/python3 /home/user/watchdog.py
+  [18] CMD: echo "=== Verifying all components ===" && echo "" && echo "1. Check watchdog script exists and is executable:" && ls -la /home/user/watchdog.py && echo "" && echo "2. Check crontab content:" && crontab -l && echo "" && echo "3. C
+       OUT: <returncode>0</returncode> | -rwxr-xr-x 1 root root 2402 Oct 23 06:15 /home/user/watchdog.py | 2. Check crontab content: | */1 * * * * /usr/bin/python3 /home/user/watchdog.py
+====================================================================================================
+Mca5coa passed=1 failed=['test_logrotate_configured'] steps=58 end=submitted
+  [12] CMD: crontab -l 2>/dev/null || echo "No existing crontab"
+       OUT: <returncode>0</returncode> | No existing crontab
+  [14] CMD: echo '* * * * * /usr/bin/python3 /home/user/watchdog.py' | crontab -
+       OUT: <returncode>0</returncode>
+  [16] CMD: crontab -l
+       OUT: <returncode>0</returncode> | * * * * * /usr/bin/python3 /home/user/watchdog.py
+  [106] CMD: echo "=== Watchdog Script ===" && head -30 /home/user/watchdog.py && echo "..." && echo "" && echo "=== Logrotate Config ===" && cat /home/user/logrotate.conf && echo "" && echo "=== Crontab ===" && crontab -l && echo "" && echo "
+       OUT: <returncode>0</returncode> | * * * * * /usr/bin/python3 /home/user/watchdog.py | -rwxr-xr-x 1 root root 2738 Oct 23 06:18 /home/user/watchdog.py
+  [114] CMD: echo "- Watchdog script exists:"; test -x /home/user/watchdog.py && echo "Yes (executable)" || echo "No" ;; echo "- Crontab entry:"; crontab -l
+       OUT: <returncode>0</returncode> | * * * * * /usr/bin/python3 /home/user/watchdog.py
+====================================================================================================
+Pt2XVVd passed=0 failed=['test_crontab_configured'] steps=17 end=submitted
+  [12] CMD: crontab -l 2>&1
+       OUT: <returncode>1</returncode> | no crontab for root
+  [14] CMD: crontab -u user -l 2>&1
+       OUT: <returncode>1</returncode> | no crontab for user
+  [16] CMD: echo "*/1 * * * * /usr/bin/python3 /home/user/watchdog.py" | crontab -u user -
+       OUT: <returncode>0</returncode>
+  [18] CMD: crontab -u user -l
+       OUT: <returncode>0</returncode> | */1 * * * * /usr/bin/python3 /home/user/watchdog.py
+  [24] CMD: cat /home/user/watchdog.py && echo "---" && cat /home/user/watchrotate.conf && echo "---" && crontab -u user -l
+       OUT: <returncode>0</returncode> | */1 * * * * /usr/bin/python3 /home/user/watchdog.py
+  [32] CMD: echo "=== Watchdog Script ===" && cat /home/user/watchdog.py && echo -e "\n=== Watchrotate Config ===" && cat /home/user/watchrotate.conf && echo -e "\n=== Crontab ===" && crontab -u user -l
+       OUT: <returncode>0</returncode> | */1 * * * * /usr/bin/python3 /home/user/watchdog.py
+====================================================================================================
+fdyXgCG passed=2 failed=['test_watchdog_down_behavior'] steps=14 end=submitted
+  [8] CMD: (crontab -l 2>/dev/null; echo "* * * * * /usr/bin/python3 /home/user/watchdog.py") | crontab -
+       OUT: <returncode>0</returncode>
+  [12] CMD: ls -la /home/user/watchdog.py /home/user/watchrotate.conf && crontab -l && cat /home/user/watchrotate.conf
+       OUT: <returncode>0</returncode> | -rwxr-xr-x 1 root root 2053 Oct 23 06:15 /home/user/watchdog.py | * * * * * /usr/bin/python3 /home/user/watchdog.py
+  [26] CMD: echo "=== Watchdog Script ===" && head -20 /home/user/watchdog.py && echo "" && echo "=== Crontab ===" && crontab -l && echo "" && echo "=== Logrotate Config ===" && cat /home/user/watchrotate.conf
+       OUT: <returncode>0</returncode> | * * * * * /usr/bin/python3 /home/user/watchdog.py
+====================================================================================================
+gqxz3fx passed=3 failed=['test_watchdog_timeout_behavior'] steps=34 end=submitted
+  [18] CMD: crontab -l 2>/dev/null || echo "No existing crontab"
+       OUT: <returncode>0</returncode> | No existing crontab
+  [20] CMD: echo "* * * * * /usr/bin/python3 /home/user/watchdog.py" | crontab - && crontab -l
+       OUT: <returncode>0</returncode> | * * * * * /usr/bin/python3 /home/user/watchdog.py
+  [22] CMD: echo "=== watchdog.py ===" && head -30 /home/user/watchdog.py && echo "" && echo "=== watchrotate.conf ===" && cat /home/user/watchrotate.conf && echo "" && echo "=== crontab ===" && crontab -l
+       OUT: <returncode>0</returncode> | === watchdog.py === | === crontab === | * * * * * /usr/bin/python3 /home/user/watchdog.py
+  [26] CMD: echo "=== watchrotate.conf ===" && cat /home/user/watchrotate.conf && echo "" && echo "=== crontab ===" && crontab -l && echo "" && echo "=== watchdog script exists and is executable ===" && ls -la /home/user/watchdog.py /home/use
+       OUT: <returncode>0</returncode> | === crontab === | * * * * * /usr/bin/python3 /home/user/watchdog.py | -rwxr-xr-x 1 root root 2655 Oct 23 06:16 /home/user/watchdog.py
+  [66] CMD: echo "=== FINAL VERIFICATION ===" && echo "" && echo "1. Watchdog script:" && ls -la /home/user/watchdog.py && wc -l /home/user/watchdog.py && echo "" && echo "2. Logrotate config:" && cat /home/user/watchrotate.conf && echo "" &&
+       OUT: <returncode>0</returncode> | -rwxr-xr-x 1 root root 3158 Oct 23 06:18 /home/user/watchdog.py | 102 /home/user/watchdog.py | * * * * * /usr/bin/python3 /home/user/watchdog.py
+====================================================================================================
+iyaFVpK passed=0 failed=['test_crontab_configured'] steps=12 end=submitted
+  [8] CMD: echo '*/1 * * * * /usr/bin/python3 /home/user/watchdog.py >> /home/user/watchdog.cron.log 2>&1' | crontab -
+       OUT: <returncode>0</returncode>
+  [12] CMD: ls -la /home/user/watchdog.py && cat /home/user/watchrotate.conf && crontab -l
+       OUT: <returncode>0</returncode> | -rwxr-xr-x 1 root root 2215 Oct 23 06:15 /home/user/watchdog.py | */1 * * * * /usr/bin/python3 /home/user/watchdog.py >> /home/user/watchdog.cron.log 2>&1
+  [22] CMD: echo "=== Verification ===" && ls -la /home/user/watchdog.py /home/user/watchrotate.conf && echo "" && echo "=== Crontab ===" && crontab -l && echo "" && echo "=== Watchdog Script ===" && cat /home/user/watchdog.py
+       OUT: <returncode>0</returncode> | -rwxr-xr-x 1 root root 2215 Oct 23 06:15 /home/user/watchdog.py | */1 * * * * /usr/bin/python3 /home/user/watchdog.py >> /home/user/watchdog.cron.log 2>&1
+====================================================================================================
+jWiE4wg passed=0 failed=['test_crontab_configured'] steps=19 end=submitted
+  [16] CMD: (user) crontab -l 2>/dev/null || echo "No existing crontab"
+       OUT: <returncode>2</returncode>
+  [18] CMD: crontab -l 2>&1
+       OUT: <returncode>1</returncode> | no crontab for root
+  [20] CMD: cat /home/user/.crontab 2>&1 || echo "No user crontab file"
+       OUT: <returncode>0</returncode> | cat: /home/user/.crontab: No such file or directory | No user crontab file
+  [22] CMD: /usr/bin/crontab -e 2>&1
+       OUT: <returncode>1</returncode> | no crontab for root - using an empty one | crontab: "/usr/bin/sensible-editor" exited with status 1
+  [24] CMD: echo "*/1 * * * * /usr/bin/python3 /home/user/watchdog.py" > /home/user/.crontab
+       OUT: <returncode>0</returncode>
+  [26] CMD: cat /home/user/.crontab
+       OUT: <returncode>0</returncode> | */1 * * * * /usr/bin/python3 /home/user/watchdog.py
+  [34] CMD: ls -la /home/user/watchdog.py /home/user/.crontab /home/user/watchrotate.conf
+       OUT: <returncode>0</returncode> | -rw-r--r-- 1 root root   52 Oct 23 06:16 /home/user/.crontab | -rwxr-xr-x 1 root root 3414 Oct 23 06:16 /home/user/watchdog.py
+  [36] CMD: /usr/bin/crontab /home/user/.crontab && echo "Crontab installed successfully" && /usr/bin/crontab -l
+       OUT: <returncode>0</returncode> | */1 * * * * /usr/bin/python3 /home/user/watchdog.py
+====================================================================================================
+mbqrY5c passed=0 failed=['test_crontab_configured'] steps=17 end=submitted
+  [8] CMD: crontab -u user -e <<'EOF' ;; * * * * * /usr/bin/python3 /home/user/watchdog.py
+       OUT: <returncode>1</returncode> | no crontab for user - using an empty one | crontab: "/usr/bin/sensible-editor" exited with status 1
+  [10] CMD: # Create and set the crontab in chunks to avoid editor issues ;; crontab_content = """* * * * * /usr/bin/python3 /home/user/watchdog.py ;; # Read current crontab if exists, try to test with command first ;; result = subprocess.run(['crontab', '-l', '-u', 'user'], capture_output=True, text=True) ;; # Try using sed to create new crontab ;; subprocess.run(['sed', '-i', f"'{crontab_content}'", '-u', 'user'])
+       OUT: <returncode>0</returncode>
+  [12] CMD: cat <<'EOF' > /tmp/set_crontab.py ;; # Create new crontab content ;; crontab_content = "* * * * * /usr/bin/python3 /home/user/watchdog.py\n" ;; # Read current crontab ;; result = subprocess.run(['crontab', '-l', '-u', 'user'], capture_output=True, text=True) ;; # Append to existing crontab
+       OUT: <returncode>0</returncode> | cat: '* * * * * /usr/bin/python3 /home/user/watchdog.py'$'\n': No such file or directory | * * * * * /usr/bin/python3 /home/user/watchdog.py
+  [14] CMD: crontab -u user -l
+       OUT: <returncode>1</returncode> | no crontab for user
+  [16] CMD: printf '%s\n' '* * * * * /usr/bin/python3 /home/user/watchdog.py' | crontab -u user -
+       OUT: <returncode>0</returncode>
+  [18] CMD: crontab -u user -l
+       OUT: <returncode>0</returncode> | * * * * * /usr/bin/python3 /home/user/watchdog.py
+  [24] CMD: ls -la /home/user/ && echo "--- Watchdog Script ---" && cat /home/user/watchdog.py && echo "--- Crontab ---" && crontab -u user -l
+       OUT: <returncode>0</returncode> | -rwxr-xr-x 1 root root 2517 Oct 23 06:15 watchdog.py | * * * * * /usr/bin/python3 /home/user/watchdog.py
+  [30] CMD: echo "=== Files in /home/user/ ===" && ls -la /home/user/*.py /home/user/*.conf /home/user/*.log 2>/dev/null && echo "" && echo "=== Watchdog Script ===" && cat /home/user/watchdog.py && echo "" && echo "=== Crontab ===" && cronta
+       OUT: <returncode>2</returncode> | -rwxr-xr-x 1 root root 2517 Oct 23 06:15 /home/user/watchdog.py
+  [32] CMD: echo "=== Crontab ===" && crontab -u user -l && echo "" && echo "=== Logrotate Config ===" && cat /home/user/watchrotate.conf
+       OUT: <returncode>0</returncode> | * * * * * /usr/bin/python3 /home/user/watchdog.py
+====================================================================================================
+rpC5as4 passed=0 failed=['test_crontab_configured'] steps=16 end=submitted
+  [14] CMD: crontab -u owner -l 2>/dev/null || echo "No existing crontab"
+       OUT: <returncode>0</returncode> | No existing crontab
+  [16] CMD: (newcrontab=$(crontab -l 2>/dev/null | grep -v "^$" || true); echo "0 * * * * /usr/bin/python3 /home/user/watchdog.py" | crontab -u user -) && crontab -u user -l
+       OUT: <returncode>0</returncode> | 0 * * * * /usr/bin/python3 /home/user/watchdog.py
+  [20] CMD: echo "=== Watchdog Script ===" && cat /home/user/watchdog.py && echo -e "\n=== Crontab ===" && crontab -u user -l && echo -e "\n=== Logrotate Config ===" && cat /home/user/watchrotate.conf && echo -e "\n=== Permissions ===" && ls 
+       OUT: <returncode>0</returncode> | 0 * * * * /usr/bin/python3 /home/user/watchdog.py | -rwxr-xr-x 1 root root 3044 Oct 23 06:15 /home/user/watchdog.py
+  [28] CMD: echo "=== Verifying all components ===" && echo -e "\n1. Watchdog script:" && head -5 /home/user/watchdog.py && echo "..." && ls -la /home/user/watchdog.py && echo -e "\n2. Crontab (user):" && crontab -u user -l && echo -e "\n3. L
+       OUT: <returncode>0</returncode> | -rwxr-xr-x 1 root root 3044 Oct 23 06:15 /home/user/watchdog.py | 0 * * * * /usr/bin/python3 /home/user/watchdog.py
+====================================================================================================
+s8hCAfc passed=0 failed=['test_crontab_configured'] steps=30 end=submitted
+  [16] CMD: (crontab -l 2>/dev/null; echo "*/1 * * * * /usr/bin/python3 /home/user/watchdog.py") | crontab -
+       OUT: <returncode>0</returncode>
+  [18] CMD: echo "=== Watchdog Script ===" && head -20 /home/user/watchdog.py && echo "" && echo "=== Watchrotate Config ===" && cat /home/user/watchrotate.conf && echo "" && echo "=== Crontab ===" && crontab -l
+       OUT: <returncode>0</returncode> | */1 * * * * /usr/bin/python3 /home/user/watchdog.py
+  [58] CMD: echo "=== Watchdog Script ===" && head -10 /home/user/watchdog.py && echo "..." && tail -10 /home/user/watchdog.py && echo "" && echo "=== Logrotate Config ===" && cat /home/user/watchrotate.conf && echo "" && echo "=== Crontab ==
+       OUT: <returncode>0</returncode> | */1 * * * * /usr/bin/python3 /home/user/watchdog.py | -rwxr-xr-x 1 root root 2644 Oct 23 06:17 /home/user/watchdog.py

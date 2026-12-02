@@ -1,0 +1,59 @@
+{
+ "source": "release rollouts-fable52-raw, asset fableoe__data-env_selection-train-pool-for-tb21__ccf__a3.tar.zst, jobs/fableoe-ccf-env_selection-train-pool-for-tb21-a3",
+ "note": "files left out of git (size/binary/account); full copies are in the release asset",
+ "gzipped_text_files": [
+  "data-env_selection-train-pool-fo__MGKWCGi/agent/claude-code.txt",
+  "data-env_selection-train-pool-fo__MGKWCGi/agent/sessions/projects/-app/c70acb29-b015-4d71-826c-95abd9ae4bb9.jsonl",
+  "data-env_selection-train-pool-fo__MGKWCGi/agent/sessions/projects/-app/c70acb29-b015-4d71-826c-95abd9ae4bb9/subagents/agent-a61cc46a87221068c.jsonl",
+  "data-env_selection-train-pool-fo__MGKWCGi/agent/sessions/projects/-app/c70acb29-b015-4d71-826c-95abd9ae4bb9/subagents/agent-a7643bd73712d925f.jsonl",
+  "data-env_selection-train-pool-fo__MGKWCGi/agent/sessions/projects/-app/c70acb29-b015-4d71-826c-95abd9ae4bb9/subagents/agent-ad95f2de135d5b339.jsonl",
+  "data-env_selection-train-pool-fo__MGKWCGi/agent/trajectory.json"
+ ],
+ "excluded": [
+  {
+   "path": "data-env_selection-train-pool-fo__MGKWCGi/agent/sessions/.claude.json",
+   "bytes": 850,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "data-env_selection-train-pool-fo__MGKWCGi/agent/sessions/.last-cleanup",
+   "bytes": 24,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "data-env_selection-train-pool-fo__MGKWCGi/agent/sessions/backups/",
+   "bytes": 84,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "data-env_selection-train-pool-fo__MGKWCGi/agent/sessions/plugins/",
+   "bytes": 92,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "data-env_selection-train-pool-fo__MGKWCGi/agent/sessions/policy-limits.json",
+   "bytes": 914,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "data-env_selection-train-pool-fo__MGKWCGi/agent/sessions/policy-limits.json.signature.json",
+   "bytes": 2999,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "data-env_selection-train-pool-fo__MGKWCGi/agent/sessions/policy-limits.json.stamp.json",
+   "bytes": 223,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "data-env_selection-train-pool-fo__MGKWCGi/agent/sessions/remote-settings.json",
+   "bytes": 2,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "data-env_selection-train-pool-fo__MGKWCGi/agent/sessions/remote-settings.json.synced-at",
+   "bytes": 13,
+   "reason": "agent account/session data"
+  }
+ ]
+}

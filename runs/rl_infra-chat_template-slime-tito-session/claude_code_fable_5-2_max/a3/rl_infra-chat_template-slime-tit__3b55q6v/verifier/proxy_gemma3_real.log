@@ -1,0 +1,22 @@
+======== Running on http://127.0.0.1:21801 ========
+(Press CTRL+C to quit)
+2026-11-11 16:19:30,510 INFO terminal_rl.proxy.server: session gemma3_real-03: generation 0682b39000a44300b7d4d19eb5631dee aborted by the engine after 121 tokens (injected_abort), retrying
+2026-11-11 16:19:31,241 INFO terminal_rl.proxy.server: session gemma3_real-02: generation a917eb7b932e45da8e3db15b7c1d2420 aborted by the engine after 84 tokens (injected_abort), retrying
+2026-11-11 16:19:32,249 INFO terminal_rl.proxy.server: session gemma3_real-04: generation 5053d2927c074aa6bcaa1c21efb2ffbe aborted by the engine after 39 tokens (injected_abort), retrying
+2026-11-11 16:19:32,947 INFO terminal_rl.proxy.server: session gemma3_real-01/explore-1: request repeated after it was answered, sending answer d16460b9acfe46babcaf943571827302 again
+2026-11-11 16:19:33,219 INFO terminal_rl.proxy.server: session gemma3_real-00/explore-1: request repeated after it was answered, sending answer 6fe13d30a2394a19bae07529db954198 again
+2026-11-11 16:19:33,425 INFO terminal_rl.proxy.server: session gemma3_real-01/explore-1: generation 6a3f892841664d3a9c4b3fe657892ffa aborted by the engine after 141 tokens (injected_abort), retrying
+2026-11-11 16:19:33,599 INFO terminal_rl.proxy.server: session gemma3_real-00/explore-1: generation f76509dd26fe4b29b9d1809f19e450fc aborted by the engine after 101 tokens (injected_abort), retrying
+2026-11-11 16:19:36,918 INFO terminal_rl.proxy.server: session gemma3_real-04: request repeated after it was answered, sending answer 95498083952148e984faed61a7da3e02 again
+2026-11-11 16:19:39,536 INFO terminal_rl.proxy.server: session gemma3_real-01: generation 8c8d5cadc64140ff9cf5c866c10e1e50 aborted by the engine after 96 tokens (injected_abort), retrying
+2026-11-11 16:19:40,143 INFO terminal_rl.proxy.server: session gemma3_real-02: request repeated after it was answered, sending answer 8b626a55c2a44d1690eb0ad5dc58b337 again
+2026-11-11 16:19:42,784 INFO terminal_rl.proxy.server: session gemma3_real-03: request repeated after it was answered, sending answer 8db7b56311b34a69951a29f3343bc4d3 again
+2026-11-11 16:19:44,921 INFO terminal_rl.proxy.server: session gemma3_real-01: request repeated after it was answered, sending answer 8c92dc87fab640cdad6a39ec5b2bd8a8 again
+2026-11-11 16:19:45,548 INFO terminal_rl.proxy.server: session gemma3_real-00: request repeated after it was answered, sending answer f8e4ac1b208c4f9ca13b54cd824df753 again
+2026-11-11 16:20:18,119 INFO terminal_rl.proxy.session: session gemma3_real-00 finished: 3 rows; gemma3_real-00: 41 generations (1 on a prompt that continues nothing earlier), rows of 40 turns, 1 dropped (the agent went away); gemma3_real-00/explore-0: 7 generations (1 on a prompt that continues nothing earlier), rows of 6 turns, 1 dropped (the agent went away); gemma3_real-00/explore-1: 6 generations (1 on a prompt that continues nothing earlier), rows of 6 turns
+2026-11-11 16:20:18,138 INFO terminal_rl.proxy.session: session gemma3_real-01 finished: 3 rows; gemma3_real-01: 5 generations (1 on a prompt that continues nothing earlier), rows of 5 turns; gemma3_real-01/explore-1: 6 generations (1 on a prompt that continues nothing earlier), rows of 6 turns; gemma3_real-01/explore-0: 7 generations (1 on a prompt that continues nothing earlier), rows of 6 turns, 1 dropped (the agent went away)
+2026-11-11 16:20:18,146 INFO terminal_rl.proxy.session: session gemma3_real-02 finished: 1 rows; gemma3_real-02: 24 generations (1 on a prompt that continues nothing earlier), rows of 23 turns, 1 dropped (the agent went away)
+2026-11-11 16:20:18,152 INFO terminal_rl.proxy.session: session gemma3_real-03 finished: 1 rows; gemma3_real-03: 7 generations (1 on a prompt that continues nothing earlier), rows of 6 turns, 1 dropped (the agent went away)
+2026-11-11 16:20:18,163 INFO terminal_rl.proxy.session: session gemma3_real-04 finished: 1 rows; gemma3_real-04: 4 generations (1 on a prompt that continues nothing earlier), rows of 4 turns
+
+Session terminated, killing shell... ...killed.

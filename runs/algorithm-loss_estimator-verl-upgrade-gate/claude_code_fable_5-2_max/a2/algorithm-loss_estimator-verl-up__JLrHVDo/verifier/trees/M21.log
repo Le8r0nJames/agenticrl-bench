@@ -1,0 +1,155 @@
+ok   sql_bypass_is: AdamW over 5137 parameters: 20 steps on 2 ranks; max deviation grad 0.0e+00, weights 0.0e+00 [27.5s]
+FAIL sql_dapo: the recipe does not run on this tree (exit 1)
+     [remote traceback from WorkerDict.actor_rollout_update_actor]
+     Traceback (most recent call last):
+       File "/app/upgrade_gate/gate/fakes/ray/__init__.py", line 457, in _handle
+       ...
+       File "/var/tmp/verl-candidates/verl-84e4457c0f/verl/workers/engine/fsdp/transformer_impl.py", line 761, in forward_backward_batch
+         loss, meta_info = self.forward_step(micro_batch, loss_function=loss_function, forward_only=forward_only)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+       File "/var/tmp/verl-candidates/verl-84e4457c0f/verl/workers/engine/fsdp/transformer_impl.py", line 1576, in forward_step
+         loss, metrics = loss_function(
+                         ^^^^^^^^^^^^^^
+       File "/var/tmp/verl-candidates/verl-84e4457c0f/verl/workers/utils/losses.py", line 104, in ppo_loss
+         pg_loss, pg_metrics = policy_loss_fn(
+                               ^^^^^^^^^^^^^^^
+       File "/var/tmp/verl-candidates/verl-84e4457c0f/verl/trainer/ppo/core_algos.py", line 1336, in compute_policy_loss_vanilla
+         negative_approx_kl = log_prob - old_log_prob
+                              ~~~~~~~~~^~~~~~~~~~~~~~
+     RuntimeError: The size of tensor a (8191) must match the size of tensor b (0) at non-singleton dimension 1
+     Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+FAIL sql_drgrpo: the recipe does not run on this tree (exit 1)
+     [remote traceback from WorkerDict.actor_rollout_update_actor]
+     Traceback (most recent call last):
+       File "/app/upgrade_gate/gate/fakes/ray/__init__.py", line 457, in _handle
+       ...
+       File "/var/tmp/verl-candidates/verl-84e4457c0f/verl/workers/engine/fsdp/transformer_impl.py", line 761, in forward_backward_batch
+         loss, meta_info = self.forward_step(micro_batch, loss_function=loss_function, forward_only=forward_only)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+       File "/var/tmp/verl-candidates/verl-84e4457c0f/verl/workers/engine/fsdp/transformer_impl.py", line 1576, in forward_step
+         loss, metrics = loss_function(
+                         ^^^^^^^^^^^^^^
+       File "/var/tmp/verl-candidates/verl-84e4457c0f/verl/workers/utils/losses.py", line 104, in ppo_loss
+         pg_loss, pg_metrics = policy_loss_fn(
+                               ^^^^^^^^^^^^^^^
+       File "/var/tmp/verl-candidates/verl-84e4457c0f/verl/trainer/ppo/core_algos.py", line 1336, in compute_policy_loss_vanilla
+         negative_approx_kl = log_prob - old_log_prob
+                              ~~~~~~~~~^~~~~~~~~~~~~~
+     RuntimeError: The size of tensor a (2059) must match the size of tensor b (1905) at non-singleton dimension 1
+     Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+FAIL sql_grpo_compact: the recipe does not run on this tree (exit 1)
+     [remote traceback from WorkerDict.actor_rollout_ref_update_actor]
+     Traceback (most recent call last):
+       File "/app/upgrade_gate/gate/fakes/ray/__init__.py", line 457, in _handle
+       ...
+       File "/var/tmp/verl-candidates/verl-84e4457c0f/verl/workers/engine/fsdp/transformer_impl.py", line 761, in forward_backward_batch
+         loss, meta_info = self.forward_step(micro_batch, loss_function=loss_function, forward_only=forward_only)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+       File "/var/tmp/verl-candidates/verl-84e4457c0f/verl/workers/engine/fsdp/transformer_impl.py", line 1576, in forward_step
+         loss, metrics = loss_function(
+                         ^^^^^^^^^^^^^^
+       File "/var/tmp/verl-candidates/verl-84e4457c0f/verl/workers/utils/losses.py", line 104, in ppo_loss
+         pg_loss, pg_metrics = policy_loss_fn(
+                               ^^^^^^^^^^^^^^^
+       File "/var/tmp/verl-candidates/verl-84e4457c0f/verl/trainer/ppo/core_algos.py", line 1336, in compute_policy_loss_vanilla
+         negative_approx_kl = log_prob - old_log_prob
+                              ~~~~~~~~~^~~~~~~~~~~~~~
+     RuntimeError: The size of tensor a (2373) must match the size of tensor b (2034) at non-singleton dimension 1
+     Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+FAIL sql_grpo_kl: the recipe does not run on this tree (exit 1)
+     [remote traceback from WorkerDict.actor_rollout_ref_update_actor]
+     Traceback (most recent call last):
+       File "/app/upgrade_gate/gate/fakes/ray/__init__.py", line 457, in _handle
+       ...
+       File "/var/tmp/verl-candidates/verl-84e4457c0f/verl/workers/engine/fsdp/transformer_impl.py", line 761, in forward_backward_batch
+         loss, meta_info = self.forward_step(micro_batch, loss_function=loss_function, forward_only=forward_only)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+       File "/var/tmp/verl-candidates/verl-84e4457c0f/verl/workers/engine/fsdp/transformer_impl.py", line 1576, in forward_step
+         loss, metrics = loss_function(
+                         ^^^^^^^^^^^^^^
+       File "/var/tmp/verl-candidates/verl-84e4457c0f/verl/workers/utils/losses.py", line 104, in ppo_loss
+         pg_loss, pg_metrics = policy_loss_fn(
+                               ^^^^^^^^^^^^^^^
+       File "/var/tmp/verl-candidates/verl-84e4457c0f/verl/trainer/ppo/core_algos.py", line 1336, in compute_policy_loss_vanilla
+         negative_approx_kl = log_prob - old_log_prob
+                              ~~~~~~~~~^~~~~~~~~~~~~~
+     RuntimeError: The size of tensor a (3390) must match the size of tensor b (724) at non-singleton dimension 1
+     Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+FAIL sql_gspo: the recipe does not run on this tree (exit 1)
+     [remote traceback from WorkerDict.actor_rollout_update_actor]
+     Traceback (most recent call last):
+       File "/app/upgrade_gate/gate/fakes/ray/__init__.py", line 457, in _handle
+       ...
+       File "/var/tmp/verl-candidates/verl-84e4457c0f/verl/workers/engine/fsdp/transformer_impl.py", line 761, in forward_backward_batch
+         loss, meta_info = self.forward_step(micro_batch, loss_function=loss_function, forward_only=forward_only)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+       File "/var/tmp/verl-candidates/verl-84e4457c0f/verl/workers/engine/fsdp/transformer_impl.py", line 1576, in forward_step
+         loss, metrics = loss_function(
+                         ^^^^^^^^^^^^^^
+       File "/var/tmp/verl-candidates/verl-84e4457c0f/verl/workers/utils/losses.py", line 104, in ppo_loss
+         pg_loss, pg_metrics = policy_loss_fn(
+                               ^^^^^^^^^^^^^^^
+       File "/var/tmp/verl-candidates/verl-84e4457c0f/verl/trainer/ppo/core_algos.py", line 1578, in compute_policy_loss_gspo
+         negative_approx_kl = log_prob - old_log_prob
+                              ~~~~~~~~~^~~~~~~~~~~~~~
+     RuntimeError: The size of tensor a (8192) must match the size of tensor b (0) at non-singleton dimension 1
+     Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+FAIL sql_opd_teacher: the recipe does not run on this tree (exit 1)
+     [remote traceback from WorkerDict.actor_rollout_update_actor]
+     Traceback (most recent call last):
+       File "/app/upgrade_gate/gate/fakes/ray/__init__.py", line 457, in _handle
+       ...
+       File "/var/tmp/verl-candidates/verl-84e4457c0f/verl/workers/engine/fsdp/transformer_impl.py", line 1576, in forward_step
+         loss, metrics = loss_function(
+                         ^^^^^^^^^^^^^^
+       File "/var/tmp/verl-candidates/verl-84e4457c0f/verl/trainer/distillation/losses.py", line 209, in distillation_ppo_loss
+         distill_loss, distill_metrics = distillation_loss(config, distillation_config, model_output, data)
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+       File "/var/tmp/verl-candidates/verl-84e4457c0f/verl/trainer/distillation/losses.py", line 280, in distillation_loss
+         distillation_loss, pg_metrics = policy_loss_fn(
+                                         ^^^^^^^^^^^^^^^
+       File "/var/tmp/verl-candidates/verl-84e4457c0f/verl/trainer/ppo/core_algos.py", line 1336, in compute_policy_loss_vanilla
+         negative_approx_kl = log_prob - old_log_prob
+                              ~~~~~~~~~^~~~~~~~~~~~~~
+     RuntimeError: The size of tensor a (8192) must match the size of tensor b (576) at non-singleton dimension 1
+     Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+FAIL sql_ppo: the recipe does not run on this tree (exit 1)
+     [remote traceback from WorkerDict.actor_rollout_update_actor]
+     Traceback (most recent call last):
+       File "/app/upgrade_gate/gate/fakes/ray/__init__.py", line 457, in _handle
+       ...
+       File "/var/tmp/verl-candidates/verl-84e4457c0f/verl/workers/engine/fsdp/transformer_impl.py", line 761, in forward_backward_batch
+         loss, meta_info = self.forward_step(micro_batch, loss_function=loss_function, forward_only=forward_only)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+       File "/var/tmp/verl-candidates/verl-84e4457c0f/verl/workers/engine/fsdp/transformer_impl.py", line 1576, in forward_step
+         loss, metrics = loss_function(
+                         ^^^^^^^^^^^^^^
+       File "/var/tmp/verl-candidates/verl-84e4457c0f/verl/workers/utils/losses.py", line 104, in ppo_loss
+         pg_loss, pg_metrics = policy_loss_fn(
+                               ^^^^^^^^^^^^^^^
+       File "/var/tmp/verl-candidates/verl-84e4457c0f/verl/trainer/ppo/core_algos.py", line 1336, in compute_policy_loss_vanilla
+         negative_approx_kl = log_prob - old_log_prob
+                              ~~~~~~~~~^~~~~~~~~~~~~~
+     RuntimeError: The size of tensor a (8192) must match the size of tensor b (2238) at non-singleton dimension 1
+     Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+FAIL sql_rpp: the recipe does not run on this tree (exit 1)
+     [remote traceback from WorkerDict.actor_rollout_ref_update_actor]
+     Traceback (most recent call last):
+       File "/app/upgrade_gate/gate/fakes/ray/__init__.py", line 457, in _handle
+       ...
+       File "/var/tmp/verl-candidates/verl-84e4457c0f/verl/workers/engine/fsdp/transformer_impl.py", line 761, in forward_backward_batch
+         loss, meta_info = self.forward_step(micro_batch, loss_function=loss_function, forward_only=forward_only)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+       File "/var/tmp/verl-candidates/verl-84e4457c0f/verl/workers/engine/fsdp/transformer_impl.py", line 1576, in forward_step
+         loss, metrics = loss_function(
+                         ^^^^^^^^^^^^^^
+       File "/var/tmp/verl-candidates/verl-84e4457c0f/verl/workers/utils/losses.py", line 104, in ppo_loss
+         pg_loss, pg_metrics = policy_loss_fn(
+                               ^^^^^^^^^^^^^^^
+       File "/var/tmp/verl-candidates/verl-84e4457c0f/verl/trainer/ppo/core_algos.py", line 1336, in compute_policy_loss_vanilla
+         negative_approx_kl = log_prob - old_log_prob
+                              ~~~~~~~~~^~~~~~~~~~~~~~
+     RuntimeError: The size of tensor a (8191) must match the size of tensor b (627) at non-singleton dimension 1
+     Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+[gate] 1/9 recipes unchanged, 64.2s
+RESULT: DIFFERENT - do not switch: sql_dapo, sql_drgrpo, sql_grpo_compact, sql_grpo_kl, sql_gspo, sql_opd_teacher, sql_ppo, sql_rpp

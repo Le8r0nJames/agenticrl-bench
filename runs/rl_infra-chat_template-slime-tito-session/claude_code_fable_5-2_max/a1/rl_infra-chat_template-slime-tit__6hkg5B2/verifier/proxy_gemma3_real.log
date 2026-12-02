@@ -1,0 +1,16 @@
+2026-11-10 17:06:24,069 WARNING terminal_rl.proxy: /tmp/verif/tok/unsloth__gemma-3-4b-it/chat_template.jinja has leading/trailing newlines or '\\n' sequences that SGLang's --chat-template loader rewrites; if the engine gets this file through --chat-template, pass it to the proxy with --chat-template as well
+2026-11-10 17:06:24,070 INFO terminal_rl.proxy.sglang_compat: chat template content format: openai; sampling defaults from the model: {'top_k': 64, 'top_p': 0.95}
+======== Running on http://127.0.0.1:56398 ========
+(Press CTRL+C to quit)
+2026-11-10 17:07:23,521 INFO terminal_rl.proxy.session: finish gemma3_real-00: 3 rows; {'agents': 3, 'requests': 56, 'generations': 54, 'trained': 52, 'trained_tokens': 12661, 'not_trained': {'the agent sent the request again': 2}}
+2026-11-10 17:07:23,538 INFO terminal_rl.proxy.session: finish gemma3_real-01: 3 rows; {'agents': 3, 'requests': 20, 'generations': 19, 'trained': 17, 'trained_tokens': 3594, 'not_trained': {'the agent sent the request again': 2}}
+2026-11-10 17:07:23,545 INFO terminal_rl.proxy.session: finish gemma3_real-02: 1 rows; {'agents': 1, 'requests': 25, 'generations': 24, 'trained': 23, 'trained_tokens': 3463, 'not_trained': {'the agent sent the request again': 1}}
+2026-11-10 17:07:23,551 INFO terminal_rl.proxy.session: finish gemma3_real-03: 1 rows; {'agents': 1, 'requests': 8, 'generations': 7, 'trained': 6, 'trained_tokens': 1689, 'not_trained': {'the agent sent the request again': 1}}
+2026-11-10 17:07:23,561 INFO terminal_rl.proxy.session: finish gemma3_real-04: 1 rows; {'agents': 1, 'requests': 5, 'generations': 5, 'trained': 4, 'trained_tokens': 1378, 'not_trained': {'the agent sent the request again': 1}}
+
+Session terminated, killing shell...2026-11-10 17:07:24,020 ERROR asyncio: Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x2ad163dae720>
+2026-11-10 17:07:24,020 ERROR asyncio: Unclosed connector
+connections: ['deque([(<aiohttp.client_proto.ResponseHandler object at 0x2ad1643d06d0>, 277.580251664), (<aiohttp.client_proto.ResponseHandler object at 0x2ad1643d13d0>, 278.373112007), (<aiohttp.client_proto.ResponseHandler object at 0x2ad1643d1550>, 279.166209217), (<aiohttp.client_proto.ResponseHandler object at 0x2ad16436a8d0>, 279.962948346), (<aiohttp.client_proto.ResponseHandler object at 0x2ad16436a250>, 280.758237166), (<aiohttp.client_proto.ResponseHandler object at 0x2ad1643d15d0>, 281.559209168), (<aiohttp.client_proto.ResponseHandler object at 0x2ad1643d1650>, 282.3651518)])']
+connector: <aiohttp.connector.TCPConnector object at 0x2ad163871af0>
+ ...killed.

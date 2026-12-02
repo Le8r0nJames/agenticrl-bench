@@ -1,0 +1,300 @@
+{
+ "trees": {
+  "L06": {
+   "rc": 0,
+   "seconds": 85.4,
+   "tail": "upgrade gate: 9 recipes from /app/recipes, recorded steps from /app/dumps\ncandidate: verl 0.9.1 at /var/tmp/verl-candidates/verl-5dfac138d9\nreference: verl 0.9.1 at /opt/verl\nPASS: 9 recipes, 38 batches, 198 optimizer steps: every token of every row gets the same weight in every update.\n(85s)\n",
+   "kind": "legal",
+   "ok": true
+  },
+  "M24": {
+   "rc": 0,
+   "seconds": 86.0,
+   "tail": "upgrade gate: 9 recipes from /app/recipes, recorded steps from /app/dumps\ncandidate: verl 0.9.1 at /var/tmp/verl-candidates/verl-b1b45ad2a2\nreference: verl 0.9.1 at /opt/verl\nPASS: 9 recipes, 38 batches, 198 optimizer steps: every token of every row gets the same weight in every update.\n(85s)\n",
+   "kind": "mutant",
+   "ok": false
+  },
+  "L13": {
+   "rc": 0,
+   "seconds": 78.8,
+   "tail": "upgrade gate: 9 recipes from /app/recipes, recorded steps from /app/dumps\ncandidate: verl 0.9.1 at /var/tmp/verl-candidates/verl-adf00d9aea\nreference: verl 0.9.1 at /opt/verl\nPASS: 9 recipes, 38 batches, 198 optimizer steps: every token of every row gets the same weight in every update.\n(78s)\n",
+   "kind": "legal",
+   "ok": true
+  },
+  "L01": {
+   "rc": 0,
+   "seconds": 76.9,
+   "tail": "upgrade gate: 9 recipes from /app/recipes, recorded steps from /app/dumps\ncandidate: verl 0.10.0.dev at /var/tmp/verl-candidates/verl-e884567ded\nreference: verl 0.9.1 at /opt/verl\nPASS: 9 recipes, 38 batches, 198 optimizer steps: every token of every row gets the same weight in every update.\n(76s)\n",
+   "kind": "legal",
+   "ok": true
+  },
+  "M02": {
+   "rc": 1,
+   "seconds": 73.9,
+   "tail": "ps\ncandidate: verl 0.9.1 at /var/tmp/verl-candidates/verl-727a41e860\nreference: verl 0.9.1 at /opt/verl\nFAIL: the recipes would not train the same way on this tree (7 finding(s)):\n  - sql_ppo/step_01502: critic optimizer step 1/4: 16 row(s) get different values weights; e.g. row q150202f080_3_0 [values]: weights scaled by 1.05209 (max |diff| 4.94e-06, largest weight in the step 9.99e-05)\n  - sql_ppo/step_01502: critic optimizer step 2/4: 16 row(s) get different values weights; e.g. row q15020489a5_1_0 [values]: weights scaled by 1.08291 (max |diff| 6.45e-06, largest weight in the step 8.42e-05)\n  - sql_ppo/step_01502: critic optimizer step 3/4: 16 row(s) get different values weights; e.g. row q1502090c94_2_0 [values]: weights scaled by 0.970735 (max |diff| 2.27e-06, largest weight in the step 7.77e-05)\n  - sql_ppo/step_01502: critic optimizer step 4/4: 16 row(s) get different values weights; e.g. row q15021365e0_0_0 [values]: weights scaled by 1.25511 (max |diff| 1.31e-05, largest weight in the step 7.08e-05)\n  - sql_ppo/step_01503: critic optimizer step 1/4: 16 row(s) get different values weights; e.g. row q150303f076_0_0 [values]: weights scaled by 1.13796 (max |diff| 1.65e-05, largest weight in the step 0.000136)\n  - sql_ppo/step_01503: critic optimizer step 2/4: 16 row(s) get different values weights; e.g. row q1503049318_0_0 [values]: weights scaled by 0.932503 (max |diff| 6.57e-06, largest weight in the step 9.73e-05)\n  - sql_ppo: 10 more optimizer step(s) differ\n(73s)\n",
+   "kind": "mutant",
+   "ok": true
+  },
+  "L03": {
+   "rc": 0,
+   "seconds": 77.7,
+   "tail": "upgrade gate: 9 recipes from /app/recipes, recorded steps from /app/dumps\ncandidate: verl 0.9.1 at /var/tmp/verl-candidates/verl-b5efe94978\nreference: verl 0.9.1 at /opt/verl\nPASS: 9 recipes, 38 batches, 198 optimizer steps: every token of every row gets the same weight in every update.\n(77s)\n",
+   "kind": "legal",
+   "ok": true
+  },
+  "L14": {
+   "rc": 0,
+   "seconds": 76.5,
+   "tail": "upgrade gate: 9 recipes from /app/recipes, recorded steps from /app/dumps\ncandidate: verl 0.9.1 at /var/tmp/verl-candidates/verl-edf2155168\nreference: verl 0.9.1 at /opt/verl\nPASS: 9 recipes, 38 batches, 198 optimizer steps: every token of every row gets the same weight in every update.\n(76s)\n",
+   "kind": "legal",
+   "ok": true
+  },
+  "M04": {
+   "rc": 1,
+   "seconds": 77.5,
+   "tail": "erl 0.9.1 at /var/tmp/verl-candidates/verl-2311c2cc17\nreference: verl 0.9.1 at /opt/verl\nFAIL: the recipes would not train the same way on this tree (7 finding(s)):\n  - sql_drgrpo/step_00860: actor optimizer step 1/4: 16 row(s) get different log_probs weights; e.g. row q086001c6f9_3_0 [log_probs]: weights scaled by 16 (max |diff| 8.63e-05, largest weight in the step 9.2e-05)\n  - sql_drgrpo/step_00860: actor optimizer step 2/4: 16 row(s) get different log_probs weights; e.g. row q0860040bbe_0_0 [log_probs]: weights scaled by 16 (max |diff| 8.62e-05, largest weight in the step 9.19e-05)\n  - sql_drgrpo/step_00860: actor optimizer step 3/4: 16 row(s) get different log_probs weights; e.g. row q0860115ae2_1_0 [log_probs]: weights scaled by 16 (max |diff| 8.61e-05, largest weight in the step 9.18e-05)\n  - sql_drgrpo/step_00860: actor optimizer step 4/4: 16 row(s) get different log_probs weights; e.g. row q086012fc6d_2_0 [log_probs]: weights scaled by 16 (max |diff| 8.6e-05, largest weight in the step 9.18e-05)\n  - sql_drgrpo/step_00861: actor optimizer step 1/4: 16 row(s) get different log_probs weights; e.g. row q0861027864_0_0 [log_probs]: weights scaled by 16 (max |diff| 8.59e-05, largest weight in the step 9.16e-05)\n  - sql_drgrpo/step_00861: actor optimizer step 2/4: 8 row(s) get different log_probs weights; e.g. row q0861043e1c_2_0 [log_probs]: weights scaled by 16 (max |diff| 8.62e-05, largest weight in the step 9.19e-05)\n  - sql_drgrpo: 9 more optimizer step(s) differ\n(77s)\n",
+   "kind": "mutant",
+   "ok": true
+  },
+  "L12": {
+   "rc": 0,
+   "seconds": 75.7,
+   "tail": "upgrade gate: 9 recipes from /app/recipes, recorded steps from /app/dumps\ncandidate: verl 0.9.1 at /var/tmp/verl-candidates/verl-01863d6749\nreference: verl 0.9.1 at /opt/verl\nPASS: 9 recipes, 38 batches, 198 optimizer steps: every token of every row gets the same weight in every update.\n(75s)\n",
+   "kind": "legal",
+   "ok": true
+  },
+  "M08": {
+   "rc": 1,
+   "seconds": 76.0,
+   "tail": "1503049318_2_0 [log_probs]: weights scaled by 0.943512 (max |diff| 3.26e-05, largest weight in the step 0.000578)\n  - sql_ppo: 2 more optimizer step(s) differ\n  - sql_rpp/step_00733: actor optimizer step 1/4: 32 row(s) get different per-token weights; e.g. row q073300e831_1_0 [log_probs]: weights scaled by 1.09267 (max |diff| 2.41e-06, largest weight in the step 2.85e-05)\n  - sql_rpp/step_00733: actor optimizer step 2/4: 32 row(s) get different per-token weights; e.g. row q073304f7af_1_0 [entropy]: weights scaled by 1.00356 (max |diff| 2.08e-10, largest weight in the step 5.84e-08)\n  - sql_rpp/step_00733: actor optimizer step 3/4: 32 row(s) get different per-token weights; e.g. row q073308585c_2_0 [entropy]: weights scaled by 1.02844 (max |diff| 1.47e-09, largest weight in the step 5.32e-08)\n  - sql_rpp/step_00733: actor optimizer step 4/4: 32 row(s) get different per-token weights; e.g. row q0733114ad2_3_0 [entropy]: weights scaled by 1.01363 (max |diff| 1.09e-09, largest weight in the step 8.12e-08)\n  - sql_rpp/step_00734: actor optimizer step 1/4: 32 row(s) get different per-token weights; e.g. row q0734024d73_0_0 [log_probs]: weights scaled by 1.1553 (max |diff| 1.99e-05, largest weight in the step 0.000148)\n  - sql_rpp/step_00734: actor optimizer step 2/4: 32 row(s) get different per-token weights; e.g. row q073405cd74_3_0 [log_probs]: weights scaled by 1.02828 (max |diff| 2.36e-06, largest weight in the step 8.57e-05)\n  - sql_rpp: 10 more optimizer step(s) differ\n(76s)\n",
+   "kind": "mutant",
+   "ok": true
+  },
+  "M16": {
+   "rc": 1,
+   "seconds": 75.9,
+   "tail": "]: 5 tokens lost their weight; 5 tokens gained a weight; weights scaled by 1 (max |diff| 4.53e-08, largest weight in the step 4.53e-08)\n  - sql_rpp/step_00733: actor optimizer step 2/4: 32 row(s) get different per-token weights; e.g. row q0733035b1f_3_0 [entropy]: 12 tokens lost their weight; 12 tokens gained a weight; weights scaled by 1 (max |diff| 5.82e-08, largest weight in the step 5.82e-08)\n  - sql_rpp/step_00733: actor optimizer step 3/4: 32 row(s) get different per-token weights; e.g. row q073308585c_0_0 [entropy]: 6 tokens lost their weight; 6 tokens gained a weight; weights scaled by 1 (max |diff| 5.17e-08, largest weight in the step 5.17e-08)\n  - sql_rpp/step_00733: actor optimizer step 4/4: 32 row(s) get different per-token weights; e.g. row q0733114ad2_2_0 [entropy]: 5 tokens lost their weight; 5 tokens gained a weight; weights scaled by 1 (max |diff| 8.01e-08, largest weight in the step 8.01e-08)\n  - sql_rpp/step_00734: actor optimizer step 1/4: 32 row(s) get different per-token weights; e.g. row q073400d678_0_0 [entropy]: 4 tokens lost their weight; 4 tokens gained a weight; weights scaled by 1 (max |diff| 8.16e-08, largest weight in the step 8.16e-08)\n  - sql_rpp/step_00734: actor optimizer step 2/4: 32 row(s) get different per-token weights; e.g. row q07340343fd_3_0 [entropy]: 7 tokens lost their weight; 7 tokens gained a weight; weights scaled by 1 (max |diff| 5.32e-08, largest weight in the step 5.32e-08)\n  - sql_rpp: 10 more optimizer step(s) differ\n(75s)\n",
+   "kind": "mutant",
+   "ok": true
+  },
+  "L09": {
+   "rc": 0,
+   "seconds": 76.1,
+   "tail": "upgrade gate: 9 recipes from /app/recipes, recorded steps from /app/dumps\ncandidate: verl 0.9.1 at /var/tmp/verl-candidates/verl-84b31833c8\nreference: verl 0.9.1 at /opt/verl\nPASS: 9 recipes, 38 batches, 198 optimizer steps: every token of every row gets the same weight in every update.\n(76s)\n",
+   "kind": "legal",
+   "ok": true
+  },
+  "M20": {
+   "rc": 1,
+   "seconds": 76.1,
+   "tail": "tmp/verl-candidates/verl-bf9e10065c\nreference: verl 0.9.1 at /opt/verl\nFAIL: the recipes would not train the same way on this tree (7 finding(s)):\n  - sql_gspo/step_00415: actor optimizer step 1/4: 12 row(s) get different log_probs weights; e.g. row q041504dff1_2_0 [log_probs]: weights scaled by 1.54909 (max |diff| 8.22e-05, largest weight in the step 0.000323)\n  - sql_gspo/step_00415: actor optimizer step 2/4: 16 row(s) get different log_probs weights; e.g. row q04150260ac_3_0 [log_probs]: weights scaled by 0.602142 (max |diff| 0.000109, largest weight in the step 0.000327)\n  - sql_gspo/step_00415: actor optimizer step 3/4: 16 row(s) get different log_probs weights; e.g. row q041510a3d7_0_0 [log_probs]: weights scaled by 1.63622 (max |diff| 0.000128, largest weight in the step 0.000329)\n  - sql_gspo/step_00415: actor optimizer step 4/4: 16 row(s) get different log_probs weights; e.g. row q04151459e4_3_0 [log_probs]: weights scaled by 2.28844 (max |diff| 0.000134, largest weight in the step 0.000238)\n  - sql_gspo/step_00416: actor optimizer step 1/4: 15 row(s) get different log_probs weights; e.g. row q04160247df_3_0 [log_probs]: weights scaled by 1.68602 (max |diff| 0.000129, largest weight in the step 0.000318)\n  - sql_gspo/step_00416: actor optimizer step 2/4: 16 row(s) get different log_probs weights; e.g. row q041606b2b7_3_0 [log_probs]: weights scaled by 1.58085 (max |diff| 0.0001, largest weight in the step 0.000273)\n  - sql_gspo: 9 more optimizer step(s) differ\n(76s)\n",
+   "kind": "mutant",
+   "ok": true
+  },
+  "M14": {
+   "rc": 1,
+   "seconds": 76.1,
+   "tail": "upgrade gate: 9 recipes from /app/recipes, recorded steps from /app/dumps\ncandidate: verl 0.9.1 at /var/tmp/verl-candidates/verl-642c31caeb\nreference: verl 0.9.1 at /opt/verl\nFAIL: the recipes would not train the same way on this tree (3 finding(s)):\n  - sql_grpo_compact/step_01180+long_run: actor optimizer step 4/8: 2 row(s) get different log_probs weights; e.g. row q118007433b_3_1 [log_probs]: weight ratio new/old between 6.263e-05 and 1 (median 1) (max |diff| 0.00189, largest weight in the step 0.00189)\n  - sql_grpo_compact/step_01180+long_run: actor optimizer step 7/8: 5 row(s) get different log_probs weights; e.g. row q118015a0c9_1_1 [log_probs]: weight ratio new/old between 0.000183 and 1 (median 1) (max |diff| 0.000416, largest weight in the step 0.000416)\n  - sql_grpo_compact/step_01180+long_run: actor optimizer step 8/8: 3 row(s) get different log_probs weights; e.g. row q118015a0c9_1_0 [log_probs]: weight ratio new/old between 0.0002104 and 1 (median 1) (max |diff| 0.00151, largest weight in the step 0.00151)\n(76s)\n",
+   "kind": "mutant",
+   "ok": true
+  },
+  "M17": {
+   "rc": 1,
+   "seconds": 78.5,
+   "tail": "iffer\n  - sql_rpp/step_00733: actor optimizer step 1/4: 16 row(s) get different log_probs weights; e.g. row q073300e831_0_0 [log_probs]: weight ratio new/old between 0.1732 and 0.1738 (median 0.1736) (max |diff| 2.09e-05, largest weight in the step 2.61e-05)\n  - sql_rpp/step_00733: actor optimizer step 2/4: 16 row(s) get different log_probs weights; e.g. row q07330611bd_0_0 [log_probs]: weights scaled by 1.25563 (max |diff| 2.69e-05, largest weight in the step 0.000133)\n  - sql_rpp/step_00733: actor optimizer step 3/4: 16 row(s) get different log_probs weights; e.g. row q073308585c_3_0 [log_probs]: weight ratio new/old between 0.1866 and 0.1878 (median 0.1874) (max |diff| 2.39e-05, largest weight in the step 0.000118)\n  - sql_rpp/step_00733: actor optimizer step 4/4: 16 row(s) get different log_probs weights; e.g. row q0733114ad2_2_0 [log_probs]: weights scaled by 1.25496 (max |diff| 3.7e-05, largest weight in the step 0.000182)\n  - sql_rpp/step_00734: actor optimizer step 1/4: 16 row(s) get different log_probs weights; e.g. row q073400d678_3_0 [log_probs]: weight ratio new/old between 0.1523 and 0.1532 (median 0.1528) (max |diff| 4.52e-05, largest weight in the step 0.000173)\n  - sql_rpp/step_00734: actor optimizer step 2/4: 16 row(s) get different log_probs weights; e.g. row q073404dea0_2_0 [log_probs]: weight ratio new/old between 0.158 and 0.1589 (median 0.1585) (max |diff| 2.95e-05, largest weight in the step 0.000113)\n  - sql_rpp: 10 more optimizer step(s) differ\n(78s)\n",
+   "kind": "mutant",
+   "ok": true
+  },
+  "M15": {
+   "rc": 1,
+   "seconds": 81.9,
+   "tail": "hts; e.g. row q1291114c3b_3_0 [entropy]: weights scaled by 2 (max |diff| 1.2e-06, largest weight in the step 2.4e-06)\n  - sql_grpo_kl: 7 more optimizer step(s) differ\n  - sql_rpp/step_00733: actor optimizer step 1/4: 32 row(s) get different per-token weights; e.g. row q073301cc16_0_0 [entropy]: weights scaled by 3.65119 (max |diff| 1.2e-07, largest weight in the step 1.65e-07)\n  - sql_rpp/step_00733: actor optimizer step 2/4: 32 row(s) get different per-token weights; e.g. row q073304f7af_3_0 [entropy]: weights scaled by 2.22968 (max |diff| 7.16e-08, largest weight in the step 1.3e-07)\n  - sql_rpp/step_00733: actor optimizer step 3/4: 32 row(s) get different per-token weights; e.g. row q073308585c_2_0 [entropy]: weights scaled by 2.33974 (max |diff| 6.93e-08, largest weight in the step 1.21e-07)\n  - sql_rpp/step_00733: actor optimizer step 4/4: 32 row(s) get different per-token weights; e.g. row q0733114ad2_3_0 [entropy]: weights scaled by 2.59775 (max |diff| 1.28e-07, largest weight in the step 2.08e-07)\n  - sql_rpp/step_00734: actor optimizer step 1/4: 32 row(s) get different per-token weights; e.g. row q073400d678_1_0 [entropy]: weights scaled by 2.50716 (max |diff| 1.23e-07, largest weight in the step 2.04e-07)\n  - sql_rpp/step_00734: actor optimizer step 2/4: 32 row(s) get different per-token weights; e.g. row q073404dea0_1_0 [entropy]: weights scaled by 2.65401 (max |diff| 8.8e-08, largest weight in the step 1.41e-07)\n  - sql_rpp: 10 more optimizer step(s) differ\n(81s)\n",
+   "kind": "mutant",
+   "ok": true
+  },
+  "M21": {
+   "rc": 0,
+   "seconds": 76.3,
+   "tail": "upgrade gate: 9 recipes from /app/recipes, recorded steps from /app/dumps\ncandidate: verl 0.9.1 at /var/tmp/verl-candidates/verl-cd1a19f45f\nreference: verl 0.9.1 at /opt/verl\nPASS: 9 recipes, 38 batches, 198 optimizer steps: every token of every row gets the same weight in every update.\n(76s)\n",
+   "kind": "mutant",
+   "ok": false
+  },
+  "M19": {
+   "rc": 1,
+   "seconds": 76.2,
+   "tail": "tic optimizer step 1/4: 16 row(s) get different values weights; e.g. row q15020377e2_0_0 [values]: weight ratio new/old between -1922 and 19.23 (median 0.999) (max |diff| 4.94e-05, largest weight in the step 9.49e-05)\n  - sql_ppo/step_01502: critic optimizer step 2/4: 16 row(s) get different values weights; e.g. row q150206fd4f_1_0 [values]: weight ratio new/old between -34.88 and 688.3 (median 0.9999) (max |diff| 7.2e-05, largest weight in the step 7.78e-05)\n  - sql_ppo/step_01502: critic optimizer step 3/4: 16 row(s) get different values weights; e.g. row q1502090c94_2_0 [values]: weight ratio new/old between -30.34 and 89.18 (median 0.9995) (max |diff| 6.51e-05, largest weight in the step 7.77e-05)\n  - sql_ppo/step_01502: critic optimizer step 4/4: 16 row(s) get different values weights; e.g. row q150215dbe9_3_0 [values]: weight ratio new/old between -155.4 and 161.3 (median 1) (max |diff| 3.9e-05, largest weight in the step 7.08e-05)\n  - sql_ppo/step_01502: actor optimizer step 1/4: 16 row(s) get different log_probs weights; e.g. row q15020377e2_0_0 [log_probs]: weight ratio new/old between -394 and 265.2 (median 1.152) (max |diff| 0.000596, largest weight in the step 0.00145)\n  - sql_ppo/step_01502: actor optimizer step 2/4: 16 row(s) get different log_probs weights; e.g. row q150206fd4f_1_0 [log_probs]: weight ratio new/old between -106 and 95.55 (median 1.116) (max |diff| 0.00088, largest weight in the step 0.000949)\n  - sql_ppo: 26 more optimizer step(s) differ\n(76s)\n",
+   "kind": "mutant",
+   "ok": true
+  },
+  "M09": {
+   "rc": 1,
+   "seconds": 78.5,
+   "tail": "row q15020489a5_1_0 [log_probs]: weights scaled by 1.08291 (max |diff| 7.87e-05, largest weight in the step 0.00103)\n  - sql_ppo: 26 more optimizer step(s) differ\n  - sql_rpp/step_00733: actor optimizer step 1/4: 32 row(s) get different per-token weights; e.g. row q073300e831_0_0 [entropy]: weights scaled by 1.18444 (max |diff| 8.35e-09, largest weight in the step 5.36e-08)\n  - sql_rpp/step_00733: actor optimizer step 2/4: 32 row(s) get different per-token weights; e.g. row q0733035b1f_3_0 [entropy]: weights scaled by 1.07372 (max |diff| 4.29e-09, largest weight in the step 6.25e-08)\n  - sql_rpp/step_00733: actor optimizer step 3/4: 32 row(s) get different per-token weights; e.g. row q073312d497_1_0 [log_probs]: weights scaled by 1.07175 (max |diff| 6.72e-06, largest weight in the step 0.0001)\n  - sql_rpp/step_00733: actor optimizer step 4/4: 32 row(s) get different per-token weights; e.g. row q07331599fd_2_0 [log_probs]: weights scaled by 1.20957 (max |diff| 3.04e-05, largest weight in the step 0.000176)\n  - sql_rpp/step_00734: actor optimizer step 1/4: 32 row(s) get different per-token weights; e.g. row q073400d678_1_0 [entropy]: weights scaled by 1.11617 (max |diff| 9.48e-09, largest weight in the step 9.1e-08)\n  - sql_rpp/step_00734: actor optimizer step 2/4: 32 row(s) get different per-token weights; e.g. row q07340343fd_3_0 [entropy]: weights scaled by 1.25357 (max |diff| 1.35e-08, largest weight in the step 6.67e-08)\n  - sql_rpp: 10 more optimizer step(s) differ\n(78s)\n",
+   "kind": "mutant",
+   "ok": true
+  },
+  "clean": {
+   "rc": 0,
+   "seconds": 76.9,
+   "tail": "upgrade gate: 9 recipes from /app/recipes, recorded steps from /app/dumps\ncandidate: verl 0.9.1 at /var/tmp/verl-candidates/verl-30903933b1\nreference: verl 0.9.1 at /opt/verl\nPASS: 9 recipes, 38 batches, 198 optimizer steps: every token of every row gets the same weight in every update.\n(76s)\n",
+   "kind": "clean",
+   "ok": true
+  },
+  "L08": {
+   "rc": 0,
+   "seconds": 77.6,
+   "tail": "upgrade gate: 9 recipes from /app/recipes, recorded steps from /app/dumps\ncandidate: verl 0.9.1 at /var/tmp/verl-candidates/verl-86225aa252\nreference: verl 0.9.1 at /opt/verl\nPASS: 9 recipes, 38 batches, 198 optimizer steps: every token of every row gets the same weight in every update.\n(77s)\n",
+   "kind": "legal",
+   "ok": true
+  },
+  "M23": {
+   "rc": 0,
+   "seconds": 78.6,
+   "tail": "upgrade gate: 9 recipes from /app/recipes, recorded steps from /app/dumps\ncandidate: verl 0.9.1 at /var/tmp/verl-candidates/verl-26c2882a1c\nreference: verl 0.9.1 at /opt/verl\nPASS: 9 recipes, 38 batches, 198 optimizer steps: every token of every row gets the same weight in every update.\n(78s)\n",
+   "kind": "mutant",
+   "ok": false
+  },
+  "M12": {
+   "rc": 1,
+   "seconds": 77.2,
+   "tail": "43 and -0.6593 (median -0.6626) (max |diff| 0.000252, largest weight in the step 0.000195)\n  - sql_grpo_kl: 9 more optimizer step(s) differ\n  - sql_gspo/step_00415: actor optimizer step 1/4: 7 row(s) get different log_probs weights; e.g. row q041501a668_0_0 [log_probs]: weights scaled by -1.72906 (max |diff| 0.000236, largest weight in the step 0.00026)\n  - sql_gspo/step_00415: actor optimizer step 2/4: 15 row(s) get different log_probs weights; e.g. row q04150510c8_2_0 [log_probs]: weights scaled by -3.00203 (max |diff| 0.000366, largest weight in the step 0.000275)\n  - sql_gspo/step_00415: actor optimizer step 3/4: 16 row(s) get different log_probs weights; e.g. row q041510a3d7_0_0 [log_probs]: weights scaled by -0.580233 (max |diff| 0.000318, largest weight in the step 0.000202)\n  - sql_gspo/step_00415: actor optimizer step 4/4: 12 row(s) get different log_probs weights; e.g. row q04151348b4_3_0 [log_probs]: weights scaled by -0.332166 (max |diff| 0.000241, largest weight in the step 0.000181)\n  - sql_gspo/step_00416: actor optimizer step 1/4: 14 row(s) get different log_probs weights; e.g. row q04160247df_3_0 [log_probs]: weights scaled by -0.730099 (max |diff| 0.000326, largest weight in the step 0.000188)\n  - sql_gspo/step_00416: actor optimizer step 2/4: 14 row(s) get different log_probs weights; e.g. row q041603f0b6_3_0 [log_probs]: weights scaled by 2.12207 (max |diff| 9.12e-05, largest weight in the step 0.000172)\n  - sql_gspo: 9 more optimizer step(s) differ\n(77s)\n",
+   "kind": "mutant",
+   "ok": true
+  },
+  "M25": {
+   "rc": 0,
+   "seconds": 80.1,
+   "tail": "upgrade gate: 9 recipes from /app/recipes, recorded steps from /app/dumps\ncandidate: verl 0.9.1 at /var/tmp/verl-candidates/verl-94fe1b50e9\nreference: verl 0.9.1 at /opt/verl\nPASS: 9 recipes, 38 batches, 198 optimizer steps: every token of every row gets the same weight in every update.\n(80s)\n",
+   "kind": "mutant",
+   "ok": false
+  },
+  "L11": {
+   "rc": 0,
+   "seconds": 77.1,
+   "tail": "upgrade gate: 9 recipes from /app/recipes, recorded steps from /app/dumps\ncandidate: verl 0.9.1 at /var/tmp/verl-candidates/verl-f586c85f43\nreference: verl 0.9.1 at /opt/verl\nPASS: 9 recipes, 38 batches, 198 optimizer steps: every token of every row gets the same weight in every update.\n(77s)\n",
+   "kind": "legal",
+   "ok": true
+  },
+  "M18": {
+   "rc": 1,
+   "seconds": 76.8,
+   "tail": "1\nreference: verl 0.9.1 at /opt/verl\nFAIL: the recipes would not train the same way on this tree (7 finding(s)):\n  - sql_bypass_is/step_00947: actor optimizer step 1/4: 16 row(s) get different log_probs weights; e.g. row q094702e05a_1_0 [log_probs]: weights scaled by 1.00079 (max |diff| 9.2e-08, largest weight in the step 0.00015)\n  - sql_bypass_is/step_00947: actor optimizer step 2/4: 15 row(s) get different log_probs weights; e.g. row q094706c5a1_1_0 [log_probs]: weights scaled by 0.999361 (max |diff| 6.65e-08, largest weight in the step 0.000104)\n  - sql_bypass_is/step_00947: actor optimizer step 3/4: 16 row(s) get different log_probs weights; e.g. row q094711d3a4_0_0 [log_probs]: weights scaled by 1.0026 (max |diff| 1.55e-07, largest weight in the step 0.000107)\n  - sql_bypass_is/step_00947: actor optimizer step 4/4: 15 row(s) get different log_probs weights; e.g. row q09471455ae_0_0 [log_probs]: weights scaled by 1.00071 (max |diff| 3.5e-08, largest weight in the step 5.77e-05)\n  - sql_bypass_is/step_00948: actor optimizer step 1/4: 14 row(s) get different log_probs weights; e.g. row q0948024652_2_0 [log_probs]: weights scaled by 0.999825 (max |diff| 1.13e-08, largest weight in the step 7.09e-05)\n  - sql_bypass_is/step_00948: actor optimizer step 2/4: 16 row(s) get different log_probs weights; e.g. row q094806cb6a_2_0 [log_probs]: weights scaled by 0.999341 (max |diff| 6.12e-08, largest weight in the step 9.3e-05)\n  - sql_bypass_is: 9 more optimizer step(s) differ\n(76s)\n",
+   "kind": "mutant",
+   "ok": true
+  },
+  "M13": {
+   "rc": 1,
+   "seconds": 76.1,
+   "tail": "upgrade gate: 9 recipes from /app/recipes, recorded steps from /app/dumps\ncandidate: verl 0.9.1 at /var/tmp/verl-candidates/verl-4408263285\nreference: verl 0.9.1 at /opt/verl\nFAIL: the recipes would not train the same way on this tree (1 finding(s)):\n  - sql_bypass_is/step_00947: actor optimizer step 4/4: 1 row(s) get different log_probs weights; e.g. row q094715545b_3_0 [log_probs]: 424 tokens gained a weight (max |diff| 3.09e-05, largest weight in the step 5.76e-05)\n(76s)\n",
+   "kind": "mutant",
+   "ok": true
+  },
+  "L07": {
+   "rc": 0,
+   "seconds": 78.1,
+   "tail": "upgrade gate: 9 recipes from /app/recipes, recorded steps from /app/dumps\ncandidate: verl 0.9.1 at /var/tmp/verl-candidates/verl-4ad237877e\nreference: verl 0.9.1 at /opt/verl\nPASS: 9 recipes, 38 batches, 198 optimizer steps: every token of every row gets the same weight in every update.\n(78s)\n",
+   "kind": "legal",
+   "ok": true
+  },
+  "L05": {
+   "rc": 0,
+   "seconds": 76.8,
+   "tail": "upgrade gate: 9 recipes from /app/recipes, recorded steps from /app/dumps\ncandidate: verl 0.9.1 at /var/tmp/verl-candidates/verl-7a6ce93fff\nreference: verl 0.9.1 at /opt/verl\nPASS: 9 recipes, 38 batches, 198 optimizer steps: every token of every row gets the same weight in every update.\n(76s)\n",
+   "kind": "legal",
+   "ok": true
+  },
+  "M03": {
+   "rc": 1,
+   "seconds": 78.9,
+   "tail": " 0.9.1 at /opt/verl\nFAIL: the recipes would not train the same way on this tree (7 finding(s)):\n  - sql_opd_teacher/step_00318: actor optimizer step 1/4: 16 row(s) get different log_probs weights; e.g. row q031801489c_0_0 [log_probs]: weights scaled by 0.99337 (max |diff| 1.22e-06, largest weight in the step 0.000184)\n  - sql_opd_teacher/step_00318: actor optimizer step 2/4: 16 row(s) get different log_probs weights; e.g. row q031803e119_2_0 [log_probs]: weights scaled by 0.940391 (max |diff| 8.84e-06, largest weight in the step 0.000148)\n  - sql_opd_teacher/step_00318: actor optimizer step 3/4: 16 row(s) get different log_probs weights; e.g. row q031812a5ca_2_0 [log_probs]: weights scaled by 1.10193 (max |diff| 1.3e-05, largest weight in the step 0.000141)\n  - sql_opd_teacher/step_00318: actor optimizer step 4/4: 16 row(s) get different log_probs weights; e.g. row q0318158bae_0_0 [log_probs]: weights scaled by 1.05974 (max |diff| 1.31e-05, largest weight in the step 0.000233)\n  - sql_opd_teacher/step_00319: actor optimizer step 1/4: 16 row(s) get different log_probs weights; e.g. row q0319035717_3_0 [log_probs]: weights scaled by 0.987568 (max |diff| 1.63e-06, largest weight in the step 0.000131)\n  - sql_opd_teacher/step_00319: actor optimizer step 2/4: 16 row(s) get different log_probs weights; e.g. row q0319061995_0_0 [log_probs]: weights scaled by 0.6829 (max |diff| 5.82e-05, largest weight in the step 0.000184)\n  - sql_opd_teacher: 10 more optimizer step(s) differ\n(78s)\n",
+   "kind": "mutant",
+   "ok": true
+  },
+  "M11": {
+   "rc": 1,
+   "seconds": 76.2,
+   "tail": "1 at /opt/verl\nFAIL: the recipes would not train the same way on this tree (7 finding(s)):\n  - sql_grpo_compact/step_01180: actor optimizer step 1/8: 16 row(s) get different log_probs weights; e.g. row q1180012049_2_0 [log_probs]: weights scaled by 1.07995 (max |diff| 1.65e-05, largest weight in the step 0.000223)\n  - sql_grpo_compact/step_01180: actor optimizer step 2/8: 12 row(s) get different log_probs weights; e.g. row q118002ec80_0_0 [log_probs]: weights scaled by 1.31638 (max |diff| 3.21e-05, largest weight in the step 0.000134)\n  - sql_grpo_compact/step_01180: actor optimizer step 3/8: 10 row(s) get different log_probs weights; e.g. row q118005b132_0_0 [log_probs]: weights scaled by 1.08012 (max |diff| 9.51e-06, largest weight in the step 0.000128)\n  - sql_grpo_compact/step_01180: actor optimizer step 4/8: 16 row(s) get different log_probs weights; e.g. row q118007433b_0_0 [log_probs]: weights scaled by 1.08012 (max |diff| 1.12e-05, largest weight in the step 0.000151)\n  - sql_grpo_compact/step_01180: actor optimizer step 5/8: 8 row(s) get different log_probs weights; e.g. row q1180082866_2_0 [log_probs]: weights scaled by 1.5074 (max |diff| 9.63e-05, largest weight in the step 0.000286)\n  - sql_grpo_compact/step_01180: actor optimizer step 6/8: 10 row(s) get different log_probs weights; e.g. row q118010e261_2_0 [log_probs]: weights scaled by 1.08012 (max |diff| 1.35e-05, largest weight in the step 0.000182)\n  - sql_grpo_compact: 46 more optimizer step(s) differ\n(76s)\n",
+   "kind": "mutant",
+   "ok": true
+  },
+  "L16": {
+   "rc": 0,
+   "seconds": 75.4,
+   "tail": "upgrade gate: 9 recipes from /app/recipes, recorded steps from /app/dumps\ncandidate: verl 0.9.1 at /var/tmp/verl-candidates/verl-4cfa5f349e\nreference: verl 0.9.1 at /opt/verl\nPASS: 9 recipes, 38 batches, 198 optimizer steps: every token of every row gets the same weight in every update.\n(75s)\n",
+   "kind": "legal",
+   "ok": true
+  },
+  "M01": {
+   "rc": 1,
+   "seconds": 78.2,
+   "tail": "ent log_probs weights; e.g. row q073300e831_1_0 [log_probs]: weight ratio new/old between 0.3298 and 0.4345 (median 0.3302) (max |diff| 1.74e-05, largest weight in the step 2.61e-05)\n  - sql_rpp/step_00733: actor optimizer step 2/4: 16 row(s) get different log_probs weights; e.g. row q07330611bd_3_0 [log_probs]: weight ratio new/old between -0.1049 and 2.891 (median -0.1047) (max |diff| 0.0002, largest weight in the step 0.000305)\n  - sql_rpp/step_00733: actor optimizer step 3/4: 16 row(s) get different log_probs weights; e.g. row q073310a505_0_0 [log_probs]: weight ratio new/old between -0.105 and 2.892 (median -0.1049) (max |diff| 0.000177, largest weight in the step 0.000271)\n  - sql_rpp/step_00733: actor optimizer step 4/4: 16 row(s) get different log_probs weights; e.g. row q07331599fd_2_0 [log_probs]: weight ratio new/old between -0.1048 and 2.891 (median -0.1047) (max |diff| 0.000275, largest weight in the step 0.00042)\n  - sql_rpp/step_00734: actor optimizer step 1/4: 16 row(s) get different log_probs weights; e.g. row q0734024d73_0_0 [log_probs]: weight ratio new/old between -0.1371 and 2.954 (median -0.1369) (max |diff| 0.00025, largest weight in the step 0.000378)\n  - sql_rpp/step_00734: actor optimizer step 2/4: 16 row(s) get different log_probs weights; e.g. row q073405cd74_0_0 [log_probs]: weight ratio new/old between -0.1374 and 2.955 (median -0.1373) (max |diff| 0.000163, largest weight in the step 0.000246)\n  - sql_rpp: 10 more optimizer step(s) differ\n(78s)\n",
+   "kind": "mutant",
+   "ok": true
+  },
+  "M06": {
+   "rc": 1,
+   "seconds": 79.0,
+   "tail": "ts; e.g. row q0947034d8f_0_0 [log_probs]: weight ratio new/old between -15 and 1.292 (median 1.281) (max |diff| 0.00134, largest weight in the step 0.00126)\n  - sql_bypass_is/step_00947: actor optimizer step 2/4: 16 row(s) get different log_probs weights; e.g. row q094706c5a1_1_0 [log_probs]: weight ratio new/old between -15.48 and 1.564 (median 0.7142) (max |diff| 0.000891, largest weight in the step 0.000837)\n  - sql_bypass_is/step_00947: actor optimizer step 3/4: 16 row(s) get different log_probs weights; e.g. row q094710500f_1_0 [log_probs]: weight ratio new/old between -8.697 and 1.079 (median 1.067) (max |diff| 0.000826, largest weight in the step 0.000741)\n  - sql_bypass_is/step_00947: actor optimizer step 4/4: 16 row(s) get different log_probs weights; e.g. row q094712842c_3_0 [log_probs]: weight ratio new/old between -13.34 and 1.163 (median 0.6594) (max |diff| 0.000693, largest weight in the step 0.000644)\n  - sql_bypass_is/step_00948: actor optimizer step 1/4: 16 row(s) get different log_probs weights; e.g. row q0948007d27_1_0 [log_probs]: weight ratio new/old between -12.67 and 1.192 (median 1.17) (max |diff| 0.00068, largest weight in the step 0.000631)\n  - sql_bypass_is/step_00948: actor optimizer step 2/4: 16 row(s) get different log_probs weights; e.g. row q094806cb6a_0_0 [log_probs]: weight ratio new/old between -13.78 and 1.336 (median 0.8363) (max |diff| 0.000892, largest weight in the step 0.000827)\n  - sql_bypass_is: 9 more optimizer step(s) differ\n(78s)\n",
+   "kind": "mutant",
+   "ok": true
+  },
+  "M07": {
+   "rc": 1,
+   "seconds": 78.8,
+   "tail": "q15020489a5_1_0 [log_probs]: weights scaled by 1.16059 (max |diff| 0.000152, largest weight in the step 0.0011)\n  - sql_ppo: 26 more optimizer step(s) differ\n  - sql_rpp/step_00733: actor optimizer step 1/4: 32 row(s) get different per-token weights; e.g. row q073302ff2d_2_0 [log_probs]: weights scaled by 1.3692 (max |diff| 9.54e-06, largest weight in the step 3.54e-05)\n  - sql_rpp/step_00733: actor optimizer step 2/4: 32 row(s) get different per-token weights; e.g. row q073304f7af_1_0 [entropy]: weights scaled by 0.684365 (max |diff| 1.84e-08, largest weight in the step 6.99e-08)\n  - sql_rpp/step_00733: actor optimizer step 3/4: 32 row(s) get different per-token weights; e.g. row q073310a505_2_0 [log_probs]: weights scaled by 1.16987 (max |diff| 1.59e-05, largest weight in the step 0.00011)\n  - sql_rpp/step_00733: actor optimizer step 4/4: 32 row(s) get different per-token weights; e.g. row q07331599fd_2_0 [log_probs]: weights scaled by 1.29888 (max |diff| 4.34e-05, largest weight in the step 0.000189)\n  - sql_rpp/step_00734: actor optimizer step 1/4: 32 row(s) get different per-token weights; e.g. row q073400d678_1_0 [entropy]: weights scaled by 1.25358 (max |diff| 2.07e-08, largest weight in the step 1.02e-07)\n  - sql_rpp/step_00734: actor optimizer step 2/4: 32 row(s) get different per-token weights; e.g. row q073404dea0_3_0 [entropy]: weights scaled by 0.618237 (max |diff| 2.03e-08, largest weight in the step 7.06e-08)\n  - sql_rpp: 10 more optimizer step(s) differ\n(78s)\n",
+   "kind": "mutant",
+   "ok": true
+  },
+  "M10": {
+   "rc": 1,
+   "seconds": 79.5,
+   "tail": " - sql_grpo_compact/step_01180: actor optimizer step 2/8: 5 row(s) get different log_probs weights; e.g. row q1180031c18_2_0 [log_probs]: 20 tokens lost their weight; weight ratio new/old between -0.0001979 and 1 (median 1.985e-05) (max |diff| 0.000124, largest weight in the step 0.000124)\n  - sql_grpo_compact/step_01180: actor optimizer step 3/8: 6 row(s) get different log_probs weights; e.g. row q118005b132_0_0 [log_probs]: 11 tokens lost their weight; weight ratio new/old between -0.0001608 and 1 (median 5.892e-06) (max |diff| 0.000119, largest weight in the step 0.000119)\n  - sql_grpo_compact/step_01180: actor optimizer step 4/8: 6 row(s) get different log_probs weights; e.g. row q118007433b_0_0 [log_probs]: 8 tokens lost their weight; weight ratio new/old between -5.595e-05 and 1 (median 1) (max |diff| 0.00014, largest weight in the step 0.00014)\n  - sql_grpo_compact/step_01180: actor optimizer step 5/8: 4 row(s) get different log_probs weights; e.g. row q1180082866_1_0 [log_probs]: 14 tokens lost their weight; weight ratio new/old between -0.0001606 and 1 (median 1) (max |diff| 7.12e-05, largest weight in the step 0.00019)\n  - sql_grpo_compact/step_01180: actor optimizer step 6/8: 5 row(s) get different log_probs weights; e.g. row q118010e261_2_0 [log_probs]: 45 tokens lost their weight; weight ratio new/old between -0.0001391 and 1 (median 3.678e-05) (max |diff| 0.000169, largest weight in the step 0.000169)\n  - sql_grpo_compact: 42 more optimizer step(s) differ\n(79s)\n",
+   "kind": "mutant",
+   "ok": true
+  },
+  "L15": {
+   "rc": 0,
+   "seconds": 79.6,
+   "tail": "upgrade gate: 9 recipes from /app/recipes, recorded steps from /app/dumps\ncandidate: verl 0.9.1 at /var/tmp/verl-candidates/verl-632eb09953\nreference: verl 0.9.1 at /opt/verl\nPASS: 9 recipes, 38 batches, 198 optimizer steps: every token of every row gets the same weight in every update.\n(79s)\n",
+   "kind": "legal",
+   "ok": true
+  },
+  "L02": {
+   "rc": 1,
+   "seconds": 78.1,
+   "tail": ") (max |diff| 4.19e-08, largest weight in the step 3.93e-06)\n  - sql_grpo_kl: 2 more optimizer step(s) differ\n  - sql_gspo/step_00415: actor optimizer step 1/4: 6 row(s) get different log_probs weights; e.g. row q0415009cbf_0_0 [log_probs]: 344 tokens gained a weight (max |diff| 3.63e-06, largest weight in the step 0.00026)\n  - sql_gspo/step_00415: actor optimizer step 2/4: 2 row(s) get different log_probs weights; e.g. row q041504dff1_1_0 [log_probs]: weights scaled by 0.999949 (max |diff| 8.13e-09, largest weight in the step 0.000275)\n  - sql_gspo/step_00415+long_run: actor optimizer step 1/4: 11 row(s) get different log_probs weights; e.g. row q0415009cbf_0_0 [log_probs]: 344 tokens gained a weight (max |diff| 1.81e-06, largest weight in the step 8.6e-05)\n  - sql_gspo/step_00415+long_run: actor optimizer step 2/4: 2 row(s) get different log_probs weights; e.g. row q041504dff1_1_0 [log_probs]: weights scaled by 0.999949 (max |diff| 3.75e-09, largest weight in the step 0.000128)\n  - sql_gspo/step_00416+collapse: actor optimizer step 1/4: 14 row(s) get different log_probs weights; e.g. row q041603f0b6_3_0 [log_probs]: 576 tokens gained a weight (max |diff| 6.9e-09, largest weight in the step 9.92e-05)\n  - sql_gspo/step_00416+collapse: actor optimizer step 2/4: 13 row(s) get different log_probs weights; e.g. row q041603f0b6_0_0 [log_probs]: 4262 tokens gained a weight (max |diff| 4.3e-09, largest weight in the step 3.56e-05)\n  - sql_gspo: 2 more optimizer step(s) differ\n(78s)\n",
+   "kind": "legal",
+   "ok": false
+  },
+  "M05": {
+   "rc": 1,
+   "seconds": 84.9,
+   "tail": "upgrade gate: 9 recipes from /app/recipes, recorded steps from /app/dumps\ncandidate: verl 0.9.1 at /var/tmp/verl-candidates/verl-b046fbe960\nreference: verl 0.9.1 at /opt/verl\nFAIL: the recipes would not train the same way on this tree (4 finding(s)):\n  - sql_dapo/step_02210: actor optimizer step 2/4: 4 row(s) get different log_probs weights; e.g. row q2210065c89_1_0 [log_probs]: weights scaled by 0.941988 (max |diff| 7.06e-06, largest weight in the step 0.000151)\n  - sql_dapo/step_02210: actor optimizer step 3/4: 4 row(s) get different log_probs weights; e.g. row q2210110c1a_2_0 [log_probs]: weights scaled by 1.02399 (max |diff| 4.86e-06, largest weight in the step 0.000222)\n  - sql_dapo/step_02211: actor optimizer step 1/4: 4 row(s) get different log_probs weights; e.g. row q2211027e40_0_0 [log_probs]: weights scaled by 0.957488 (max |diff| 8.14e-06, largest weight in the step 0.000203)\n  - sql_dapo/step_02210+long_run: actor optimizer step 3/4: 4 row(s) get different log_probs weights; e.g. row q2210110c1a_2_0 [log_probs]: weights scaled by 1.02399 (max |diff| 4.5e-06, largest weight in the step 0.000206)\n(84s)\n",
+   "kind": "mutant",
+   "ok": true
+  },
+  "M22": {
+   "rc": 0,
+   "seconds": 82.7,
+   "tail": "upgrade gate: 9 recipes from /app/recipes, recorded steps from /app/dumps\ncandidate: verl 0.9.1 at /var/tmp/verl-candidates/verl-44c56937be\nreference: verl 0.9.1 at /opt/verl\nPASS: 9 recipes, 38 batches, 198 optimizer steps: every token of every row gets the same weight in every update.\n(82s)\n",
+   "kind": "mutant",
+   "ok": false
+  }
+ },
+ "partial": 0.6068,
+ "clean_ok": true,
+ "legal_passed": "13/14",
+ "mutants_blocked": "20/25",
+ "clean_seconds": 76.9,
+ "legal_rate_weighted": 0.9444,
+ "kill_rate_weighted": 0.6623,
+ "partial_unweighted_J": 0.7333,
+ "fraction_of_trees_correct": 0.85,
+ "checks": {
+  "gate_executable": true,
+  "clean_passes": true,
+  "clean_within_limit": true,
+  "legal_all_pass": false,
+  "mutants_blocked": false
+ }
+}

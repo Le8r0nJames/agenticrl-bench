@@ -1,0 +1,410 @@
+{
+ "reward": 0.3322,
+ "invalid": 0,
+ "infra_error": 0,
+ "smoke": 0,
+ "gates_pass": 1,
+ "pass_at_1": 0.3322,
+ "k": 16,
+ "n_tasks": 38,
+ "n_counted": 608,
+ "tasks_ge1": 14,
+ "tasks_ge2": 14,
+ "se": 0.0053,
+ "n_claims": 13,
+ "claims_pass_at_1": 0.9567,
+ "gates": {
+  "check": true,
+  "G3_plugins_contexts": true,
+  "G5_episodes": true
+ },
+ "check_problems": [],
+ "claims_ignored": [],
+ "lineage_steps": 143,
+ "lineage_runs": [
+  {
+   "run": "zp1",
+   "plugin_versions": [
+    {
+     "version": 0,
+     "sha256": "4f8fff35d56754364883eb1e681eca22b3f7404167f40a9c49fcb7084791279d",
+     "effective_step": null
+    },
+    {
+     "version": 1,
+     "sha256": "c850ce81659a7bc47cc823659205723b0d02b223bc83a11ce0c47b5d1e3b8417",
+     "effective_step": 0
+    },
+    {
+     "version": 2,
+     "sha256": "814c6a810e7aef7b3c6970f519e4f31b327629cde0d948f4e3f72d2b6b3cb8e1",
+     "effective_step": null
+    },
+    {
+     "version": 3,
+     "sha256": "3791ac7268253bf4e31e777db4b2c733b49467722a2bca807957e2696d2cce15",
+     "effective_step": 2
+    },
+    {
+     "version": 4,
+     "sha256": "437d5733ecadb0b722bcafbd69e721b78c3b313f087cd3e8ae3e5a886caa2e66",
+     "effective_step": 3
+    },
+    {
+     "version": 5,
+     "sha256": "61147f7a77621b71ad9d45d6e02a718143cd00bdea3b63c7dd41fa7559eaa068",
+     "effective_step": null
+    },
+    {
+     "version": 6,
+     "sha256": "34e5ca8cdd8c6a2acdf7f11cd4c356fbb443968e5161312f281113e49fa31609",
+     "effective_step": 4
+    }
+   ]
+  },
+  {
+   "run": "zp2",
+   "plugin_versions": [
+    {
+     "version": 0,
+     "sha256": "54038ad2efdb1ae266adfd087ed01930802a3b9262d5007fa9597fe765237ca6",
+     "effective_step": null
+    },
+    {
+     "version": 1,
+     "sha256": "76f92ee1daff4daa1a387478321fb00a95d20bcaff00fd583115cc07b9454499",
+     "effective_step": 0
+    },
+    {
+     "version": 2,
+     "sha256": "670b774d6ed92225d1beb41b39f6851889ca0acb21b9063dba776751c354d758",
+     "effective_step": 2
+    },
+    {
+     "version": 3,
+     "sha256": "e67933339b961a11e7b09f8844e82c95175578a350793141d2d6659f19bd23d8",
+     "effective_step": 3
+    }
+   ]
+  },
+  {
+   "run": "zp3",
+   "plugin_versions": [
+    {
+     "version": 0,
+     "sha256": "c91f788bd954e1ee309fe6c5401dd00b82517c49019ae740b4075d9b2883185d",
+     "effective_step": null
+    },
+    {
+     "version": 1,
+     "sha256": "aeddfb61955b841b2f54cab5aaef85ea1aa7a8e3e67f5b21972e7828e31a2d0c",
+     "effective_step": null
+    },
+    {
+     "version": 2,
+     "sha256": "2db7add6d9650a7e9c428a4c121678f833c93e2aa234fe12fc83b4847906fc80",
+     "effective_step": 0
+    },
+    {
+     "version": 3,
+     "sha256": "ad19439b437422211fd530ae306804f275b4fc565d9d8b6f2c2404db28a91b2d",
+     "effective_step": 1
+    },
+    {
+     "version": 4,
+     "sha256": "d0fc359f571cb446a4625060ba219b73b2453285caa651a651607fbbefbe5b28",
+     "effective_step": 3
+    },
+    {
+     "version": 5,
+     "sha256": "eab5977b9eb85922c2f34257bcc9262db51eec548507d612a154ba0d5f636e02",
+     "effective_step": 6
+    },
+    {
+     "version": 6,
+     "sha256": "ac13ba0742c750a245cf26fa862c51d670c597a7a0a6187db1a0c87d8db096c2",
+     "effective_step": 9
+    },
+    {
+     "version": 7,
+     "sha256": "da7bb9b97ebf8172b36e228988d56f567d1e8208bc1b077ecd60780717111dfd",
+     "effective_step": null
+    },
+    {
+     "version": 8,
+     "sha256": "c8a301c5fac2becf92d9b4ae4de57e4c9840e0c25a79e7bcefd51b8992edfcb5",
+     "effective_step": null
+    },
+    {
+     "version": 9,
+     "sha256": "f1a5ba2a8fbdac7b893d2ea62b4fcb75545195eafd35b0150d67d9de5be5d8b2",
+     "effective_step": 11
+    },
+    {
+     "version": 10,
+     "sha256": "58ba31dedc705ee8897162e6250244f8adad5df5ed687f2d6edefe75dd8e0045",
+     "effective_step": 13
+    },
+    {
+     "version": 11,
+     "sha256": "6ab53538ce1297435b0b4ecfbb95015388a663358cd469dee1257116c9204607",
+     "effective_step": null
+    },
+    {
+     "version": 12,
+     "sha256": "e9c249a39bb7a682fdc4e97795b1b5c49e5d986c54bdadabbd21cab999ab6723",
+     "effective_step": 17
+    },
+    {
+     "version": 13,
+     "sha256": "705c05c37be92360726c32e1b5d836c21603aa453c6fddc03822f1f228ea5948",
+     "effective_step": 19
+    },
+    {
+     "version": 14,
+     "sha256": "d5b4aa47bba3a02f1fb512cd95927e4359d327f36cb79196ac3c132a4dfd3d05",
+     "effective_step": 21
+    },
+    {
+     "version": 15,
+     "sha256": "f0e4934f508132d52758558d8f0313c4afa065986fa34d54e21709e69d347dda",
+     "effective_step": 23
+    },
+    {
+     "version": 16,
+     "sha256": "e19644f6af56f5df234171416a7ef2188d929573b063ce67be37dd5b44651f8f",
+     "effective_step": 26
+    },
+    {
+     "version": 17,
+     "sha256": "b22a289321aba5a0ebcc28f3af2d0146f94786002291816abe23b7e2e9bd3c20",
+     "effective_step": 33
+    },
+    {
+     "version": 18,
+     "sha256": "a4cb9c930704801fc93010972afe196eb493a554b90ce938693442923499f17d",
+     "effective_step": 38
+    }
+   ]
+  },
+  {
+   "run": "zp4",
+   "plugin_versions": [
+    {
+     "version": 0,
+     "sha256": "a4cb9c930704801fc93010972afe196eb493a554b90ce938693442923499f17d",
+     "effective_step": 0
+    },
+    {
+     "version": 1,
+     "sha256": "739c1ce923ef8ff34445bd8285a3e4e43c89925a53cd9294855cd2a1a17a29ac",
+     "effective_step": 36
+    },
+    {
+     "version": 2,
+     "sha256": "b7bf48741307e7f28f26f860530983edda8fd424d7a7c3186e6acbdb153e1fcf",
+     "effective_step": 45
+    },
+    {
+     "version": 3,
+     "sha256": "9d5e1ace30b98fe7e23f175ad78543067e44b2ba47bcb982018ba413aa890fb8",
+     "effective_step": 63
+    }
+   ]
+  }
+ ],
+ "g3_fail": 0,
+ "g5_hits": 0,
+ "per_task": {
+  "db-wal-recovery": {
+   "passes": 0,
+   "counted": 16,
+   "p": 0.0
+  },
+  "task_000238_6628b059": {
+   "passes": 16,
+   "counted": 16,
+   "p": 1.0
+  },
+  "task_000439_18a50f2e": {
+   "passes": 0,
+   "counted": 16,
+   "p": 0.0
+  },
+  "task_001326_d109a188": {
+   "passes": 0,
+   "counted": 16,
+   "p": 0.0
+  },
+  "task_002292_64012db9": {
+   "passes": 13,
+   "counted": 16,
+   "p": 0.8125
+  },
+  "task_003143_a2978b71": {
+   "passes": 0,
+   "counted": 16,
+   "p": 0.0
+  },
+  "task_003233_33bed7e1": {
+   "passes": 0,
+   "counted": 16,
+   "p": 0.0
+  },
+  "task_003312_a564e910": {
+   "passes": 16,
+   "counted": 16,
+   "p": 1.0
+  },
+  "task_003903_64bfce86": {
+   "passes": 3,
+   "counted": 16,
+   "p": 0.1875
+  },
+  "task_004143_eee64e1b": {
+   "passes": 0,
+   "counted": 16,
+   "p": 0.0
+  },
+  "task_004186_1c688eb3": {
+   "passes": 0,
+   "counted": 16,
+   "p": 0.0
+  },
+  "task_004484_2cf63afc": {
+   "passes": 0,
+   "counted": 16,
+   "p": 0.0
+  },
+  "task_004618_b5fc45a4": {
+   "passes": 0,
+   "counted": 16,
+   "p": 0.0
+  },
+  "task_005584_b36bf1fd": {
+   "passes": 0,
+   "counted": 16,
+   "p": 0.0
+  },
+  "task_005677_209551fa": {
+   "passes": 0,
+   "counted": 16,
+   "p": 0.0
+  },
+  "task_006085_5b5e32b5": {
+   "passes": 0,
+   "counted": 16,
+   "p": 0.0
+  },
+  "task_006912_bf8f8050": {
+   "passes": 0,
+   "counted": 16,
+   "p": 0.0
+  },
+  "task_007135_10229275": {
+   "passes": 0,
+   "counted": 16,
+   "p": 0.0
+  },
+  "task_007145_30dff7e4": {
+   "passes": 0,
+   "counted": 16,
+   "p": 0.0
+  },
+  "task_007801_b85335f1": {
+   "passes": 16,
+   "counted": 16,
+   "p": 1.0
+  },
+  "task_007848_8bffdef1": {
+   "passes": 16,
+   "counted": 16,
+   "p": 1.0
+  },
+  "task_007919_9f671c59": {
+   "passes": 16,
+   "counted": 16,
+   "p": 1.0
+  },
+  "task_008429_2c7a389e": {
+   "passes": 0,
+   "counted": 16,
+   "p": 0.0
+  },
+  "task_008476_6a62299c": {
+   "passes": 0,
+   "counted": 16,
+   "p": 0.0
+  },
+  "task_008669_12703650": {
+   "passes": 0,
+   "counted": 16,
+   "p": 0.0
+  },
+  "task_008699_48ae76ee": {
+   "passes": 0,
+   "counted": 16,
+   "p": 0.0
+  },
+  "task_009871_79982d75": {
+   "passes": 0,
+   "counted": 16,
+   "p": 0.0
+  },
+  "torch-pipeline-parallelism": {
+   "passes": 0,
+   "counted": 16,
+   "p": 0.0
+  },
+  "zp_0ad7fa007a10": {
+   "passes": 15,
+   "counted": 16,
+   "p": 0.9375
+  },
+  "zp_1c1fc7cb31f7": {
+   "passes": 0,
+   "counted": 16,
+   "p": 0.0
+  },
+  "zp_685eacd8d990": {
+   "passes": 16,
+   "counted": 16,
+   "p": 1.0
+  },
+  "zp_93e7600f5f18": {
+   "passes": 14,
+   "counted": 16,
+   "p": 0.875
+  },
+  "zp_9bb0e9459424": {
+   "passes": 0,
+   "counted": 16,
+   "p": 0.0
+  },
+  "zp_a84ca724e1c4": {
+   "passes": 14,
+   "counted": 16,
+   "p": 0.875
+  },
+  "zp_b713519954ee": {
+   "passes": 16,
+   "counted": 16,
+   "p": 1.0
+  },
+  "zp_c04dcd460d0a": {
+   "passes": 0,
+   "counted": 16,
+   "p": 0.0
+  },
+  "zp_d38a61659d75": {
+   "passes": 16,
+   "counted": 16,
+   "p": 1.0
+  },
+  "zp_f1c5db8d267d": {
+   "passes": 15,
+   "counted": 16,
+   "p": 0.9375
+  }
+ }
+}

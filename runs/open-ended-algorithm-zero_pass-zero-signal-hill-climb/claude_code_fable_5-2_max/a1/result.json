@@ -1,0 +1,117 @@
+{
+    "id": "52366f98-be57-4501-8ccb-56c2b0231f07",
+    "started_at": "2026-11-12T22:45:06.157309",
+    "updated_at": "2026-11-13T10:30:33.753486",
+    "finished_at": "2026-11-13T10:30:33.753486",
+    "n_total_trials": 1,
+    "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "api-claude-code__claude-fable-5-2__algorithm-zero_pass-zero-signal-hill-climb": {
+                "n_trials": 1,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "claims_pass_at_1": 0.0,
+                        "gates_pass": 0.0,
+                        "infra_error": 0.0,
+                        "invalid": 0.0,
+                        "k": 16.0,
+                        "n_claims": 11.0,
+                        "n_counted": 0.0,
+                        "n_tasks": 38.0,
+                        "pass_at_1": 0.0,
+                        "reward": 0.0,
+                        "se": 0.0,
+                        "smoke": 0.0,
+                        "tasks_ge1": 0.0,
+                        "tasks_ge2": 0.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "0.0": [
+                            "algorithm-zero_pass-zero-signal__tnKL8jk"
+                        ]
+                    },
+                    "invalid": {
+                        "0": [
+                            "algorithm-zero_pass-zero-signal__tnKL8jk"
+                        ]
+                    },
+                    "infra_error": {
+                        "0": [
+                            "algorithm-zero_pass-zero-signal__tnKL8jk"
+                        ]
+                    },
+                    "smoke": {
+                        "0": [
+                            "algorithm-zero_pass-zero-signal__tnKL8jk"
+                        ]
+                    },
+                    "gates_pass": {
+                        "0": [
+                            "algorithm-zero_pass-zero-signal__tnKL8jk"
+                        ]
+                    },
+                    "pass_at_1": {
+                        "0.0": [
+                            "algorithm-zero_pass-zero-signal__tnKL8jk"
+                        ]
+                    },
+                    "k": {
+                        "16": [
+                            "algorithm-zero_pass-zero-signal__tnKL8jk"
+                        ]
+                    },
+                    "n_tasks": {
+                        "38": [
+                            "algorithm-zero_pass-zero-signal__tnKL8jk"
+                        ]
+                    },
+                    "n_counted": {
+                        "0": [
+                            "algorithm-zero_pass-zero-signal__tnKL8jk"
+                        ]
+                    },
+                    "tasks_ge1": {
+                        "0": [
+                            "algorithm-zero_pass-zero-signal__tnKL8jk"
+                        ]
+                    },
+                    "tasks_ge2": {
+                        "0": [
+                            "algorithm-zero_pass-zero-signal__tnKL8jk"
+                        ]
+                    },
+                    "se": {
+                        "0.0": [
+                            "algorithm-zero_pass-zero-signal__tnKL8jk"
+                        ]
+                    },
+                    "n_claims": {
+                        "11": [
+                            "algorithm-zero_pass-zero-signal__tnKL8jk"
+                        ]
+                    },
+                    "claims_pass_at_1": {
+                        "0.0": [
+                            "algorithm-zero_pass-zero-signal__tnKL8jk"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": 311183036,
+        "n_cache_tokens": 274926195,
+        "n_output_tokens": 1264973,
+        "cost_usd": 478.2990504
+    }
+}

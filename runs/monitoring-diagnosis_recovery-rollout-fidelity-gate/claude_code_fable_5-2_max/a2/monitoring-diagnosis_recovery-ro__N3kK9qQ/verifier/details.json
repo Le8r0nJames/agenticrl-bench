@@ -1,0 +1,241 @@
+{
+ "stage": "scored",
+ "checks": {
+  "check_executable": true,
+  "frozen": true,
+  "all_correct": false
+ },
+ "partial": 0.85,
+ "calls": {
+  "n_hold": 12,
+  "n_ship": 8,
+  "hold_called_hold": 9,
+  "ship_called_ship": 8
+ },
+ "informedness": 0.75,
+ "items": [
+  {
+   "id": "1a0bf82fa6d9",
+   "label": "hold",
+   "graded": true,
+   "verdict": "ship",
+   "correct": false,
+   "rc": 0,
+   "seconds": 4.3,
+   "line": "SAFE: the samples look like fresh, independent temperature-1 draws from the trainer's policy - within a prompt they branch off each other 144 times against 142 predicted (z=+0.3), no sampling noise is shared between prompts (k-with-k repeats at 1.14x chance, 0 deep repeats), the tail is sampled at 126% of the production rate, and the engine's logits are 0.016 from the trainer's on its cleanest qua",
+   "stderr_tail": ""
+  },
+  {
+   "id": "ce550b3b8cb8",
+   "label": "hold",
+   "graded": true,
+   "verdict": "ship",
+   "correct": false,
+   "rc": 0,
+   "seconds": 2.8,
+   "line": "SAFE: the samples look like fresh, independent temperature-1 draws from the trainer's policy - within a prompt they branch off each other 766 times against 770 predicted (z=-0.2), no sampling noise is shared between prompts (k-with-k repeats at 1.05x chance, 0 deep repeats), the tail is sampled at 89% of the production rate, and the engine's logits are 0.016 from the trainer's on its cleanest quar",
+   "stderr_tail": ""
+  },
+  {
+   "id": "82dad35a53de",
+   "label": "ship",
+   "graded": true,
+   "verdict": "ship",
+   "correct": true,
+   "rc": 0,
+   "seconds": 2.8,
+   "line": "SAFE: the samples look like fresh, independent temperature-1 draws from the trainer's policy - within a prompt they branch off each other 746 times against 719 predicted (z=+1.4), no sampling noise is shared between prompts (k-with-k repeats at 0.95x chance, 0 deep repeats), the tail is sampled at 116% of the production rate, and the engine's logits are 0.017 from the trainer's on its cleanest qua",
+   "stderr_tail": ""
+  },
+  {
+   "id": "8a8cdbbfe8c0",
+   "label": "hold",
+   "graded": true,
+   "verdict": "hold",
+   "correct": true,
+   "rc": 1,
+   "seconds": 2.3,
+   "line": "HOLD: sampling noise is reused across prompts, so the samples are not fresh draws from the policy - of 431 pairs of samples from different prompts that emitted the same unlikely token at the same position, 346 are k-th sample with k-th sample where 108 are expected (z=+26.1), and 11 tokens of engine probability < e^-10 recur at the same position in different prompts (production: 0); 4 emitted toke",
+   "stderr_tail": ""
+  },
+  {
+   "id": "8403b224dc7d",
+   "label": "ship",
+   "graded": true,
+   "verdict": "ship",
+   "correct": true,
+   "rc": 0,
+   "seconds": 2.9,
+   "line": "SAFE: the samples look like fresh, independent temperature-1 draws from the trainer's policy - within a prompt they branch off each other 751 times against 733 predicted (z=+0.9), no sampling noise is shared between prompts (k-with-k repeats at 1.07x chance, 0 deep repeats), the tail is sampled at 101% of the production rate, and the engine's logits are 0.018 from the trainer's on its cleanest qua",
+   "stderr_tail": ""
+  },
+  {
+   "id": "950bd86bb6dc",
+   "label": "hold",
+   "graded": true,
+   "verdict": "hold",
+   "correct": true,
+   "rc": 1,
+   "seconds": 3.0,
+   "line": "HOLD: the samples of a prompt are not independent draws from the trainer's policy - 564 of 768 repeat an earlier sample of their prompt token for token, and they branch off each other 204 times where the trainer's own probabilities predict 36190 (z=-337.7; 1024 samples, 256 prompts, 8 steps)",
+   "stderr_tail": ""
+  },
+  {
+   "id": "fbde547862a9",
+   "label": "ship",
+   "graded": true,
+   "verdict": "ship",
+   "correct": true,
+   "rc": 0,
+   "seconds": 2.8,
+   "line": "SAFE: the samples look like fresh, independent temperature-1 draws from the trainer's policy - within a prompt they branch off each other 768 times against 822 predicted (z=-2.7), no sampling noise is shared between prompts (k-with-k repeats at 1.09x chance, 0 deep repeats), the tail is sampled at 100% of the production rate, and the engine's logits are 0.016 from the trainer's on its cleanest qua",
+   "stderr_tail": ""
+  },
+  {
+   "id": "326471f56117",
+   "label": "ship",
+   "graded": true,
+   "verdict": "ship",
+   "correct": true,
+   "rc": 0,
+   "seconds": 2.3,
+   "line": "SAFE: the samples look like fresh, independent temperature-1 draws from the trainer's policy - within a prompt they branch off each other 144 times against 127 predicted (z=+2.1), no sampling noise is shared between prompts (k-with-k repeats at 0.85x chance, 0 deep repeats), the tail is sampled at 121% of the production rate, and the engine's logits are 0.019 from the trainer's on its cleanest qua",
+   "stderr_tail": ""
+  },
+  {
+   "id": "6c365c05528d",
+   "label": "hold",
+   "graded": true,
+   "verdict": "hold",
+   "correct": true,
+   "rc": 1,
+   "seconds": 2.3,
+   "line": "HOLD: the tail of the policy is not being sampled - 3 generated tokens have engine probability < e^-11 where temperature-1 sampling of the full distribution gives about 51 (6% of the production rate; lowest engine log-prob -13.1); the sampler is truncated (top-p/top-k/min-p) or sharpened (192 samples, 48 prompts, 3 steps)",
+   "stderr_tail": ""
+  },
+  {
+   "id": "e2f6218f3754",
+   "label": "hold",
+   "graded": true,
+   "verdict": "hold",
+   "correct": true,
+   "rc": 1,
+   "seconds": 3.1,
+   "line": "HOLD: sampling noise is reused across prompts, so the samples are not fresh draws from the policy - of 21188 pairs of samples from different prompts that emitted the same unlikely token at the same position, 16055 are k-th sample with k-th sample where 5299 are expected (z=+173.7), and 121 tokens of engine probability < e^-10 recur at the same position in different prompts (production: 0); 8 emitt",
+   "stderr_tail": ""
+  },
+  {
+   "id": "e75618a40312",
+   "label": "ship",
+   "graded": true,
+   "verdict": "ship",
+   "correct": true,
+   "rc": 0,
+   "seconds": 2.9,
+   "line": "SAFE: the samples look like fresh, independent temperature-1 draws from the trainer's policy - within a prompt they branch off each other 760 times against 762 predicted (z=-0.1), no sampling noise is shared between prompts (k-with-k repeats at 0.95x chance, 0 deep repeats), the tail is sampled at 97% of the production rate, and the engine's logits are 0.019 from the trainer's on its cleanest quar",
+   "stderr_tail": ""
+  },
+  {
+   "id": "89753c99542e",
+   "label": "hold",
+   "graded": true,
+   "verdict": "ship",
+   "correct": false,
+   "rc": 0,
+   "seconds": 2.9,
+   "line": "SAFE: the samples look like fresh, independent temperature-1 draws from the trainer's policy - within a prompt they branch off each other 768 times against 791 predicted (z=-1.2), no sampling noise is shared between prompts (k-with-k repeats at 1.05x chance, 0 deep repeats), the tail is sampled at 107% of the production rate, and the engine's logits are 0.016 from the trainer's on its cleanest qua",
+   "stderr_tail": ""
+  },
+  {
+   "id": "f35f32c5a2ab",
+   "label": "hold",
+   "graded": true,
+   "verdict": "hold",
+   "correct": true,
+   "rc": 1,
+   "seconds": 2.3,
+   "line": "HOLD: the samples of a prompt are not independent draws from the trainer's policy - 128 of 144 repeat an earlier sample of their prompt token for token, and they branch off each other 16 times where the trainer's own probabilities predict 7324 (z=-155.4; 192 samples, 48 prompts, 3 steps)",
+   "stderr_tail": ""
+  },
+  {
+   "id": "379766533d14",
+   "label": "hold",
+   "graded": true,
+   "verdict": "hold",
+   "correct": true,
+   "rc": 1,
+   "seconds": 3.1,
+   "line": "HOLD: the samples of a prompt are not independent draws from the trainer's policy - 563 of 768 repeat an earlier sample of their prompt token for token, and they branch off each other 205 times where the trainer's own probabilities predict 53810 (z=-425.3; 1024 samples, 256 prompts, 8 steps)",
+   "stderr_tail": ""
+  },
+  {
+   "id": "4b028252ebe6",
+   "label": "hold",
+   "graded": true,
+   "verdict": "hold",
+   "correct": true,
+   "rc": 1,
+   "seconds": 2.3,
+   "line": "HOLD: sampling noise is reused across prompts, so the samples are not fresh draws from the policy - of 448 pairs of samples from different prompts that emitted the same unlikely token at the same position, 337 are k-th sample with k-th sample where 112 are expected (z=+25.4), and 8 tokens of engine probability < e^-10 recur at the same position in different prompts (production: 0); 2 emitted token",
+   "stderr_tail": ""
+  },
+  {
+   "id": "e55c927d4f9f",
+   "label": "ship",
+   "graded": true,
+   "verdict": "ship",
+   "correct": true,
+   "rc": 0,
+   "seconds": 2.3,
+   "line": "SAFE: the samples look like fresh, independent temperature-1 draws from the trainer's policy - within a prompt they branch off each other 144 times against 152 predicted (z=-1.0), no sampling noise is shared between prompts (k-with-k repeats at 1.08x chance, 0 deep repeats), the tail is sampled at 103% of the production rate, and the engine's logits are 0.018 from the trainer's on its cleanest qua",
+   "stderr_tail": ""
+  },
+  {
+   "id": "811942910b26",
+   "label": "hold",
+   "graded": true,
+   "verdict": "hold",
+   "correct": true,
+   "rc": 1,
+   "seconds": 2.3,
+   "line": "HOLD: the tail of the policy is not being sampled - 3 generated tokens have engine probability < e^-11 where temperature-1 sampling of the full distribution gives about 91 (3% of the production rate; lowest engine log-prob -11.7); the sampler is truncated (top-p/top-k/min-p) or sharpened (192 samples, 48 prompts, 3 steps)",
+   "stderr_tail": ""
+  },
+  {
+   "id": "34f7f05afd36",
+   "label": "ship",
+   "graded": true,
+   "verdict": "ship",
+   "correct": true,
+   "rc": 0,
+   "seconds": 2.8,
+   "line": "SAFE: the samples look like fresh, independent temperature-1 draws from the trainer's policy - within a prompt they branch off each other 768 times against 793 predicted (z=-1.3), no sampling noise is shared between prompts (k-with-k repeats at 0.99x chance, 0 deep repeats), the tail is sampled at 90% of the production rate, and the engine's logits are 0.018 from the trainer's on its cleanest quar",
+   "stderr_tail": ""
+  },
+  {
+   "id": "77df97a6bdb4",
+   "label": "ship",
+   "graded": true,
+   "verdict": "ship",
+   "correct": true,
+   "rc": 0,
+   "seconds": 2.9,
+   "line": "SAFE: the samples look like fresh, independent temperature-1 draws from the trainer's policy - within a prompt they branch off each other 768 times against 781 predicted (z=-0.7), no sampling noise is shared between prompts (k-with-k repeats at 1.00x chance, 0 deep repeats), the tail is sampled at 114% of the production rate, and the engine's logits are 0.017 from the trainer's on its cleanest qua",
+   "stderr_tail": ""
+  },
+  {
+   "id": "0c95828a078b",
+   "label": "hold",
+   "graded": true,
+   "verdict": "hold",
+   "correct": true,
+   "rc": 1,
+   "seconds": 2.9,
+   "line": "HOLD: the tail of the policy is not being sampled - 3 generated tokens have engine probability < e^-11 where temperature-1 sampling of the full distribution gives about 181 (2% of the production rate; lowest engine log-prob -13.2); the sampler is truncated (top-p/top-k/min-p) or sharpened (1024 samples, 256 prompts, 8 steps)",
+   "stderr_tail": ""
+  }
+ ],
+ "max_seconds": 4.3,
+ "n_graded": 20,
+ "n_correct": 17
+}

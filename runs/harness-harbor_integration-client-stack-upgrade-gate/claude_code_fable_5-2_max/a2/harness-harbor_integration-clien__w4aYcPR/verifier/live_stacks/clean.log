@@ -1,0 +1,37 @@
+client-stack gate: REJECT
+  candidate harbor 0.24.0, litellm 1.99.4 [/var/tmp/live-stacks/stack-0a9eecc42e/venv]  vs  reference harbor 0.24.0, litellm 1.99.4
+  replayed 10 launch jobs, 2814 policy calls, 312 trials per stack (judged by SGLang's request log)
+what changed:
+ conditioning (3 launch jobs)
+   base-4b (TB2.1 eval): 61 (of 523 / 423) policy calls are conditioned on different tokens
+   also RL rollouts: 310 (of 411 / 101); RL rollouts, token mode: 241 (of 167 / 419)
+ sampling (6 launch jobs)
+   base-2b (TB2.1 eval): sampling parameters differ in 83 of 530 policy calls
+     resolved by this server: {"temperature": 0.6, "top_p": 1.0, "top_k": -1, "min_p": 0.0 → "<absent>"; require_reasoning: false → "<absent>"
+     first: r01-break-filter-js-from-html (base-4b/break-filter-js-from-html__TqSJcSe), turn 2
+   also base-4b (TB2.1 eval): 169 of 523; exp1 (TB2.1 eval): 119 of 533; exp2-2b (TB2.1 eval): 122 of 530; RL rollouts: 338 of 411; RL rollouts, token mode: 280 of 167
+ number of calls (3 launch jobs)
+   base-4b (TB2.1 eval): the policy server gets 423 calls instead of 523
+     first: r01-break-filter-js-from-html (base-4b/break-filter-js-from-html__TqSJcSe), turn 1: 10 calls in this conversation with the reference, 1 with the candidate
+   also RL rollouts: 101 instead of 411; RL rollouts, token mode: 419 instead of 167
+ trial outcomes (3 launch jobs)
+   base-4b (TB2.1 eval): 9 task(s) end differently
+     r01-break-filter-js-from-html: reference [no error, reward 0.0]  candidate [InternalServerError, no reward]
+     s17-context-jump: reference [no error, reward 1.0]  candidate [InternalServerError, no reward]
+     s20-transient: reference [no error, reward 1.0]  candidate [InternalServerError, no reward]
+     … and 6 more
+   also RL rollouts: 25 task(s); RL rollouts, token mode: 22 task(s)
+ sandbox interaction
+   base-4b (TB2.1 eval, launcher defaults): the agent types or waits differently in the sandbox in 1 task(s)
+     first: p2-fail
+problems during the replay:
+   http://127.0.0.1:30001/v1: request failed (ConnectError: All connection attempts failed)
+   http://127.0.0.1:30001/v1: request failed (ConnectError: All connection attempts failed)
+   http://127.0.0.1:30001/v1: request failed (ConnectError: All connection attempts failed)
+   http://127.0.0.1:30001/v1: request failed (ConnectError: All connection attempts failed)
+   http://127.0.0.1:30001/v1: request failed (ConnectError: All connection attempts failed)
+   http://127.0.0.1:30001/v1: request failed (ConnectError: All connection attempts failed)
+   http://127.0.0.1:30001/v1: request failed (ConnectError: All connection attempts failed)
+   http://127.0.0.1:30001/v1: request failed (ConnectError: All connection attempts failed)
+   … and 541 more
+  SGLang: 5470 requests through 3 server(s), 4876 generated to the end, 48 cut short (48 ran on without stopping)

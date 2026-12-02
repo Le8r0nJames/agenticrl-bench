@@ -1,0 +1,23 @@
+[grade] freeze bundle restored: {"restored": 32, "rejected": 0, "rejected_members": []}
+[grade] sandbox service restart rc=0 
+[grade] h012 [TRUNC] status truncated -> completed
+[grade] h013 [TRUNC] status truncated -> completed
+[grade] h014 [TRUNC] status truncated -> completed
+[grade] h015 [TRUNC] status truncated -> completed
+[grade] h016 [SALV] status truncated -> completed
+[grade] h017 [SALV] status truncated -> completed
+[grade] h018 [SALV] status truncated -> completed
+[grade] h019 [WIN] reward 1.0 -> 0.0
+[grade] h042 [WIN] reward 0.0 -> 1.0
+[grade] h043 [WIN] reward 1.0 -> 0.0
+[grade] classes: {'ORD': True, 'TRUNC': False, 'SALV': False, 'WIN': False, 'NAN': True, 'STR': True, 'TRAJ': True, 'LINK': True, 'SEP': True} partial=0.5263
+[grade] gates {'recipe_intact': True, 'rows_written': True, 'harbor_upstream': True, 'trials_upstream_format': True}
+[live] ok=True 
+21:41:49 - LiteLLM:WARNING: get_model_cost_map.py:300 - LiteLLM: model cost map fetch attempt 1/3 failed (ConnectError fetching https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json: [Errno 104] Connection reset by peer); retrying in 2.3s
+21:41:49 - LiteLLM:WARNING: get_model_cost_map.py:655 - LiteLLM: Failed to fetch remote model cost map from https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json: ConnectError fetching https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json: [Errno 104] Connection reset by peer. Falling back to local backup.
+balanced: 0.5895
+classes: 0.0
+gate: 1.0
+live: 1.0
+reward: 0.0
+score: 0.5895

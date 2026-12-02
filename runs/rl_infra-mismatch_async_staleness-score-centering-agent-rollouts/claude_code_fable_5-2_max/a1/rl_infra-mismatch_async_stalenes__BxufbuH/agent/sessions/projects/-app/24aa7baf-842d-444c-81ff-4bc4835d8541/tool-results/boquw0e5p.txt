@@ -1,0 +1,658 @@
+     1	import json
+     2	import logging
+     3	from collections import defaultdict
+     4	from pathlib import Path
+     5	from string import Formatter
+     6	
+     7	import torch
+     8	
+     9	from miles.utils.types import Sample
+    10	
+    11	logger = logging.getLogger(__name__)
+    12	
+    13	
+    14	def trajectory_rows(samples: list[Sample]) -> list[dict]:
+    15	    """One row per sample that recorded a raw conversation
+    16	    (``metadata["messages"]``, attached by the session / multi_turn paths).
+    17	
+    18	    ``sample_occurrence`` counts over the FULL sample list -- the numbering the
+    19	    dashboard uses everywhere -- not over the recorded subset, so a sample
+    20	    stays addressable even when an earlier leaf of the same index recorded no
+    21	    conversation."""
+    22	    rows = []
+    23	    occurrences: defaultdict[int, int] = defaultdict(int)
+    24	    for sample in samples:
+    25	        occurrence = occurrences[sample.index]
+    26	        occurrences[sample.index] += 1
+    27	        messages = sample.metadata.get("messages") if sample.metadata else None
+    28	        if messages is None:
+    29	            continue
+    30	        rows.append(
+    31	            dict(
+    32	                sample_index=sample.index,
+    33	                sample_occurrence=occurrence,
+    34	                group_index=sample.group_index,
+    35	                status=sample.status.value,
+    36	                reward=sample.reward if isinstance(sample.reward, (int, float)) else None,
+    37	                prompt=sample.prompt,
+    38	                messages=messages,
+    39	            )
+    40	        )
+    41	    return rows
+    42	
+    43	
+    44	_warned_no_polars = False
+    45	
+    46	
+    47	def save_dashboard_columns(samples: list[Sample], path: Path) -> None:
+    48	    """Point-read mirror of the per-token rollout columns (parquet, one row
+    49	    per sample) so the dashboard token view never full-loads the .pt."""
+    50	    global _warned_no_polars
+    51	    try:
+    52	        import polars as pl
+    53	    except ImportError:
+    54	        if not _warned_no_polars:
+    55	            logger.warning("polars not installed; skipping dashboard_columns dump (pip install miles[dashboard])")
+    56	            _warned_no_polars = True
+    57	        return
+    58	    schema = dict(
+    59	        sample_index=pl.Int32,
+    60	        response_length=pl.Int32,
+    61	        total_length=pl.Int32,
+    62	        tokens=pl.List(pl.Int32),
+    63	        loss_mask=pl.List(pl.Int8),
+    64	        rollout_log_probs=pl.List(pl.Float32),
+    65	    )
+    66	    frame = pl.DataFrame(
+    67	        [
+    68	            dict(
+    69	                sample_index=sample.index,
+    70	                response_length=sample.response_length,
+    71	                total_length=len(sample.tokens),
+    72	                tokens=list(sample.tokens),
+    73	                loss_mask=sample.loss_mask,
+    74	                rollout_log_probs=sample.rollout_log_probs,
+    75	            )
+    76	            for sample in samples
+    77	        ],
+    78	        schema=schema,
+    79	    )
+    80	    path.parent.mkdir(parents=True, exist_ok=True)
+    81	    tmp = path.with_suffix(".tmp")
+    82	    frame.write_parquet(tmp, row_group_size=8)
+    83	    tmp.replace(path)
+    84	
+    85	
+    86	def save_debug_trajectory_data(
+    87	    args, samples: list[Sample], rollout_id, evaluation: bool, trainer_model_id: str | None = None
+    88	):
+    89	    if (path_template := args.save_debug_trajectory_data) is None:
+    90	        return
+    91	    rows = trajectory_rows(samples)
+    92	    if not rows:
+    93	        return  # no conversations: no file (the dashboard keys off its presence)
+    94	    stem = _compute_dump_stem(rollout_id, evaluation=evaluation, trainer_model_id=trainer_model_id)
+    95	    path = _format_dump_path(path_template, stem=stem)
+    96	    logger.info(f"Save trajectory dump to {path}")
+    97	    path.parent.mkdir(parents=True, exist_ok=True)
+    98	    with open(path, "w") as f:
+    99	        f.write("".join(json.dumps(row, separators=(",", ":")) + "\n" for row in rows))
+   100	    for sample in samples:
+   101	        if sample.metadata:
+   102	            sample.metadata.pop("messages", None)  # the sidecar is their home; keep the .pt lean
+   103	
+   104	
+   105	def load_debug_rollout_data(args, rollout_id: int) -> tuple[list[Sample], dict]:
+   106	    data, metadata = _load_rollout_data_file(Path(args.load_debug_rollout_data.format(rollout_id=rollout_id)))
+   107	    if (ratio := args.load_debug_rollout_data_subsample) is not None:
+   108	        original_num_rows = len(data)
+   109	        rough_subsample_num_rows = int(original_num_rows * ratio)
+   110	        data = data[: rough_subsample_num_rows // 2] + data[-rough_subsample_num_rows // 2 :]
+   111	        logger.info(
+   112	            f"Subsample loaded debug rollout data using {ratio=} and change num rows {original_num_rows} -> {len(data)}"
+   113	        )
+   114	    return data, metadata
+   115	
+   116	
+   117	def save_debug_rollout_data(
+   118	    args, data, rollout_id, evaluation: bool, metadata: dict | None = None, trainer_model_id: str | None = None
+   119	) -> None:
+   120	    # TODO to be refactored (originally Buffer._set_data)
+   121	    if (path_template := args.save_debug_rollout_data) is not None:
+   122	        stem = _compute_dump_stem(rollout_id, evaluation=evaluation, trainer_model_id=trainer_model_id)
+   123	        path = _format_dump_path(path_template, stem=stem)
+   124	        logger.info(f"Save debug rollout data to {path}")
+   125	        path.parent.mkdir(parents=True, exist_ok=True)
+   126	
+   127	        samples = [sample for info in data.values() for sample in info["samples"]] if evaluation else list(data)
+   128	        save_debug_trajectory_data(args, samples, rollout_id, evaluation, trainer_model_id=trainer_model_id)
+   129	        save_dashboard_columns(samples, path.parent.parent / "dashboard_columns" / f"rollout_{stem}.parquet")
+   130	
+   131	        # TODO may improve the format
+   132	        dump_data = dict(samples=[sample.to_dict() for sample in samples])
+   133	        torch.save(dict(rollout_id=rollout_id, metadata=metadata or {}, **dump_data), path)
+   134	
+   135	
+   136	def _format_dump_path(path_template: str, *, stem: str) -> Path:
+   137	    assert any(
+   138	        field_name == "rollout_id" for _, field_name, _, _ in Formatter().parse(path_template)
+   139	    ), f"Debug dump path template {path_template!r} must contain the {{rollout_id}} placeholder"
+   140	    return Path(path_template.format(rollout_id=stem))
+   141	
+   142	
+   143	def _compute_dump_stem(rollout_id, *, evaluation: bool, trainer_model_id: str | None) -> str:
+   144	    ans = str(rollout_id)
+   145	    if (x := trainer_model_id) is not None:
+   146	        ans = f"{x}_{ans}"
+   147	    if evaluation:
+   148	        ans = f"eval_{ans}"
+   149	    return ans
+   150	
+   151	
+   152	class RolloutDataInjectionUtil:
+   153	    @classmethod
+   154	    def should_inject(cls, args, rollout_id: int) -> bool:
+   155	        if args.ci_inject_rollout_data_path is None:
+   156	            return False
+   157	        return rollout_id >= args.ci_inject_rollout_data_start_rollout_id
+   158	
+   159	    @classmethod
+   160	    def load(cls, args, rollout_id: int) -> tuple[list[Sample], dict]:
+   161	        path = Path(args.ci_inject_rollout_data_path.format(rollout_id=rollout_id))
+   162	        assert path.is_file(), f"Recorded rollout data to inject is missing: {path}"
+   163	        logger.info(f"CI rollout-data injection: replacing generated data of rollout {rollout_id} with {path}")
+   164	        return _load_rollout_data_file(path)
+   165	
+   166	    @classmethod
+   167	    def assert_matches_generated(
+   168	        cls, args, *, generated: list[Sample], injected: list[Sample], rollout_id: int
+   169	    ) -> None:
+   170	        min_match_ratio: float = args.ci_inject_rollout_data_min_match_ratio
+   171	        assert len(generated) == len(
+   172	            injected
+   173	        ), f"rollout {rollout_id}: sample count mismatch, generated {len(generated)} vs injected {len(injected)}"
+   174	
+   175	        ratios: list[float] = []
+   176	        for index, (generated_sample, injected_sample) in enumerate(zip(generated, injected, strict=True)):
+   177	            assert cls._prompt_tokens(generated_sample) == cls._prompt_tokens(injected_sample), (
+   178	                f"rollout {rollout_id}: prompt tokens mismatch at sample {index}; "
+   179	                "injected recording does not pair with the generated batch"
+   180	            )
+   181	            ratios.append(cls._response_token_match_ratio(generated_sample, injected_sample))
+   182	
+   183	        mean_ratio = sum(ratios) / len(ratios)
+   184	        logger.info(
+   185	            f"CI rollout-data injection match for rollout {rollout_id}: "
+   186	            f"mean response token match {mean_ratio:.4f} (min {min(ratios):.4f}, "
+   187	            f"threshold {min_match_ratio}) over {len(ratios)} samples"
+   188	        )
+   189	        assert mean_ratio > min_match_ratio, (
+   190	            f"rollout {rollout_id}: generated responses match the injected recording at only "
+   191	            f"{mean_ratio:.4f} (threshold {min_match_ratio}); the engine "
+   192	            "weights likely diverged from the baseline beyond ulp-level drift"
+   193	        )
+   194	
+   195	    @classmethod
+   196	    def _response_token_match_ratio(cls, a: Sample, b: Sample) -> float:
+   197	        response_a = cls._response_tokens(a)
+   198	        response_b = cls._response_tokens(b)
+   199	        denominator = max(len(response_a), len(response_b))
+   200	        if denominator == 0:
+   201	            return 1.0
+   202	        matched = sum(token_a == token_b for token_a, token_b in zip(response_a, response_b, strict=False))
+   203	        return matched / denominator
+   204	
+   205	    @classmethod
+   206	    def _prompt_tokens(cls, sample: Sample) -> list[int]:
+   207	        return sample.tokens[: len(sample.tokens) - sample.response_length]
+   208	
+   209	    @classmethod
+   210	    def _response_tokens(cls, sample: Sample) -> list[int]:
+   211	        return sample.tokens[len(sample.tokens) - sample.response_length :]
+   212	
+   213	
+   214	def _load_rollout_data_file(path: Path) -> tuple[list[Sample], dict]:
+   215	    payload = torch.load(path, weights_only=False)
+   216	    data = [Sample.from_dict(sample) for sample in payload["samples"]]
+   217	    metadata = payload.get("metadata") or {}
+   218	    return data, metadata
+   219	import asyncio
+   220	import logging
+   221	import time
+   222	from collections import defaultdict
+   223	from collections.abc import Sequence
+   224	from typing import Any
+   225	
+   226	from miles.dashboard import hooks as dashboard_hooks
+   227	from miles.ray.rollout.debug_data import RolloutDataInjectionUtil, load_debug_rollout_data, save_debug_rollout_data
+   228	from miles.ray.rollout.eval_fleet import EvalFleetInfo, RolloutExecutorEvalFleet
+   229	from miles.ray.rollout.metrics import log_eval_rollout_data, log_eval_skip, log_rollout_data
+   230	from miles.ray.rollout.rollout_data_conversion import postprocess_rollout_data
+   231	from miles.ray.rollout.router_manager import resolve_router_addrs, wait_session_server_ready
+   232	from miles.ray.rollout.train_data_conversion import (
+   233	    ROLLOUT_DATA_VALUE_SPEC,
+   234	    convert_samples_to_train_data,
+   235	    split_train_data_by_dp,
+   236	)
+   237	from miles.rollout.base_types import (
+   238	    RolloutFnConstructorInput,
+   239	    RolloutFnEvalInput,
+   240	    RolloutFnTrainInput,
+   241	    call_rollout_fn,
+   242	)
+   243	from miles.rollout.checkpoint_eval import CheckpointEvalFn, EvalSkip
+   244	from miles.rollout.inference_rollout.compatibility import call_rollout_function, load_rollout_function
+   245	from miles.utils import object_store
+   246	from miles.utils.async_utils import maybe_await
+   247	from miles.utils.audit_utils.event_analyzer import analyzer as event_analyzer
+   248	from miles.utils.audit_utils.event_logger import checkpoint as event_logger_checkpoint
+   249	from miles.utils.audit_utils.event_logger.logger import event_logger_context
+   250	from miles.utils.audit_utils.process_identity import SimpleProcessIdentity
+   251	from miles.utils.data import RolloutDataPack
+   252	from miles.utils.environ import use_legacy_rollout_v1
+   253	from miles.utils.function_registry import load_function
+   254	from miles.utils.hf_utils.config import is_complete_hf_export
+   255	from miles.utils.http_utils import init_http_client
+   256	from miles.utils.init_once import InitOnce, init_once
+   257	from miles.utils.logging_utils import configure_logger
+   258	from miles.utils.metric_checker import MetricChecker
+   259	from miles.utils.timer import timer
+   260	from miles.utils.tracking_utils.tracking import init_tracking
+   261	from miles.utils.weight_version import assert_samples_weight_version_sane, assert_weight_version_is_published
+   262	from miles.utils.workers.worker_provider.base import BaseWorkerProvider
+   263	
+   264	logging.getLogger("httpx").setLevel(logging.WARNING)
+   265	logging.getLogger("httpcore").setLevel(logging.WARNING)
+   266	
+   267	
+   268	logger = logging.getLogger(__name__)
+   269	
+   270	
+   271	class RolloutExecutor:
+   272	    """The class to run rollout and convert rollout data to training data."""
+   273	
+   274	    def __init__(
+   275	        self,
+   276	        *,
+   277	        args,
+   278	        router_providers: Sequence[BaseWorkerProvider],
+   279	        session_server_provider: BaseWorkerProvider | None,
+   280	        inference_controller_provider: BaseWorkerProvider,
+   281	    ):
+   282	        self._init_once = InitOnce(type(self).__name__)
+   283	
+   284	        configure_logger(args, source=SimpleProcessIdentity(component="rollout_executor"))
+   285	
+   286	        self.args = args
+   287	        # set by the training actor after each weight update, keyed by trainer model id (None for one policy)
+   288	        self._weight_versions_of_model_id: dict[str | None, int] = {}
+   289	        self._rollouts_since_publish_of_model_id: dict[str | None, int] = defaultdict(int)
+   290	        self._train_parallel_configs_of_model_id: dict[str | None, dict[str, Any]] = {}
+   291	        self._router_providers = router_providers
+   292	        self._session_server_provider = session_server_provider
+   293	        self._inference_controller_provider = inference_controller_provider
+   294	
+   295	    @init_once
+   296	    async def init(self) -> None:
+   297	        args = self.args
+   298	        if not args.debug_train_only or args.eval_num_gpus > 0:
+   299	            await resolve_router_addrs(args, router_providers=self._router_providers)
+   300	            await wait_session_server_ready(args, provider=self._session_server_provider)
+   301	
+   302	        # TODO make args immutable
+   303	        init_tracking(args, primary=False, router_addr=f"http://{args.sglang_router_ip}:{args.sglang_router_port}")
+   304	        object_store.init_instance(args, contribute_segment=False)
+   305	
+   306	        init_http_client(args)
+   307	
+   308	        data_source_cls = load_function(self.args.data_source_path)
+   309	        self.data_source = data_source_cls(args)
+   310	
+   311	        self.use_legacy_rollout_v1 = use_legacy_rollout_v1()
+   312	        if not self.use_legacy_rollout_v1:
+   313	            if self.args.load_debug_rollout_data is not None:
+   314	                self.generate_rollout = None
+   315	                self.eval_generate_rollout = None
+   316	            else:
+   317	                input = RolloutFnConstructorInput(args=args, data_source=self.data_source)
+   318	                self.generate_rollout = load_rollout_function(input, self.args.rollout_function_path)
+   319	                if self.args.eval_function_path == self.args.rollout_function_path:
+   320	                    # Reuse the instance so train and eval share one state (and stateful
+   321	                    # rollout fns like FullyAsyncRolloutFn are not constructed twice).
+   322	                    self.eval_generate_rollout = self.generate_rollout
+   323	                else:
+   324	                    self.eval_generate_rollout = load_rollout_function(input, self.args.eval_function_path)
+   325	        else:
+   326	            self.generate_rollout = load_function(self.args.rollout_function_path)
+   327	            self.eval_generate_rollout = load_function(self.args.eval_function_path)
+   328	        self.custom_reward_post_process_func = None
+   329	        if (x := self.args.custom_reward_post_process_path) is not None:
+   330	            self.custom_reward_post_process_func = load_function(x)
+   331	        self.custom_convert_samples_to_train_data_func = None
+   332	        if (x := self.args.custom_convert_samples_to_train_data_path) is not None:
+   333	            self.custom_convert_samples_to_train_data_func = load_function(x)
+   334	        if self.generate_rollout is not None:
+   335	            logger.info(f"import {self.args.rollout_function_path} as generate_rollout function.")
+   336	            logger.info(f"import {self.args.eval_function_path} as eval_generate_rollout function.")
+   337	
+   338	        self.rollout_id = -1
+   339	        self._eval_lock = asyncio.Lock()
+   340	        self._eval_fleet: RolloutExecutorEvalFleet | None = None
+   341	
+   342	        self._metric_checker = MetricChecker.maybe_create(args)
+   343	
+   344	    async def get_init_state(self) -> str:
+   345	        return self._init_once.state.value
+   346	
+   347	    # -------------------------- lifecycle -----------------------------
+   348	
+   349	    async def dispose(self) -> None:
+   350	        if not self.use_legacy_rollout_v1 and self.generate_rollout is not None:
+   351	            await maybe_await(self.generate_rollout.dispose())
+   352	        if (close := getattr(self.data_source, "close", None)) is not None:
+   353	            close()
+   354	        event_analyzer.run_analysis_from_args(self.args)
+   355	        if self._metric_checker is not None:
+   356	            self._metric_checker.dispose()
+   357	        if isinstance(self.eval_generate_rollout, CheckpointEvalFn):
+   358	            await maybe_await(self.eval_generate_rollout.dispose())
+   359	
+   360	    # -------------------------- data generation -----------------------------
+   361	
+   362	    @event_logger_context(lambda _self, rollout_id, trainer_model_id=None: dict(rollout_id=rollout_id))
+   363	    async def get(self, rollout_id: int, trainer_model_id: str | None = None) -> RolloutDataPack:
+   364	        start_time = time.time()
+   365	        self.rollout_id = rollout_id
+   366	        self._rollouts_since_publish_of_model_id[trainer_model_id] += 1
+   367	        assert_weight_version_is_published(
+   368	            self.args, rollouts_since_publish=self._rollouts_since_publish_of_model_id[trainer_model_id]
+   369	        )
+   370	        if (get_buffer_length := getattr(self.data_source, "get_buffer_length", None)) is not None:
+   371	            dashboard_hooks.report_data_buffer(get_buffer_length())
+   372	        with timer("rollout" if trainer_model_id is None else f"{trainer_model_id}/rollout"):
+   373	            data, metadata, metrics = await self._get_rollout_data(
+   374	                rollout_id=rollout_id, trainer_model_id=trainer_model_id
+   375	            )
+   376	        save_debug_rollout_data(
+   377	            self.args,
+   378	            data,
+   379	            rollout_id=rollout_id,
+   380	            evaluation=False,
+   381	            metadata=metadata,
+   382	            trainer_model_id=trainer_model_id,
+   383	        )
+   384	        log_rollout_data(
+   385	            rollout_id, self.args, data, metrics, time.time() - start_time, trainer_model_id=trainer_model_id
+   386	        )
+   387	        data = convert_samples_to_train_data(
+   388	            self.args,
+   389	            data,
+   390	            metadata=metadata,
+   391	            custom_convert_samples_to_train_data_func=self.custom_convert_samples_to_train_data_func,
+   392	            custom_reward_post_process_func=self.custom_reward_post_process_func,
+   393	        )
+   394	        sample_indices = data.get("sample_indices")
+   395	        if self.args.delay_split_train_data_by_dp:
+   396	            data_ref = object_store.get_instance().put(value=data, value_spec=ROLLOUT_DATA_VALUE_SPEC)
+   397	        else:
+   398	            data_ref = split_train_data_by_dp(
+   399	                self.args, data, self._train_parallel_configs_of_model_id[trainer_model_id]
+   400	            )
+   401	        return RolloutDataPack(sample_indices=sample_indices, data_ref=data_ref)
+   402	
+   403	    async def eval(
+   404	        self,
+   405	        rollout_id: int,
+   406	        hf_dir: str | None = None,
+   407	        export_time_seconds: float | None = None,
+   408	        require_marker: bool = True,
+   409	    ) -> None:
+   410	        if self.args.debug_train_only and not self.args.eval_uses_snapshots:
+   411	            return
+   412	
+   413	        if self.args.eval_uses_snapshots:
+   414	            return await self._eval_checkpoint(rollout_id, hf_dir, export_time_seconds, require_marker)
+   415	
+   416	        with timer("eval_rollout"):
+   417	            if not self.use_legacy_rollout_v1:
+   418	                result = await asyncio.to_thread(
+   419	                    call_rollout_function, self.eval_generate_rollout, RolloutFnEvalInput(rollout_id=rollout_id)
+   420	                )
+   421	            else:
+   422	                result = await asyncio.to_thread(
+   423	                    call_rollout_fn,
+   424	                    self.eval_generate_rollout,
+   425	                    self.args,
+   426	                    rollout_id,
+   427	                    self.data_source,
+   428	                    evaluation=True,
+   429	                )
+   430	        data = result.data
+   431	        save_debug_rollout_data(self.args, data, rollout_id=rollout_id, evaluation=True)
+   432	        metrics = log_eval_rollout_data(rollout_id, self.args, data, result.metrics)
+   433	        if self._metric_checker is not None:
+   434	            self._metric_checker.on_eval(metrics)
+   435	
+   436	    async def _eval_checkpoint(
+   437	        self, rollout_id: int, hf_dir: str | None, export_time_seconds: float | None, require_marker: bool
+   438	    ):
+   439	        """Evaluate a snapshot through the checkpoint eval fn (fleet or external
+   440	        backend) and log at ``rollout_id``. Every failure degrades to a skipped
+   441	        point; the lock serializes pins against a single backend."""
+   442	        assert hf_dir is not None, "checkpoint eval requires an HF snapshot dir"
+   443	        start_time = time.time()
+   444	        async with self._eval_lock:
+   445	            if require_marker and not is_complete_hf_export(hf_dir):
+   446	                logger.warning(f"Eval snapshot {hf_dir} missing or incomplete, skipping eval {rollout_id}")
+   447	                return self.report_eval_skip(rollout_id, "ckpt_missing")
+   448	
+   449	            version = str(rollout_id)
+   450	            try:
+   451	                state = await self._eval_fleet.pin(hf_dir, version) if self._eval_fleet else None
+   452	                eval_input = RolloutFnEvalInput(
+   453	                    rollout_id=rollout_id, weight_version=version, hf_dir=hf_dir, generate_state=state
+   454	                )
+   455	                result = await asyncio.to_thread(call_rollout_function, self.eval_generate_rollout, eval_input)
+   456	            except EvalSkip as e:
+   457	                return self.report_eval_skip(rollout_id, e.reason)
+   458	
+   459	            data = result.data
+   460	            save_debug_rollout_data(self.args, data, rollout_id=rollout_id, evaluation=True)
+   461	            extra_metrics = dict(result.metrics or {})
+   462	            extra_metrics["eval/lag_steps"] = max(self.rollout_id - rollout_id, 0)
+   463	            extra_metrics["eval/duration_seconds"] = time.time() - start_time
+   464	            if export_time_seconds is not None:
+   465	                extra_metrics["eval/export_time_seconds"] = export_time_seconds
+   466	            metrics = log_eval_rollout_data(rollout_id, self.args, data, extra_metrics)
+   467	            if self._metric_checker is not None:
+   468	                self._metric_checker.on_eval(metrics)
+   469	
+   470	    def report_eval_skip(self, rollout_id: int, reason: str) -> None:
+   471	        log_eval_skip(rollout_id, self.args, reason)
+   472	        if self.args.ci_test:
+   473	            raise RuntimeError(f"CI eval {rollout_id} skipped: {reason}")
+   474	
+   475	    async def _get_rollout_data(self, rollout_id, trainer_model_id: str | None = None):
+   476	        if self.args.load_debug_rollout_data is not None:
+   477	            data, metadata = load_debug_rollout_data(self.args, rollout_id=rollout_id)
+   478	            metrics = None
+   479	        else:
+   480	            if not self.use_legacy_rollout_v1:
+   481	                data = await asyncio.to_thread(
+   482	                    call_rollout_function,
+   483	                    self.generate_rollout,
+   484	                    RolloutFnTrainInput(
+   485	                        rollout_id=rollout_id,
+   486	                        weight_version=self._weight_versions_of_model_id.get(trainer_model_id),
+   487	                        trainer_model_id=trainer_model_id,
+   488	                    ),
+   489	                )
+   490	            else:
+   491	                data = await asyncio.to_thread(
+   492	                    call_rollout_fn, self.generate_rollout, self.args, rollout_id, self.data_source, evaluation=False
+   493	                )
+   494	            metrics = data.metrics
+   495	            data = data.samples
+   496	            data, metadata = postprocess_rollout_data(
+   497	                self.args, data, train_parallel_config=self._train_parallel_configs_of_model_id[trainer_model_id]
+   498	            )
+   499	            assert_samples_weight_version_sane(self.args, samples=data)
+   500	            if RolloutDataInjectionUtil.should_inject(self.args, rollout_id):
+   501	                generated_data = data
+   502	                data, metadata = RolloutDataInjectionUtil.load(self.args, rollout_id=rollout_id)
+   503	                RolloutDataInjectionUtil.assert_matches_generated(
+   504	                    self.args, generated=generated_data, injected=data, rollout_id=rollout_id
+   505	                )
+   506	                metrics = None
+   507	
+   508	        return data, metadata, metrics
+   509	
+   510	    # -------------------------- checkpointing -----------------------------
+   511	
+   512	    # TODO the train and eval rollout functions will become one object, so one save/load is enough here
+   513	    def save(self, rollout_id: int) -> None:
+   514	        self.data_source.save(rollout_id)
+   515	        if not self.use_legacy_rollout_v1:
+   516	            if self.generate_rollout is not None:
+   517	                self.generate_rollout.save(rollout_id)
+   518	            if (eval_fn := self.eval_generate_rollout) is not None and eval_fn is not self.generate_rollout:
+   519	                eval_fn.save(rollout_id)
+   520	        event_logger_checkpoint.snapshot(self.args, rollout_id)
+   521	
+   522	    def load(self, rollout_id: int | None = None) -> None:
+   523	        self.data_source.load(rollout_id)
+   524	        if not self.use_legacy_rollout_v1:
+   525	            if self.generate_rollout is not None:
+   526	                self.generate_rollout.load(rollout_id)
+   527	            if (eval_fn := self.eval_generate_rollout) is not None and eval_fn is not self.generate_rollout:
+   528	                eval_fn.load(rollout_id)
+   529	
+   530	    # -------------------------- misc APIs -----------------------------
+   531	
+   532	    def get_num_rollout_per_epoch(self) -> int:
+   533	        assert self.args.rollout_global_dataset
+   534	        return len(self.data_source.dataset) // self.args.rollout_batch_size
+   535	
+   536	    def set_weight_version(self, weight_version: int, trainer_model_id: str | None = None) -> None:
+   537	        # warning instead of assert when use indep_dp ft
+   538	        previous = self._weight_versions_of_model_id.get(trainer_model_id)
+   539	        if previous is not None and weight_version < previous:
+   540	            message = f"Engine weight version went backwards: {previous} -> {weight_version}"
+   541	            assert self.args.indep_dp, message
+   542	            logger.warning(message)
+   543	        self._weight_versions_of_model_id[trainer_model_id] = weight_version
+   544	        self._rollouts_since_publish_of_model_id[trainer_model_id] = 0
+   545	
+   546	    def set_train_parallel_config(self, config: dict[str, Any], trainer_model_id: str | None = None) -> None:
+   547	        self._train_parallel_configs_of_model_id[trainer_model_id] = config
+   548	
+   549	    async def set_eval_fleet_info(self, eval_fleet_info: EvalFleetInfo | None) -> None:
+   550	        if eval_fleet_info is None:
+   551	            self._eval_fleet = None
+   552	            return
+   553	
+   554	        self._eval_fleet = RolloutExecutorEvalFleet(
+   555	            self.args, info=eval_fleet_info, inference_controller_provider=self._inference_controller_provider
+   556	        )
+   557	import itertools
+   558	import logging
+   559	
+   560	from miles.utils.types import Sample
+   561	
+   562	logger = logging.getLogger(__name__)
+   563	
+   564	
+   565	def postprocess_rollout_data(args, data, train_parallel_config):
+   566	    metadata = {}
+   567	
+   568	    validate_compact_rollout_ids(data)
+   569	
+   570	    # flatten the data if it is a list of lists
+   571	    while isinstance(data[0], list):
+   572	        data = list(itertools.chain.from_iterable(data))
+   573	
+   574	    # Compact rollouts must not be trimmed by sample count; the schedule drops
+   575	    # whole trailing rollouts instead.
+   576	    is_compact = any(s.rollout_id is not None for s in data)
+   577	
+   578	    if not args.disable_rollout_trim_samples and not is_compact:
+   579	        global_batch_size = args.global_batch_size
+   580	        if args.use_dynamic_global_batch_size:
+   581	            logger.info(f"Collected {len(data)} samples from rollout to train with dynamic global batch size")
+   582	            dynamic_global_batch_size = _compute_dynamic_global_batch_size(
+   583	                args, train_parallel_config=train_parallel_config, num_samples=len(data)
+   584	            )
+   585	            metadata["dynamic_global_batch_size"] = dynamic_global_batch_size
+   586	            global_batch_size = dynamic_global_batch_size
+   587	
+   588	        if len(data) % global_batch_size != 0:
+   589	            trim_len = (len(data) // global_batch_size) * global_batch_size
+   590	            if trim_len == 0:
+   591	                raise ValueError(f"Not enough samples {len(data)} for global_batch_size {global_batch_size}")
+   592	            origin_data_length = len(data)
+   593	            data = data[:trim_len]
+   594	            logger.info(f"trim number of samples from {origin_data_length} to {trim_len}")
+   595	        logger.info(f"Final collected {len(data)} samples from rollout to train")
+   596	
+   597	    return data, metadata
+   598	
+   599	
+   600	def validate_compact_rollout_ids(node, depth=0):
+   601	    """Require compact leaves (``list[Sample]`` at depth >= 2, >1 sibling) to
+   602	    share a non-None ``rollout_id``; default rollout shapes skip validation."""
+   603	    if isinstance(node, Sample):
+   604	        return
+   605	    assert isinstance(node, list), f"unexpected rollout output node type: {type(node).__name__}"
+   606	    if node and isinstance(node[0], Sample):
+   607	        if depth >= 2 and len(node) > 1:
+   608	            rids = [s.rollout_id for s in node]
+   609	            missing = [i for i, r in enumerate(rids) if r is None]
+   610	            assert not missing, (
+   611	                f"Compact rollout returned {len(node)} samples but rollout_id is unset on "
+   612	                f"positions {missing}. Set Sample.rollout_id on every sibling so the loss "
+   613	                "reducer can aggregate them as one rollout instead of N."
+   614	            )
+   615	            assert len(set(rids)) == 1, f"Sibling samples from one compact rollout must share rollout_id; got {rids}."
+   616	        return
+   617	    for item in node:
+   618	        validate_compact_rollout_ids(item, depth + 1)
+   619	
+   620	
+   621	def _first_sample(group):
+   622	    return _first_sample(group[0]) if isinstance(group[0], list) else group[0]
+   623	
+   624	
+   625	def _nested_sample_count(group) -> int:
+   626	    if not isinstance(group, list):
+   627	        return 1
+   628	    return sum(_nested_sample_count(item) for item in group)
+   629	
+   630	
+   631	def _compute_dynamic_global_batch_size(args, train_parallel_config, num_samples: int) -> int:
+   632	    """Calculate dynamic global_batch_size to ensure only one training step.
+   633	
+   634	    Strategy: global_batch_size = num_samples rounded down to a multiple of dp_size
+   635	    This ensures num_steps_per_rollout = num_samples // global_batch_size = 1
+   636	    """
+   637	    dp_size = train_parallel_config["dp_size"]
+   638	    original_gbs = args.global_batch_size
+   639	
+   640	    # Round down to a multiple of dp_size to ensure only one training step
+   641	    dynamic_gbs = (num_samples // dp_size) * dp_size
+   642	
+   643	    if dynamic_gbs == 0:
+   644	        # Too few samples, use at least dp_size
+   645	        dynamic_gbs = dp_size
+   646	        logger.warning(f"num_samples={num_samples} < dp_size={dp_size}, using dp_size as global_batch_size")
+   647	
+   648	    # Calculate how many samples will be discarded
+   649	    wasted = num_samples - dynamic_gbs
+   650	
+   651	    if dynamic_gbs != original_gbs or wasted > 0:
+   652	        logger.info(
+   653	            f"Dynamic global_batch_size: {original_gbs} -> {dynamic_gbs} "
+   654	            f"(num_samples={num_samples}, dp_size={dp_size}, "
+   655	            f"num_steps=1, wasted={wasted})"
+   656	        )
+   657	
+   658	    return dynamic_gbs

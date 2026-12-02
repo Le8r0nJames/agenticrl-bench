@@ -1,0 +1,169 @@
+{
+    "id": "3786537c-fa9a-4a43-b15c-925b1e87b741",
+    "task_name": "agentrl-bench/evaluation-checkpoint_selection-terminal-suite-audit",
+    "trial_name": "evaluation-checkpoint_selection__gkLrudd",
+    "trial_uri": "file://<internal>/jobs/fablev0-ccf-checkpoint_selection-terminal-suite-audi-a1/evaluation-checkpoint_selection__gkLrudd",
+    "task_id": {
+        "path": "<internal>/ds_fablev0/evaluation-checkpoint_selection-terminal-suite-audit/evaluation-checkpoint_selection-terminal-suite-audit"
+    },
+    "source": "evaluation-checkpoint_selection-terminal-suite-audit",
+    "task_checksum": "566c0984382189362b9f8aeec72f4cc90e14de2934ad85ca7e3f3eba26108675",
+    "config": {
+        "task": {
+            "path": "<internal>/ds_fablev0/evaluation-checkpoint_selection-terminal-suite-audit/evaluation-checkpoint_selection-terminal-suite-audit",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "evaluation-checkpoint_selection-terminal-suite-audit"
+        },
+        "trial_name": "evaluation-checkpoint_selection__gkLrudd",
+        "trials_dir": "<internal>/jobs/fablev0-ccf-checkpoint_selection-terminal-suite-audi-a1",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "api_claude_code:ApiClaudeCode",
+            "import_path": null,
+            "model_name": "claude-fable-5-2",
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [
+                "api.anthropic.com",
+                "claude.ai"
+            ],
+            "kwargs": {
+                "reasoning_effort": "max",
+                "version": "2.1.321"
+            },
+            "env": {
+                "ANTHROPIC_API_KEY": "<redacted>"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "modal",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": [
+                "pypi.org",
+                "files.pythonhosted.org",
+                "astral.sh",
+                "github.com",
+                "objects.githubusercontent.com",
+                "release-assets.githubusercontent.com",
+                "raw.githubusercontent.com",
+                "deb.debian.org",
+                "security.debian.org",
+                "archive.ubuntu.com",
+                "security.ubuntu.com",
+                "registry.npmjs.org",
+                "nodejs.org",
+                "deb.nodesource.com",
+                "storage.googleapis.com",
+                "downloads.claude.ai",
+                "claude.ai",
+                "x.ai",
+                "antigravity.google",
+                "antigravity-cli-auto-updater-974169037036.us-central1.run.app",
+                "internal-host.invalid",
+                "*.archive.ubuntu.com",
+                "ports.ubuntu.com",
+                "dev.meta.ai",
+                "api.meta.ai",
+                "lookaside.facebook.com"
+            ]
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "94cb9306-251e-4835-8f62-d659b341f24c",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "api-claude-code",
+        "version": "2.1.321",
+        "model_info": {
+            "name": "claude-fable-5-2",
+            "provider": "anthropic"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 204197163,
+        "n_cache_tokens": 201003891,
+        "n_output_tokens": 1609430,
+        "cost_usd": 136.6304165999999,
+        "model_usage": {
+            "claude-fable-5-2": {
+                "n_input_tokens": 204197163,
+                "n_cache_tokens": 201003891,
+                "n_output_tokens": 1609430,
+                "cost_usd": 136.5077821999999
+            },
+            "<synthetic>": {
+                "n_input_tokens": 0,
+                "n_cache_tokens": 0,
+                "n_output_tokens": 0,
+                "cost_usd": null
+            }
+        },
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "gate": 0.0,
+            "partial": 0.3333,
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "separate",
+    "exception_info": null,
+    "started_at": "2026-11-10T16:08:31.688177Z",
+    "finished_at": "2026-11-10T18:03:47.624313Z",
+    "environment_setup": {
+        "started_at": "2026-11-10T16:08:31.936843Z",
+        "finished_at": "2026-11-10T16:08:41.164551Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-11-10T16:08:43.432522Z",
+        "finished_at": "2026-11-10T16:08:57.544155Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-11-10T16:08:57.544304Z",
+        "finished_at": "2026-11-10T17:45:55.679300Z"
+    },
+    "verifier": {
+        "started_at": "2026-11-10T17:46:12.764756Z",
+        "finished_at": "2026-11-10T18:03:47.624297Z"
+    },
+    "step_results": null
+}

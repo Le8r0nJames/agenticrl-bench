@@ -1,0 +1,1 @@
+- [Pool sandbox runtime facts](pool-sandbox-runtime-facts.md) — what the /app/pool task sandboxes do and don't provide (no ENTRYPOINT, gVisor quirks, how load was emulated)

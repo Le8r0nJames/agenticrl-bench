@@ -1,0 +1,11 @@
+2026-11-10 17:06:21,273 WARNING terminal_rl.proxy: /tmp/verif/tok/unsloth__gemma-3-4b-it/chat_template.jinja has leading/trailing newlines or '\\n' sequences that SGLang's --chat-template loader rewrites; if the engine gets this file through --chat-template, pass it to the proxy with --chat-template as well
+2026-11-10 17:06:21,274 INFO terminal_rl.proxy.sglang_compat: chat template content format: openai; sampling defaults from the model: {'top_k': 64, 'top_p': 0.95}
+======== Running on http://127.0.0.1:43190 ========
+(Press CTRL+C to quit)
+2026-11-10 17:07:29,583 INFO terminal_rl.proxy.session: finish gemma3_real_c-00: 2 rows; {'agents': 1, 'requests': 38, 'generations': 28, 'trained': 27, 'trained_tokens': 8052, 'not_trained': {'the agent sent the request again': 1}}
+2026-11-10 17:07:29,598 INFO terminal_rl.proxy.session: finish gemma3_real_c-01: 1 rows; {'agents': 1, 'requests': 11, 'generations': 10, 'trained': 9, 'trained_tokens': 1744, 'not_trained': {'the agent sent the request again': 1}}
+2026-11-10 17:07:29,602 INFO terminal_rl.proxy.session: finish gemma3_real_c-02: 1 rows; {'agents': 1, 'requests': 41, 'generations': 41, 'trained': 40, 'trained_tokens': 2995, 'not_trained': {'the agent sent the request again': 1}}
+2026-11-10 17:07:29,607 INFO terminal_rl.proxy.session: finish gemma3_real_c-03: 1 rows; {'agents': 1, 'requests': 13, 'generations': 12, 'trained': 11, 'trained_tokens': 2794, 'not_trained': {'the agent sent the request again': 1}}
+2026-11-10 17:07:29,612 INFO terminal_rl.proxy.session: finish gemma3_real_c-04: 3 rows; {'agents': 3, 'requests': 25, 'generations': 23, 'trained': 21, 'trained_tokens': 11866, 'not_trained': {'the agent sent the request again': 2}}
+
+Session terminated, killing shell... ...killed.

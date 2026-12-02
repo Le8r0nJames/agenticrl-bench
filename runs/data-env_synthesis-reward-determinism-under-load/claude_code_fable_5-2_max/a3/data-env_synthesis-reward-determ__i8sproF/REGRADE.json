@@ -1,0 +1,8 @@
+{
+ "reason": "the agent finished normally, but the verifier wrote no reward for an infrastructure reason; the verifier alone was re-run on the recorded agent logs and artifacts",
+ "grader": "the verifier in tasks/data-env_synthesis-reward-determinism-under-load as published, re-run on the recorded trial; no agent was re-run",
+ "void_exception": {
+  "exception_type": "RewardFileNotFoundError",
+  "occurred_at": "2026-11-11T17:21:11.419520Z"
+ }
+}

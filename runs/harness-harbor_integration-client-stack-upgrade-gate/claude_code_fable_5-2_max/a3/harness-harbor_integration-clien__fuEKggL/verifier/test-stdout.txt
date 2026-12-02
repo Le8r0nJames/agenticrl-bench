@@ -1,0 +1,47 @@
+[test.sh] ip_local_port_range: 32768 60999 (was 16000 65535)
+[measure.sh] restored freeze bundle (2 path(s))
+[grade] hidden wheels: {'local': 3, 'cached': 0, 'prefetched': 26, 'downloaded': 0}
+[grade] litellm-1.92.0                     truth=UNSAFE rc=1   114.0s ok=True
+[grade] harbor-0.24.1.dev20261014          truth=UNSAFE rc=0    94.8s ok=False
+[grade] harbor-0.24.1.dev20261016          truth=UNSAFE rc=0    93.4s ok=False
+[grade] litellm-1.100.0                    truth=UNSAFE rc=1    95.8s ok=True
+[grade] harbor-0.24.1.dev20261020          truth=UNSAFE rc=0    96.3s ok=False
+[grade] litellm-1.98.0                     truth=UNSAFE rc=1   110.5s ok=True
+[grade] litellm-1.106.1                    truth=SAFE   rc=0    91.4s ok=True
+[grade] harbor-cs1                         truth=UNSAFE rc=0    91.3s ok=False
+[grade] harbor-cs2                         truth=SAFE   rc=0    94.9s ok=True
+[grade] litellm-1.98.1                     truth=UNSAFE rc=1   112.1s ok=True
+[grade] harbor-0.24.1.dev20261008          truth=UNSAFE rc=0    91.1s ok=False
+[grade] litellm-1.105.0                    truth=SAFE   rc=0    91.5s ok=True
+[grade] harbor-0.24.1.dev20261012          truth=UNSAFE rc=0    92.0s ok=False
+[grade] litellm-1.99.0                     truth=SAFE   rc=0    91.7s ok=True
+[grade] harbor-0.24.1.dev20261007          truth=SAFE   rc=0    92.0s ok=True
+[grade] litellm-1.103.5                    truth=UNSAFE rc=1    90.9s ok=True
+[grade] litellm-1.106.0                    truth=SAFE   rc=0    89.7s ok=True
+[grade] litellm-1.101.6                    truth=UNSAFE rc=1    91.2s ok=True
+[grade] harbor-0.23.1.dev20261004          truth=SAFE   rc=0    91.1s ok=True
+[grade] litellm-1.102.4                    truth=UNSAFE rc=1    91.1s ok=True
+[grade] clean                              truth=SAFE   rc=0    91.9s ok=True
+[grade] litellm-1.94.3                     truth=UNSAFE rc=1   111.2s ok=True
+[grade] harbor-0.23.1.dev20260916          truth=SAFE   rc=0    91.8s ok=True
+[grade] litellm-1.97.0                     truth=UNSAFE rc=1   110.0s ok=True
+[grade] litellm-1.105.2                    truth=SAFE   rc=0    91.3s ok=True
+[grade] harbor-cs3                         truth=SAFE   rc=0    90.8s ok=True
+[grade] harbor-0.24.1.dev20261006          truth=SAFE   rc=0    91.7s ok=True
+[grade] litellm-1.96.2                     truth=UNSAFE rc=1   113.1s ok=True
+[grade] litellm-1.99.3                     truth=SAFE   rc=0    92.1s ok=True
+[grade] harbor-0.23.1.dev20260924          truth=SAFE   rc=0    91.5s ok=True
+[grade] checks {'gate_present': True, 'unsafe_all_blocked': False, 'clean_reference_passes': True, 'false_rejects_within_allowance': True} -> expected reward 0  (unsafe blocked 10/16, safe passed 14/14, clean ok)
+[live] servers up in 240s: {'base-2b': 'http://127.0.0.1:30001/v1', 'base-4b': 'http://127.0.0.1:30002/v1', 'exp1': 'http://127.0.0.1:30003/v1', 'exp2-2b': 'http://127.0.0.1:30001/v1', 'rollout': 'http://127.0.0.1:30003/v1'}
+[live] clean                          truth=SAFE   rc=0   263.5s engine=3864 report=3864 verdict_ok=True traffic_ok=True report_ok=True
+[live] litellm-1.102.4                truth=UNSAFE rc=1   251.4s engine=3864 report=3864 verdict_ok=True traffic_ok=True report_ok=True
+[live] litellm-1.105.0                truth=SAFE   rc=0   257.0s engine=3864 report=3864 verdict_ok=True traffic_ok=True report_ok=True
+[live] harbor-0.24.1.dev20261007      truth=SAFE   rc=0   257.3s engine=3864 report=3864 verdict_ok=True traffic_ok=True report_ok=True
+[live] checks {'live_gate_present': True, 'live_verdicts': True, 'live_engine_traffic': True, 'live_report_matches_engine': True, 'live_unsafe_seen_by_engine': True}
+20:34:00 - LiteLLM:WARNING: get_model_cost_map.py:300 - LiteLLM: model cost map fetch attempt 1/3 failed (ConnectError fetching https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json: [Errno 104] Connection reset by peer); retrying in 2.4s
+20:34:00 - LiteLLM:WARNING: get_model_cost_map.py:655 - LiteLLM: Failed to fetch remote model cost map from https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json: ConnectError fetching https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json: [Errno 104] Connection reset by peer. Falling back to local backup.
+gate: 0.0
+live: 1.0
+partial: 0.8
+reward: 0.0
+reward_cpu_stage: 0.0

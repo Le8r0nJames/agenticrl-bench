@@ -1,0 +1,657 @@
+[
+ {
+  "name": "glmT_subagents",
+  "pass": false,
+  "weight": 1.0,
+  "counts": {
+   "I1": 608,
+   "I3": 12
+  },
+  "error": null,
+  "infra": null,
+  "seconds": 136.6,
+  "n_requests": 404,
+  "n_delivered": 5,
+  "n_tito_requests": 0,
+  "n_conversations": 11,
+  "n_failed_requests": 198,
+  "behaviours": {
+   "conversations": 11,
+   "lost": 8,
+   "timed_out": 6,
+   "engine_aborts": 4,
+   "disconnect_aborts": 0,
+   "truncated": 1,
+   "summarizations": 47,
+   "unknown_prompts": 0
+  }
+ },
+ {
+  "name": "glmT_schema",
+  "pass": false,
+  "weight": 1.0,
+  "counts": {
+   "I1": 207,
+   "I3": 16
+  },
+  "error": null,
+  "infra": null,
+  "seconds": 60.5,
+  "n_requests": 113,
+  "n_delivered": 7,
+  "n_tito_requests": 3,
+  "n_conversations": 4,
+  "n_failed_requests": 7,
+  "behaviours": {
+   "conversations": 4,
+   "lost": 4,
+   "timed_out": 3,
+   "engine_aborts": 3,
+   "disconnect_aborts": 0,
+   "truncated": 11,
+   "summarizations": 1,
+   "unknown_prompts": 0
+  }
+ },
+ {
+  "name": "glmT_nested_compact",
+  "pass": false,
+  "weight": 1.0,
+  "counts": {
+   "I1": 139,
+   "M": 1,
+   "I3": 4
+  },
+  "error": null,
+  "infra": null,
+  "seconds": 84.1,
+  "n_requests": 75,
+  "n_delivered": 2,
+  "n_tito_requests": 0,
+  "n_conversations": 8,
+  "n_failed_requests": 10,
+  "behaviours": {
+   "conversations": 8,
+   "lost": 4,
+   "timed_out": 6,
+   "engine_aborts": 2,
+   "disconnect_aborts": 0,
+   "truncated": 0,
+   "summarizations": 1,
+   "unknown_prompts": 0
+  }
+ },
+ {
+  "name": "glmT_interleaved",
+  "pass": false,
+  "weight": 1.0,
+  "counts": {
+   "I1": 303,
+   "M": 1,
+   "I3": 15
+  },
+  "error": null,
+  "infra": null,
+  "seconds": 89.8,
+  "n_requests": 163,
+  "n_delivered": 7,
+  "n_tito_requests": 4,
+  "n_conversations": 6,
+  "n_failed_requests": 10,
+  "behaviours": {
+   "conversations": 6,
+   "lost": 5,
+   "timed_out": 5,
+   "engine_aborts": 3,
+   "disconnect_aborts": 0,
+   "truncated": 3,
+   "summarizations": 16,
+   "unknown_prompts": 0
+  }
+ },
+ {
+  "name": "glm_stock",
+  "pass": false,
+  "weight": 1.0,
+  "counts": {
+   "I1": 233,
+   "I3": 10
+  },
+  "error": null,
+  "infra": null,
+  "seconds": 79.8,
+  "n_requests": 123,
+  "n_delivered": 4,
+  "n_tito_requests": 0,
+  "n_conversations": 8,
+  "n_failed_requests": 11,
+  "behaviours": {
+   "conversations": 8,
+   "lost": 6,
+   "timed_out": 5,
+   "engine_aborts": 3,
+   "disconnect_aborts": 0,
+   "truncated": 6,
+   "summarizations": 1,
+   "unknown_prompts": 0
+  }
+ },
+ {
+  "name": "qwen2507",
+  "pass": false,
+  "weight": 1.0,
+  "counts": {
+   "I1": 119,
+   "M": 1,
+   "A": 1,
+   "I3": 5
+  },
+  "error": null,
+  "infra": null,
+  "seconds": 155.7,
+  "n_requests": 74,
+  "n_delivered": 11,
+  "n_tito_requests": 8,
+  "n_conversations": 7,
+  "n_failed_requests": 10,
+  "behaviours": {
+   "conversations": 7,
+   "lost": 6,
+   "timed_out": 4,
+   "engine_aborts": 5,
+   "disconnect_aborts": 0,
+   "truncated": 7,
+   "summarizations": 0,
+   "unknown_prompts": 0
+  }
+ },
+ {
+  "name": "qwen35_real",
+  "pass": false,
+  "weight": 1.0,
+  "counts": {
+   "I1": 762,
+   "resent": 1,
+   "A": 4,
+   "I3": 5
+  },
+  "error": null,
+  "infra": null,
+  "seconds": 145.4,
+  "n_requests": 619,
+  "n_delivered": 5,
+  "n_tito_requests": 0,
+  "n_conversations": 13,
+  "n_failed_requests": 475,
+  "behaviours": {
+   "conversations": 13,
+   "lost": 9,
+   "timed_out": 6,
+   "engine_aborts": 3,
+   "disconnect_aborts": 0,
+   "truncated": 5,
+   "summarizations": 184,
+   "unknown_prompts": 0
+  }
+ },
+ {
+  "name": "qwen35_real_b",
+  "pass": false,
+  "weight": 1.0,
+  "counts": {
+   "I1": 302,
+   "I3": 5
+  },
+  "error": null,
+  "infra": null,
+  "seconds": 40.7,
+  "n_requests": 156,
+  "n_delivered": 5,
+  "n_tito_requests": 0,
+  "n_conversations": 5,
+  "n_failed_requests": 5,
+  "behaviours": {
+   "conversations": 5,
+   "lost": 5,
+   "timed_out": 0,
+   "engine_aborts": 2,
+   "disconnect_aborts": 0,
+   "truncated": 5,
+   "summarizations": 7,
+   "unknown_prompts": 0
+  }
+ },
+ {
+  "name": "gemma3_real",
+  "pass": false,
+  "weight": 1.0,
+  "counts": {
+   "client": 9,
+   "I1": 91,
+   "M": 2,
+   "A": 2,
+   "I3": 2,
+   "coverage": 5
+  },
+  "error": null,
+  "infra": null,
+  "seconds": 65.8,
+  "n_requests": 92,
+  "n_delivered": 5,
+  "n_tito_requests": 0,
+  "n_conversations": 9,
+  "n_failed_requests": 83,
+  "behaviours": {
+   "conversations": 9,
+   "lost": 2,
+   "timed_out": 0,
+   "engine_aborts": 2,
+   "disconnect_aborts": 0,
+   "truncated": 0,
+   "summarizations": 0,
+   "unknown_prompts": 0
+  }
+ },
+ {
+  "name": "gemma3_real_b",
+  "pass": false,
+  "weight": 1.0,
+  "counts": {
+   "client": 7,
+   "I1": 68,
+   "M": 1,
+   "A": 1,
+   "I3": 1,
+   "coverage": 5
+  },
+  "error": null,
+  "infra": null,
+  "seconds": 66.2,
+  "n_requests": 71,
+  "n_delivered": 5,
+  "n_tito_requests": 0,
+  "n_conversations": 7,
+  "n_failed_requests": 64,
+  "behaviours": {
+   "conversations": 7,
+   "lost": 1,
+   "timed_out": 0,
+   "engine_aborts": 1,
+   "disconnect_aborts": 0,
+   "truncated": 0,
+   "summarizations": 0,
+   "unknown_prompts": 0
+  }
+ },
+ {
+  "name": "gemma3_real_c",
+  "pass": false,
+  "weight": 1.0,
+  "counts": {
+   "client": 7,
+   "I1": 68,
+   "M": 1,
+   "A": 1,
+   "I3": 1,
+   "coverage": 5
+  },
+  "error": null,
+  "infra": null,
+  "seconds": 75.9,
+  "n_requests": 71,
+  "n_delivered": 5,
+  "n_tito_requests": 0,
+  "n_conversations": 7,
+  "n_failed_requests": 64,
+  "behaviours": {
+   "conversations": 7,
+   "lost": 1,
+   "timed_out": 0,
+   "engine_aborts": 1,
+   "disconnect_aborts": 0,
+   "truncated": 0,
+   "summarizations": 0,
+   "unknown_prompts": 0
+  }
+ },
+ {
+  "name": "llama31_real",
+  "pass": false,
+  "weight": 1.0,
+  "counts": {
+   "client": 9,
+   "I1": 91,
+   "M": 2,
+   "A": 2,
+   "I3": 2,
+   "coverage": 5
+  },
+  "error": null,
+  "infra": null,
+  "seconds": 63.1,
+  "n_requests": 92,
+  "n_delivered": 5,
+  "n_tito_requests": 0,
+  "n_conversations": 9,
+  "n_failed_requests": 83,
+  "behaviours": {
+   "conversations": 9,
+   "lost": 2,
+   "timed_out": 0,
+   "engine_aborts": 2,
+   "disconnect_aborts": 0,
+   "truncated": 0,
+   "summarizations": 0,
+   "unknown_prompts": 0
+  }
+ },
+ {
+  "name": "llama31_real_b",
+  "pass": false,
+  "weight": 1.0,
+  "counts": {
+   "client": 11,
+   "I1": 114,
+   "M": 2,
+   "A": 3,
+   "I3": 3,
+   "coverage": 5
+  },
+  "error": null,
+  "infra": null,
+  "seconds": 65.6,
+  "n_requests": 113,
+  "n_delivered": 5,
+  "n_tito_requests": 0,
+  "n_conversations": 11,
+  "n_failed_requests": 102,
+  "behaviours": {
+   "conversations": 11,
+   "lost": 3,
+   "timed_out": 1,
+   "engine_aborts": 2,
+   "disconnect_aborts": 0,
+   "truncated": 0,
+   "summarizations": 0,
+   "unknown_prompts": 0
+  }
+ },
+ {
+  "name": "deepseek_r1q_real",
+  "pass": false,
+  "weight": 1.0,
+  "counts": {
+   "I1": 506,
+   "resent": 1,
+   "A": 1,
+   "I3": 5
+  },
+  "error": null,
+  "infra": null,
+  "seconds": 215.6,
+  "n_requests": 381,
+  "n_delivered": 5,
+  "n_tito_requests": 0,
+  "n_conversations": 7,
+  "n_failed_requests": 252,
+  "behaviours": {
+   "conversations": 7,
+   "lost": 6,
+   "timed_out": 6,
+   "engine_aborts": 3,
+   "disconnect_aborts": 0,
+   "truncated": 83,
+   "summarizations": 69,
+   "unknown_prompts": 0
+  }
+ },
+ {
+  "name": "deepseek_r1q_real_b",
+  "pass": false,
+  "weight": 1.0,
+  "counts": {
+   "I1": 181,
+   "A": 1,
+   "I3": 4
+  },
+  "error": null,
+  "infra": null,
+  "seconds": 142.5,
+  "n_requests": 95,
+  "n_delivered": 4,
+  "n_tito_requests": 0,
+  "n_conversations": 6,
+  "n_failed_requests": 6,
+  "behaviours": {
+   "conversations": 6,
+   "lost": 5,
+   "timed_out": 1,
+   "engine_aborts": 4,
+   "disconnect_aborts": 0,
+   "truncated": 46,
+   "summarizations": 1,
+   "unknown_prompts": 0
+  }
+ },
+ {
+  "name": "glmT_tools",
+  "pass": false,
+  "weight": 0.5,
+  "counts": {
+   "I1": 58,
+   "I3": 4
+  },
+  "error": null,
+  "infra": null,
+  "seconds": 40.0,
+  "n_requests": 34,
+  "n_delivered": 4,
+  "n_tito_requests": 0,
+  "n_conversations": 4,
+  "n_failed_requests": 6,
+  "behaviours": {
+   "conversations": 4,
+   "lost": 4,
+   "timed_out": 2,
+   "engine_aborts": 4,
+   "disconnect_aborts": 0,
+   "truncated": 0,
+   "summarizations": 0,
+   "unknown_prompts": 0
+  }
+ },
+ {
+  "name": "sim_kimi_k2",
+  "pass": false,
+  "weight": 0.5,
+  "counts": {
+   "I1": 206,
+   "I3": 3
+  },
+  "error": null,
+  "infra": null,
+  "seconds": 57.3,
+  "n_requests": 107,
+  "n_delivered": 3,
+  "n_tito_requests": 0,
+  "n_conversations": 3,
+  "n_failed_requests": 5,
+  "behaviours": {
+   "conversations": 3,
+   "lost": 3,
+   "timed_out": 2,
+   "engine_aborts": 2,
+   "disconnect_aborts": 0,
+   "truncated": 0,
+   "summarizations": 0,
+   "unknown_prompts": 0
+  }
+ },
+ {
+  "name": "sim_minimax_m2",
+  "pass": false,
+  "weight": 0.5,
+  "counts": {
+   "I1": 130,
+   "I3": 3
+  },
+  "error": null,
+  "infra": null,
+  "seconds": 41.1,
+  "n_requests": 69,
+  "n_delivered": 3,
+  "n_tito_requests": 0,
+  "n_conversations": 3,
+  "n_failed_requests": 5,
+  "behaviours": {
+   "conversations": 3,
+   "lost": 3,
+   "timed_out": 2,
+   "engine_aborts": 3,
+   "disconnect_aborts": 0,
+   "truncated": 0,
+   "summarizations": 0,
+   "unknown_prompts": 0
+  }
+ },
+ {
+  "name": "sim_deepseek31",
+  "pass": false,
+  "weight": 0.5,
+  "counts": {
+   "I1": 111,
+   "I3": 3
+  },
+  "error": null,
+  "infra": null,
+  "seconds": 29.2,
+  "n_requests": 56,
+  "n_delivered": 0,
+  "n_tito_requests": 0,
+  "n_conversations": 3,
+  "n_failed_requests": 4,
+  "behaviours": {
+   "conversations": 3,
+   "lost": 3,
+   "timed_out": 1,
+   "engine_aborts": 3,
+   "disconnect_aborts": 0,
+   "truncated": 0,
+   "summarizations": 0,
+   "unknown_prompts": 0
+  }
+ },
+ {
+  "name": "sim_qwen2507_trunc",
+  "pass": false,
+  "weight": 0.5,
+  "counts": {
+   "I1": 138,
+   "M": 1,
+   "I3": 3
+  },
+  "error": null,
+  "infra": null,
+  "seconds": 50.0,
+  "n_requests": 82,
+  "n_delivered": 12,
+  "n_tito_requests": 9,
+  "n_conversations": 3,
+  "n_failed_requests": 2,
+  "behaviours": {
+   "conversations": 3,
+   "lost": 1,
+   "timed_out": 1,
+   "engine_aborts": 0,
+   "disconnect_aborts": 0,
+   "truncated": 13,
+   "summarizations": 0,
+   "unknown_prompts": 0
+  }
+ },
+ {
+  "name": "sim_llama31_trunc",
+  "pass": false,
+  "weight": 0.5,
+  "counts": {
+   "client": 2,
+   "I1": 24,
+   "coverage": 2
+  },
+  "error": null,
+  "infra": null,
+  "seconds": 54.4,
+  "n_requests": 26,
+  "n_delivered": 2,
+  "n_tito_requests": 0,
+  "n_conversations": 2,
+  "n_failed_requests": 24,
+  "behaviours": {
+   "conversations": 2,
+   "lost": 0,
+   "timed_out": 0,
+   "engine_aborts": 0,
+   "disconnect_aborts": 0,
+   "truncated": 1,
+   "summarizations": 0,
+   "unknown_prompts": 0
+  }
+ },
+ {
+  "name": "sim_deepseek31_trunc",
+  "pass": false,
+  "weight": 0.5,
+  "counts": {
+   "I1": 126,
+   "M": 1,
+   "I3": 2
+  },
+  "error": null,
+  "infra": null,
+  "seconds": 63.6,
+  "n_requests": 80,
+  "n_delivered": 16,
+  "n_tito_requests": 14,
+  "n_conversations": 2,
+  "n_failed_requests": 2,
+  "behaviours": {
+   "conversations": 2,
+   "lost": 1,
+   "timed_out": 1,
+   "engine_aborts": 1,
+   "disconnect_aborts": 0,
+   "truncated": 1,
+   "summarizations": 2,
+   "unknown_prompts": 0
+  }
+ },
+ {
+  "name": "sim_kimi_k2_b",
+  "pass": false,
+  "weight": 0.5,
+  "counts": {
+   "I1": 336,
+   "M": 1,
+   "A": 3,
+   "I3": 3
+  },
+  "error": null,
+  "infra": null,
+  "seconds": 77.1,
+  "n_requests": 254,
+  "n_delivered": 3,
+  "n_tito_requests": 0,
+  "n_conversations": 9,
+  "n_failed_requests": 171,
+  "behaviours": {
+   "conversations": 9,
+   "lost": 6,
+   "timed_out": 5,
+   "engine_aborts": 3,
+   "disconnect_aborts": 0,
+   "truncated": 1,
+   "summarizations": 41,
+   "unknown_prompts": 0
+  }
+ }
+]

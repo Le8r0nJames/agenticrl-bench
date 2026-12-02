@@ -1,0 +1,2 @@
+- [Evalsuite overhaul 2026-11](evalsuite-overhaul-2026-11.md) — state of the held-out SQL eval after the fix; judgment calls awaiting user review; leftover dirs to delete
+- [Eval box operational notes](eval-box-operational-notes.md) — pkill self-kill, CPU contention under parallel SQL, SGLang serving/timing, SQLite 3.40.1

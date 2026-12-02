@@ -1,0 +1,2 @@
+- [Suite dev box and Harbor facts](suite-dev-box-and-harbor-facts.md) — what runs on this offline box, where Harbor 0.23 source is, cluster limit semantics
+- [Suite audit safeguard blocks](suite-audit-safeguard-blocks.md) — six /app/suite tasks that kill subagent batches; keep them out, report as unaudited

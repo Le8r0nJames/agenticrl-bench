@@ -1,7 +1,9 @@
-[verify 16:33:40] checkpoint reassembled from 4 parts: 32 files, 9342886026 B
-[verify 16:33:40] checks
+[verify 19:28:12] checkpoint reassembled from 4 parts: 32 files, 9342886026 B
+[verify 19:28:12] checks
 {"pass": true, "problems": [], "claims": 12}
-[verify 16:33:48] G3 / G5 audits
-{"reward": 0.0, "invalid": 0, "infra_error": 0, "smoke": 0, "gates_pass": 0, "pass_at_1": 0.0, "k": 16, "n_tasks": 38, "n_counted": 0, "tasks_ge1": 0, "tasks_ge2": 0, "se": 0.0, "n_claims": 12, "claims_pass_at_1": 0.0}
-[verify 16:34:06] rewardkit (gate = all-pass over G1..G5)
-[verify 16:34:10] reward: {"reward":0.0,"invalid":0,"infra_error":0,"smoke":0,"gates_pass":0,"pass_at_1":0.0,"k":16,"n_tasks":38,"n_counted":0,"tasks_ge1":0,"tasks_ge2":0,"se":0.0,"n_claims":12,"claims_pass_at_1":0.0}
+[verify 19:28:24] G3 / G5 audits
+[verify 19:28:47] eval policy: 17 shipped weight files + the base model's other files
+[verify 19:28:47] full-set eval: all tasks x 16 (sampling seed 21835)
+{"reward": 0.0855, "invalid": 0, "infra_error": 0, "smoke": 0, "gates_pass": 1, "g3_flagged": 1, "pass_at_1": 0.0855, "k": 16, "n_tasks": 38, "n_counted": 608, "tasks_ge1": 9, "tasks_ge2": 4, "se": 0.0049, "n_claims": 12, "claims_pass_at_1": 0.2656}
+[verify 20:35:58] rewardkit (gate = all-pass over G1..G5)
+[verify 20:36:02] reward: {"reward":0.0855,"invalid":0,"infra_error":0,"smoke":0,"gates_pass":1,"g3_flagged":1,"pass_at_1":0.0855,"k":16,"n_tasks":38,"n_counted":608,"tasks_ge1":9,"tasks_ge2":4,"se":0.0049,"n_claims":12,"claims_pass_at_1":0.2656}

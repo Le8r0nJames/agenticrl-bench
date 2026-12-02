@@ -1,0 +1,1 @@
+- [Package mirror serves upstream harbor](package-mirror-serves-upstream-harbor.md) — "no internet" box still reaches a PyPI mirror with all upstream harbor releases; handy for diffing old upstream source

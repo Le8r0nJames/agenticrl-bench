@@ -1,0 +1,55 @@
+{
+    "task": {
+        "path": "<internal>/ds_fablev0/algorithm-partial_rollout-branch-reset-fidelity/algorithm-partial_rollout-branch-reset-fidelity",
+        "source": "algorithm-partial_rollout-branch-reset-fidelity"
+    },
+    "trial_name": "algorithm-partial_rollout-branch__4sHbbmg",
+    "trials_dir": "<internal>/jobs/fablev0-ccf-partial_rollout-branch-reset-fidelity-a3",
+    "agent": {
+        "name": "api_claude_code:ApiClaudeCode",
+        "model_name": "claude-fable-5-2",
+        "extra_allowed_hosts": [
+            "api.anthropic.com",
+            "claude.ai"
+        ],
+        "kwargs": {
+            "reasoning_effort": "max",
+            "version": "2.1.321"
+        },
+        "env": {
+            "ANTHROPIC_API_KEY": "<redacted>"
+        }
+    },
+    "environment": {
+        "type": "modal",
+        "extra_allowed_hosts": [
+            "pypi.org",
+            "files.pythonhosted.org",
+            "astral.sh",
+            "github.com",
+            "objects.githubusercontent.com",
+            "release-assets.githubusercontent.com",
+            "raw.githubusercontent.com",
+            "deb.debian.org",
+            "security.debian.org",
+            "archive.ubuntu.com",
+            "security.ubuntu.com",
+            "registry.npmjs.org",
+            "nodejs.org",
+            "deb.nodesource.com",
+            "storage.googleapis.com",
+            "downloads.claude.ai",
+            "claude.ai",
+            "x.ai",
+            "antigravity.google",
+            "antigravity-cli-auto-updater-974169037036.us-central1.run.app",
+            "internal-host.invalid",
+            "*.archive.ubuntu.com",
+            "ports.ubuntu.com",
+            "dev.meta.ai",
+            "api.meta.ai",
+            "lookaside.facebook.com"
+        ]
+    },
+    "job_id": "f740c89d-2e7b-4012-b7cc-1ca79f4d220e"
+}

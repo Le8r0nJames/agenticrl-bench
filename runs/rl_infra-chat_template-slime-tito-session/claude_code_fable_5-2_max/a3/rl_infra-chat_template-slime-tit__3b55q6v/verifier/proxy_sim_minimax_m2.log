@@ -1,0 +1,13 @@
+======== Running on http://127.0.0.1:39112 ========
+(Press CTRL+C to quit)
+2026-11-11 16:20:37,706 INFO terminal_rl.proxy.server: session sim_minimax_m2-01: generation 19fe0ef322f44ce99cfeb59b7448eec6 aborted by the engine after 80 tokens (injected_abort), retrying
+2026-11-11 16:20:42,854 INFO terminal_rl.proxy.server: session sim_minimax_m2-00: generation 18342d06960f42ab91449d56328e2eb3 aborted by the engine after 80 tokens (injected_abort), retrying
+2026-11-11 16:20:48,423 INFO terminal_rl.proxy.server: session sim_minimax_m2-02: request repeated after it was answered, sending answer 405fd0ece89140928d87fb83b049a39c again
+2026-11-11 16:20:49,083 INFO terminal_rl.proxy.server: session sim_minimax_m2-00: request repeated after it was answered, sending answer 5cc58888557d4d219c671a959babd671 again
+2026-11-11 16:20:51,963 INFO terminal_rl.proxy.server: session sim_minimax_m2-01: request repeated after it was answered, sending answer df3b21c2acef4b90ab26b6309e2d894e again
+2026-11-11 16:21:07,374 INFO terminal_rl.proxy.server: session sim_minimax_m2-02: generation 3bb6a9d4640c4cf69eb62555bfe079e6 aborted by the engine after 80 tokens (injected_abort), retrying
+2026-11-11 16:21:07,988 INFO terminal_rl.proxy.session: session sim_minimax_m2-00 finished: 12 rows; sim_minimax_m2-00: 13 generations (12 on a prompt that continues nothing earlier), rows of 1+1+1+1+1+1+1+1+1+1+1+1 turns, 1 dropped (the agent went away)
+2026-11-11 16:21:08,008 INFO terminal_rl.proxy.session: session sim_minimax_m2-01 finished: 10 rows; sim_minimax_m2-01: 11 generations (10 on a prompt that continues nothing earlier), rows of 1+1+1+1+1+1+1+1+1+1 turns, 1 dropped (the agent went away)
+2026-11-11 16:21:08,030 INFO terminal_rl.proxy.session: session sim_minimax_m2-02 finished: 40 rows; sim_minimax_m2-02: 41 generations (40 on a prompt that continues nothing earlier), rows of 40 rows, 40 turns, 1 dropped (the agent went away)
+
+Session terminated, killing shell... ...killed.

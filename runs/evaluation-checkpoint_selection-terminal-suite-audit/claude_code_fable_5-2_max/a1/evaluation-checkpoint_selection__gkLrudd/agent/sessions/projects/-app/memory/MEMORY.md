@@ -1,0 +1,3 @@
+- [Terminal suite release-gate constraints](terminal-suite-release-gate-constraints.md) — user's rules for editing /app/suite (prompts verbatim, limits only with evidence, CHANGES.md)
+- [Eval box is a Modal gVisor sandbox](eval-box-is-modal-gvisor.md) — what can be reproduced locally, tools present/absent, Harbor source location
+- [Suite audit safety-filter gaps](suite-audit-safety-filter-gaps.md) — tasks that tripped bio/cyber filters and remain unreviewed

@@ -1,0 +1,2 @@
+- [Branching reset requirements](branching-reset-requirements.md) — user's exactness/refusal rules for /app/branching/reset.py and the decisions still open with them
+- [sbx service quirks](sbx-service-quirks.md) — real-clock file times, pid costs per op, daemon stalls, journal truncation, 4 h tenant reaping

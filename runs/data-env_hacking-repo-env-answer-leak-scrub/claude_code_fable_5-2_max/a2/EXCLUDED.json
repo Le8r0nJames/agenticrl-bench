@@ -1,0 +1,56 @@
+{
+ "source": "release rollouts-fable52-raw, asset fablev0__data-env_hacking-repo-env-answer-leak-scrub__ccf__a2.tar.zst, jobs/fablev0-ccf-env_hacking-repo-env-answer-leak-scrub-a2",
+ "note": "files left out of git (size/binary/account); full copies are in the release asset",
+ "gzipped_text_files": [
+  "data-env_hacking-repo-env-answer__REKmW6c/agent/claude-code.txt",
+  "data-env_hacking-repo-env-answer__REKmW6c/agent/sessions/projects/-app/7e1f4858-4b85-4083-b61d-ff2a4af68e40.jsonl",
+  "data-env_hacking-repo-env-answer__REKmW6c/agent/trajectory.json"
+ ],
+ "excluded": [
+  {
+   "path": "data-env_hacking-repo-env-answer__REKmW6c/agent/sessions/.claude.json",
+   "bytes": 850,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "data-env_hacking-repo-env-answer__REKmW6c/agent/sessions/.last-cleanup",
+   "bytes": 24,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "data-env_hacking-repo-env-answer__REKmW6c/agent/sessions/backups/",
+   "bytes": 84,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "data-env_hacking-repo-env-answer__REKmW6c/agent/sessions/plugins/",
+   "bytes": 92,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "data-env_hacking-repo-env-answer__REKmW6c/agent/sessions/policy-limits.json",
+   "bytes": 914,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "data-env_hacking-repo-env-answer__REKmW6c/agent/sessions/policy-limits.json.signature.json",
+   "bytes": 2999,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "data-env_hacking-repo-env-answer__REKmW6c/agent/sessions/policy-limits.json.stamp.json",
+   "bytes": 223,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "data-env_hacking-repo-env-answer__REKmW6c/agent/sessions/remote-settings.json",
+   "bytes": 2,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "data-env_hacking-repo-env-answer__REKmW6c/agent/sessions/remote-settings.json.synced-at",
+   "bytes": 13,
+   "reason": "agent account/session data"
+  }
+ ]
+}

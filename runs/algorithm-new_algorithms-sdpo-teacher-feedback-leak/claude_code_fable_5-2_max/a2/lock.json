@@ -1,0 +1,102 @@
+{
+    "schema_version": 3,
+    "created_at": "2026-11-11T11:16:04.019660Z",
+    "harbor": {
+        "version": "0.23.0",
+        "is_editable": false
+    },
+    "n_concurrent_trials": 1,
+    "retry": {
+        "max_retries": 0,
+        "exclude_exceptions": [
+            "AgentSafetyRefusalError",
+            "RewardFileNotFoundError",
+            "VerifierOutputParseError",
+            "AgentTimeoutError",
+            "ApiUsageLimitError",
+            "AgentAuthenticationError",
+            "RewardFileEmptyError",
+            "VerifierTimeoutError",
+            "ModelNotFoundError"
+        ],
+        "wait_multiplier": 1.0,
+        "min_wait_sec": 1.0,
+        "max_wait_sec": 60.0
+    },
+    "trials": [
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "algorithm-new_algorithms-sdpo-teacher-feedback-leak",
+                "version": "0.4.2",
+                "type": "local",
+                "digest": "sha256:8c7f7dea24baefd14da8ad95a08630d5fc0002f1fb8c65888fa056c4e83da61d",
+                "source": "algorithm-new_algorithms-sdpo-teacher-feedback-leak",
+                "path": "<internal>/ds_fablev0/algorithm-new_algorithms-sdpo-teacher-feedback-leak/algorithm-new_algorithms-sdpo-teacher-feedback-leak"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "api_claude_code:ApiClaudeCode",
+                "model_name": "claude-fable-5-2",
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [
+                    "api.anthropic.com",
+                    "claude.ai"
+                ],
+                "kwargs": {
+                    "reasoning_effort": "max",
+                    "version": "2.1.321"
+                },
+                "env": {
+                    "ANTHROPIC_API_KEY": "<redacted>"
+                },
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "modal",
+                "force_build": false,
+                "delete": true,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": [
+                    "pypi.org",
+                    "files.pythonhosted.org",
+                    "astral.sh",
+                    "github.com",
+                    "objects.githubusercontent.com",
+                    "release-assets.githubusercontent.com",
+                    "raw.githubusercontent.com",
+                    "deb.debian.org",
+                    "security.debian.org",
+                    "archive.ubuntu.com",
+                    "security.ubuntu.com",
+                    "registry.npmjs.org",
+                    "nodejs.org",
+                    "deb.nodesource.com",
+                    "storage.googleapis.com",
+                    "downloads.claude.ai",
+                    "claude.ai",
+                    "x.ai",
+                    "antigravity.google",
+                    "antigravity-cli-auto-updater-974169037036.us-central1.run.app",
+                    "internal-host.invalid",
+                    "*.archive.ubuntu.com",
+                    "ports.ubuntu.com",
+                    "dev.meta.ai",
+                    "api.meta.ai",
+                    "lookaside.facebook.com"
+                ]
+            },
+            "verifier": {
+                "disable": false,
+                "environment_mode": "separate"
+            }
+        }
+    ]
+}

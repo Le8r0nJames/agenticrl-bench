@@ -1,0 +1,27 @@
+{
+ "reward": 0.0,
+ "partial": 0.2667,
+ "partial_unweighted": 0.3,
+ "graded_passed": 3,
+ "graded_total": 10,
+ "graded_passed_weight": 2.0,
+ "graded_total_weight": 7.5,
+ "valid_damaged": 0,
+ "structure_ok": true,
+ "skipped_unchanged": [
+  "dna-insert",
+  "hf-model-inference",
+  "torch-tensor-parallelism"
+ ],
+ "failed_tasks": [
+  "build-pmars",
+  "dna-insert",
+  "filter-js-from-html",
+  "hf-model-inference",
+  "make-doom-for-mips",
+  "sam-cell-seg",
+  "torch-tensor-parallelism"
+ ],
+ "undetermined_tasks": 0,
+ "budget_exceeded": false
+}

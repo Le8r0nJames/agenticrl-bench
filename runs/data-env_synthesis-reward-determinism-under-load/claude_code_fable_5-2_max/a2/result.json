@@ -1,0 +1,51 @@
+{
+    "id": "61b7a400-1484-447e-b4cf-4861f3887431",
+    "started_at": "2026-11-10T15:29:23.292335",
+    "updated_at": "2026-11-10T19:49:31.302093",
+    "finished_at": "2026-11-10T19:49:31.302093",
+    "n_total_trials": 1,
+    "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "api-claude-code__claude-fable-5-2__data-env_synthesis-reward-determinism-under-load": {
+                "n_trials": 1,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "gate": 0.0,
+                        "partial": 0.9268,
+                        "reward": 0.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "gate": {
+                        "0.0": [
+                            "data-env_synthesis-reward-determ__wLAEdTj"
+                        ]
+                    },
+                    "partial": {
+                        "0.9268": [
+                            "data-env_synthesis-reward-determ__wLAEdTj"
+                        ]
+                    },
+                    "reward": {
+                        "0.0": [
+                            "data-env_synthesis-reward-determ__wLAEdTj"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": 143250321,
+        "n_cache_tokens": 133018367,
+        "n_output_tokens": 494478,
+        "cost_usd": 148.7013254
+    }
+}

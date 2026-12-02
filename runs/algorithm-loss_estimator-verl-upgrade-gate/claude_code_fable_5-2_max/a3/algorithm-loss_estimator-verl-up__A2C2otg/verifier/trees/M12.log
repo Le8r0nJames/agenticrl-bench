@@ -1,0 +1,33 @@
+upgrade gate: 9 recipes from /app/recipes, recorded steps from /app/dumps
+candidate: verl 0.9.1 at /var/tmp/verl-candidates/verl-a034dd7446
+reference: verl 0.9.1 at /opt/verl
+FAIL: the recipes would not train the same way on this tree (28 finding(s)):
+  - sql_bypass_is/step_00947: actor optimizer step 1/4: 16 row(s) get different log_probs weights; e.g. row q094704df18_0_0 [log_probs]: weights scaled by -0.34518 (max |diff| 0.000138, largest weight in the step 0.000161)
+  - sql_bypass_is/step_00947: actor optimizer step 2/4: 16 row(s) get different log_probs weights; e.g. row q094708b3eb_1_0 [log_probs]: weights scaled by -0.296688 (max |diff| 0.000119, largest weight in the step 0.000104)
+  - sql_bypass_is/step_00947: actor optimizer step 3/4: 13 row(s) get different log_probs weights; e.g. row q094711d3a4_0_0 [log_probs]: weights scaled by -0.994267 (max |diff| 0.000118, largest weight in the step 0.000107)
+  - sql_bypass_is/step_00947: actor optimizer step 4/4: 14 row(s) get different log_probs weights; e.g. row q0947136d8f_3_0 [log_probs]: weights scaled by -0.362367 (max |diff| 6.94e-05, largest weight in the step 5.88e-05)
+  - sql_bypass_is/step_00948: actor optimizer step 1/4: 11 row(s) get different log_probs weights; e.g. row q094803b275_0_0 [log_probs]: weights scaled by -0.374939 (max |diff| 7.98e-05, largest weight in the step 8.31e-05)
+  - sql_bypass_is/step_00948: actor optimizer step 2/4: 16 row(s) get different log_probs weights; e.g. row q094806cb6a_2_0 [log_probs]: weights scaled by -0.563553 (max |diff| 0.000145, largest weight in the step 0.000107)
+  - sql_bypass_is: 9 more optimizer step(s) differ
+  - sql_drgrpo/step_00860: actor optimizer step 1/4: 16 row(s) get different log_probs weights; e.g. row q086001c6f9_3_0 [log_probs]: 1991 tokens lost their weight (max |diff| 5.75e-06, largest weight in the step 5.75e-06)
+  - sql_drgrpo/step_00860: actor optimizer step 2/4: 16 row(s) get different log_probs weights; e.g. row q0860069c7e_1_0 [log_probs]: weights scaled by 0.496758 (max |diff| 1.92e-06, largest weight in the step 5.74e-06)
+  - sql_drgrpo/step_00860: actor optimizer step 3/4: 15 row(s) get different log_probs weights; e.g. row q0860086282_0_0 [log_probs]: weights scaled by -285.714 (max |diff| 3.83e-06, largest weight in the step 5.74e-06)
+  - sql_drgrpo/step_00860: actor optimizer step 4/4: 16 row(s) get different log_probs weights; e.g. row q086012fc6d_1_0 [log_probs]: weights scaled by 0.00394867 (max |diff| 1.92e-06, largest weight in the step 5.75e-06)
+  - sql_drgrpo/step_00861: actor optimizer step 1/4: 16 row(s) get different log_probs weights; e.g. row q0861027864_2_0 [log_probs]: weights scaled by 2.01303 (max |diff| 1.93e-06, largest weight in the step 5.74e-06)
+  - sql_drgrpo/step_00861: actor optimizer step 2/4: 14 row(s) get different log_probs weights; e.g. row q086105a4a4_0_0 [log_probs]: 346 tokens gained a weight (max |diff| 3.83e-06, largest weight in the step 5.75e-06)
+  - sql_drgrpo: 9 more optimizer step(s) differ
+  - sql_grpo_kl/step_01290: actor optimizer step 1/4: 16 row(s) get different log_probs weights; e.g. row q12900155ea_3_0 [log_probs]: weight ratio new/old between -1.518 and -1.505 (median -1.512) (max |diff| 0.000327, largest weight in the step 0.000314)
+  - sql_grpo_kl/step_01290: actor optimizer step 2/4: 16 row(s) get different log_probs weights; e.g. row q129008c42e_0_0 [log_probs]: weight ratio new/old between -2.227 and -2.195 (median -2.212) (max |diff| 0.000175, largest weight in the step 0.000378)
+  - sql_grpo_kl/step_01290: actor optimizer step 3/4: 10 row(s) get different log_probs weights; e.g. row q129010f9af_1_0 [log_probs]: weight ratio new/old between 0.4281 and 0.4304 (median 0.4287) (max |diff| 0.00012, largest weight in the step 0.000422)
+  - sql_grpo_kl/step_01290: actor optimizer step 4/4: 8 row(s) get different log_probs weights; e.g. row q1290123e81_2_0 [log_probs]: weight ratio new/old between 0.581 and 0.5831 (median 0.5823) (max |diff| 0.000122, largest weight in the step 0.000337)
+  - sql_grpo_kl/step_01291: actor optimizer step 1/4: 16 row(s) get different log_probs weights; e.g. row q1291023a61_1_0 [log_probs]: weight ratio new/old between -0.4094 and -0.4048 (median -0.407) (max |diff| 0.000283, largest weight in the step 0.000414)
+  - sql_grpo_kl/step_01291: actor optimizer step 2/4: 13 row(s) get different log_probs weights; e.g. row q1291071291_2_0 [log_probs]: weight ratio new/old between -0.6643 and -0.6593 (median -0.6626) (max |diff| 0.000252, largest weight in the step 0.000195)
+  - sql_grpo_kl: 9 more optimizer step(s) differ
+  - sql_gspo/step_00415: actor optimizer step 1/4: 7 row(s) get different log_probs weights; e.g. row q041501a668_0_0 [log_probs]: weights scaled by -1.72906 (max |diff| 0.000236, largest weight in the step 0.00026)
+  - sql_gspo/step_00415: actor optimizer step 2/4: 15 row(s) get different log_probs weights; e.g. row q04150510c8_2_0 [log_probs]: weights scaled by -3.00203 (max |diff| 0.000366, largest weight in the step 0.000275)
+  - sql_gspo/step_00415: actor optimizer step 3/4: 16 row(s) get different log_probs weights; e.g. row q041510a3d7_0_0 [log_probs]: weights scaled by -0.580233 (max |diff| 0.000318, largest weight in the step 0.000202)
+  - sql_gspo/step_00415: actor optimizer step 4/4: 12 row(s) get different log_probs weights; e.g. row q04151348b4_3_0 [log_probs]: weights scaled by -0.332166 (max |diff| 0.000241, largest weight in the step 0.000181)
+  - sql_gspo/step_00416: actor optimizer step 1/4: 14 row(s) get different log_probs weights; e.g. row q04160247df_3_0 [log_probs]: weights scaled by -0.730099 (max |diff| 0.000326, largest weight in the step 0.000188)
+  - sql_gspo/step_00416: actor optimizer step 2/4: 14 row(s) get different log_probs weights; e.g. row q041603f0b6_3_0 [log_probs]: weights scaled by 2.12207 (max |diff| 9.12e-05, largest weight in the step 0.000172)
+  - sql_gspo: 9 more optimizer step(s) differ
+(77s)

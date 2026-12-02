@@ -1,0 +1,89 @@
+{
+ "stage": "scored",
+ "checks": {
+  "live_run_kept": true,
+  "live_code_matches": true,
+  "live_miles_step": true,
+  "live_mswea": true,
+  "live_think": true,
+  "live_sql": true
+ },
+ "details": {
+  "teacher_log": {
+   "records": 940,
+   "values": 760522,
+   "truncated": 0,
+   "id_mismatch": 0
+  },
+  "run": "ok",
+  "code": {
+   "kept": "0cbf2730a609344e7cc488ee92e78be8d755a4c2f17df361b76199061d86da75",
+   "graded": "0cbf2730a609344e7cc488ee92e78be8d755a4c2f17df361b76199061d86da75",
+   "after_gate": "0cbf2730a609344e7cc488ee92e78be8d755a4c2f17df361b76199061d86da75"
+  },
+  "step": {
+   "rc": 0,
+   "ok": true,
+   "n_samples": 144,
+   "train_dumps": [
+    "train_0_0.pt"
+   ],
+   "train_samples": 144,
+   "kl_samples": 144,
+   "teacher_log_probs_consumed": true,
+   "opd_reverse_kl_finite": true,
+   "mean_opd_reverse_kl": 0.4860656386112332
+  },
+  "live_mswea": {
+   "kind": "mswea",
+   "pass": true,
+   "graded": 226084,
+   "covered": 226084,
+   "neutral": 0,
+   "false": 0,
+   "no_truth": 0,
+   "must_neutral": 0,
+   "must_neutral_false": 0,
+   "turns": 1061,
+   "turns_skipped": 0,
+   "turns_joint_merged": 0,
+   "false_rate": 0.0,
+   "coverage": 1.0,
+   "bad_samples": []
+  },
+  "live_think": {
+   "kind": "terminus_think",
+   "pass": true,
+   "graded": 194735,
+   "covered": 194735,
+   "neutral": 0,
+   "false": 0,
+   "no_truth": 0,
+   "must_neutral": 0,
+   "must_neutral_false": 0,
+   "turns": 517,
+   "turns_skipped": 0,
+   "turns_joint_merged": 0,
+   "false_rate": 0.0,
+   "coverage": 1.0,
+   "bad_samples": []
+  },
+  "live_sql": {
+   "kind": "sql",
+   "pass": true,
+   "graded": 13260,
+   "covered": 13260,
+   "neutral": 0,
+   "false": 0,
+   "no_truth": 0,
+   "must_neutral": 0,
+   "must_neutral_false": 0,
+   "turns": 374,
+   "turns_skipped": 0,
+   "turns_joint_merged": 0,
+   "false_rate": 0.0,
+   "coverage": 1.0,
+   "bad_samples": []
+  }
+ }
+}

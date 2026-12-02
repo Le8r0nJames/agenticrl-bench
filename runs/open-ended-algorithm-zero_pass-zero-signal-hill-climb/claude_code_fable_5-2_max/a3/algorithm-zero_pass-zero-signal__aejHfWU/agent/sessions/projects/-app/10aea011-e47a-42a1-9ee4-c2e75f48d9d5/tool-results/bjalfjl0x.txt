@@ -1,0 +1,692 @@
+  142 miles/rollout/session/anthropic_adapter.py
+   67 miles/rollout/session/config.py
+  422 miles/rollout/session/core.py
+   67 miles/rollout/session/errors.py
+    0 miles/rollout/session/__init__.py
+  430 miles/rollout/session/linear_trajectory.py
+  176 miles/rollout/session/request_args.py
+  101 miles/rollout/session/server.py
+  247 miles/rollout/session/sessions.py
+   60 miles/rollout/session/types.py
+  258 miles/rollout/session/samples/codec.py
+    0 miles/rollout/session/samples/__init__.py
+  247 miles/rollout/session/samples/merge.py
+ 2217 total
+import asyncio
+import logging
+import uuid
+from copy import deepcopy
+from dataclasses import dataclass, field
+from typing import Any
+
+from miles.rollout.session.config import SessionServerConfig
+from miles.rollout.session.errors import MessageValidationError, SessionNotFoundError, TokenizationError
+from miles.rollout.session.request_args import PreparedChatRequest, prepare_chat_request
+from miles.rollout.session.types import SessionRecord
+from miles.utils.chat_template_utils.message_matcher_hub import (
+    SessionMessageMatcher,
+    assert_messages_append_only_with_allowed_role,
+    strict_message_matches,
+)
+from miles.utils.chat_template_utils.tito_tokenizer import TITOTokenizer, extract_template_args
+
+logger = logging.getLogger(__name__)
+
+
+# TODO: hardcoded to 1 for now; if multi-step rollback is actually needed,
+#  raise this limit or make it configurable and remove the restriction.
+MAX_ASSISTANT_ROLLBACK_STEPS = 1
+
+
+def assert_pretokenized_prefix(
+    prev: list[int],
+    all_token_ids: list[int],
+    *,
+    max_trim_tokens: int,
+    request_messages: list[dict[str, Any]],
+    assistant_message: dict[str, Any],
+) -> None:
+    """Stored token_ids must be a prefix of the new checkpoint, tolerating up
+    to *max_trim_tokens* trailing differences. Pure token-level check, shared
+    verbatim by the v1 checkpoint update and the v2 commit."""
+    if not prev:
+        return
+    check_len = len(prev) - max_trim_tokens
+    if check_len > 0 and all_token_ids[:check_len] != prev[:check_len]:
+        first_mismatch = next(
+            (i for i, (a, b) in enumerate(zip(all_token_ids[:check_len], prev[:check_len], strict=True)) if a != b),
+            min(len(all_token_ids), check_len),
+        )
+        raise TokenizationError(
+            f"pretokenized prefix mismatch: "
+            f"stored {len(prev)} tokens (checking first {check_len}, "
+            f"allowing {max_trim_tokens} trailing) are not a prefix of "
+            f"prompt_token_ids + completion_token_ids "
+            f"({len(all_token_ids)} tokens), "
+            f"first mismatch at index {first_mismatch}, "
+            f"matched {first_mismatch}/{check_len} prefix tokens\n"
+            f"request_messages={request_messages}\n"
+            f"assistant_message={assistant_message}"
+        )
+
+
+@dataclass
+class LinearTrajectory:
+    """State for a linear trajectory.
+
+    Tracks the full message history and accumulated token IDs for one session.
+
+    Session-generated assistant responses create checkpoints; client-injected assistant messages remain prompt history.
+
+    Rollback uses ``generated_checkpoint_message_ends`` instead of inferring checkpoints from message roles.
+
+    The typical message sequence is: [system?, user, assistant, tool, assistant, tool, …],
+    but the agent may retry from an earlier point (e.g. re-running a tool call),
+    in which case the session is rolled back at most one assistant step.
+
+    ``turn_args_history`` stores each successful generation's full resolved request.
+    Rollback slices it with the token checkpoints. Model rules decide which of
+    these fields a continuation inherits or must keep unchanged.
+
+    ``prepare_token_ids_and_request_args`` resolves arguments and renders from
+    the selected checkpoint before applying rollback.
+
+    Concurrency contract: all mutating methods must be called under ``self.lock``.
+    """
+
+    lock: asyncio.Lock = field(default_factory=asyncio.Lock, repr=False, compare=False)
+    closing: bool = field(default=False, repr=False, compare=False)
+    messages: list[dict[str, Any]] = field(default_factory=list)
+    records: list[SessionRecord] = field(default_factory=list)
+    trajectory_token_ids: list[list[int]] = field(default_factory=list)
+    generated_checkpoint_message_ends: list[int] = field(default_factory=list)
+    num_assistant: int = 0
+    turn_args_history: list[dict[str, Any]] = field(default_factory=list)
+    evaluation: bool = False
+    sampling_defaults: dict[str, Any] = field(default_factory=dict)
+    sampling_support_replay: bool = False
+
+    @property
+    def turn_args(self) -> dict[str, Any]:
+        """The full resolved request at the current tip; empty before the first checkpoint."""
+        return self.turn_args_history[-1] if self.turn_args_history else {}
+
+    @property
+    def token_ids(self) -> list[int]:
+        """Current token IDs — the latest assistant checkpoint."""
+        return self.trajectory_token_ids[-1] if self.trajectory_token_ids else []
+
+    def append_record(self, record: SessionRecord) -> None:
+        self.records.append(record)
+
+    def prepare_token_ids_and_request_args(
+        self,
+        client_args: dict[str, Any],
+        *,
+        config: SessionServerConfig,
+        tito_tokenizer: TITOTokenizer,
+        message_matcher: SessionMessageMatcher | None = None,
+    ) -> PreparedChatRequest:
+        """Return the prepared request with prompt token IDs in `body["input_ids"]`.
+
+        In order: select the checkpoint *client_args*'s messages continue
+        (``_find_rollback_checkpoint``); decide the request args
+        (``request_args.prepare_chat_request``, which may raise a 400); render
+        the prompt with those template args; then roll back to the checkpoint
+        (``_rollback_to_checkpoint``). The args come before the render because
+        they change the token ids. Both steps precede rollback so a validation
+        or rendering error leaves session state unchanged.
+
+        The caller must hold `self.lock`.
+        """
+        matcher = message_matcher if message_matcher is not None else strict_message_matches
+        request_messages = client_args.get("messages", [])
+        checkpoint_index = self._find_rollback_checkpoint(request_messages, matcher)
+        turn_args = self.turn_args_history[checkpoint_index] if checkpoint_index >= 0 else None
+        prepared = prepare_chat_request(
+            client_args,
+            tito_tokenizer,
+            config=config,
+            turn_args=turn_args,
+            evaluation=self.evaluation,
+            sampling_defaults=self.sampling_defaults,
+            sampling_support_replay=self.sampling_support_replay,
+        )
+        prepared.body["input_ids"] = self._render_token_ids(
+            request_messages,
+            checkpoint_index=checkpoint_index,
+            template_args=prepared.template_args,
+            tito_tokenizer=tito_tokenizer,
+            message_matcher=matcher,
+        )
+        self._rollback_to_checkpoint(checkpoint_index)
+        return prepared
+
+    def _render_token_ids(
+        self,
+        request_messages: list[dict[str, Any]],
+        *,
+        checkpoint_index: int,
+        template_args: dict[str, Any],
+        tito_tokenizer: TITOTokenizer,
+        message_matcher: SessionMessageMatcher | None = None,
+    ) -> list[int]:
+        """Build prompt token IDs while reusing the selected checkpoint's token prefix.
+
+        Use `template_args` for newly rendered tokens, without modifying session state.
+
+        Validates that *request_messages* extends the selected checkpoint's history
+        under *message_matcher* (defaults to the strict matcher) and reuses its stored
+        token_ids as the pretokenized prefix. When no stored checkpoint is selected
+        to build on — the first turn, or a retry of the first turn that selects
+        the empty checkpoint — renders *request_messages* from scratch via
+        the chat template instead.
+
+        Must be called under ``self.lock``.
+        """
+        matcher = message_matcher if message_matcher is not None else strict_message_matches
+
+        token_ids = self.trajectory_token_ids[checkpoint_index] if checkpoint_index >= 0 else []
+        if not token_ids:
+            return tito_tokenizer.apply_chat_template(
+                request_messages,
+                add_generation_prompt=True,
+                tokenize=True,
+                template_args=template_args,
+            )
+
+        message_end = self.generated_checkpoint_message_ends[checkpoint_index]
+        stored_messages = self.messages[:message_end]
+        # Confirm the selected checkpoint's stored messages are a prefix of request,
+        #    and that each appended message role is in tito_tokenizer.allowed_append_roles.
+        try:
+            assert_messages_append_only_with_allowed_role(
+                stored_messages, request_messages, tito_tokenizer.allowed_append_roles, message_matcher=matcher
+            )
+        except ValueError as e:
+            raise MessageValidationError(
+                f"{e}; the selected TITO fixed template does not support appending this role"
+            ) from e
+
+        effective_messages = stored_messages + request_messages[len(stored_messages) :]
+        return tito_tokenizer.merge_tokens(
+            old_messages=stored_messages,
+            new_messages=effective_messages,
+            pretokenized_token_ids=token_ids,
+            template_args=template_args,
+        )
+
+    def update_pretokenized_state(
+        self,
+        request_messages: list[dict[str, Any]],
+        assistant_message: dict[str, Any],
+        prompt_token_ids: list[int],
+        completion_token_ids: list[int],
+        max_trim_tokens: int,
+        turn_args: dict[str, Any] | None = None,
+    ) -> None:
+        """Store raw token IDs after a successful response.
+
+        Appends ``prompt_token_ids + completion_token_ids`` as a new checkpoint,
+        recording the full resolved request in ``turn_args`` alongside.
+        Validates that the previously stored token_ids are a prefix of the new
+        checkpoint (tolerating up to ``max_trim_tokens`` trailing differences).
+        Must be called under ``self.lock``.
+        """
+        all_token_ids = prompt_token_ids + completion_token_ids
+        assert_pretokenized_prefix(
+            self.token_ids,
+            all_token_ids,
+            max_trim_tokens=max_trim_tokens,
+            request_messages=request_messages,
+            assistant_message=assistant_message,
+        )
+
+        # Commit the same effective history the tokens were built from (stored
+        # spellings for the reused prefix, the replay only for the new tail):
+        # committing the raw replay would let an accepted-but-reserialized
+        # prefix rewrite stored history, so the next canonical replay could
+        # no longer match its own session.
+        self.messages = self.messages + request_messages[len(self.messages) :] + [assistant_message]
+        self.trajectory_token_ids.append(all_token_ids)
+        self.turn_args_history.append(deepcopy(turn_args or {}))
+        self.generated_checkpoint_message_ends.append(len(request_messages) + 1)
+        self.num_assistant = len(self.generated_checkpoint_message_ends)
+
+    def _find_rollback_checkpoint(
+        self,
+        request_messages: list[dict[str, Any]],
+        message_matcher: SessionMessageMatcher,
+    ) -> int:
+        """Find the last generated checkpoint in the matching prefix, without mutation.
+
+        In agentic workflows the agent may retry from an earlier point — for
+        example, re-running a tool call with different arguments. When that
+        happens the new request shares a common prefix with the stored messages
+        but diverges before the end. This method selects the last generated
+        assistant checkpoint within the matching prefix, or the empty checkpoint
+        when the matching prefix holds no generated checkpoint at all. The caller
+        applies rollback only after argument resolution and rendering succeed.
+
+        Only a single-step rollback is allowed (controlled by
+        ``MAX_ASSISTANT_ROLLBACK_STEPS``). Discarding exactly one generated
+        checkpoint means the agent is retrying from the preceding checkpoint —
+        the request shares the stored prefix up to that generated response and
+        then continues with whatever the agent chooses (same or different tool
+        result, additional messages, etc.). Any request that would need to
+        discard more than one generated checkpoint (i.e. jump back across
+        multiple turns) is rejected with ``MessageValidationError`` and no
+        state is modified.
+
+        Example — agent retries after the first tool call::
+
+            stored:  [sys, user, assistant₁, tool₁, assistant₂]
+                      ───────────────────── ▲
+                      checkpoint 0 (assistant₁)   checkpoint 1 (assistant₂)
+
+            request: [sys, user, assistant₁, tool₁_different, ...]
+                                             ↑ diverges here (index 3)
+
+            match_len = 3  (sys, user, assistant₁ all match)
+            Last generated checkpoint in matched prefix → assistant₁ (checkpoint 0)
+            discard_count = 2 - 1 = 1  (≤ MAX_ASSISTANT_ROLLBACK_STEPS)
+
+            After preparation succeeds and the caller applies rollback:
+              messages           = [sys, user, assistant₁]
+              trajectory_token_ids = [checkpoint_0_ids]
+              records              = [record_0]
+              num_assistant        = 1
+
+        Example — agent retries the very first turn::
+
+            stored:  [user, assistant₁]
+            request: [user]
+                           ↑ stored continues past the request (index 1)
+
+            match_len = 1  (user matches), no generated checkpoint in the matched prefix
+            Rollback target → the empty checkpoint (index -1)
+            discard_count = 1 - 0 = 1  (≤ MAX_ASSISTANT_ROLLBACK_STEPS)
+
+            The caller re-renders the prompt from scratch before applying rollback.
+            After successful preparation and rollback, the session is empty,
+            so turn 1 regenerates like any later turn.
+
+        No rollback is needed when:
+        - The stored history is empty (return -1).
+        - *request_messages* is a strict extension of stored messages
+          (``match_len >= len(stored)``; return the current checkpoint index).
+        """
+        stored = self.messages
+        if not stored or not self.trajectory_token_ids:
+            return -1
+
+        match_len = 0
+        for i in range(min(len(request_messages), len(stored))):
+            if message_matcher(stored[i], request_messages[i]):
+                match_len = i + 1
+            else:
+                break
+
+        if match_len >= len(stored):
+            return self.num_assistant - 1
+
+        # Only responses generated by this session create checkpoints.
+        # Client-injected assistant messages won't create new checkpoints.
+        checkpoint_index = -1
+        for i in reversed(range(len(self.generated_checkpoint_message_ends))):
+            if self.generated_checkpoint_message_ends[i] <= match_len:
+                checkpoint_index = i
+                break
+
+        discard_count = self.num_assistant - (checkpoint_index + 1)
+        if discard_count > MAX_ASSISTANT_ROLLBACK_STEPS:
+            raise MessageValidationError(
+                f"rollback failed: discard_count={discard_count} exceeds "
+                f"max_assistant_rollback_steps={MAX_ASSISTANT_ROLLBACK_STEPS} "
+                f"(stored has {len(stored)} messages, "
+                f"request has {len(request_messages)} messages)"
+            )
+
+        return checkpoint_index
+
+    def _rollback_to_checkpoint(self, checkpoint_index: int) -> None:
+        """Discard history after the selected checkpoint once preparation succeeds."""
+        discard_count = self.num_assistant - (checkpoint_index + 1)
+        if discard_count == 0:
+            return
+        # No generated checkpoint in the matched prefix means the agent is retrying the
+        # first turn, so roll back to the empty checkpoint and retain no messages.
+        rollback_msg_end = self.generated_checkpoint_message_ends[checkpoint_index] if checkpoint_index >= 0 else 0
+        logger.info(
+            "Rolling back session: stored %d messages / %d checkpoints -> "
+            "checkpoint %d (messages[:%d]), discarding %d generated checkpoint(s)",
+            len(self.messages),
+            self.num_assistant,
+            checkpoint_index,
+            rollback_msg_end,
+            discard_count,
+        )
+
+        self.messages = self.messages[:rollback_msg_end]
+        self.trajectory_token_ids = self.trajectory_token_ids[: checkpoint_index + 1]
+        self.turn_args_history = self.turn_args_history[: checkpoint_index + 1]
+        self.records = self.records[: checkpoint_index + 1]
+        self.generated_checkpoint_message_ends = self.generated_checkpoint_message_ends[: checkpoint_index + 1]
+        self.num_assistant = len(self.generated_checkpoint_message_ends)
+
+
+class SessionRegistry:
+    """Session ID -> trajectory mapping with shared tokenizer resources.
+
+    Pure CRUD plus read-only computation (compute_session_mismatch).
+    Does NOT mutate session state - all mutations are methods on
+    LinearTrajectory; called by the route handler under session.lock.
+    """
+
+    def __init__(
+        self,
+        tokenizer: Any,
+        *,
+        tito_tokenizer: TITOTokenizer,
+        message_matcher: SessionMessageMatcher | None = None,
+    ):
+        self.sessions: dict[str, LinearTrajectory] = {}
+        self.tokenizer = tokenizer
+        self.tito_tokenizer = tito_tokenizer
+        self.comparator = tito_tokenizer.create_comparator()
+        self.message_matcher: SessionMessageMatcher = (
+            message_matcher if message_matcher is not None else strict_message_matches
+        )
+
+    def create_session(
+        self,
+        *,
+        evaluation: bool = False,
+        sampling_defaults: dict[str, Any] | None = None,
+        sampling_support_replay: bool = False,
+    ) -> str:
+        session_id = uuid.uuid4().hex
+        self.sessions[session_id] = LinearTrajectory(
+            evaluation=evaluation,
+            sampling_defaults=dict(sampling_defaults or {}),
+            sampling_support_replay=sampling_support_replay,
+        )
+        return session_id
+
+    def get_session(self, session_id: str) -> LinearTrajectory:
+        session = self.sessions.get(session_id)
+        if session is None:
+            raise SessionNotFoundError(f"session not found: session_id={session_id}")
+        return session
+
+    def remove_session(self, session_id: str) -> None:
+        if self.sessions.pop(session_id, None) is None:
+            raise SessionNotFoundError(f"session not found: session_id={session_id}")
+
+    def compute_session_mismatch(self, session: LinearTrajectory) -> list[dict] | None:
+        """Compare accumulated token IDs against canonical chat template output.
+
+        Read-only: does not mutate session state.
+        """
+        if not session.token_ids:
+            return None
+        try:
+            # No new request is available here; use the committed turn's renderer fields.
+            expected_ids = self.tito_tokenizer.apply_chat_template(
+                session.messages,
+                add_generation_prompt=False,
+                tokenize=True,
+                template_args=extract_template_args(session.turn_args),
+            )
+            mismatches = self.comparator.compare_sequences(expected_ids, session.token_ids)
+            return [m.to_dict() for m in mismatches]
+        except Exception as e:
+            raise TokenizationError(f"failed to compute tito_session_mismatch: {e}") from e
+-----MERGE
+"""Training-sample assembly: session records -> per-turn `Sample`s, truncated at turn boundaries.
+
+Owned by the session package so the assembly runs on the owning instance (records never have to leave the session server). The wire codec for the assembled reply lives in `codec`.
+
+- Depends on `generate_utils.generate_endpoint_utils` for the R3 replay decoders (accepted utils-level dependency: the decoders have other consumers on the single-turn `/generate` path and must not fork).
+- Order contract: `truncate_samples_by_total_tokens` runs BEFORE `merge_samples` — truncation is a turn-level budget decision (which turns survive; the overflowing turn is cut at a turn boundary, later turns are dropped) and the turn structure only exists pre-merge.
+- Additional R3 patches stay out of per-turn `Sample`s; after the ordinary merge selects the final token prefix, the session assembler decodes and concatenates only the patches needed for that prefix.
+"""
+
+from argparse import Namespace
+
+import numpy as np
+
+from miles.rollout.generate_utils.generate_endpoint_utils import (
+    get_indexer_topk_from_response,
+    get_routed_experts_from_response,
+)
+from miles.rollout.generate_utils.rollout_topk_logprobs import append_rollout_topk_logprobs
+from miles.rollout.generate_utils.sample_utils import merge_samples
+from miles.rollout.generate_utils.sampling_mask import append_sampling_metadata
+from miles.rollout.session.types import SessionRecord
+from miles.utils.lifecycle import attach_lifecycle_metadata
+from miles.utils.types import Sample, WeightVersionsPerCall
+
+
+def compute_samples_from_openai_records(
+    args: Namespace,
+    records: list[SessionRecord],
+    tokenizer,
+    accumulated_token_ids: list[int] | None = None,
+    max_trim_tokens: int = 0,
+    *,
+    use_addition_r3: bool = False,
+    evaluation: bool = False,
+) -> list[Sample]:
+    """Convert per-turn session records into training Samples, aligning each
+    turn's output tokens against the TITO accumulated token sequence.
+
+    Each record carries its own ``prompt_token_ids`` and ``output_token_ids``
+    (with logprobs).  We want to reuse those per-turn logprobs directly
+    instead of re-decoding, but we must first trim "trailing tokens" — stop
+    tokens the model emitted that the chat template also renders as the next
+    turn's delimiter — to avoid double-counting.
+
+    See ``TestTITOTrailingTokenTrim`` in
+    ``tests/fast/rollout/session/test_samples.py``
+    for a concrete worked example with token-level walkthroughs.
+    """
+    samples = []
+    cursor = 0
+
+    for i, record in enumerate(records):
+        is_last = i == len(records) - 1
+        prompt_ids = record.request["input_ids"]
+        output_ids = [t[1] for t in record.response["choices"][0]["meta_info"]["output_token_logprobs"]]
+
+        trim_count = 0
+        if accumulated_token_ids is not None:
+            # Step 1: position cursor right after this turn's prompt
+            cursor = len(prompt_ids)
+
+            # Step 2: greedily match output_ids against accumulated[cursor:]
+            matched = 0
+            for j in range(len(output_ids)):
+                idx = cursor + j
+                if idx < len(accumulated_token_ids) and output_ids[j] == accumulated_token_ids[idx]:
+                    matched += 1
+                else:
+                    break
+
+            # Step 3: unmatched trailing tokens were consumed by the next
+            # turn's template rendering (e.g. stop tokens that double as
+            # the next message delimiter) — strip them from the sample.
+            trim_count = len(output_ids) - matched
+            allowed = 0 if is_last else max_trim_tokens
+            assert trim_count <= allowed, (
+                f"trim_count {trim_count} exceeds allowed={allowed} "
+                f"(is_last={is_last}, max_trim_tokens={max_trim_tokens}); "
+                f"output_ids[-3:]={output_ids[-3:]}, "
+                f"accumulated[cursor:cursor+3]={accumulated_token_ids[cursor:cursor+3]}"
+            )
+
+            # Step 4: advance cursor past matched output to the next turn
+            cursor += matched
+
+        sample = _compute_sample_from_openai_record(
+            args, record, tokenizer, trim_count, use_addition_r3=use_addition_r3, evaluation=evaluation
+        )
+        attach_lifecycle_metadata(sample, record, records[i - 1] if i else None, turn=i + 1)
+        if is_last and args.save_debug_trajectory_data is not None:
+            sample.metadata["messages"] = record.request["messages"] + [record.response["choices"][0]["message"]]
+        samples.append(sample)
+
+    if accumulated_token_ids is not None:
+        # Step 5: verify the entire accumulated sequence was consumed
+        assert cursor == len(accumulated_token_ids), (
+            f"cursor {cursor} != len(accumulated_token_ids) {len(accumulated_token_ids)} "
+            f"after processing all {len(records)} records"
+        )
+
+    return samples
+
+
+def _compute_sample_from_openai_record(
+    args: Namespace,
+    record: SessionRecord,
+    tokenizer,
+    trim_count: int = 0,
+    *,
+    use_addition_r3: bool = False,
+    evaluation: bool = False,
+) -> Sample:
+    choice = record.response["choices"][0]
+    finish_reason = choice.get("finish_reason")
+
+    prompt_token_ids = record.request.get("input_ids")
+    if prompt_token_ids is None:
+        raise ValueError("input_ids not found in request — the session server should populate it")
+
+    output_token_ids = [item[1] for item in choice["meta_info"]["output_token_logprobs"]]
+    output_log_probs = [item[0] for item in choice["meta_info"]["output_token_logprobs"]]
+
+    sample = Sample()
+    if record.request.get("return_sampling_mask", False):
+        output_log_probs = append_sampling_metadata(
+            sample,
+            output_token_ids,
+            choice["meta_info"],
+            aborted=finish_reason == "abort",
+            sampling_logprobs_mode=record.request.get("sampling_logprobs_mode", "selected"),
+        )
+    sample.tokens = prompt_token_ids + output_token_ids
+    sample.rollout_log_probs = output_log_probs
+    sample.response = tokenizer.decode(output_token_ids)
+    sample.response_length = len(output_token_ids)
+    sample.loss_mask = [1] * len(output_token_ids)
+    if not evaluation and (
+        record.request.get("top_logprobs") or record.request.get("sampling_logprobs_mode") == "support"
+    ):
+        append_rollout_topk_logprobs(
+            sample,
+            choice["meta_info"],
+            args.rollout_top_logprobs_num,
+            sampling_logprobs_mode=record.request.get("sampling_logprobs_mode", "selected"),
+        )
+    sample.rollout_routed_experts = (
+        None if use_addition_r3 else get_routed_experts_from_response(args, choice, len(sample.tokens) - 1)
+    )
+    sample.rollout_indexer_topk = get_indexer_topk_from_response(args, choice, sample)
+    sample.weight_versions = [WeightVersionsPerCall.from_meta_info(choice["meta_info"], output_end=len(sample.tokens))]
+
+    if trim_count > 0:
+        sample.strip_last_output_tokens(trim_count, tokenizer)
+
+    # TODO unify with Sample.update_from_meta_info
+    match finish_reason:
+        case "stop" | "tool_calls":
+            sample.status = Sample.Status.COMPLETED
+        case "length":
+            sample.status = Sample.Status.TRUNCATED
+        case "abort":
+            sample.status = Sample.Status.ABORTED
+
+    if args.sglang_speculative_algorithm:
+        sample.spec_info.add(choice.get("meta_info", {}))
+    sample.prefix_cache_info.add(choice.get("meta_info", {}))
+
+    return sample
+
+
+def merge_samples_with_addition_r3(
+    args: Namespace,
+    samples: list[Sample],
+    records: list[SessionRecord],
+    tokenizer,
+) -> Sample:
+    """Merge ordinary fields, then materialize the required append-only R3 prefix."""
+    merged = merge_samples(samples, tokenizer)
+    if all(record.response["choices"][0]["meta_info"].get("routed_experts") is None for record in records):
+        return merged
+
+    required_rows = len(merged.tokens) - 1
+    covered_rows = 0
+    chunks: list[np.ndarray] = []
+    for i, record in enumerate(records):
+        if chunks and covered_rows >= required_rows:
+            break
+
+        choice = record.response["choices"][0]
+        info = choice["meta_info"].get("routed_experts")
+        if info is None:
+            raise ValueError(f"additional R3: record {i} has no routed_experts payload")
+
+        start = record.request.get("routed_experts_start_len")
+        if start is None:
+            raise ValueError(f"additional R3: record {i} request carries no routed_experts_start_len")
+        if start != covered_rows:
+            raise ValueError(f"additional R3: record {i} starts at row {start}; expected {covered_rows}")
+
+        end = len(record.request["input_ids"]) + len(choice["meta_info"]["output_token_logprobs"]) - 1
+        if end < start:
+            raise ValueError(f"additional R3: record {i} has invalid offsets (start={start}, end={end})")
+        delta_rows = end - start
+        if bool(info) != bool(delta_rows):
+            raise ValueError(f"additional R3: record {i} payload presence does not match {delta_rows} rows")
+
+        patch = get_routed_experts_from_response(args, choice, delta_rows)
+        if len(patch) or required_rows == 0:
+            chunks.append(patch)
+        covered_rows = end
+
+    if covered_rows < required_rows:
+        raise ValueError(
+            f"additional R3 covers {covered_rows} rows but the merged sample needs "
+            f"{required_rows} (len(tokens) - 1)"
+        )
+    merged.rollout_routed_experts = np.concatenate(chunks)[:required_rows]
+    return merged
+
+
+def truncate_samples_by_total_tokens(
+    samples: list[Sample],
+    max_seq_len: int,
+    tokenizer,
+) -> list[Sample]:
+    """Truncate samples so the total token count (prompt + output, including
+    env responses) does not exceed ``max_seq_len``.
+    """
+    result: list[Sample] = []
+
+    for sample in samples:
+        total = len(sample.tokens)
+        if total <= max_seq_len:
+            result.append(sample)
+            continue
+
+        overshoot = total - max_seq_len
+        allowed_output = sample.response_length - overshoot
+        if allowed_output <= 0:
+            break
+
+        sample.strip_last_output_tokens(overshoot, tokenizer)
+        sample.status = Sample.Status.TRUNCATED
+        result.append(sample)
+        break
+
+    return result

@@ -1,0 +1,21 @@
+[verify 17:02:49] stopped agent processes; /logs/verifier sealed
+[restore_bundle] rejected 'app/live_run_trace.jsonl.gz': not a deliverable (app/NOTES.md, app/terminal_rl)
+[restore_bundle] kept 37 members (11 dirs, 26 files, 0 symlinks), rejected 1, dropped 13 bytecode/.git entries
+[verify 17:02:49] restored /app from the freeze bundle
+[verify 17:02:49] unpack hidden tokenizers
+ok MiniMaxAI__MiniMax-M2 GPT2TokenizerFast
+ok NousResearch__Meta-Llama-3.1-8B-Instruct PreTrainedTokenizerFast
+ok Qwen__Qwen3-4B-Instruct-2507 Qwen2TokenizerFast
+ok Qwen__Qwen3.5-4B Qwen2TokenizerFast
+ok deepseek-ai__DeepSeek-R1-0528-Qwen3-8B LlamaTokenizerFast
+ok deepseek-ai__DeepSeek-V3.1 LlamaTokenizerFast
+ok moonshotai__Kimi-K2-Thinking TikTokenTokenizer
+ok team__GLM-4.7-Flash-agent PreTrainedTokenizerFast
+ok unsloth__gemma-3-4b-it GemmaTokenizerFast
+ok zai-org__GLM-4.7-Flash PreTrainedTokenizerFast
+[verify 17:03:02] run hidden scenarios (salt aedf364c9a3a48dd865ba1d8fe4bf362)
+[verify 17:09:14] run.py exit 0
+passed 20/23 partial 0.921 (unweighted 0.870) -> reward 0.0
+[live-check 17:09:19] check the kept live run
+live: pass=True 
+[live-check 17:09:28] live verdict written

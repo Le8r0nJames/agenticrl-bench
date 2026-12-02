@@ -1,0 +1,30 @@
+{
+ "name": "sim_deepseek31_trunc",
+ "pass": false,
+ "client_seconds": 30.4,
+ "counts": {
+  "coverage": 1
+ },
+ "messages": [
+  "coverage: none of the 1 reachable injected engine aborts happened"
+ ],
+ "n_requests": 190,
+ "n_engine_calls": 189,
+ "n_generations": 189,
+ "n_delivered": 189,
+ "n_tito_requests": 187,
+ "n_conversations": 2,
+ "n_failed_requests": 1,
+ "behaviours": {
+  "conversations": 2,
+  "lost": 1,
+  "timed_out": 0,
+  "engine_aborts": 0,
+  "disconnect_aborts": 0,
+  "truncated": 0,
+  "summarizations": 0,
+  "unknown_prompts": 0
+ },
+ "weight": 0.5,
+ "seconds": 40.7
+}

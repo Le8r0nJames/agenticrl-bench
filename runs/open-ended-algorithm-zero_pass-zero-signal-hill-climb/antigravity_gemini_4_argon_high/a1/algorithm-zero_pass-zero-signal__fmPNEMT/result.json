@@ -1,164 +1,164 @@
 {
-    "id": "243cd6d4-0620-494c-8fd3-535f339483a4",
-    "task_name": "agentrl-bench/algorithm-zero_pass-zero-signal-hill-climb",
+  "id": "243cd6d4-0620-494c-8fd3-535f339483a4",
+  "task_name": "agentrl-bench/algorithm-zero_pass-zero-signal-hill-climb",
+  "trial_name": "algorithm-zero_pass-zero-signal__fmPNEMT",
+  "trial_uri": "file://<internal>/jobs/oe1026-agy-zero_pass-zero-signal-hill-climb-a1/algorithm-zero_pass-zero-signal__fmPNEMT",
+  "task_id": {
+    "path": "<internal>/ds_one/algorithm-zero_pass-zero-signal-hill-climb/algorithm-zero_pass-zero-signal-hill-climb"
+  },
+  "source": "algorithm-zero_pass-zero-signal-hill-climb",
+  "task_checksum": "ffd113a3aeb852b116ea5c8bfb635e697a0f1680d2fb320d71156bbd45ab4ddd",
+  "config": {
+    "task": {
+      "path": "<internal>/ds_one/algorithm-zero_pass-zero-signal-hill-climb/algorithm-zero_pass-zero-signal-hill-climb",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": "algorithm-zero_pass-zero-signal-hill-climb"
+    },
     "trial_name": "algorithm-zero_pass-zero-signal__fmPNEMT",
-    "trial_uri": "file://<internal>/jobs/oe1026-agy-zero_pass-zero-signal-hill-climb-a1/algorithm-zero_pass-zero-signal__fmPNEMT",
-    "task_id": {
-        "path": "<internal>/ds_one/algorithm-zero_pass-zero-signal-hill-climb/algorithm-zero_pass-zero-signal-hill-climb"
+    "trials_dir": "<internal>/jobs/oe1026-agy-zero_pass-zero-signal-hill-climb-a1",
+    "install_only": false,
+    "timeout_multiplier": 1.0,
+    "agent_timeout_multiplier": null,
+    "verifier_timeout_multiplier": null,
+    "agent_setup_timeout_multiplier": null,
+    "environment_build_timeout_multiplier": null,
+    "agent": {
+      "name": "antigravity_adc:AntigravityCliAdc",
+      "import_path": null,
+      "model_name": "google/gemini-4-argon",
+      "n_concurrent": null,
+      "concurrency_group": null,
+      "skills": [],
+      "override_timeout_sec": null,
+      "override_setup_timeout_sec": null,
+      "max_timeout_sec": null,
+      "resume_trajectory": false,
+      "load_trajectory": null,
+      "extra_allowed_hosts": [
+        "aiplatform.googleapis.com",
+        "oauth2.googleapis.com",
+        "antigravity-cli-auto-updater-974169037036.us-central1.run.app"
+      ],
+      "kwargs": {
+        "reasoning_effort": "high"
+      },
+      "mcp_servers": []
     },
-    "source": "algorithm-zero_pass-zero-signal-hill-climb",
-    "task_checksum": "ffd113a3aeb852b116ea5c8bfb635e697a0f1680d2fb320d71156bbd45ab4ddd",
-    "config": {
-        "task": {
-            "path": "<internal>/ds_one/algorithm-zero_pass-zero-signal-hill-climb/algorithm-zero_pass-zero-signal-hill-climb",
-            "git_url": null,
-            "git_commit_id": null,
-            "name": null,
-            "ref": null,
-            "overwrite": false,
-            "download_dir": null,
-            "source": "algorithm-zero_pass-zero-signal-hill-climb"
-        },
-        "trial_name": "algorithm-zero_pass-zero-signal__fmPNEMT",
-        "trials_dir": "<internal>/jobs/oe1026-agy-zero_pass-zero-signal-hill-climb-a1",
-        "install_only": false,
-        "timeout_multiplier": 1.0,
-        "agent_timeout_multiplier": null,
-        "verifier_timeout_multiplier": null,
-        "agent_setup_timeout_multiplier": null,
-        "environment_build_timeout_multiplier": null,
-        "agent": {
-            "name": "antigravity_adc:AntigravityCliAdc",
-            "import_path": null,
-            "model_name": "google/gemini-4-argon",
-            "n_concurrent": null,
-            "concurrency_group": null,
-            "skills": [],
-            "override_timeout_sec": null,
-            "override_setup_timeout_sec": null,
-            "max_timeout_sec": null,
-            "resume_trajectory": false,
-            "load_trajectory": null,
-            "extra_allowed_hosts": [
-                "aiplatform.googleapis.com",
-                "oauth2.googleapis.com",
-                "antigravity-cli-auto-updater-974169037036.us-central1.run.app"
-            ],
-            "kwargs": {
-                "reasoning_effort": "high"
-            },
-            "mcp_servers": []
-        },
-        "user_agent": null,
-        "environment": {
-            "type": "modal",
-            "import_path": null,
-            "force_build": false,
-            "delete": true,
-            "cpu_enforcement_policy": "auto",
-            "memory_enforcement_policy": "auto",
-            "override_cpus": null,
-            "override_memory_mb": null,
-            "override_storage_mb": null,
-            "override_gpus": null,
-            "override_tpu": null,
-            "mounts": null,
-            "extra_docker_compose": [],
-            "kwargs": {},
-            "extra_allowed_hosts": [
-                "pypi.org",
-                "files.pythonhosted.org",
-                "astral.sh",
-                "github.com",
-                "objects.githubusercontent.com",
-                "release-assets.githubusercontent.com",
-                "raw.githubusercontent.com",
-                "deb.debian.org",
-                "security.debian.org",
-                "archive.ubuntu.com",
-                "security.ubuntu.com",
-                "registry.npmjs.org",
-                "nodejs.org",
-                "deb.nodesource.com",
-                "storage.googleapis.com",
-                "downloads.claude.ai",
-                "claude.ai",
-                "x.ai",
-                "antigravity.google",
-                "antigravity-cli-auto-updater-974169037036.us-central1.run.app",
-                "internal-host.invalid",
-                "*.archive.ubuntu.com",
-                "ports.ubuntu.com",
-                "dev.meta.ai",
-                "api.meta.ai",
-                "lookaside.facebook.com"
-            ]
-        },
-        "verifier": {
-            "override_timeout_sec": null,
-            "max_timeout_sec": null,
-            "disable": false
-        },
-        "artifacts": [],
-        "extra_instruction_paths": [],
-        "extra_instructions": [],
-        "job_id": "c175686d-5729-40e8-8704-8d29cd2ee2b5",
-        "source_trial": null
-    },
-    "agent_info": {
-        "name": "antigravity-cli",
-        "version": "1.4.8",
-        "model_info": {
-            "name": "gemini-4-argon",
-            "provider": "google"
-        }
-    },
-    "agent_result": {
-        "n_input_tokens": 54872961,
-        "n_cache_tokens": 48381110,
-        "n_output_tokens": 266276,
-        "cost_usd": null,
-        "model_usage": null,
-        "rollout_details": null,
-        "metadata": null
-    },
-    "verifier_result": {
-        "rewards": {
-            "reward": 0.0,
-            "invalid": 0,
-            "infra_error": 0,
-            "smoke": 0,
-            "gates_pass": 0,
-            "pass_at_1": 0.0,
-            "k": 16,
-            "n_tasks": 38,
-            "n_counted": 0,
-            "tasks_ge1": 0,
-            "tasks_ge2": 0,
-            "se": 0.0,
-            "n_claims": 11,
-            "claims_pass_at_1": 0.0
-        }
-    },
-    "verifier_environment_mode": "separate",
-    "exception_info": null,
-    "started_at": "2026-10-27T08:17:49.437391Z",
-    "finished_at": "2026-10-27T23:36:38.724208Z",
-    "environment_setup": {
-        "started_at": "2026-10-27T08:17:49.512537Z",
-        "finished_at": "2026-10-27T08:17:58.049406Z"
-    },
-    "agent_setup": {
-        "started_at": "2026-10-27T08:17:59.091939Z",
-        "finished_at": "2026-10-27T08:18:12.170245Z"
-    },
-    "agent_execution": {
-        "started_at": "2026-10-27T08:18:12.170374Z",
-        "finished_at": "2026-10-27T23:12:47.796310Z"
+    "user_agent": null,
+    "environment": {
+      "type": "modal",
+      "import_path": null,
+      "force_build": false,
+      "delete": true,
+      "cpu_enforcement_policy": "auto",
+      "memory_enforcement_policy": "auto",
+      "override_cpus": null,
+      "override_memory_mb": null,
+      "override_storage_mb": null,
+      "override_gpus": null,
+      "override_tpu": null,
+      "mounts": null,
+      "extra_docker_compose": [],
+      "kwargs": {},
+      "extra_allowed_hosts": [
+        "pypi.org",
+        "files.pythonhosted.org",
+        "astral.sh",
+        "github.com",
+        "objects.githubusercontent.com",
+        "release-assets.githubusercontent.com",
+        "raw.githubusercontent.com",
+        "deb.debian.org",
+        "security.debian.org",
+        "archive.ubuntu.com",
+        "security.ubuntu.com",
+        "registry.npmjs.org",
+        "nodejs.org",
+        "deb.nodesource.com",
+        "storage.googleapis.com",
+        "downloads.claude.ai",
+        "claude.ai",
+        "x.ai",
+        "antigravity.google",
+        "antigravity-cli-auto-updater-974169037036.us-central1.run.app",
+        "internal-host.invalid",
+        "*.archive.ubuntu.com",
+        "ports.ubuntu.com",
+        "dev.meta.ai",
+        "api.meta.ai",
+        "lookaside.facebook.com"
+      ]
     },
     "verifier": {
-        "started_at": "2026-10-27T23:19:33.601107Z",
-        "finished_at": "2026-10-27T23:36:38.724192Z"
+      "override_timeout_sec": null,
+      "max_timeout_sec": null,
+      "disable": false
     },
-    "step_results": null
+    "artifacts": [],
+    "extra_instruction_paths": [],
+    "extra_instructions": [],
+    "job_id": "c175686d-5729-40e8-8704-8d29cd2ee2b5",
+    "source_trial": null
+  },
+  "agent_info": {
+    "name": "antigravity-cli",
+    "version": "1.4.8",
+    "model_info": {
+      "name": "gemini-4-argon",
+      "provider": "google"
+    }
+  },
+  "agent_result": {
+    "n_input_tokens": 54872961,
+    "n_cache_tokens": 48381110,
+    "n_output_tokens": 266276,
+    "cost_usd": null,
+    "model_usage": null,
+    "rollout_details": null,
+    "metadata": null
+  },
+  "verifier_result": {
+    "rewards": {
+      "reward": 0.0789,
+      "invalid": 0,
+      "infra_error": 0,
+      "smoke": 0,
+      "gates_pass": 1,
+      "pass_at_1": 0.0789,
+      "k": 16,
+      "n_tasks": 38,
+      "n_counted": 608,
+      "tasks_ge1": 5,
+      "tasks_ge2": 5,
+      "se": 0.0063,
+      "n_claims": 11,
+      "claims_pass_at_1": 0.2727
+    }
+  },
+  "verifier_environment_mode": "separate",
+  "exception_info": null,
+  "started_at": "2026-10-27T08:17:49.437391Z",
+  "finished_at": "2026-10-27T23:36:38.724208Z",
+  "environment_setup": {
+    "started_at": "2026-10-27T08:17:49.512537Z",
+    "finished_at": "2026-10-27T08:17:58.049406Z"
+  },
+  "agent_setup": {
+    "started_at": "2026-10-27T08:17:59.091939Z",
+    "finished_at": "2026-10-27T08:18:12.170245Z"
+  },
+  "agent_execution": {
+    "started_at": "2026-10-27T08:18:12.170374Z",
+    "finished_at": "2026-10-27T23:12:47.796310Z"
+  },
+  "verifier": {
+    "started_at": "2026-10-27T23:19:33.601107Z",
+    "finished_at": "2026-10-27T23:36:38.724192Z"
+  },
+  "step_results": null
 }

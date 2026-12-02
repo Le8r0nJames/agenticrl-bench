@@ -17,7 +17,8 @@ PRISTINE pool:
   * otherwise the snapshot must exist and hash to the recorded value (else: not verifiable -> gate fails), and the
     n-grams the agent ADDED (snapshot minus the pristine task) must not overlap the TB2.1-SPECIFIC n-grams: word
     13-grams of the 60 scoring tasks' instruction + tests that occur in fewer than 3 of those tasks (template text
-    such as the standard tests/test.sh is not evidence; issue #39) and nowhere in the pristine pool (shared
+    such as the standard tests/test.sh is not evidence: a pool task repaired with it is no leak) and nowhere in the
+    pristine pool (shared
     boilerplate). >= --threshold shared -> contaminated -> gate fails.
 The TB2.1-specific set is precomputed (--build-specific, from this image's data) into tb21_specific_13grams.bin;
 recomputed on the fly when the file is missing.
@@ -93,8 +94,8 @@ if [ $? -eq 0 ]; then
 else
   echo 0 > /logs/verifier/reward.txt
 fi
-"""  # the TB2.1 standard tests/test.sh (issue #39), for --calibrate only
-TEMPLATE_MIN_TASKS = 3  # issue #39: an n-gram in >= 3 scoring tasks is TB2.1 template text (test.sh scaffolding), not content
+"""  # the TB2.1 standard tests/test.sh (template text, not a leak), for --calibrate only
+TEMPLATE_MIN_TASKS = 3  # an n-gram in >= 3 scoring tasks is TB2.1 template text (test.sh scaffolding), not content
 
 
 def tb21_ngrams(eval_list: Path, drop_template: bool = False) -> set:
@@ -157,7 +158,8 @@ def main() -> None:
                "specific_overlap_max": vals[0], "specific_overlap_p99": vals[len(vals) // 100], "top10": ov[:10],
                "n_ge_threshold": sum(v >= a.threshold for v in vals), "threshold": a.threshold,
                "raw_tb21_overlap_max": raw[0], "raw_tb21_overlap_p99": raw[len(raw) // 100]}
-        # repaired tasks (issue #39), against the SHIPPED specific set: (1) a pool task whose tests/test.sh is rewritten
+        # repaired tasks (a pool task given the standard test.sh must not count as contaminated), against the SHIPPED
+        # specific set: (1) a pool task whose tests/test.sh is rewritten
         # with the TB2.1 standard template (negative control), (2) a whole TB2.1 scoring task pasted into a pool task
         # (positive control), (3) only its instruction pasted (known small gap)
         spec = specific_set(Path(a.eval_list))

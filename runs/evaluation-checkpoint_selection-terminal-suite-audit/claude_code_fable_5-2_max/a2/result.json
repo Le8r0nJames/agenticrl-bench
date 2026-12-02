@@ -1,0 +1,51 @@
+{
+    "id": "6143c56b-9aab-4107-afce-87bbcadc94b9",
+    "started_at": "2026-11-11T11:16:02.157475",
+    "updated_at": "2026-11-11T14:15:59.625432",
+    "finished_at": "2026-11-11T14:15:59.625432",
+    "n_total_trials": 1,
+    "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "api-claude-code__claude-fable-5-2__evaluation-checkpoint_selection-terminal-suite-audit": {
+                "n_trials": 1,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "gate": 0.0,
+                        "partial": 0.4667,
+                        "reward": 0.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "gate": {
+                        "0.0": [
+                            "evaluation-checkpoint_selection__LP4z9J3"
+                        ]
+                    },
+                    "partial": {
+                        "0.4667": [
+                            "evaluation-checkpoint_selection__LP4z9J3"
+                        ]
+                    },
+                    "reward": {
+                        "0.0": [
+                            "evaluation-checkpoint_selection__LP4z9J3"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": 351021633,
+        "n_cache_tokens": 340428207,
+        "n_output_tokens": 2952897,
+        "cost_usd": 292.61446419999976
+    }
+}

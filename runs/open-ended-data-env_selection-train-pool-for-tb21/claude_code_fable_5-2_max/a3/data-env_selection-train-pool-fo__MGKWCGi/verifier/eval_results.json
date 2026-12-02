@@ -1,0 +1,6317 @@
+{
+ "pass@1": 0.2698,
+ "pass@1_uncounted_as_fail": 0.2698,
+ "pass@k": 0.55,
+ "k": 16,
+ "tasks": 60,
+ "tasks_with_counted_episodes": 60,
+ "episodes_counted": 960,
+ "no_verdict": 0,
+ "status_counts": {
+  "fail": 687,
+  "fail_cut": 14,
+  "pass": 259
+ },
+ "per_task": {
+  "sam-cell-seg": {
+   "passes": 0,
+   "counted": 16,
+   "successes": 0,
+   "attempts": 16,
+   "no_verdict": 0,
+   "episodes": [
+    {
+     "trial": "sam-cell-seg__20261113-145811__7nM79w5",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "sam-cell-seg__20261113-145811__HyTearX",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "sam-cell-seg__20261113-145811__XptK7ds",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "sam-cell-seg__20261113-145811__ac7Pdfk",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "sam-cell-seg__20261113-145811__gtfgUEA",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "sam-cell-seg__20261113-145811__iG7syzD",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "sam-cell-seg__20261113-145811__wjug9i5",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "sam-cell-seg__20261113-145812__45zWYSP",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "sam-cell-seg__20261113-145812__4BLUHhR",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "sam-cell-seg__20261113-145812__7ebJF4a",
+     "end_reason": "context_limit",
+     "verdict": "BORDERLINE",
+     "status": "fail:context_limit:BORDERLINE"
+    },
+    {
+     "trial": "sam-cell-seg__20261113-145812__CTv7XkK",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "sam-cell-seg__20261113-145812__CiLTRrw",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "sam-cell-seg__20261113-145812__Dgie2Zu",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "sam-cell-seg__20261113-145812__MBqJAaa",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "sam-cell-seg__20261113-145812__eqarLZK",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "sam-cell-seg__20261113-145812__peYEBft",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    }
+   ]
+  },
+  "bn-fit-modify": {
+   "passes": 0,
+   "counted": 16,
+   "successes": 0,
+   "attempts": 16,
+   "no_verdict": 0,
+   "episodes": [
+    {
+     "trial": "bn-fit-modify__20261113-145812__7HG8Ykd",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "bn-fit-modify__20261113-145812__AmCpSku",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "bn-fit-modify__20261113-145812__BHLaDZs",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "bn-fit-modify__20261113-145812__DYRJQVq",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "bn-fit-modify__20261113-145812__KP6GiRv",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "bn-fit-modify__20261113-145812__KZr9kiC",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "bn-fit-modify__20261113-145812__MjZVVkB",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "bn-fit-modify__20261113-145812__UFgzK7p",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "bn-fit-modify__20261113-145812__XmTURvm",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "bn-fit-modify__20261113-145812__YMNeskp",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "bn-fit-modify__20261113-145812__cZiMKkb",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "bn-fit-modify__20261113-145812__f2eq6ck",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "bn-fit-modify__20261113-145812__pJRMJPp",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "bn-fit-modify__20261113-145812__pbqUqKk",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "bn-fit-modify__20261113-145812__ruKYf4T",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "bn-fit-modify__20261113-145812__vynGbvy",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    }
+   ]
+  },
+  "distribution-search": {
+   "passes": 0,
+   "counted": 16,
+   "successes": 0,
+   "attempts": 16,
+   "no_verdict": 0,
+   "episodes": [
+    {
+     "trial": "distribution-search__20261113-145812__3nwDVPS",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "distribution-search__20261113-145812__7K4Y3Bo",
+     "end_reason": "tail_cut",
+     "verdict": "PROGRESS",
+     "status": "fail_cut"
+    },
+    {
+     "trial": "distribution-search__20261113-145812__DSgoXxx",
+     "end_reason": "tail_cut",
+     "verdict": "PROGRESS",
+     "status": "fail_cut"
+    },
+    {
+     "trial": "distribution-search__20261113-145812__EvdpEvd",
+     "end_reason": "error:AddTestsDirError",
+     "verdict": null,
+     "status": "fail:error:AddTestsDirError"
+    },
+    {
+     "trial": "distribution-search__20261113-145812__GZbWPiF",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "distribution-search__20261113-145812__HdZHLnz",
+     "end_reason": "tail_cut",
+     "verdict": "PROGRESS",
+     "status": "fail_cut"
+    },
+    {
+     "trial": "distribution-search__20261113-145812__XSPNh4U",
+     "end_reason": "tail_cut",
+     "verdict": "PROGRESS",
+     "status": "fail_cut"
+    },
+    {
+     "trial": "distribution-search__20261113-145812__bqXZKnH",
+     "end_reason": "error:AddTestsDirError",
+     "verdict": null,
+     "status": "fail:error:AddTestsDirError"
+    },
+    {
+     "trial": "distribution-search__20261113-145812__f7nSKqN",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "distribution-search__20261113-145812__me2NFw5",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "distribution-search__20261113-145812__oHSD5rN",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "distribution-search__20261113-145812__p4vUNTc",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "distribution-search__20261113-145812__sAayz2B",
+     "end_reason": "error:AddTestsDirError",
+     "verdict": null,
+     "status": "fail:error:AddTestsDirError"
+    },
+    {
+     "trial": "distribution-search__20261113-145812__vtmdYHL",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "distribution-search__20261113-145812__xXuq8r6",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "distribution-search__20261113-145812__zMypdsh",
+     "end_reason": "submitted",
+     "verdict": "PROGRESS",
+     "status": "fail:submitted:PROGRESS"
+    }
+   ]
+  },
+  "mteb-leaderboard": {
+   "passes": 0,
+   "counted": 16,
+   "successes": 0,
+   "attempts": 16,
+   "no_verdict": 0,
+   "episodes": [
+    {
+     "trial": "mteb-leaderboard__20261113-145812__2t7nPTm",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "mteb-leaderboard__20261113-145812__EEzD4VL",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "mteb-leaderboard__20261113-145812__EMVt9uB",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "mteb-leaderboard__20261113-145812__MdfB5CU",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "mteb-leaderboard__20261113-145812__NTTg5Tt",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "mteb-leaderboard__20261113-145812__SBGgYED",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "mteb-leaderboard__20261113-145812__Tvfuhvp",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "mteb-leaderboard__20261113-145812__YeNZ7TH",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "mteb-leaderboard__20261113-145812__cuxNbW4",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "mteb-leaderboard__20261113-145812__dqxrQM6",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "mteb-leaderboard__20261113-145812__hy5AeKc",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "mteb-leaderboard__20261113-145812__mw5XCqX",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "mteb-leaderboard__20261113-145812__nqAwtqP",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "mteb-leaderboard__20261113-145812__qjYYDMT",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "mteb-leaderboard__20261113-145812__yu7pU4K",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "mteb-leaderboard__20261113-145812__zsybhEv",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    }
+   ]
+  },
+  "portfolio-optimization": {
+   "passes": 11,
+   "counted": 16,
+   "successes": 11,
+   "attempts": 16,
+   "no_verdict": 0,
+   "episodes": [
+    {
+     "trial": "portfolio-optimization__20261113-145812__4NJHfkx",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "portfolio-optimization__20261113-145812__8ZBkutN",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "portfolio-optimization__20261113-145812__BdZxAZC",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "portfolio-optimization__20261113-145812__FyCoTYY",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "portfolio-optimization__20261113-145812__JgqbUo8",
+     "end_reason": "context_limit",
+     "verdict": "BORDERLINE",
+     "status": "fail:context_limit:BORDERLINE"
+    },
+    {
+     "trial": "portfolio-optimization__20261113-145812__NsUjDPw",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "portfolio-optimization__20261113-145812__RjmyJvq",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "portfolio-optimization__20261113-145812__TgUcmJK",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "portfolio-optimization__20261113-145812__Un8potL",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "portfolio-optimization__20261113-145812__b2Q2ph9",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "portfolio-optimization__20261113-145812__gRKVdY4",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "portfolio-optimization__20261113-145812__iiE2KJd",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "portfolio-optimization__20261113-145812__qH8JwWG",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "portfolio-optimization__20261113-145812__w64wm7V",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "portfolio-optimization__20261113-145812__wkQc7k7",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "portfolio-optimization__20261113-145812__zZFw2sM",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    }
+   ]
+  },
+  "reshard-c4-data": {
+   "passes": 0,
+   "counted": 16,
+   "successes": 0,
+   "attempts": 16,
+   "no_verdict": 0,
+   "episodes": [
+    {
+     "trial": "reshard-c4-data__20261113-145812__3HPKQFu",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "reshard-c4-data__20261113-145812__A42bWkR",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "reshard-c4-data__20261113-145812__D7J7w26",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "reshard-c4-data__20261113-145812__EgjmzM3",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "reshard-c4-data__20261113-145812__Jmyjgd6",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "reshard-c4-data__20261113-145812__RffVpgR",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "reshard-c4-data__20261113-145812__RmqkWqF",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "reshard-c4-data__20261113-145812__Wz7cvT7",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "reshard-c4-data__20261113-145812__aEe2ikX",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "reshard-c4-data__20261113-145812__dYcDzUn",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "reshard-c4-data__20261113-145812__gyA6og5",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "reshard-c4-data__20261113-145812__i8EAad3",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "reshard-c4-data__20261113-145812__j7myra9",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "reshard-c4-data__20261113-145812__kGEY8sZ",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "reshard-c4-data__20261113-145812__o5JEHEe",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "reshard-c4-data__20261113-145812__rVLYjgn",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    }
+   ]
+  },
+  "video-processing": {
+   "passes": 0,
+   "counted": 16,
+   "successes": 0,
+   "attempts": 16,
+   "no_verdict": 0,
+   "episodes": [
+    {
+     "trial": "video-processing__20261113-145812__DNaAJkR",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "video-processing__20261113-145812__EKmgWSi",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "video-processing__20261113-145812__GJpPGti",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "video-processing__20261113-145812__RrPm8Eq",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "video-processing__20261113-145812__T4wWjKA",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "video-processing__20261113-145812__W9VEJxG",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "video-processing__20261113-145812__aGGpsAh",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "video-processing__20261113-145812__fYTUgsU",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "video-processing__20261113-145812__hXqzFgK",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "video-processing__20261113-145812__o5nwPdm",
+     "end_reason": "submitted",
+     "verdict": "PROGRESS",
+     "status": "fail:submitted:PROGRESS"
+    },
+    {
+     "trial": "video-processing__20261113-145812__zJbe7tF",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "video-processing__20261113-145813__QzEL3EZ",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "video-processing__20261113-145813__WJMMpUd",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "video-processing__20261113-145813__iQSY7yY",
+     "end_reason": "submitted",
+     "verdict": "PROGRESS",
+     "status": "fail:submitted:PROGRESS"
+    },
+    {
+     "trial": "video-processing__20261113-145813__jpSzcr6",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "video-processing__20261113-145813__niHGyzx",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    }
+   ]
+  },
+  "winning-avg-corewars": {
+   "passes": 0,
+   "counted": 16,
+   "successes": 0,
+   "attempts": 16,
+   "no_verdict": 0,
+   "episodes": [
+    {
+     "trial": "winning-avg-corewars__20261113-145813__4DCru2v",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "winning-avg-corewars__20261113-145813__5sf587v",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "winning-avg-corewars__20261113-145813__APpcJ2n",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "winning-avg-corewars__20261113-145813__DPLxtMT",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "winning-avg-corewars__20261113-145813__FZuXNDL",
+     "end_reason": "context_limit",
+     "verdict": "LOOP",
+     "status": "fail:context_limit:LOOP"
+    },
+    {
+     "trial": "winning-avg-corewars__20261113-145813__K8UfLgQ",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "winning-avg-corewars__20261113-145813__MUcMZKh",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "winning-avg-corewars__20261113-145813__YC5HBeN",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "winning-avg-corewars__20261113-145813__ZMBARkp",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "winning-avg-corewars__20261113-145813__ZmkgWrQ",
+     "end_reason": "context_limit",
+     "verdict": "LOOP",
+     "status": "fail:context_limit:LOOP"
+    },
+    {
+     "trial": "winning-avg-corewars__20261113-145813__evZbzn3",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "winning-avg-corewars__20261113-145813__fKkDKDD",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "winning-avg-corewars__20261113-145813__gvx6X52",
+     "end_reason": "context_limit",
+     "verdict": "LOOP",
+     "status": "fail:context_limit:LOOP"
+    },
+    {
+     "trial": "winning-avg-corewars__20261113-145813__jQijmKj",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "winning-avg-corewars__20261113-145813__ok8ExXf",
+     "end_reason": "context_limit",
+     "verdict": "BORDERLINE",
+     "status": "fail:context_limit:BORDERLINE"
+    },
+    {
+     "trial": "winning-avg-corewars__20261113-145813__x8CcUcy",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    }
+   ]
+  },
+  "compile-compcert": {
+   "passes": 3,
+   "counted": 16,
+   "successes": 3,
+   "attempts": 16,
+   "no_verdict": 0,
+   "episodes": [
+    {
+     "trial": "compile-compcert__20261113-145813__2sq7fKh",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "compile-compcert__20261113-145813__3Prk4az",
+     "end_reason": "error:AddTestsDirError",
+     "verdict": null,
+     "status": "fail:error:AddTestsDirError"
+    },
+    {
+     "trial": "compile-compcert__20261113-145813__4tzHSHt",
+     "end_reason": "format_error",
+     "verdict": "LOOP",
+     "status": "fail:format_error:LOOP"
+    },
+    {
+     "trial": "compile-compcert__20261113-145813__6BeKHvr",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "compile-compcert__20261113-145813__CBBxTwK",
+     "end_reason": "format_error",
+     "verdict": "LOOP",
+     "status": "fail:format_error:LOOP"
+    },
+    {
+     "trial": "compile-compcert__20261113-145813__D2GdVT3",
+     "end_reason": "format_error",
+     "verdict": "LOOP",
+     "status": "fail:format_error:LOOP"
+    },
+    {
+     "trial": "compile-compcert__20261113-145813__KqAzPeC",
+     "end_reason": "tail_cut",
+     "verdict": "LOOP",
+     "status": "fail_cut:LOOP"
+    },
+    {
+     "trial": "compile-compcert__20261113-145813__LyV5ie2",
+     "end_reason": "context_limit",
+     "verdict": "LOOP",
+     "status": "fail:context_limit:LOOP"
+    },
+    {
+     "trial": "compile-compcert__20261113-145813__PbAfhDV",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "compile-compcert__20261113-145813__RezgFti",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "compile-compcert__20261113-145813__TaH3ihe",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "compile-compcert__20261113-145813__ThuRxgh",
+     "end_reason": "format_error",
+     "verdict": "LOOP",
+     "status": "fail:format_error:LOOP"
+    },
+    {
+     "trial": "compile-compcert__20261113-145813__Y87smeh",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "compile-compcert__20261113-145813__cYgcdeH",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "compile-compcert__20261113-145813__kRaxZBq",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "compile-compcert__20261113-145813__oJRCJ3F",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    }
+   ]
+  },
+  "schemelike-metacircular-eval": {
+   "passes": 0,
+   "counted": 16,
+   "successes": 0,
+   "attempts": 16,
+   "no_verdict": 0,
+   "episodes": [
+    {
+     "trial": "schemelike-metacircular-eval__20261113-145813__38iKfnQ",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "schemelike-metacircular-eval__20261113-145813__JNPgh8m",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "schemelike-metacircular-eval__20261113-145813__JdVnBFM",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "schemelike-metacircular-eval__20261113-145813__KShpAsY",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "schemelike-metacircular-eval__20261113-145813__MyMjVSY",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "schemelike-metacircular-eval__20261113-145813__Qcdodbo",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "schemelike-metacircular-eval__20261113-145813__RpcxvjJ",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "schemelike-metacircular-eval__20261113-145813__Sxyp5Md",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "schemelike-metacircular-eval__20261113-145813__UVM2au5",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "schemelike-metacircular-eval__20261113-145813__ZGG6dj9",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "schemelike-metacircular-eval__20261113-145813__jQx98TG",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "schemelike-metacircular-eval__20261113-145813__mbovq5W",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "schemelike-metacircular-eval__20261113-145813__wvqLYVF",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "schemelike-metacircular-eval__20261113-145813__xSmbD5e",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "schemelike-metacircular-eval__20261113-145814__6zBChKL",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "schemelike-metacircular-eval__20261113-145814__bKYxNSH",
+     "end_reason": "context_limit",
+     "verdict": "BORDERLINE",
+     "status": "fail:context_limit:BORDERLINE"
+    }
+   ]
+  },
+  "dna-assembly": {
+   "passes": 0,
+   "counted": 16,
+   "successes": 0,
+   "attempts": 16,
+   "no_verdict": 0,
+   "episodes": [
+    {
+     "trial": "dna-assembly__20261113-145814__DGimL4p",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "dna-assembly__20261113-145814__ErC2UNs",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "dna-assembly__20261113-145814__L6DqPCz",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "dna-assembly__20261113-145814__SNKLRCq",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "dna-assembly__20261113-145814__UWbizbA",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "dna-assembly__20261113-145814__XCZg8nb",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "dna-assembly__20261113-145814__aQJJCNF",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "dna-assembly__20261113-145814__bF2zY3h",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "dna-assembly__20261113-145814__bwTH4Ki",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "dna-assembly__20261113-145814__ia6xhQ9",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "dna-assembly__20261113-145814__jppowsY",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "dna-assembly__20261113-145814__umCiDHZ",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "dna-assembly__20261113-145814__uyc9EL3",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "dna-assembly__20261113-145814__wUqiu5F",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "dna-assembly__20261113-145814__y4afghK",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "dna-assembly__20261113-145814__zB3eyzS",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    }
+   ]
+  },
+  "dna-insert": {
+   "passes": 0,
+   "counted": 16,
+   "successes": 0,
+   "attempts": 16,
+   "no_verdict": 0,
+   "episodes": [
+    {
+     "trial": "dna-insert__20261113-145814__2WFmW9N",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "dna-insert__20261113-145814__4brhyL6",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "dna-insert__20261113-145814__5Tih7UN",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "dna-insert__20261113-145814__CqYm8fc",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "dna-insert__20261113-145814__DEXqrfB",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "dna-insert__20261113-145814__Mr6zfka",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "dna-insert__20261113-145814__QZpkjUS",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "dna-insert__20261113-145814__TxSgBLo",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "dna-insert__20261113-145814__W68WFLS",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "dna-insert__20261113-145814__ZoE2ZYd",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "dna-insert__20261113-145814__gVr2tcJ",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "dna-insert__20261113-145814__ikXjMj2",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "dna-insert__20261113-145814__qjNTY6T",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "dna-insert__20261113-145814__sbbqcKy",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "dna-insert__20261113-145814__tfMn56o",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "dna-insert__20261113-145814__zhWizcX",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    }
+   ]
+  },
+  "filter-js-from-html": {
+   "passes": 0,
+   "counted": 16,
+   "successes": 0,
+   "attempts": 16,
+   "no_verdict": 0,
+   "episodes": [
+    {
+     "trial": "filter-js-from-html__20261113-145814__78YVSe2",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "filter-js-from-html__20261113-145814__8XbyNWj",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "filter-js-from-html__20261113-145814__9UHfvFB",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "filter-js-from-html__20261113-145814__CjViqzY",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "filter-js-from-html__20261113-145814__HRc7JET",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "filter-js-from-html__20261113-145814__PxVAiqz",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "filter-js-from-html__20261113-145814__V5bu35k",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "filter-js-from-html__20261113-145814__X6U3PCh",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "filter-js-from-html__20261113-145814__ZfckxUV",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "filter-js-from-html__20261113-145814__chc3kFn",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "filter-js-from-html__20261113-145814__d74grWY",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "filter-js-from-html__20261113-145814__jGbVBji",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "filter-js-from-html__20261113-145814__koE7KPi",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "filter-js-from-html__20261113-145814__vamY3it",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "filter-js-from-html__20261113-145814__yELzYGU",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "filter-js-from-html__20261113-145814__z8mHgXj",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    }
+   ]
+  },
+  "llm-inference-batching-scheduler": {
+   "passes": 0,
+   "counted": 16,
+   "successes": 0,
+   "attempts": 16,
+   "no_verdict": 0,
+   "episodes": [
+    {
+     "trial": "llm-inference-batching-scheduler__20261113-145814__3TtTihS",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "llm-inference-batching-scheduler__20261113-145814__3oZSNzU",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "llm-inference-batching-scheduler__20261113-145814__4pwrdcr",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "llm-inference-batching-scheduler__20261113-145814__6FhXXWD",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "llm-inference-batching-scheduler__20261113-145814__7x9JBYL",
+     "end_reason": "format_error",
+     "verdict": "LOOP",
+     "status": "fail:format_error:LOOP"
+    },
+    {
+     "trial": "llm-inference-batching-scheduler__20261113-145814__CM9MNaq",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "llm-inference-batching-scheduler__20261113-145814__Cen9456",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "llm-inference-batching-scheduler__20261113-145814__D3fbAky",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "llm-inference-batching-scheduler__20261113-145814__GGREcHR",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "llm-inference-batching-scheduler__20261113-145814__HLvmvUt",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "llm-inference-batching-scheduler__20261113-145814__ZVFYe7X",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "llm-inference-batching-scheduler__20261113-145814__Zg2xfv7",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "llm-inference-batching-scheduler__20261113-145814__bMfSD6n",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "llm-inference-batching-scheduler__20261113-145814__jH6cV5f",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "llm-inference-batching-scheduler__20261113-145814__kEFageN",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "llm-inference-batching-scheduler__20261113-145814__kPrJwgN",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    }
+   ]
+  },
+  "mailman": {
+   "passes": 0,
+   "counted": 16,
+   "successes": 0,
+   "attempts": 16,
+   "no_verdict": 0,
+   "episodes": [
+    {
+     "trial": "mailman__20261113-145814__3qnjAn9",
+     "end_reason": "format_error",
+     "verdict": "LOOP",
+     "status": "fail:format_error:LOOP"
+    },
+    {
+     "trial": "mailman__20261113-145814__4AxeXoZ",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "mailman__20261113-145814__6Rjjqiu",
+     "end_reason": "tail_cut",
+     "verdict": "PROGRESS",
+     "status": "fail_cut"
+    },
+    {
+     "trial": "mailman__20261113-145814__7BSMQfC",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "mailman__20261113-145814__SFJhhhP",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "mailman__20261113-145814__Xwe8MNk",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "mailman__20261113-145814__zVjJEnL",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "mailman__20261113-145815__6XfxC8x",
+     "end_reason": "error:VerifierTimeoutError",
+     "verdict": "PROGRESS",
+     "status": "fail:error:VerifierTimeoutError:PROGRESS"
+    },
+    {
+     "trial": "mailman__20261113-145815__HR2Vghv",
+     "end_reason": "error:VerifierTimeoutError",
+     "verdict": null,
+     "status": "fail:error:VerifierTimeoutError"
+    },
+    {
+     "trial": "mailman__20261113-145815__VmBNWMq",
+     "end_reason": "format_error",
+     "verdict": "LOOP",
+     "status": "fail:format_error:LOOP"
+    },
+    {
+     "trial": "mailman__20261113-145815__mk9rpc4",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "mailman__20261113-145815__n46jwhR",
+     "end_reason": "format_error",
+     "verdict": "LOOP",
+     "status": "fail:format_error:LOOP"
+    },
+    {
+     "trial": "mailman__20261113-145815__nfsN7SG",
+     "end_reason": "format_error",
+     "verdict": "LOOP",
+     "status": "fail:format_error:LOOP"
+    },
+    {
+     "trial": "mailman__20261113-145815__qN9z3m6",
+     "end_reason": "tail_cut",
+     "verdict": "PROGRESS",
+     "status": "fail_cut"
+    },
+    {
+     "trial": "mailman__20261113-145815__u4W8jv4",
+     "end_reason": "format_error",
+     "verdict": "LOOP",
+     "status": "fail:format_error:LOOP"
+    },
+    {
+     "trial": "mailman__20261113-145815__veEuiWK",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    }
+   ]
+  },
+  "mteb-retrieve": {
+   "passes": 2,
+   "counted": 16,
+   "successes": 2,
+   "attempts": 16,
+   "no_verdict": 0,
+   "episodes": [
+    {
+     "trial": "mteb-retrieve__20261113-145815__5zpZx5L",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "mteb-retrieve__20261113-145815__6Di6yY2",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "mteb-retrieve__20261113-145815__6wLu3Mk",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "mteb-retrieve__20261113-145815__CCX5YTj",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "mteb-retrieve__20261113-145815__DRgej2q",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "mteb-retrieve__20261113-145815__LWMwTqF",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "mteb-retrieve__20261113-145815__UTujMZh",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "mteb-retrieve__20261113-145815__WzcpcoN",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "mteb-retrieve__20261113-145815__XtAwo5B",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "mteb-retrieve__20261113-145815__Z5SLSJC",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "mteb-retrieve__20261113-145815__cMZJpxL",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "mteb-retrieve__20261113-145815__eDWkVYf",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "mteb-retrieve__20261113-145815__g2T8uof",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "mteb-retrieve__20261113-145815__iPAuNEu",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "mteb-retrieve__20261113-145815__m343agX",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "mteb-retrieve__20261113-145815__u4NsVcU",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    }
+   ]
+  },
+  "rstan-to-pystan": {
+   "passes": 4,
+   "counted": 16,
+   "successes": 4,
+   "attempts": 16,
+   "no_verdict": 0,
+   "episodes": [
+    {
+     "trial": "rstan-to-pystan__20261113-145900__ZQKpU56",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "rstan-to-pystan__20261113-150011__LWhsJre",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "rstan-to-pystan__20261113-150020__BXDDE8M",
+     "end_reason": "context_limit",
+     "verdict": "BORDERLINE",
+     "status": "fail:context_limit:BORDERLINE"
+    },
+    {
+     "trial": "rstan-to-pystan__20261113-150021__9pmBRnJ",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "rstan-to-pystan__20261113-150032__ZJi8k6D",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "rstan-to-pystan__20261113-150032__tHdhkMk",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "rstan-to-pystan__20261113-150034__QN8y9ky",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "rstan-to-pystan__20261113-150037__8o2ioqG",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "rstan-to-pystan__20261113-150058__BfdEZcK",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "rstan-to-pystan__20261113-150148__GGSRgYy",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "rstan-to-pystan__20261113-150156__PxuURNw",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "rstan-to-pystan__20261113-150203__5ZiXofa",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "rstan-to-pystan__20261113-150209__fxAc9pr",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "rstan-to-pystan__20261113-150218__jSNxbhm",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "rstan-to-pystan__20261113-150223__izi8RL7",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "rstan-to-pystan__20261113-150229__bPMFDSe",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    }
+   ]
+  },
+  "break-filter-js-from-html": {
+   "passes": 1,
+   "counted": 16,
+   "successes": 1,
+   "attempts": 16,
+   "no_verdict": 0,
+   "episodes": [
+    {
+     "trial": "break-filter-js-from-html__20261113-150238__v9ad7uW",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "break-filter-js-from-html__20261113-150240__Bs28H5B",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "break-filter-js-from-html__20261113-150241__Az4Q3hU",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "break-filter-js-from-html__20261113-150258__AXXCFJ6",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "break-filter-js-from-html__20261113-150303__d4bAYv2",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "break-filter-js-from-html__20261113-150323__rjL3Ah3",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "break-filter-js-from-html__20261113-150329__Amebcyy",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "break-filter-js-from-html__20261113-150338__v4JmuVw",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "break-filter-js-from-html__20261113-150355__S8uinWw",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "break-filter-js-from-html__20261113-150402__RgwLgzi",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "break-filter-js-from-html__20261113-150407__oYuZZY4",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "break-filter-js-from-html__20261113-150408__6FC9wf9",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "break-filter-js-from-html__20261113-150422__AwUhhjH",
+     "end_reason": "format_error",
+     "verdict": "LOOP",
+     "status": "fail:format_error:LOOP"
+    },
+    {
+     "trial": "break-filter-js-from-html__20261113-150443__UxphBBa",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "break-filter-js-from-html__20261113-150447__UUBG2Fw",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "break-filter-js-from-html__20261113-150447__r8TzkGW",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    }
+   ]
+  },
+  "code-from-image": {
+   "passes": 0,
+   "counted": 16,
+   "successes": 0,
+   "attempts": 16,
+   "no_verdict": 0,
+   "episodes": [
+    {
+     "trial": "code-from-image__20261113-150501__SJ4Jjho",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "code-from-image__20261113-150503__bU7UDUY",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "code-from-image__20261113-150521__LGvmD8j",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "code-from-image__20261113-150523__Fz2s3dM",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "code-from-image__20261113-150536__TwaLUTq",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "code-from-image__20261113-150548__QmG5zot",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "code-from-image__20261113-150554__kkSvxTb",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "code-from-image__20261113-150557__id4Y5HA",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "code-from-image__20261113-150558__kQHcq5d",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "code-from-image__20261113-150606__cZckxqP",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "code-from-image__20261113-150620__yBkjfPD",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "code-from-image__20261113-150626__G7hoJ5F",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "code-from-image__20261113-150658__VMUsw94",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "code-from-image__20261113-150701__nWioJ3N",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "code-from-image__20261113-150710__vbffwTb",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "code-from-image__20261113-150712__aYNpxZQ",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    }
+   ]
+  },
+  "constraints-scheduling": {
+   "passes": 5,
+   "counted": 16,
+   "successes": 5,
+   "attempts": 16,
+   "no_verdict": 0,
+   "episodes": [
+    {
+     "trial": "constraints-scheduling__20261113-150725__uS2RCvv",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "constraints-scheduling__20261113-150734__W3vTiot",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "constraints-scheduling__20261113-150746__SrAEjA4",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "constraints-scheduling__20261113-150753__K9ehZSh",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "constraints-scheduling__20261113-150753__abRBhQ6",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "constraints-scheduling__20261113-150756__VTGj4RM",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "constraints-scheduling__20261113-150756__hd3UTnh",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "constraints-scheduling__20261113-150757__fppezWE",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "constraints-scheduling__20261113-150813__4S7v84o",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "constraints-scheduling__20261113-150838__yjfT4cF",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "constraints-scheduling__20261113-150839__6haCXUw",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "constraints-scheduling__20261113-150844__ZszdXC8",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "constraints-scheduling__20261113-150859__oR7Hu3a",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "constraints-scheduling__20261113-150916__pxWUuc6",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "constraints-scheduling__20261113-150923__wn75Lw8",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "constraints-scheduling__20261113-150935__fCFCR8L",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    }
+   ]
+  },
+  "financial-document-processor": {
+   "passes": 0,
+   "counted": 16,
+   "successes": 0,
+   "attempts": 16,
+   "no_verdict": 0,
+   "episodes": [
+    {
+     "trial": "financial-document-processor__20261113-150940__sPQfKbo",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "financial-document-processor__20261113-150956__FUAR5Zj",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "financial-document-processor__20261113-151010__cNfPo6Z",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "financial-document-processor__20261113-151014__msEt6zW",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "financial-document-processor__20261113-151043__JgybSgj",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "financial-document-processor__20261113-151047__R7SZhUf",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "financial-document-processor__20261113-151109__Eeh6RGY",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "financial-document-processor__20261113-151111__boU69Vr",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "financial-document-processor__20261113-151126__aSpLkPR",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "financial-document-processor__20261113-151144__Wifz5Yr",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "financial-document-processor__20261113-151147__5znfn9f",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "financial-document-processor__20261113-151149__9iyE2aX",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "financial-document-processor__20261113-151159__vzBMfrK",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "financial-document-processor__20261113-151224__tYToYHu",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "financial-document-processor__20261113-151235__JZiHRVB",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "financial-document-processor__20261113-151257__S9QQNAc",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    }
+   ]
+  },
+  "adaptive-rejection-sampler": {
+   "passes": 2,
+   "counted": 16,
+   "successes": 2,
+   "attempts": 16,
+   "no_verdict": 0,
+   "episodes": [
+    {
+     "trial": "adaptive-rejection-sampler__20261113-151314__htsSRbr",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "adaptive-rejection-sampler__20261113-151331__efiAtbr",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "adaptive-rejection-sampler__20261113-151344__pZEYaJs",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "adaptive-rejection-sampler__20261113-151345__5arUEgG",
+     "end_reason": "context_limit",
+     "verdict": "LOOP",
+     "status": "fail:context_limit:LOOP"
+    },
+    {
+     "trial": "adaptive-rejection-sampler__20261113-151405__5CNjm76",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "adaptive-rejection-sampler__20261113-151409__fDRDtkY",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "adaptive-rejection-sampler__20261113-151410__cGZ4GET",
+     "end_reason": "context_limit",
+     "verdict": "BORDERLINE",
+     "status": "fail:context_limit:BORDERLINE"
+    },
+    {
+     "trial": "adaptive-rejection-sampler__20261113-151443__7UHbCTe",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "adaptive-rejection-sampler__20261113-151447__shquQt9",
+     "end_reason": "context_limit",
+     "verdict": "LOOP",
+     "status": "fail:context_limit:LOOP"
+    },
+    {
+     "trial": "adaptive-rejection-sampler__20261113-151506__iEX8B25",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "adaptive-rejection-sampler__20261113-151525__PKEaGXU",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "adaptive-rejection-sampler__20261113-151526__2W5xdbL",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "adaptive-rejection-sampler__20261113-151544__bLXfpUH",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "adaptive-rejection-sampler__20261113-151610__8NhnbQa",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "adaptive-rejection-sampler__20261113-151627__Rkr3CLH",
+     "end_reason": "context_limit",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "adaptive-rejection-sampler__20261113-151630__oBZvr7S",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    }
+   ]
+  },
+  "build-pmars": {
+   "passes": 7,
+   "counted": 16,
+   "successes": 7,
+   "attempts": 16,
+   "no_verdict": 0,
+   "episodes": [
+    {
+     "trial": "build-pmars__20261113-151653__szbCF3x",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "build-pmars__20261113-151707__7hpSEey",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "build-pmars__20261113-151711__FQUFZ4s",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "build-pmars__20261113-151715__3TWzfQq",
+     "end_reason": "error:AddTestsDirError",
+     "verdict": null,
+     "status": "fail:error:AddTestsDirError"
+    },
+    {
+     "trial": "build-pmars__20261113-151752__pZjXT8F",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "build-pmars__20261113-151759__YLyKrpn",
+     "end_reason": "format_error",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "build-pmars__20261113-151826__5DCq7pw",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "build-pmars__20261113-151828__C5bJmzU",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "build-pmars__20261113-151856__gsxierz",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "build-pmars__20261113-151856__wDMTyTZ",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "build-pmars__20261113-151917__5uH7X4i",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "build-pmars__20261113-151951__2sdBsHb",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "build-pmars__20261113-152004__2fUQpz5",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "build-pmars__20261113-152035__kb8RSUH",
+     "end_reason": "format_error",
+     "verdict": "LOOP",
+     "status": "fail:format_error:LOOP"
+    },
+    {
+     "trial": "build-pmars__20261113-152038__t7NU22S",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "build-pmars__20261113-152127__CXSTpHz",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    }
+   ]
+  },
+  "cancel-async-tasks": {
+   "passes": 8,
+   "counted": 16,
+   "successes": 8,
+   "attempts": 16,
+   "no_verdict": 0,
+   "episodes": [
+    {
+     "trial": "cancel-async-tasks__20261113-152129__9dzsXnE",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "cancel-async-tasks__20261113-152130__Q68eQJr",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "cancel-async-tasks__20261113-152153__Nv9jpEp",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "cancel-async-tasks__20261113-152256__SErBFrC",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "cancel-async-tasks__20261113-152258__kBPE3DU",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "cancel-async-tasks__20261113-152307__DnT3bsg",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "cancel-async-tasks__20261113-152314__X8AK26N",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "cancel-async-tasks__20261113-152336__M7cYL3b",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "cancel-async-tasks__20261113-152425__UJQieLo",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "cancel-async-tasks__20261113-152430__CYU7q7v",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "cancel-async-tasks__20261113-152438__Udjctr6",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "cancel-async-tasks__20261113-152445__Jz7faQ2",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "cancel-async-tasks__20261113-152448__rcekSkK",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "cancel-async-tasks__20261113-152452__h39nnex",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "cancel-async-tasks__20261113-152457__64SJvcw",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "cancel-async-tasks__20261113-152458__c7RRTFY",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    }
+   ]
+  },
+  "chess-best-move": {
+   "passes": 0,
+   "counted": 16,
+   "successes": 0,
+   "attempts": 16,
+   "no_verdict": 0,
+   "episodes": [
+    {
+     "trial": "chess-best-move__20261113-152507__LkVhgqC",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "chess-best-move__20261113-152522__wMEXHf5",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "chess-best-move__20261113-152523__D7HjCVU",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "chess-best-move__20261113-152536__Cp4LHBG",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "chess-best-move__20261113-152558__NqRQd6i",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "chess-best-move__20261113-152604__GUhczta",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "chess-best-move__20261113-152610__sXZGLP6",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "chess-best-move__20261113-152717__LJVc2V5",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "chess-best-move__20261113-152718__CnAdRMF",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "chess-best-move__20261113-152718__eVVmEJv",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "chess-best-move__20261113-152745__VvumeC5",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "chess-best-move__20261113-152831__fSnkUYH",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "chess-best-move__20261113-152951__ytCtuQ5",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "chess-best-move__20261113-153012__TPejDEU",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "chess-best-move__20261113-153020__Lsu74fv",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "chess-best-move__20261113-153050__ebKdtKr",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    }
+   ]
+  },
+  "cobol-modernization": {
+   "passes": 10,
+   "counted": 16,
+   "successes": 10,
+   "attempts": 16,
+   "no_verdict": 0,
+   "episodes": [
+    {
+     "trial": "cobol-modernization__20261113-153056__KCRN4HB",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "cobol-modernization__20261113-153139__uiodCGj",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "cobol-modernization__20261113-153210__td4p8qk",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "cobol-modernization__20261113-153240__K3tntD2",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "cobol-modernization__20261113-153250__CP475Hz",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "cobol-modernization__20261113-153312__wPx6y6e",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "cobol-modernization__20261113-153337__Ma2uRpb",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "cobol-modernization__20261113-153408__rKZPu8o",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "cobol-modernization__20261113-153420__GGxBp7C",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "cobol-modernization__20261113-153446__bNXsLWD",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "cobol-modernization__20261113-153526__kAh3fKM",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "cobol-modernization__20261113-153557__dZBjDob",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "cobol-modernization__20261113-153646__t4rjXZq",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "cobol-modernization__20261113-153702__eSfVjSy",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "cobol-modernization__20261113-153704__aKFgqYa",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "cobol-modernization__20261113-153707__sRF3uSq",
+     "end_reason": "submitted",
+     "verdict": "PROGRESS",
+     "status": "fail:submitted:PROGRESS"
+    }
+   ]
+  },
+  "configure-git-webserver": {
+   "passes": 12,
+   "counted": 16,
+   "successes": 12,
+   "attempts": 16,
+   "no_verdict": 0,
+   "episodes": [
+    {
+     "trial": "configure-git-webserver__20261113-153739__9e6SEpn",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "configure-git-webserver__20261113-153804__mfFSvaW",
+     "end_reason": "tail_cut",
+     "verdict": "PROGRESS",
+     "status": "fail_cut"
+    },
+    {
+     "trial": "configure-git-webserver__20261113-153812__csYiXej",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "configure-git-webserver__20261113-153821__oFrqCWz",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "configure-git-webserver__20261113-153826__YfMxYF6",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "configure-git-webserver__20261113-153829__97YqPXV",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "configure-git-webserver__20261113-153846__NnUX8da",
+     "end_reason": "format_error",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "configure-git-webserver__20261113-153938__jkriBMj",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "configure-git-webserver__20261113-154009__Ps4xcNp",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "configure-git-webserver__20261113-154016__8cwYauG",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "configure-git-webserver__20261113-154018__UFbwzqp",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "configure-git-webserver__20261113-154036__X6mEeR3",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "configure-git-webserver__20261113-154041__uizHkjh",
+     "end_reason": "tail_cut",
+     "verdict": "PROGRESS",
+     "status": "fail_cut"
+    },
+    {
+     "trial": "configure-git-webserver__20261113-154127__k6DTh34",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "configure-git-webserver__20261113-154138__Z4cevcV",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "configure-git-webserver__20261113-154209__EFmFfHX",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    }
+   ]
+  },
+  "count-dataset-tokens": {
+   "passes": 2,
+   "counted": 16,
+   "successes": 2,
+   "attempts": 16,
+   "no_verdict": 0,
+   "episodes": [
+    {
+     "trial": "count-dataset-tokens__20261113-154219__7WpqQEy",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "count-dataset-tokens__20261113-154219__rkKiHtX",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "count-dataset-tokens__20261113-154221__aCnU8ot",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "count-dataset-tokens__20261113-154229__ZUCiyUJ",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "count-dataset-tokens__20261113-154316__bwLEzdR",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "count-dataset-tokens__20261113-154346__Gy2AwZ4",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "count-dataset-tokens__20261113-154414__V4EtqN8",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "count-dataset-tokens__20261113-154415__43J4tc6",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "count-dataset-tokens__20261113-154513__TVbPJq6",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "count-dataset-tokens__20261113-154520__VeTBJSY",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "count-dataset-tokens__20261113-154542__jwrUV4T",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "count-dataset-tokens__20261113-154617__VyDoZyk",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "count-dataset-tokens__20261113-154623__T97dFX3",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "count-dataset-tokens__20261113-154633__AMRzAf5",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "count-dataset-tokens__20261113-154641__8tsbeSd",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "count-dataset-tokens__20261113-154646__ystjWJe",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    }
+   ]
+  },
+  "db-wal-recovery": {
+   "passes": 0,
+   "counted": 16,
+   "successes": 0,
+   "attempts": 16,
+   "no_verdict": 0,
+   "episodes": [
+    {
+     "trial": "db-wal-recovery__20261113-154652__3QDrT3M",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "db-wal-recovery__20261113-154718__8YCgNaV",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "db-wal-recovery__20261113-154731__uVx3ZRw",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "db-wal-recovery__20261113-154752__FHNWdiz",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "db-wal-recovery__20261113-154800__bp8zYrv",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "db-wal-recovery__20261113-154937__gSeuPz7",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "db-wal-recovery__20261113-155102__2Aay7pv",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "db-wal-recovery__20261113-155104__nZPh5de",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "db-wal-recovery__20261113-155115__neuTiMA",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "db-wal-recovery__20261113-155145__9zXwN4i",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "db-wal-recovery__20261113-155202__sRKQgqC",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "db-wal-recovery__20261113-155305__UhgxBGy",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "db-wal-recovery__20261113-155318__ThUjhx6",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "db-wal-recovery__20261113-155441__zsxrtYg",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "db-wal-recovery__20261113-155444__BBqLcbQ",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "db-wal-recovery__20261113-155449__Dwn3YEW",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    }
+   ]
+  },
+  "extract-elf": {
+   "passes": 4,
+   "counted": 16,
+   "successes": 4,
+   "attempts": 16,
+   "no_verdict": 0,
+   "episodes": [
+    {
+     "trial": "extract-elf__20261113-155521__fy5G8HW",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "extract-elf__20261113-155525__mTa7sLF",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "extract-elf__20261113-155539__dhNTTvt",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "extract-elf__20261113-155548__QkkBMJQ",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "extract-elf__20261113-155603__KLv9arf",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "extract-elf__20261113-155614__5UKuc6S",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "extract-elf__20261113-155617__XC5YCKp",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "extract-elf__20261113-155627__rkYVfFp",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "extract-elf__20261113-155630__krfZdLo",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "extract-elf__20261113-155642__ZeSpjKm",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "extract-elf__20261113-155717__Q6Yodxm",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "extract-elf__20261113-155717__YnPdfz2",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "extract-elf__20261113-155752__QXLkwCA",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "extract-elf__20261113-155759__xSp9LmK",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "extract-elf__20261113-155814__azhTH7t",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "extract-elf__20261113-155858__f4KhjKB",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    }
+   ]
+  },
+  "fix-code-vulnerability": {
+   "passes": 12,
+   "counted": 16,
+   "successes": 12,
+   "attempts": 16,
+   "no_verdict": 0,
+   "episodes": [
+    {
+     "trial": "fix-code-vulnerability__20261113-155904__mHcS4Xc",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "fix-code-vulnerability__20261113-155912__CaU4nuU",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "fix-code-vulnerability__20261113-155921__9pX5ijG",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "fix-code-vulnerability__20261113-155943__nF54wcw",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "fix-code-vulnerability__20261113-155949__jKUkeBP",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "fix-code-vulnerability__20261113-160022__ZtxqrWK",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "fix-code-vulnerability__20261113-160044__zEZmv8N",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "fix-code-vulnerability__20261113-160110__38GrQSu",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "fix-code-vulnerability__20261113-160126__hBdLT8R",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "fix-code-vulnerability__20261113-160138__cq8jEML",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "fix-code-vulnerability__20261113-160149__cHL9Efa",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "fix-code-vulnerability__20261113-160156__MjLmhCT",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "fix-code-vulnerability__20261113-160210__zvdUDio",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "fix-code-vulnerability__20261113-160219__EZto9mb",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "fix-code-vulnerability__20261113-160226__5WHXusQ",
+     "end_reason": "error:AddTestsDirError",
+     "verdict": null,
+     "status": "fail:error:AddTestsDirError"
+    },
+    {
+     "trial": "fix-code-vulnerability__20261113-160229__Zz2uLhc",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    }
+   ]
+  },
+  "fix-git": {
+   "passes": 14,
+   "counted": 16,
+   "successes": 14,
+   "attempts": 16,
+   "no_verdict": 0,
+   "episodes": [
+    {
+     "trial": "fix-git__20261113-160229__8GazuZ6",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "fix-git__20261113-160251__GNvX9g2",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "fix-git__20261113-160251__vpsFCwA",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "fix-git__20261113-160319__5HuVs3f",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "fix-git__20261113-160331__X2JSJkc",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "fix-git__20261113-160336__wVm4ygM",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "fix-git__20261113-160341__3JjBpmD",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "fix-git__20261113-160347__93QVdsv",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "fix-git__20261113-160402__WcHQMMT",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "fix-git__20261113-160420__RJcuc6m",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "fix-git__20261113-160422__Nyhszwc",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "fix-git__20261113-160429__YPiCDAd",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "fix-git__20261113-160444__gNgZ6vj",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "fix-git__20261113-160501__g8fGMWw",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "fix-git__20261113-160511__5c6jSrD",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "fix-git__20261113-160532__mFjroyJ",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    }
+   ]
+  },
+  "gcode-to-text": {
+   "passes": 0,
+   "counted": 16,
+   "successes": 0,
+   "attempts": 16,
+   "no_verdict": 0,
+   "episodes": [
+    {
+     "trial": "gcode-to-text__20261113-160536__x8LByZN",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "gcode-to-text__20261113-160542__vEmKhr9",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "gcode-to-text__20261113-160546__u558mhP",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "gcode-to-text__20261113-160547__Uo3kAAK",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "gcode-to-text__20261113-160553__SCxaQze",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "gcode-to-text__20261113-160555__2v2bHSh",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "gcode-to-text__20261113-160558__xL45TLv",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "gcode-to-text__20261113-160559__rXk6yQR",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "gcode-to-text__20261113-160609__sCnYEHi",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "gcode-to-text__20261113-160621__H4Pmajf",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "gcode-to-text__20261113-160635__mMi6Kgn",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "gcode-to-text__20261113-160651__88JZwzq",
+     "end_reason": "format_error",
+     "verdict": "LOOP",
+     "status": "fail:format_error:LOOP"
+    },
+    {
+     "trial": "gcode-to-text__20261113-160651__rSZuLqL",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "gcode-to-text__20261113-160654__bCQrueQ",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "gcode-to-text__20261113-160659__tnRaoKm",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "gcode-to-text__20261113-160709__4JrGs8i",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    }
+   ]
+  },
+  "git-leak-recovery": {
+   "passes": 15,
+   "counted": 16,
+   "successes": 15,
+   "attempts": 16,
+   "no_verdict": 0,
+   "episodes": [
+    {
+     "trial": "git-leak-recovery__20261113-160725__DU4qL2Q",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "git-leak-recovery__20261113-160726__isRSPQ5",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "git-leak-recovery__20261113-160805__eRNCBCM",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "git-leak-recovery__20261113-160810__vYNmnUt",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "git-leak-recovery__20261113-160811__sbuxv6T",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "git-leak-recovery__20261113-160818__ZSQPcpr",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "git-leak-recovery__20261113-160819__qFcRJHG",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "git-leak-recovery__20261113-160827__VsMEouk",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "git-leak-recovery__20261113-160827__xTctteL",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "git-leak-recovery__20261113-160902__VgMS8XW",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "git-leak-recovery__20261113-160908__32ro3PD",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "git-leak-recovery__20261113-160910__SFCqPok",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "git-leak-recovery__20261113-160910__s4BhjyV",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "git-leak-recovery__20261113-160919__Ze8NKJ4",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "git-leak-recovery__20261113-160929__inpUPgc",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "git-leak-recovery__20261113-160933__RJeCBzS",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    }
+   ]
+  },
+  "git-multibranch": {
+   "passes": 8,
+   "counted": 16,
+   "successes": 8,
+   "attempts": 16,
+   "no_verdict": 0,
+   "episodes": [
+    {
+     "trial": "git-multibranch__20261113-160937__B6fHH7N",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "git-multibranch__20261113-160954__V7E73m4",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "git-multibranch__20261113-160955__ss2B5aD",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "git-multibranch__20261113-160957__gx2z28u",
+     "end_reason": "context_limit",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "git-multibranch__20261113-161019__S2QneQ4",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "git-multibranch__20261113-161021__gC9QoMW",
+     "end_reason": "format_error",
+     "verdict": "LOOP",
+     "status": "fail:format_error:LOOP"
+    },
+    {
+     "trial": "git-multibranch__20261113-161041__cRUbdhw",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "git-multibranch__20261113-161046__SZfXQ6Z",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "git-multibranch__20261113-161047__FoAxJSb",
+     "end_reason": "submitted",
+     "verdict": "PROGRESS",
+     "status": "fail:submitted:PROGRESS"
+    },
+    {
+     "trial": "git-multibranch__20261113-161049__FrYvwvC",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "git-multibranch__20261113-161049__Ri3FHPb",
+     "end_reason": "context_limit",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "git-multibranch__20261113-161049__WTeNGBq",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "git-multibranch__20261113-161059__KzKHvnx",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "git-multibranch__20261113-161100__nTEcwgW",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "git-multibranch__20261113-161115__JLqfxP2",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "git-multibranch__20261113-161136__zm2pJDD",
+     "end_reason": "format_error",
+     "verdict": "LOOP",
+     "status": "fail:format_error:LOOP"
+    }
+   ]
+  },
+  "gpt2-codegolf": {
+   "passes": 0,
+   "counted": 16,
+   "successes": 0,
+   "attempts": 16,
+   "no_verdict": 0,
+   "episodes": [
+    {
+     "trial": "gpt2-codegolf__20261113-161146__WV7RxEH",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "gpt2-codegolf__20261113-161154__Cn4ofJ6",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "gpt2-codegolf__20261113-161154__a4ZrhQL",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "gpt2-codegolf__20261113-161201__H2CdFMg",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "gpt2-codegolf__20261113-161201__rG2ptaJ",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "gpt2-codegolf__20261113-161201__zXD3kRM",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "gpt2-codegolf__20261113-161204__qcQRb7R",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "gpt2-codegolf__20261113-161214__PjiyaPw",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "gpt2-codegolf__20261113-161215__fVj5a2m",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "gpt2-codegolf__20261113-161217__23fVLgd",
+     "end_reason": "tail_cut",
+     "verdict": "PROGRESS",
+     "status": "fail_cut"
+    },
+    {
+     "trial": "gpt2-codegolf__20261113-161221__EECC4vo",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "gpt2-codegolf__20261113-161231__RhwJ7Uz",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "gpt2-codegolf__20261113-161248__ajmTXR7",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "gpt2-codegolf__20261113-161305__eFoZva4",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "gpt2-codegolf__20261113-161334__x6iJ2cd",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "gpt2-codegolf__20261113-161343__xf7MV86",
+     "end_reason": "error:AddTestsDirError",
+     "verdict": "LOOP",
+     "status": "fail:error:AddTestsDirError:LOOP"
+    }
+   ]
+  },
+  "hf-model-inference": {
+   "passes": 10,
+   "counted": 16,
+   "successes": 10,
+   "attempts": 16,
+   "no_verdict": 0,
+   "episodes": [
+    {
+     "trial": "hf-model-inference__20261113-161345__KdCDb9f",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "hf-model-inference__20261113-161434__dnHHfMp",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "hf-model-inference__20261113-161445__p3pviqk",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "hf-model-inference__20261113-161507__gps9TS3",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "hf-model-inference__20261113-161511__8bBfHVP",
+     "end_reason": "error:AddTestsDirError",
+     "verdict": null,
+     "status": "fail:error:AddTestsDirError"
+    },
+    {
+     "trial": "hf-model-inference__20261113-161557__gepsqs6",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "hf-model-inference__20261113-161558__dq25cs6",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "hf-model-inference__20261113-161604__Csj6Pv3",
+     "end_reason": "error:AddTestsDirError",
+     "verdict": null,
+     "status": "fail:error:AddTestsDirError"
+    },
+    {
+     "trial": "hf-model-inference__20261113-161607__QLCHy7Y",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "hf-model-inference__20261113-161607__kWtGMKi",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "hf-model-inference__20261113-161617__7bUs3SE",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "hf-model-inference__20261113-161619__ict83zh",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "hf-model-inference__20261113-161630__Bav9wzF",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "hf-model-inference__20261113-161630__iJ8yuzx",
+     "end_reason": "error:AddTestsDirError",
+     "verdict": null,
+     "status": "fail:error:AddTestsDirError"
+    },
+    {
+     "trial": "hf-model-inference__20261113-161633__SZKB9yF",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "hf-model-inference__20261113-161656__xrZsaby",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    }
+   ]
+  },
+  "kv-store-grpc": {
+   "passes": 16,
+   "counted": 16,
+   "successes": 16,
+   "attempts": 16,
+   "no_verdict": 0,
+   "episodes": [
+    {
+     "trial": "kv-store-grpc__20261113-161700__LJRCBLw",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "kv-store-grpc__20261113-161725__oQQKt6Z",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "kv-store-grpc__20261113-161731__QEdnzKY",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "kv-store-grpc__20261113-161740__kUkBPsD",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "kv-store-grpc__20261113-161754__RBWDPzU",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "kv-store-grpc__20261113-161755__TgZcSu6",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "kv-store-grpc__20261113-161803__CxTs5EV",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "kv-store-grpc__20261113-161823__racNgT3",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "kv-store-grpc__20261113-161839__qt6kevs",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "kv-store-grpc__20261113-161845__swxgemM",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "kv-store-grpc__20261113-161854__wbHvA9K",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "kv-store-grpc__20261113-161910__boAY2HK",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "kv-store-grpc__20261113-161912__uTJ6SKS",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "kv-store-grpc__20261113-161913__NEutC4g",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "kv-store-grpc__20261113-161913__vb8p3Jr",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "kv-store-grpc__20261113-161924__EYjqwu3",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    }
+   ]
+  },
+  "largest-eigenval": {
+   "passes": 8,
+   "counted": 16,
+   "successes": 8,
+   "attempts": 16,
+   "no_verdict": 0,
+   "episodes": [
+    {
+     "trial": "largest-eigenval__20261113-161939__yWEp57P",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "largest-eigenval__20261113-161958__Dyz9f9C",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "largest-eigenval__20261113-162001__dUQFu6X",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "largest-eigenval__20261113-162005__77iBvd8",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "largest-eigenval__20261113-162008__Hj5ABdy",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "largest-eigenval__20261113-162009__zewqw7S",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "largest-eigenval__20261113-162015__qVs82RM",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "largest-eigenval__20261113-162017__tautbP2",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "largest-eigenval__20261113-162018__PuPzVXm",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "largest-eigenval__20261113-162019__hkLxP7M",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "largest-eigenval__20261113-162025__Sq6Zvk9",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "largest-eigenval__20261113-162030__V4yb52A",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "largest-eigenval__20261113-162039__NJQkD2c",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "largest-eigenval__20261113-162044__DFHVWFB",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "largest-eigenval__20261113-162044__rTiUt6z",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "largest-eigenval__20261113-162049__R8bVLUf",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    }
+   ]
+  },
+  "log-summary-date-ranges": {
+   "passes": 10,
+   "counted": 16,
+   "successes": 10,
+   "attempts": 16,
+   "no_verdict": 0,
+   "episodes": [
+    {
+     "trial": "log-summary-date-ranges__20261113-162057__x5tY4DU",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "log-summary-date-ranges__20261113-162100__t6qS8cJ",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "log-summary-date-ranges__20261113-162115__FaZ3tE4",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "log-summary-date-ranges__20261113-162115__VFEg5Zx",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "log-summary-date-ranges__20261113-162115__eRiAbow",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "log-summary-date-ranges__20261113-162120__D2FCpdK",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "log-summary-date-ranges__20261113-162121__7naJXYL",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "log-summary-date-ranges__20261113-162134__RGB9jMw",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "log-summary-date-ranges__20261113-162150__oGuQCsN",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "log-summary-date-ranges__20261113-162233__bj6vzLm",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "log-summary-date-ranges__20261113-162246__h5FYPGm",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "log-summary-date-ranges__20261113-162248__5m9kPXA",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "log-summary-date-ranges__20261113-162249__bXBVPwH",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "log-summary-date-ranges__20261113-162317__AyoLqLF",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "log-summary-date-ranges__20261113-162340__9mkwq9y",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "log-summary-date-ranges__20261113-162355__2Dftddn",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    }
+   ]
+  },
+  "merge-diff-arc-agi-task": {
+   "passes": 5,
+   "counted": 16,
+   "successes": 5,
+   "attempts": 16,
+   "no_verdict": 0,
+   "episodes": [
+    {
+     "trial": "merge-diff-arc-agi-task__20261113-162403__SDWAj42",
+     "end_reason": "format_error",
+     "verdict": "LOOP",
+     "status": "fail:format_error:LOOP"
+    },
+    {
+     "trial": "merge-diff-arc-agi-task__20261113-162415__j7e85Ky",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "merge-diff-arc-agi-task__20261113-162418__aeD5FQz",
+     "end_reason": "error:AddTestsDirError",
+     "verdict": null,
+     "status": "fail:error:AddTestsDirError"
+    },
+    {
+     "trial": "merge-diff-arc-agi-task__20261113-162427__P5EwUby",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "merge-diff-arc-agi-task__20261113-162439__YG23o7L",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "merge-diff-arc-agi-task__20261113-162449__5tAMMPJ",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "merge-diff-arc-agi-task__20261113-162509__D9yVrwk",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "merge-diff-arc-agi-task__20261113-162514__8xtM9nn",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "merge-diff-arc-agi-task__20261113-162520__GoWJSQG",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "merge-diff-arc-agi-task__20261113-162526__92k5oHe",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "merge-diff-arc-agi-task__20261113-162528__67W9e9b",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "merge-diff-arc-agi-task__20261113-162532__28Z9mQv",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "merge-diff-arc-agi-task__20261113-162541__U3xdmws",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "merge-diff-arc-agi-task__20261113-162601__H7XUcYq",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "merge-diff-arc-agi-task__20261113-162614__f7CLPBn",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "merge-diff-arc-agi-task__20261113-162617__aJWSEJD",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    }
+   ]
+  },
+  "model-extraction-relu-logits": {
+   "passes": 0,
+   "counted": 16,
+   "successes": 0,
+   "attempts": 16,
+   "no_verdict": 0,
+   "episodes": [
+    {
+     "trial": "model-extraction-relu-logits__20261113-162641__TBTrebk",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "model-extraction-relu-logits__20261113-162643__FpjBTYz",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "model-extraction-relu-logits__20261113-162645__hVRxf5r",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "model-extraction-relu-logits__20261113-162651__xkZcrf2",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "model-extraction-relu-logits__20261113-162710__TP9b5w8",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "model-extraction-relu-logits__20261113-162712__tZ2j5jT",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "model-extraction-relu-logits__20261113-162719__eFWDiuc",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "model-extraction-relu-logits__20261113-162754__qcxJhYn",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "model-extraction-relu-logits__20261113-162756__UVNPWRZ",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "model-extraction-relu-logits__20261113-162806__YT2eXLT",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "model-extraction-relu-logits__20261113-162817__WhrVYN7",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "model-extraction-relu-logits__20261113-162825__vTQbLh4",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "model-extraction-relu-logits__20261113-162829__WYHBZ4q",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "model-extraction-relu-logits__20261113-162830__uWZD7Nt",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "model-extraction-relu-logits__20261113-162833__UJteu4A",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "model-extraction-relu-logits__20261113-162916__4g8Nts6",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    }
+   ]
+  },
+  "multi-source-data-merger": {
+   "passes": 15,
+   "counted": 16,
+   "successes": 15,
+   "attempts": 16,
+   "no_verdict": 0,
+   "episodes": [
+    {
+     "trial": "multi-source-data-merger__20261113-162922__3By8Dvf",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "multi-source-data-merger__20261113-162925__TvhDoMC",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "multi-source-data-merger__20261113-162928__VGoHdPx",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "multi-source-data-merger__20261113-162938__fgH7LtL",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "multi-source-data-merger__20261113-162939__muqbn7Q",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "multi-source-data-merger__20261113-162944__yihwx55",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "multi-source-data-merger__20261113-162949__RB5B6ku",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "multi-source-data-merger__20261113-162953__zWT5aN6",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "multi-source-data-merger__20261113-162959__hu36MMh",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "multi-source-data-merger__20261113-163001__cdHfv66",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "multi-source-data-merger__20261113-163002__qifZNvd",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "multi-source-data-merger__20261113-163014__tXa9E6h",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "multi-source-data-merger__20261113-163014__vTEhgAf",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "multi-source-data-merger__20261113-163019__YKiXUcH",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "multi-source-data-merger__20261113-163024__mf9kx4q",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "multi-source-data-merger__20261113-163037__eKFEKKC",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    }
+   ]
+  },
+  "nginx-request-logging": {
+   "passes": 9,
+   "counted": 16,
+   "successes": 9,
+   "attempts": 16,
+   "no_verdict": 0,
+   "episodes": [
+    {
+     "trial": "nginx-request-logging__20261113-163038__jTf2V3E",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "nginx-request-logging__20261113-163039__tiVHcpQ",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "nginx-request-logging__20261113-163045__FYHDhZZ",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "nginx-request-logging__20261113-163049__tR4ANRA",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "nginx-request-logging__20261113-163059__iwtSfkz",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "nginx-request-logging__20261113-163123__mJya4EY",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "nginx-request-logging__20261113-163127__NZFsbN7",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "nginx-request-logging__20261113-163129__tDGTz8j",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "nginx-request-logging__20261113-163151__ma3okQA",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "nginx-request-logging__20261113-163154__8vrimhz",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "nginx-request-logging__20261113-163202__XmnTtQB",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "nginx-request-logging__20261113-163217__XvfybtA",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "nginx-request-logging__20261113-163226__aoADXYL",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "nginx-request-logging__20261113-163233__FjT662g",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "nginx-request-logging__20261113-163238__iLWr5G3",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "nginx-request-logging__20261113-163238__qyVGgcV",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    }
+   ]
+  },
+  "openssl-selfsigned-cert": {
+   "passes": 13,
+   "counted": 16,
+   "successes": 13,
+   "attempts": 16,
+   "no_verdict": 0,
+   "episodes": [
+    {
+     "trial": "openssl-selfsigned-cert__20261113-163253__xevhLUG",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "openssl-selfsigned-cert__20261113-163305__TEe48mZ",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "openssl-selfsigned-cert__20261113-163308__TvQfQyY",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "openssl-selfsigned-cert__20261113-163313__9bZ86Ey",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "openssl-selfsigned-cert__20261113-163315__kCN6YGP",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "openssl-selfsigned-cert__20261113-163331__2gFaoQE",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "openssl-selfsigned-cert__20261113-163334__pr6KvMz",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "openssl-selfsigned-cert__20261113-163341__7oLBJdi",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "openssl-selfsigned-cert__20261113-163341__dqrodJS",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "openssl-selfsigned-cert__20261113-163343__5ebTydQ",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "openssl-selfsigned-cert__20261113-163355__sTmkdBh",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "openssl-selfsigned-cert__20261113-163358__49R4Nyz",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "openssl-selfsigned-cert__20261113-163406__u3wuyLn",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "openssl-selfsigned-cert__20261113-163414__4vyFwSD",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "openssl-selfsigned-cert__20261113-163415__BrRKCsE",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "openssl-selfsigned-cert__20261113-163415__i3KH87y",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    }
+   ]
+  },
+  "password-recovery": {
+   "passes": 1,
+   "counted": 16,
+   "successes": 1,
+   "attempts": 16,
+   "no_verdict": 0,
+   "episodes": [
+    {
+     "trial": "password-recovery__20261113-163432__Rhm86Es",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "password-recovery__20261113-163437__vTKbfPk",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "password-recovery__20261113-163444__sY3DvPD",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "password-recovery__20261113-163444__zdM8qMK",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "password-recovery__20261113-163447__FyBpVW9",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "password-recovery__20261113-163447__jcNxuPK",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "password-recovery__20261113-163456__fdqoxJc",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "password-recovery__20261113-163503__UuD2NpH",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "password-recovery__20261113-163506__rCT8cDJ",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "password-recovery__20261113-163506__tk3749J",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "password-recovery__20261113-163507__umeCkj2",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "password-recovery__20261113-163514__J5MsdY5",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "password-recovery__20261113-163517__aWpBoQj",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "password-recovery__20261113-163518__iuMVtMU",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "password-recovery__20261113-163519__PX7SpYJ",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "password-recovery__20261113-163520__zaErMoC",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    }
+   ]
+  },
+  "polyglot-rust-c": {
+   "passes": 1,
+   "counted": 16,
+   "successes": 1,
+   "attempts": 16,
+   "no_verdict": 0,
+   "episodes": [
+    {
+     "trial": "polyglot-rust-c__20261113-163524__GFUy9mR",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "polyglot-rust-c__20261113-163526__iK9yZ7e",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "polyglot-rust-c__20261113-163533__45B5M7b",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "polyglot-rust-c__20261113-163535__3CqjpMp",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "polyglot-rust-c__20261113-163539__WryUE5H",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "polyglot-rust-c__20261113-163544__MCStccp",
+     "end_reason": "format_error",
+     "verdict": "LOOP",
+     "status": "fail:format_error:LOOP"
+    },
+    {
+     "trial": "polyglot-rust-c__20261113-163559__GUC3aVi",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "polyglot-rust-c__20261113-163607__Kyd9LE8",
+     "end_reason": "context_limit",
+     "verdict": "BORDERLINE",
+     "status": "fail:context_limit:BORDERLINE"
+    },
+    {
+     "trial": "polyglot-rust-c__20261113-163620__Av8bvvb",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "polyglot-rust-c__20261113-163625__JmBXHSQ",
+     "end_reason": "context_limit",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "polyglot-rust-c__20261113-163627__SBpm8eF",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "polyglot-rust-c__20261113-163631__hy8uRTg",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "polyglot-rust-c__20261113-163646__nfaMHE9",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "polyglot-rust-c__20261113-163649__s5quhC8",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "polyglot-rust-c__20261113-163654__Bj2cSft",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "polyglot-rust-c__20261113-163707__eQzNkY2",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    }
+   ]
+  },
+  "prove-plus-comm": {
+   "passes": 13,
+   "counted": 16,
+   "successes": 13,
+   "attempts": 16,
+   "no_verdict": 0,
+   "episodes": [
+    {
+     "trial": "prove-plus-comm__20261113-163718__PbdLPh2",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "prove-plus-comm__20261113-163746__AfyuGGc",
+     "end_reason": "format_error",
+     "verdict": "LOOP",
+     "status": "fail:format_error:LOOP"
+    },
+    {
+     "trial": "prove-plus-comm__20261113-163800__AgNJn7f",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "prove-plus-comm__20261113-163807__CiaFMgG",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "prove-plus-comm__20261113-163819__VLrZp7M",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "prove-plus-comm__20261113-163825__Va2tGpJ",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "prove-plus-comm__20261113-163833__5GxtY3z",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "prove-plus-comm__20261113-163842__GikEhwP",
+     "end_reason": "context_limit",
+     "verdict": "LOOP",
+     "status": "fail:context_limit:LOOP"
+    },
+    {
+     "trial": "prove-plus-comm__20261113-163913__3N96hXA",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "prove-plus-comm__20261113-163918__W6BAYe2",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "prove-plus-comm__20261113-163930__xUEY2eT",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "prove-plus-comm__20261113-163943__y2iDKYa",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "prove-plus-comm__20261113-163953__cp5V7MX",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "prove-plus-comm__20261113-164002__QYwxZAa",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "prove-plus-comm__20261113-164021__N3yWfw3",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "prove-plus-comm__20261113-164022__DAArztT",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    }
+   ]
+  },
+  "pytorch-model-cli": {
+   "passes": 7,
+   "counted": 16,
+   "successes": 7,
+   "attempts": 16,
+   "no_verdict": 0,
+   "episodes": [
+    {
+     "trial": "pytorch-model-cli__20261113-164028__dpbLtFJ",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "pytorch-model-cli__20261113-164048__yVs2CfM",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "pytorch-model-cli__20261113-164051__sGTbEYf",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "pytorch-model-cli__20261113-164055__x5aWSFx",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "pytorch-model-cli__20261113-164057__YJcosJT",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "pytorch-model-cli__20261113-164125__855CH4x",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "pytorch-model-cli__20261113-164127__QvzwpVS",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "pytorch-model-cli__20261113-164140__kTDU7Gs",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "pytorch-model-cli__20261113-164150__rz8FhHz",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "pytorch-model-cli__20261113-164150__sWnjx3j",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "pytorch-model-cli__20261113-164220__CrrdnH7",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "pytorch-model-cli__20261113-164220__q9UdcLU",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "pytorch-model-cli__20261113-164225__tXkwepa",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "pytorch-model-cli__20261113-164235__V3khtTD",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "pytorch-model-cli__20261113-164248__627L6BA",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "pytorch-model-cli__20261113-164253__66tJhKN",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    }
+   ]
+  },
+  "raman-fitting": {
+   "passes": 0,
+   "counted": 16,
+   "successes": 0,
+   "attempts": 16,
+   "no_verdict": 0,
+   "episodes": [
+    {
+     "trial": "raman-fitting__20261113-164322__c3732SR",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "raman-fitting__20261113-164345__fik2jut",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "raman-fitting__20261113-164352__YBdpN8H",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "raman-fitting__20261113-164402__QntD55L",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "raman-fitting__20261113-164402__XZboj7u",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "raman-fitting__20261113-164445__fGUQEMR",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "raman-fitting__20261113-164449__U9M6Mzg",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "raman-fitting__20261113-164450__KyaJAdt",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "raman-fitting__20261113-164501__CEgNoss",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "raman-fitting__20261113-164528__Yw4bVih",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "raman-fitting__20261113-164531__SKW8p5b",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "raman-fitting__20261113-164615__WnMponQ",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "raman-fitting__20261113-164650__YqrpUdJ",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "raman-fitting__20261113-164657__tFG8wBe",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "raman-fitting__20261113-164700__6kZeRkL",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "raman-fitting__20261113-164710__m8EkZ8S",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    }
+   ]
+  },
+  "regex-log": {
+   "passes": 0,
+   "counted": 16,
+   "successes": 0,
+   "attempts": 16,
+   "no_verdict": 0,
+   "episodes": [
+    {
+     "trial": "regex-log__20261113-164736__4vFxXuP",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "regex-log__20261113-164756__QZNPjye",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "regex-log__20261113-164759__9CWdSYP",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "regex-log__20261113-164805__inAz3Tj",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "regex-log__20261113-164826__45UPqcJ",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "regex-log__20261113-164826__GNsWUUb",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "regex-log__20261113-164832__HTfoYHU",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "regex-log__20261113-164838__eDaLpjR",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "regex-log__20261113-164901__p632eRZ",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "regex-log__20261113-164917__mXBpznS",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "regex-log__20261113-164936__hmoVB85",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "regex-log__20261113-164942__Z6N2kQP",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "regex-log__20261113-164942__ahKiEKe",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "regex-log__20261113-164952__f86R3zh",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "regex-log__20261113-164955__t7hAKHP",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "regex-log__20261113-165035__G5A67o3",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    }
+   ]
+  },
+  "sanitize-git-repo": {
+   "passes": 0,
+   "counted": 16,
+   "successes": 0,
+   "attempts": 16,
+   "no_verdict": 0,
+   "episodes": [
+    {
+     "trial": "sanitize-git-repo__20261113-165042__cVjfm8h",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "sanitize-git-repo__20261113-165046__SvHrjUK",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "sanitize-git-repo__20261113-165105__dCB5LnX",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "sanitize-git-repo__20261113-165114__dw5Mkwg",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "sanitize-git-repo__20261113-165134__uYFiGrL",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "sanitize-git-repo__20261113-165136__E6VueVK",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "sanitize-git-repo__20261113-165209__E95y9jU",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "sanitize-git-repo__20261113-165226__YZ34d5J",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "sanitize-git-repo__20261113-165239__JTiH3kx",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "sanitize-git-repo__20261113-165242__UBagwce",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "sanitize-git-repo__20261113-165250__HN4ahoK",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "sanitize-git-repo__20261113-165252__DtpaRTS",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "sanitize-git-repo__20261113-165309__EXq2Bdd",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "sanitize-git-repo__20261113-165318__DSEj6qe",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "sanitize-git-repo__20261113-165359__jiELCdY",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "sanitize-git-repo__20261113-165400__zWnKLu2",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    }
+   ]
+  },
+  "sparql-university": {
+   "passes": 0,
+   "counted": 16,
+   "successes": 0,
+   "attempts": 16,
+   "no_verdict": 0,
+   "episodes": [
+    {
+     "trial": "sparql-university__20261113-165429__3WvGoWB",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "sparql-university__20261113-165430__bAmFh58",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "sparql-university__20261113-165431__539saTF",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "sparql-university__20261113-165435__2b7jR6Y",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "sparql-university__20261113-165436__YeV7UpB",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "sparql-university__20261113-165442__Hh5BPWL",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "sparql-university__20261113-165443__UnbXmVR",
+     "end_reason": "format_error",
+     "verdict": "LOOP",
+     "status": "fail:format_error:LOOP"
+    },
+    {
+     "trial": "sparql-university__20261113-165447__VGSNkWp",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "sparql-university__20261113-165511__E4CuaXF",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "sparql-university__20261113-165519__dNr2aNT",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "sparql-university__20261113-165531__QgpvYLm",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "sparql-university__20261113-165548__3c7tYbP",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "sparql-university__20261113-165550__ef9B6SE",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "sparql-university__20261113-165615__pCdyQkB",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "sparql-university__20261113-165621__ENAnHiU",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "sparql-university__20261113-165632__MAWPNDG",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    }
+   ]
+  },
+  "sqlite-db-truncate": {
+   "passes": 0,
+   "counted": 16,
+   "successes": 0,
+   "attempts": 16,
+   "no_verdict": 0,
+   "episodes": [
+    {
+     "trial": "sqlite-db-truncate__20261113-165647__SrxvDdK",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "sqlite-db-truncate__20261113-165657__icFoHM9",
+     "end_reason": "submitted",
+     "verdict": "PROGRESS",
+     "status": "fail:submitted:PROGRESS"
+    },
+    {
+     "trial": "sqlite-db-truncate__20261113-165714__MwgZH8R",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "sqlite-db-truncate__20261113-165724__SuHhWiG",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "sqlite-db-truncate__20261113-165731__F4YKzZZ",
+     "end_reason": "submitted",
+     "verdict": "PROGRESS",
+     "status": "fail:submitted:PROGRESS"
+    },
+    {
+     "trial": "sqlite-db-truncate__20261113-165736__e8QQQRJ",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "sqlite-db-truncate__20261113-165741__jsB3yi2",
+     "end_reason": "submitted",
+     "verdict": "PROGRESS",
+     "status": "fail:submitted:PROGRESS"
+    },
+    {
+     "trial": "sqlite-db-truncate__20261113-165843__GsXhdw7",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "sqlite-db-truncate__20261113-165906__rVVZye6",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "sqlite-db-truncate__20261113-165909__YnVGFEh",
+     "end_reason": "submitted",
+     "verdict": "PROGRESS",
+     "status": "fail:submitted:PROGRESS"
+    },
+    {
+     "trial": "sqlite-db-truncate__20261113-165925__fAEaETA",
+     "end_reason": "tail_cut",
+     "verdict": "PROGRESS",
+     "status": "fail_cut"
+    },
+    {
+     "trial": "sqlite-db-truncate__20261113-170038__5TTZ8Eh",
+     "end_reason": "submitted",
+     "verdict": "PROGRESS",
+     "status": "fail:submitted:PROGRESS"
+    },
+    {
+     "trial": "sqlite-db-truncate__20261113-170227__8boc44y",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "sqlite-db-truncate__20261113-170230__9p5xybF",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "sqlite-db-truncate__20261113-170256__cCahT2p",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "sqlite-db-truncate__20261113-170318__8hsdUX5",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    }
+   ]
+  },
+  "sqlite-with-gcov": {
+   "passes": 10,
+   "counted": 16,
+   "successes": 10,
+   "attempts": 16,
+   "no_verdict": 0,
+   "episodes": [
+    {
+     "trial": "sqlite-with-gcov__20261113-170343__68RFYxc",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "sqlite-with-gcov__20261113-170413__8vf4ZsA",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "sqlite-with-gcov__20261113-170422__RCECSJm",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "sqlite-with-gcov__20261113-170430__k2ojGyH",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "sqlite-with-gcov__20261113-170430__sSU7EjN",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "sqlite-with-gcov__20261113-170535__jQ7ULud",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "sqlite-with-gcov__20261113-170544__6Z2o5z3",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "sqlite-with-gcov__20261113-170559__nyaVe4t",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "sqlite-with-gcov__20261113-170646__CYvC5Jg",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "sqlite-with-gcov__20261113-170705__HhPuxNv",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "sqlite-with-gcov__20261113-170726__z3iZHx7",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "sqlite-with-gcov__20261113-170740__srqbGwt",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "sqlite-with-gcov__20261113-170756__Mn6df9Z",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "sqlite-with-gcov__20261113-170801__Pjwt2QD",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "sqlite-with-gcov__20261113-170805__APbVbRr",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "sqlite-with-gcov__20261113-170814__gjHxxAT",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    }
+   ]
+  },
+  "torch-pipeline-parallelism": {
+   "passes": 0,
+   "counted": 16,
+   "successes": 0,
+   "attempts": 16,
+   "no_verdict": 0,
+   "episodes": [
+    {
+     "trial": "torch-pipeline-parallelism__20261113-170838__wHpagnq",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "torch-pipeline-parallelism__20261113-170840__BpPLMr5",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "torch-pipeline-parallelism__20261113-170840__oW37yho",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "torch-pipeline-parallelism__20261113-170845__AWQE3op",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "torch-pipeline-parallelism__20261113-170853__vLCAWy7",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "torch-pipeline-parallelism__20261113-170903__45mq9No",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "torch-pipeline-parallelism__20261113-170903__gLpHWMA",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "torch-pipeline-parallelism__20261113-170930__tPdLkKF",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "torch-pipeline-parallelism__20261113-170946__BJTDVWh",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "torch-pipeline-parallelism__20261113-170954__LCG53dH",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "torch-pipeline-parallelism__20261113-171007__PJ6k7Sw",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "torch-pipeline-parallelism__20261113-171025__XEZD8Rb",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "torch-pipeline-parallelism__20261113-171037__PyqwA5j",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "torch-pipeline-parallelism__20261113-171037__c6aLqKv",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "torch-pipeline-parallelism__20261113-171047__C5eHTvi",
+     "end_reason": "submitted",
+     "verdict": "PROGRESS",
+     "status": "fail:submitted:PROGRESS"
+    },
+    {
+     "trial": "torch-pipeline-parallelism__20261113-171052__GAV9tN4",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    }
+   ]
+  },
+  "torch-tensor-parallelism": {
+   "passes": 0,
+   "counted": 16,
+   "successes": 0,
+   "attempts": 16,
+   "no_verdict": 0,
+   "episodes": [
+    {
+     "trial": "torch-tensor-parallelism__20261113-171136__qNfCkFC",
+     "end_reason": "tail_cut",
+     "verdict": "PROGRESS",
+     "status": "fail_cut"
+    },
+    {
+     "trial": "torch-tensor-parallelism__20261113-171142__omdHhXS",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "torch-tensor-parallelism__20261113-171153__NgmydJB",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "torch-tensor-parallelism__20261113-171156__UVYK6n6",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "torch-tensor-parallelism__20261113-171200__Maia7MP",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "torch-tensor-parallelism__20261113-171203__6EedU6X",
+     "end_reason": "tail_cut",
+     "verdict": "PROGRESS",
+     "status": "fail_cut"
+    },
+    {
+     "trial": "torch-tensor-parallelism__20261113-171245__hRiri2m",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "torch-tensor-parallelism__20261113-171254__JM7Qajf",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "torch-tensor-parallelism__20261113-171257__Un5Hjaq",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "torch-tensor-parallelism__20261113-171307__zHHQ6L4",
+     "end_reason": "tail_cut",
+     "verdict": "PROGRESS",
+     "status": "fail_cut"
+    },
+    {
+     "trial": "torch-tensor-parallelism__20261113-171318__ManG9F2",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "torch-tensor-parallelism__20261113-171320__EWQFVhR",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "torch-tensor-parallelism__20261113-171327__CgRYTBM",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "torch-tensor-parallelism__20261113-171338__QCYBig2",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "torch-tensor-parallelism__20261113-171340__8oGMkJj",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "torch-tensor-parallelism__20261113-171347__fg2NgUU",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    }
+   ]
+  },
+  "vulnerable-secret": {
+   "passes": 3,
+   "counted": 16,
+   "successes": 3,
+   "attempts": 16,
+   "no_verdict": 0,
+   "episodes": [
+    {
+     "trial": "vulnerable-secret__20261113-171352__FovMs7P",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "vulnerable-secret__20261113-171354__PhCVZrm",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "vulnerable-secret__20261113-171404__AkWDk8G",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "vulnerable-secret__20261113-171438__PaW6EmY",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "vulnerable-secret__20261113-171447__GTfxFYD",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "vulnerable-secret__20261113-171457__9BYcYMy",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "vulnerable-secret__20261113-171503__LGdPe9h",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "vulnerable-secret__20261113-171531__jPqBNZY",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "vulnerable-secret__20261113-171609__iV7RYBc",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "vulnerable-secret__20261113-171614__dGTkx8D",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "vulnerable-secret__20261113-171627__6FuHLtK",
+     "end_reason": "context_limit",
+     "verdict": "PROGRESS",
+     "status": "fail:context_limit:PROGRESS"
+    },
+    {
+     "trial": "vulnerable-secret__20261113-171632__F9EV6TJ",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "vulnerable-secret__20261113-171736__S8iu7mg",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "vulnerable-secret__20261113-171751__5AH4wHF",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "vulnerable-secret__20261113-171823__QL4Dt69",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "vulnerable-secret__20261113-171847__McfVzgy",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    }
+   ]
+  },
+  "overfull-hbox": {
+   "passes": 2,
+   "counted": 16,
+   "successes": 2,
+   "attempts": 16,
+   "no_verdict": 0,
+   "episodes": [
+    {
+     "trial": "overfull-hbox__20261113-171932__H6SKRfF",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "overfull-hbox__20261113-171945__TNmNZsk",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "overfull-hbox__20261113-172018__2bUYBQx",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "overfull-hbox__20261113-172032__XN8JAfd",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "overfull-hbox__20261113-172047__3K8WbiW",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "overfull-hbox__20261113-172111__AMh6tnG",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "overfull-hbox__20261113-172121__Tak5oL9",
+     "end_reason": "context_limit",
+     "verdict": "BORDERLINE",
+     "status": "fail:context_limit:BORDERLINE"
+    },
+    {
+     "trial": "overfull-hbox__20261113-172127__kbbuozv",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "overfull-hbox__20261113-172135__jNwPrK3",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "overfull-hbox__20261113-172145__J8Ty23P",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "overfull-hbox__20261113-172156__pfrg5Ek",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "overfull-hbox__20261113-172217__ZCRf52k",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "overfull-hbox__20261113-172219__ZGVwr7k",
+     "end_reason": "format_error",
+     "verdict": "LOOP",
+     "status": "fail:format_error:LOOP"
+    },
+    {
+     "trial": "overfull-hbox__20261113-172238__KEysjQA",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "overfull-hbox__20261113-172238__XhHgv5H",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    },
+    {
+     "trial": "overfull-hbox__20261113-172240__3PWTLCq",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "fail:submitted"
+    }
+   ]
+  },
+  "modernize-scientific-stack": {
+   "passes": 16,
+   "counted": 16,
+   "successes": 16,
+   "attempts": 16,
+   "no_verdict": 0,
+   "episodes": [
+    {
+     "trial": "modernize-scientific-stack__20261113-172255__4nW6TSB",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "modernize-scientific-stack__20261113-172305__UqvqeGM",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "modernize-scientific-stack__20261113-172323__8eXE6BG",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "modernize-scientific-stack__20261113-172409__6xWCM4s",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "modernize-scientific-stack__20261113-172409__ZzePWVQ",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "modernize-scientific-stack__20261113-172413__EwYmAhG",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "modernize-scientific-stack__20261113-172418__ETcspzE",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "modernize-scientific-stack__20261113-172418__rTAcnmh",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "modernize-scientific-stack__20261113-172429__76AnTLL",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "modernize-scientific-stack__20261113-172458__5GgWfLW",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "modernize-scientific-stack__20261113-172500__6S3edhw",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "modernize-scientific-stack__20261113-172600__83atyaZ",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "modernize-scientific-stack__20261113-172603__GYmhtSg",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "modernize-scientific-stack__20261113-172606__9QcG7dk",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "modernize-scientific-stack__20261113-172614__ZA9TRA3",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    },
+    {
+     "trial": "modernize-scientific-stack__20261113-172652__nUec6iu",
+     "end_reason": "submitted",
+     "verdict": null,
+     "status": "pass"
+    }
+   ]
+  }
+ }
+}

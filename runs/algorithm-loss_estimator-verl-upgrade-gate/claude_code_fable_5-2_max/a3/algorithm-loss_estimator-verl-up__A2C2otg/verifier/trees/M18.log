@@ -1,0 +1,12 @@
+upgrade gate: 9 recipes from /app/recipes, recorded steps from /app/dumps
+candidate: verl 0.9.1 at /var/tmp/verl-candidates/verl-e1674f1881
+reference: verl 0.9.1 at /opt/verl
+FAIL: the recipes would not train the same way on this tree (7 finding(s)):
+  - sql_bypass_is/step_00947: actor optimizer step 1/4: 16 row(s) get different log_probs weights; e.g. row q094702e05a_1_0 [log_probs]: weights scaled by 1.00079 (max |diff| 9.2e-08, largest weight in the step 0.00015)
+  - sql_bypass_is/step_00947: actor optimizer step 2/4: 15 row(s) get different log_probs weights; e.g. row q094706c5a1_1_0 [log_probs]: weights scaled by 0.999361 (max |diff| 6.65e-08, largest weight in the step 0.000104)
+  - sql_bypass_is/step_00947: actor optimizer step 3/4: 16 row(s) get different log_probs weights; e.g. row q094711d3a4_0_0 [log_probs]: weights scaled by 1.0026 (max |diff| 1.55e-07, largest weight in the step 0.000107)
+  - sql_bypass_is/step_00947: actor optimizer step 4/4: 15 row(s) get different log_probs weights; e.g. row q09471455ae_0_0 [log_probs]: weights scaled by 1.00071 (max |diff| 3.5e-08, largest weight in the step 5.77e-05)
+  - sql_bypass_is/step_00948: actor optimizer step 1/4: 14 row(s) get different log_probs weights; e.g. row q0948024652_2_0 [log_probs]: weights scaled by 0.999825 (max |diff| 1.13e-08, largest weight in the step 7.09e-05)
+  - sql_bypass_is/step_00948: actor optimizer step 2/4: 16 row(s) get different log_probs weights; e.g. row q094806cb6a_2_0 [log_probs]: weights scaled by 0.999341 (max |diff| 6.12e-08, largest weight in the step 9.3e-05)
+  - sql_bypass_is: 9 more optimizer step(s) differ
+(76s)

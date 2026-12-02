@@ -1,0 +1,58 @@
+{
+    "job_name": "fableoe-ccf-zero_pass-zero-signal-hill-climb-a3",
+    "jobs_dir": "<internal>/jobs",
+    "n_concurrent_trials": 1,
+    "environment": {
+        "type": "modal",
+        "extra_allowed_hosts": [
+            "pypi.org",
+            "files.pythonhosted.org",
+            "astral.sh",
+            "github.com",
+            "objects.githubusercontent.com",
+            "release-assets.githubusercontent.com",
+            "raw.githubusercontent.com",
+            "deb.debian.org",
+            "security.debian.org",
+            "archive.ubuntu.com",
+            "security.ubuntu.com",
+            "registry.npmjs.org",
+            "nodejs.org",
+            "deb.nodesource.com",
+            "storage.googleapis.com",
+            "downloads.claude.ai",
+            "claude.ai",
+            "x.ai",
+            "antigravity.google",
+            "antigravity-cli-auto-updater-974169037036.us-central1.run.app",
+            "internal-host.invalid",
+            "*.archive.ubuntu.com",
+            "ports.ubuntu.com",
+            "dev.meta.ai",
+            "api.meta.ai",
+            "lookaside.facebook.com"
+        ]
+    },
+    "agents": [
+        {
+            "name": "api_claude_code:ApiClaudeCode",
+            "model_name": "claude-fable-5-2",
+            "extra_allowed_hosts": [
+                "api.anthropic.com",
+                "claude.ai"
+            ],
+            "kwargs": {
+                "reasoning_effort": "max",
+                "version": "2.1.321"
+            },
+            "env": {
+                "ANTHROPIC_API_KEY": "<redacted>"
+            }
+        }
+    ],
+    "datasets": [
+        {
+            "path": "<internal>/ds_fableoe/algorithm-zero_pass-zero-signal-hill-climb"
+        }
+    ]
+}

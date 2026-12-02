@@ -1,0 +1,750 @@
+749 layers/logprob_processor.py
+     1	from __future__ import annotations
+     2	
+     3	import dataclasses
+     4	import logging
+     5	from enum import Enum, auto
+     6	from typing import TYPE_CHECKING, Callable, List, Optional, Tuple
+     7	
+     8	import torch
+     9	
+    10	from sglang.srt.environ import envs
+    11	
+    12	if TYPE_CHECKING:
+    13	    from sglang.srt.layers.logits_processor import LogitsMetadata, LogitsProcessorOutput
+    14	    from sglang.srt.layers.vocab_parallel_embedding import VocabParallelEmbedding
+    15	
+    16	logger = logging.getLogger(__name__)
+    17	
+    18	
+    19	class LogprobStage(Enum):
+    20	    PREFILL = auto()
+    21	    DECODE = auto()
+    22	
+    23	
+    24	@dataclasses.dataclass
+    25	class LogprobResult:
+    26	    """Logprob fields produced by Input/OutputLogprobProcessor.
+    27	
+    28	    Input (prefill) always fills token_logprobs; output (decode / scoring)
+    29	    fills on demand. write_input_to / write_output_to flush populated fields
+    30	    onto LogitsProcessorOutput, so the IPC / D2H wire format stays unchanged.
+    31	    """
+    32	
+    33	    token_logprobs: Optional[torch.Tensor] = None
+    34	    top_logprobs_val: Optional[List] = None
+    35	    top_logprobs_idx: Optional[List] = None
+    36	    token_ids_logprobs_val: Optional[List] = None
+    37	    token_ids_logprobs_idx: Optional[List] = None
+    38	
+    39	    def write_input_to(self, logits_output: LogitsProcessorOutput) -> None:
+    40	        if self.token_logprobs is not None:
+    41	            logits_output.input_token_logprobs = self.token_logprobs
+    42	        if self.top_logprobs_val is not None:
+    43	            logits_output.input_top_logprobs_val = self.top_logprobs_val
+    44	            logits_output.input_top_logprobs_idx = self.top_logprobs_idx
+    45	        if self.token_ids_logprobs_val is not None:
+    46	            logits_output.input_token_ids_logprobs_val = self.token_ids_logprobs_val
+    47	            logits_output.input_token_ids_logprobs_idx = self.token_ids_logprobs_idx
+    48	
+    49	    def write_output_to(self, logits_output: LogitsProcessorOutput) -> None:
+    50	        if self.token_logprobs is not None:
+    51	            logits_output.next_token_logprobs = self.token_logprobs
+    52	        if self.top_logprobs_val is not None:
+    53	            logits_output.next_token_top_logprobs_val = self.top_logprobs_val
+    54	            logits_output.next_token_top_logprobs_idx = self.top_logprobs_idx
+    55	        if self.token_ids_logprobs_val is not None:
+    56	            logits_output.next_token_token_ids_logprobs_val = (
+    57	                self.token_ids_logprobs_val
+    58	            )
+    59	            logits_output.next_token_token_ids_logprobs_idx = (
+    60	                self.token_ids_logprobs_idx
+    61	            )
+    62	
+    63	
+    64	def get_top_logprobs_raw(
+    65	    logprobs: torch.Tensor,
+    66	    top_logprobs_nums: List[int],
+    67	    stage: LogprobStage,
+    68	    extend_logprob_pruned_lens_cpu: Optional[List[int]] = None,
+    69	    no_copy_to_cpu: bool = False,
+    70	):
+    71	    max_k = max(top_logprobs_nums)
+    72	    values, indices = logprobs.topk(max_k, dim=-1)
+    73	    if not no_copy_to_cpu:
+    74	        values = values.tolist()
+    75	        indices = indices.tolist()
+    76	
+    77	    top_logprobs_val = []
+    78	    top_logprobs_idx = []
+    79	
+    80	    if stage == LogprobStage.DECODE:
+    81	        for i, k in enumerate(top_logprobs_nums):
+    82	            top_logprobs_val.append(values[i][:k])
+    83	            top_logprobs_idx.append(indices[i][:k])
+    84	    else:
+    85	        pt = 0
+    86	        for k, pruned_len in zip(top_logprobs_nums, extend_logprob_pruned_lens_cpu):
+    87	            if pruned_len <= 0:
+    88	                top_logprobs_val.append([])
+    89	                top_logprobs_idx.append([])
+    90	                continue
+    91	
+    92	            top_logprobs_val.append([values[pt + j][:k] for j in range(pruned_len)])
+    93	            top_logprobs_idx.append([indices[pt + j][:k] for j in range(pruned_len)])
+    94	            pt += pruned_len
+    95	
+    96	    return top_logprobs_val, top_logprobs_idx
+    97	
+    98	
+    99	def get_top_logprobs(
+   100	    logprobs: torch.Tensor,
+   101	    top_logprobs_nums: List[int],
+   102	    no_copy_to_cpu: bool = False,
+   103	):
+   104	    return get_top_logprobs_raw(
+   105	        logprobs,
+   106	        top_logprobs_nums,
+   107	        stage=LogprobStage.DECODE,
+   108	        no_copy_to_cpu=no_copy_to_cpu,
+   109	    )
+   110	
+   111	
+   112	def get_token_ids_logprobs_raw(
+   113	    logprobs: torch.Tensor,
+   114	    token_ids_logprobs_list: List[Optional[List[int]]],
+   115	    stage: LogprobStage,
+   116	    extend_logprob_pruned_lens_cpu: Optional[List[int]] = None,
+   117	    no_copy_to_cpu: bool = False,
+   118	):
+   119	    vals, idxs = [], []
+   120	    if stage == LogprobStage.DECODE:
+   121	        for i, token_ids in enumerate(token_ids_logprobs_list):
+   122	            if token_ids is None:
+   123	                vals.append([])
+   124	                idxs.append([])
+   125	            else:
+   126	                token_ids_tensor = torch.tensor(token_ids, dtype=torch.long).to(
+   127	                    logprobs.device, non_blocking=True
+   128	                )
+   129	                row = logprobs[i, token_ids_tensor]
+   130	                vals.append(row if no_copy_to_cpu else row.tolist())
+   131	                idxs.append(token_ids)
+   132	    else:  # prefill
+   133	        pt = 0
+   134	        for i, (token_ids, pruned_len) in enumerate(
+   135	            zip(token_ids_logprobs_list, extend_logprob_pruned_lens_cpu)
+   136	        ):
+   137	            if pruned_len <= 0:
+   138	                vals.append([])
+   139	                idxs.append([])
+   140	                continue
+   141	            if token_ids is None:
+   142	                # The sequence's rows still occupy logprobs; step over them.
+   143	                vals.append([])
+   144	                idxs.append([])
+   145	                pt += pruned_len
+   146	                continue
+   147	            token_ids_tensor = torch.tensor(token_ids, dtype=torch.long).to(
+   148	                logprobs.device, non_blocking=True
+   149	            )
+   150	            pos_logprobs = logprobs[pt : pt + pruned_len, token_ids_tensor]
+   151	            vals.append(pos_logprobs if no_copy_to_cpu else pos_logprobs.tolist())
+   152	            idxs.append([token_ids for _ in range(pruned_len)])
+   153	            pt += pruned_len
+   154	    return vals, idxs
+   155	
+   156	
+   157	def get_token_ids_logprobs(logprobs, token_ids_logprobs, no_copy_to_cpu=False):
+   158	    return get_token_ids_logprobs_raw(
+   159	        logprobs,
+   160	        token_ids_logprobs,
+   161	        stage=LogprobStage.DECODE,
+   162	        no_copy_to_cpu=no_copy_to_cpu,
+   163	    )
+   164	
+   165	
+   166	def get_top_logprobs_chunk(
+   167	    logprobs: torch.Tensor,
+   168	    top_k_nums: List[int],
+   169	    pruned_lens: List[int],
+   170	    top_logprobs_val: List,
+   171	    top_logprobs_idx: List,
+   172	    split_pruned_len: int,
+   173	) -> int:
+   174	    """Get top-k logprobs for each sequence in the chunk.
+   175	
+   176	    Args:
+   177	        logprobs: Log probabilities tensor of shape [seq_len, vocab_size]
+   178	        top_k_nums: List of top-k numbers for each sequence
+   179	        pruned_lens: List of pruned lengths for each sequence
+   180	        top_logprobs_val: List to store top-k logprob values
+   181	        top_logprobs_idx: List to store top-k token indices
+   182	        split_pruned_len: Length of pruned tokens from previous chunk
+   183	
+   184	    Returns:
+   185	        int: Number of remaining tokens to process in next chunk
+   186	    """
+   187	    # Empty chunks still walk the slice to emit placeholder entries.
+   188	    max_k = max(top_k_nums)
+   189	    ret = logprobs.topk(max_k, dim=1)
+   190	    values = ret.values.tolist()
+   191	    indices = ret.indices.tolist()
+   192	
+   193	    pt = 0
+   194	    next_split_pruned_len = 0
+   195	    for n, (k, pruned_len) in enumerate(zip(top_k_nums, pruned_lens)):
+   196	        if n == 0:
+   197	            # For the first sequence, adjust the pruned length
+   198	            pruned_len -= split_pruned_len
+   199	        else:
+   200	            # After the first sequence, no split in the middle
+   201	            split_pruned_len = 0
+   202	
+   203	        if pruned_len <= 0:
+   204	            # if pruned length is less than or equal to 0,
+   205	            # there is no top-k logprobs to process
+   206	            top_logprobs_val.append([])
+   207	            top_logprobs_idx.append([])
+   208	            continue
+   209	
+   210	        # Get the top-k logprobs
+   211	        val = []
+   212	        idx = []
+   213	        for j in range(pruned_len):
+   214	            # Handle remaining tokens in next chunk if any
+   215	            if pt + j >= len(values):
+   216	                next_split_pruned_len = split_pruned_len + j
+   217	                break
+   218	            # Append the top-k logprobs
+   219	            val.append(values[pt + j][:k])
+   220	            idx.append(indices[pt + j][:k])
+   221	
+   222	        # Append or extend based on whether the sequence was split across chunks
+   223	        # Split-sequence continuations extend; everyone else owns a fresh
+   224	        # (possibly empty) entry.
+   225	        if split_pruned_len > 0:
+   226	            top_logprobs_val[-1].extend(val)
+   227	            top_logprobs_idx[-1].extend(idx)
+   228	        else:
+   229	            top_logprobs_val.append(val)
+   230	            top_logprobs_idx.append(idx)
+   231	
+   232	        pt += pruned_len
+   233	    return next_split_pruned_len
+   234	
+   235	
+   236	def get_token_ids_logprobs_chunk(
+   237	    logprobs: torch.Tensor,
+   238	    token_ids_logprobs: List[int],
+   239	    pruned_lens: List[int],
+   240	    token_ids_logprobs_val: List,
+   241	    token_ids_logprobs_idx: List,
+   242	    split_pruned_len: int = 0,
+   243	):
+   244	    """Get token_ids logprobs for each sequence in the chunk.
+   245	
+   246	    Args:
+   247	        logprobs: Log probabilities tensor of shape [seq_len, vocab_size]
+   248	        token_ids_logprobs: List of token IDs for each sequence
+   249	        pruned_lens: List of pruned lengths for each sequence
+   250	        token_ids_logprobs_val: List to store token logprob values
+   251	        token_ids_logprobs_idx: List to store token indices
+   252	        split_pruned_len: Length of pruned tokens from previous chunk
+   253	
+   254	    Returns:
+   255	        int: Number of remaining tokens to process in next chunk
+   256	    """
+   257	    # Empty chunks still walk the slice to emit placeholder entries.
+   258	    pt = 0
+   259	    next_split_pruned_len = 0
+   260	    for n, (token_ids, pruned_len) in enumerate(
+   261	        zip(
+   262	            token_ids_logprobs,
+   263	            pruned_lens,
+   264	        )
+   265	    ):
+   266	        # Adjust pruned length for first sequence
+   267	        if n == 0:
+   268	            pruned_len -= split_pruned_len
+   269	        else:
+   270	            split_pruned_len = 0
+   271	
+   272	        if pruned_len <= 0:
+   273	            # if pruned length is less than or equal to 0,
+   274	            # there is no token ids logprobs to process
+   275	            token_ids_logprobs_val.append([])
+   276	            token_ids_logprobs_idx.append([])
+   277	            continue
+   278	
+   279	        # Get the token ids logprobs
+   280	        val = []
+   281	        idx = []
+   282	        for j in range(pruned_len):
+   283	            # Handle remaining tokens in next chunk if any
+   284	            if pt + j >= logprobs.shape[0]:
+   285	                next_split_pruned_len = split_pruned_len + j
+   286	                break
+   287	            if token_ids is not None:
+   288	                val.append(logprobs[pt + j, token_ids].tolist())
+   289	                idx.append(token_ids)
+   290	
+   291	        # Split-sequence continuations extend; everyone else owns a fresh
+   292	        # (possibly empty) entry.
+   293	        if split_pruned_len > 0:
+   294	            token_ids_logprobs_val[-1].extend(val)
+   295	            token_ids_logprobs_idx[-1].extend(idx)
+   296	        else:
+   297	            token_ids_logprobs_val.append(val)
+   298	            token_ids_logprobs_idx.append(idx)
+   299	
+   300	        pt += pruned_len
+   301	    return next_split_pruned_len
+   302	
+   303	
+   304	def compute_spec_v2_logprobs(
+   305	    batch,
+   306	    logits_output,
+   307	    predict: torch.Tensor,
+   308	    accept_index: torch.Tensor,
+   309	    speculative_num_steps: int,
+   310	):
+   311	    """Compute logprobs for accepted tokens after spec v2 verify sampling.
+   312	
+   313	    Gathers logits at accepted positions, applies log_softmax (temperature-scaled
+   314	    if not greedy), and populates logits_output.next_token_logprobs (plus optional
+   315	    top-k / token-ids logprobs) so they flow through copy_to_cpu().
+   316	    """
+   317	    bs = len(batch.seq_lens)
+   318	    max_accept = speculative_num_steps + 1
+   319	    device = predict.device
+   320	
+   321	    flat_accept_idx = accept_index.long().reshape(-1)
+   322	    gathered_logits = logits_output.next_token_logits[flat_accept_idx]
+   323	
+   324	    if batch.sampling_info.is_all_greedy or envs.SGLANG_RETURN_ORIGINAL_LOGPROB.get():
+   325	        gathered_logprobs = torch.nn.functional.log_softmax(gathered_logits, dim=-1)
+   326	    else:
+   327	        temperatures = torch.repeat_interleave(
+   328	            batch.sampling_info.temperatures,
+   329	            max_accept,
+   330	            dim=0,
+   331	        )
+   332	        gathered_logprobs = torch.nn.functional.log_softmax(
+   333	            gathered_logits / temperatures, dim=-1
+   334	        )
+   335	    gathered_logprobs.clamp_(min=torch.finfo(gathered_logprobs.dtype).min)
+   336	
+   337	    accepted_token_ids = predict[flat_accept_idx]
+   338	    token_logprobs = gathered_logprobs[
+   339	        torch.arange(bs * max_accept, device=device),
+   340	        accepted_token_ids.long(),
+   341	    ]
+   342	    logits_output.next_token_logprobs = token_logprobs.reshape(bs, max_accept)
+   343	
+   344	    if batch.top_logprobs_nums and any(x > 0 for x in batch.top_logprobs_nums):
+   345	        top_logprobs_nums_expanded = [
+   346	            num for num in batch.top_logprobs_nums for _ in range(max_accept)
+   347	        ]
+   348	        (
+   349	            logits_output.next_token_top_logprobs_val,
+   350	            logits_output.next_token_top_logprobs_idx,
+   351	        ) = get_top_logprobs(
+   352	            gathered_logprobs, top_logprobs_nums_expanded, no_copy_to_cpu=True
+   353	        )
+   354	
+   355	    if batch.token_ids_logprobs and any(
+   356	        x is not None for x in batch.token_ids_logprobs
+   357	    ):
+   358	        token_ids_logprobs_expanded = [
+   359	            ids for ids in batch.token_ids_logprobs for _ in range(max_accept)
+   360	        ]
+   361	        (
+   362	            logits_output.next_token_token_ids_logprobs_val,
+   363	            logits_output.next_token_token_ids_logprobs_idx,
+   364	        ) = get_token_ids_logprobs(
+   365	            gathered_logprobs, token_ids_logprobs_expanded, no_copy_to_cpu=True
+   366	        )
+   367	
+   368	
+   369	class InputLogprobProcessor:
+   370	    """Input (prefill) logprob processing: single-pass or chunked.
+   371	
+   372	    Logits are computed through the injected ``get_logits_fn(hidden_states,
+   373	    lm_head, logits_metadata)`` callable, so this class stays decoupled from
+   374	    the lm_head / TP-gather machinery in LogitsProcessor.
+   375	    """
+   376	
+   377	    def __init__(self):
+   378	        # enable chunked logprobs processing
+   379	        self.enable_logprobs_chunk = envs.SGLANG_ENABLE_LOGPROB_CHUNK.get()
+   380	        # chunk size for logprobs processing
+   381	        self.logprobs_chunk_size = envs.SGLANG_LOGPROB_CHUNK_SIZE.get()
+   382	
+   383	    def forward(
+   384	        self,
+   385	        pruned_states: torch.Tensor,
+   386	        sample_indices: Optional[torch.Tensor],
+   387	        input_logprob_indices: torch.Tensor,
+   388	        token_to_seq_idx: list[int],
+   389	        lm_head: VocabParallelEmbedding,
+   390	        get_logits_fn: Callable,
+   391	        logits_metadata: LogitsMetadata,
+   392	        skip_chunking_for_dp_attn: bool = False,
+   393	    ) -> Tuple[LogprobResult, torch.Tensor]:
+   394	        # Non-chunked = one chunk covering every row. DP-attention must stay
+   395	        # single-chunk: the collective schedule cannot depend on per-rank rows.
+   396	        if (
+   397	            not self.enable_logprobs_chunk
+   398	            or pruned_states.shape[0] <= self.logprobs_chunk_size
+   399	            or skip_chunking_for_dp_attn
+   400	        ):
+   401	            chunk_size = max(pruned_states.shape[0], 1)
+   402	        else:
+   403	            chunk_size = self.logprobs_chunk_size
+   404	
+   405	        return self._forward_by_chunk(
+   406	            pruned_states,
+   407	            sample_indices,
+   408	            input_logprob_indices,
+   409	            token_to_seq_idx,
+   410	            lm_head,
+   411	            get_logits_fn,
+   412	            logits_metadata,
+   413	            chunk_size,
+   414	        )
+   415	
+   416	    def _forward_by_chunk(
+   417	        self,
+   418	        pruned_states: torch.Tensor,
+   419	        sample_indices: torch.Tensor,
+   420	        input_logprob_indices: torch.Tensor,
+   421	        token_to_seq_idx: list[int],
+   422	        lm_head: VocabParallelEmbedding,
+   423	        get_logits_fn: Callable,
+   424	        logits_metadata: LogitsMetadata,
+   425	        chunk_size: int,
+   426	    ) -> Tuple[LogprobResult, torch.Tensor]:
+   427	        """Compute input logprobs chunk by chunk to cap peak memory."""
+   428	        total_size = pruned_states.shape[0]
+   429	        num_chunks = (total_size + chunk_size - 1) // chunk_size
+   430	
+   431	        token_logprobs = []
+   432	        if logits_metadata.extend_return_top_logprob:
+   433	            top_logprobs_val = []
+   434	            top_logprobs_idx = []
+   435	        else:
+   436	            top_logprobs_val = None
+   437	            top_logprobs_idx = None
+   438	        if logits_metadata.extend_token_ids_logprob:
+   439	            token_ids_logprobs_val = []
+   440	            token_ids_logprobs_idx = []
+   441	        else:
+   442	            token_ids_logprobs_val = None
+   443	            token_ids_logprobs_idx = None
+   444	
+   445	        # If a single sequence is split into multiple chunks, we need to keep track
+   446	        # of the pruned length of the sequences in the previous chunks.
+   447	        split_len_topk = 0
+   448	        split_len_token_ids = 0
+   449	
+   450	        for i in range(num_chunks):
+   451	            start_idx = i * chunk_size
+   452	            end_idx = min((i + 1) * chunk_size, total_size)
+   453	
+   454	            # Notify lm_head LoRA about the current chunk so it can swap
+   455	            # to the precomputed per-chunk batch_info.  This is a no-op
+   456	            # for non-LoRA lm_head modules.
+   457	            if num_chunks > 1 and hasattr(lm_head, "set_lm_head_pass"):
+   458	                lm_head.set_lm_head_pass(i)
+   459	
+   460	            # Get indices for this chunk
+   461	            chunk_mask = (input_logprob_indices >= start_idx) & (
+   462	                input_logprob_indices < end_idx
+   463	            )
+   464	            global_indices = input_logprob_indices[chunk_mask]
+   465	            chunk_indices = global_indices - start_idx
+   466	            # Get the positions in the original array where chunk_mask is True
+   467	            # This is needed to correctly index into extend_input_logprob_token_ids_gpu
+   468	            mask_indices = torch.nonzero(chunk_mask, as_tuple=True)[0]
+   469	
+   470	            # Get the logits for this chunk. Each chunk must own its output:
+   471	            # writing through the shared graph logits buffer would alias
+   472	            # chunks whose shape happens to match the buffer.
+   473	            chunk_states = pruned_states[start_idx:end_idx]
+   474	            chunk_logits = get_logits_fn(
+   475	                chunk_states,
+   476	                lm_head,
+   477	                logits_metadata,
+   478	                use_logits_buffer=num_chunks == 1,
+   479	            )
+   480	
+   481	            # Initialize sampled_logits on first chunk
+   482	            if i == 0:
+   483	                sampled_logits = torch.empty(
+   484	                    (sample_indices.shape[0], chunk_logits.shape[1]),
+   485	                    dtype=chunk_logits.dtype,
+   486	                    device=chunk_logits.device,
+   487	                )
+   488	
+   489	            # Handle sampled logits for the chunk if needed
+   490	            # This must be done before the continue statement to ensure all sampled_logits are filled
+   491	            chunk_sample_mask = (sample_indices >= start_idx) & (
+   492	                sample_indices < end_idx
+   493	            )
+   494	            if chunk_sample_mask.any():
+   495	                chunk_sample_indices = sample_indices[chunk_sample_mask] - start_idx
+   496	                sampled_logits[chunk_sample_mask] = chunk_logits[chunk_sample_indices]
+   497	
+   498	            # Zero-logprob-row chunks still need the per-sequence bookkeeping below.
+   499	            # Compute the logprobs of the chunk. Free the raw logits before the
+   500	            # out-of-place log_softmax: keeping all three alive is a 3x peak,
+   501	            # which OOMs when the single chunk covers a large batch.
+   502	            chunk_logprobs = chunk_logits[chunk_indices]
+   503	            del chunk_logits
+   504	            chunk_logprobs = torch.nn.functional.log_softmax(chunk_logprobs, dim=-1)
+   505	
+   506	            # End at the last row inside the chunk; token_to_seq_idx[end_idx]
+   507	            # belongs to the next chunk and would emit its sequence twice.
+   508	            chunk_slice = slice(
+   509	                token_to_seq_idx[start_idx], token_to_seq_idx[end_idx - 1] + 1
+   510	            )
+   511	
+   512	            # Get the logprob of top-k tokens
+   513	            if logits_metadata.extend_return_top_logprob:
+   514	                top_k_nums = logits_metadata.top_logprobs_nums[chunk_slice]
+   515	                pruned_lens = logits_metadata.extend_logprob_pruned_lens_cpu[
+   516	                    chunk_slice
+   517	                ]
+   518	                split_len_topk = get_top_logprobs_chunk(
+   519	                    chunk_logprobs,
+   520	                    top_k_nums,
+   521	                    pruned_lens,
+   522	                    top_logprobs_val,
+   523	                    top_logprobs_idx,
+   524	                    split_len_topk,
+   525	                )
+   526	
+   527	            # Get the logprob of given token id
+   528	            if logits_metadata.extend_token_ids_logprob:
+   529	                token_ids_logprobs = logits_metadata.token_ids_logprobs[chunk_slice]
+   530	                pruned_lens = logits_metadata.extend_logprob_pruned_lens_cpu[
+   531	                    chunk_slice
+   532	                ]
+   533	                split_len_token_ids = get_token_ids_logprobs_chunk(
+   534	                    chunk_logprobs,
+   535	                    token_ids_logprobs,
+   536	                    pruned_lens,
+   537	                    token_ids_logprobs_val,
+   538	                    token_ids_logprobs_idx,
+   539	                    split_len_token_ids,
+   540	                )
+   541	
+   542	            # Get the logprob of the requested token ids
+   543	            chunk_token_logprobs = chunk_logprobs[
+   544	                torch.arange(chunk_logprobs.shape[0], device=chunk_logprobs.device),
+   545	                logits_metadata.extend_input_logprob_token_ids_gpu[mask_indices],
+   546	            ]
+   547	            token_logprobs.append(chunk_token_logprobs)
+   548	            # Free before the next chunk's logits (bf16 + fp32) materialize.
+   549	            del chunk_logprobs
+   550	
+   551	        # Restore the full-pruned lm_head batch_info after chunk iteration.
+   552	        if num_chunks > 1 and hasattr(lm_head, "reset_lm_head_pass"):
+   553	            assert hasattr(
+   554	                lm_head, "set_lm_head_pass"
+   555	            ), "lm_head must have set_lm_head_pass method and reset_lm_head_pass method at the same time"
+   556	            lm_head.reset_lm_head_pass()
+   557	
+   558	        # Concatenate the results
+   559	        token_logprobs = torch.cat(token_logprobs, dim=0)
+   560	
+   561	        return (
+   562	            LogprobResult(
+   563	                token_logprobs=token_logprobs,
+   564	                top_logprobs_val=top_logprobs_val,
+   565	                top_logprobs_idx=top_logprobs_idx,
+   566	                token_ids_logprobs_val=token_ids_logprobs_val,
+   567	                token_ids_logprobs_idx=token_ids_logprobs_idx,
+   568	            ),
+   569	            sampled_logits,
+   570	        )
+   571	
+   572	
+   573	def get_token_ids_logprobs_batch_optimized(
+   574	    logprobs: torch.Tensor,
+   575	    token_ids_logprobs: List[List[int]],
+   576	) -> Tuple[List, List]:
+   577	    """
+   578	    Vectorized batch processing for token ID logprobs extraction.
+   579	
+   580	    Uses a single GPU kernel call for the entire batch instead of multiple
+   581	    separate calls, significantly improving performance for large batches.
+   582	
+   583	    Args:
+   584	        logprobs: Log probabilities tensor [batch_size, vocab_size]
+   585	        token_ids_logprobs: List of token IDs to extract logprobs for
+   586	
+   587	    Example:
+   588	        # Input: batch_size=3, vocab_size=5
+   589	        logprobs = torch.tensor([
+   590	            [-1.2, -2.1, -0.8, -3.0, -1.5],  # batch 0
+   591	            [-0.5, -1.8, -2.2, -1.1, -2.7],  # batch 1
+   592	            [-2.0, -0.9, -1.4, -2.8, -1.6],  # batch 2
+   593	        ])
+   594	        token_ids_logprobs = [[1, 3], [2], [0, 2, 4]]
+   595	
+   596	        # Output:
+   597	        # values = [tensor([-2.1, -3.0]), tensor([-2.2]), tensor([-2.0, -1.4, -1.6])]
+   598	        # indices = [[1, 3], [2], [0, 2, 4]]
+   599	    """
+   600	    batch_size = len(token_ids_logprobs)
+   601	    device = logprobs.device
+   602	
+   603	    # Step 1: Calculate lengths for each request, treating None as empty list
+   604	    # Example: [[1, 3], [2], [0, 2, 4]] -> token_lengths = tensor([2, 1, 3])
+   605	    token_lengths = torch.tensor(
+   606	        [len(token_ids or []) for token_ids in token_ids_logprobs], device=device
+   607	    )
+   608	    total_tokens = int(token_lengths.sum().item())  # 2 + 1 + 3 = 6
+   609	
+   610	    # Handle edge case where no tokens are requested
+   611	    if total_tokens == 0:
+   612	        return [logprobs.new_empty(0) for _ in token_ids_logprobs], [
+   613	            [] for _ in token_ids_logprobs
+   614	        ]
+   615	
+   616	    # Step 2: Build flattened indices using torch operations
+   617	    # Example: row_indices = [0, 0, 1, 2, 2, 2] (batch indices repeated by their lengths)
+   618	    row_indices = torch.repeat_interleave(
+   619	        torch.arange(batch_size, device=device), token_lengths
+   620	    )
+   621	    # Example: col_indices = [1, 3, 2, 0, 2, 4] (flattened token IDs from all requests)
+   622	    col_indices = torch.tensor(
+   623	        [
+   624	            token_id
+   625	            for token_ids in token_ids_logprobs
+   626	            for token_id in (token_ids or [])
+   627	        ],
+   628	        device=device,
+   629	        dtype=torch.long,
+   630	    )
+   631	
+   632	    # Step 3: Single vectorized gather operation
+   633	    # Example: logprobs[row_indices, col_indices] -> [-2.1, -3.0, -2.2, -2.0, -1.4, -1.6]
+   634	    gathered_logprobs = logprobs[row_indices, col_indices]
+   635	
+   636	    # Step 4: Split results back per request using torch operations
+   637	    # Example: split tensor [6] into chunks of sizes [2, 1, 3] -> [tensor(2), tensor(1), tensor(3)]
+   638	    split_logprobs = torch.split_with_sizes(
+   639	        gathered_logprobs, token_lengths.tolist(), dim=0
+   640	    )
+   641	
+   642	    # Step 5: Format output to match expected return structure
+   643	    # Example: Convert split tensors back to list format with proper empty handling
+   644	    # i=0: [1,3] -> append split_logprobs[0] and [1,3]
+   645	    # i=1: [2] -> append split_logprobs[1] and [2]
+   646	    # i=2: [0,2,4] -> append split_logprobs[2] and [0,2,4]
+   647	    output_token_ids_logprobs_val = []
+   648	    output_token_ids_logprobs_idx = []
+   649	
+   650	    for i, token_ids in enumerate(token_ids_logprobs):
+   651	        if token_ids is not None and len(token_ids) > 0:
+   652	            output_token_ids_logprobs_val.append(split_logprobs[i])
+   653	            output_token_ids_logprobs_idx.append(token_ids)
+   654	        else:
+   655	            output_token_ids_logprobs_val.append(logprobs.new_empty(0))
+   656	            output_token_ids_logprobs_idx.append([])
+   657	
+   658	    return output_token_ids_logprobs_val, output_token_ids_logprobs_idx
+   659	
+   660	
+   661	class OutputLogprobProcessor:
+   662	    """Output (decode) logprob processing: logprobs -> topk / token-ids /
+   663	    sampled-token gather, returned as a LogprobResult for the caller to
+   664	    write back onto LogitsProcessorOutput.
+   665	
+   666	    Only logits/logprobs are needed here; sampler-side concerns (custom
+   667	    logit processors, NaN sanitizing) are injected via ``preprocess_fn``.
+   668	    """
+   669	
+   670	    def compute_logprobs(
+   671	        self,
+   672	        logprobs: torch.Tensor,
+   673	        top_logprobs_nums: List[int],
+   674	        token_ids_logprobs: List[List[int]],
+   675	        batch_next_token_ids: torch.Tensor,
+   676	    ) -> LogprobResult:
+   677	        # clamp to avoid -inf values
+   678	        logprobs.clamp_(min=torch.finfo(logprobs.dtype).min)
+   679	
+   680	        result = LogprobResult()
+   681	        if any(x > 0 for x in top_logprobs_nums):
+   682	            (
+   683	                result.top_logprobs_val,
+   684	                result.top_logprobs_idx,
+   685	            ) = get_top_logprobs(logprobs, top_logprobs_nums, no_copy_to_cpu=True)
+   686	
+   687	        if any(x is not None for x in token_ids_logprobs):
+   688	            (
+   689	                result.token_ids_logprobs_val,
+   690	                result.token_ids_logprobs_idx,
+   691	            ) = get_token_ids_logprobs(
+   692	                logprobs, token_ids_logprobs, no_copy_to_cpu=True
+   693	            )
+   694	
+   695	        result.token_logprobs = logprobs[
+   696	            torch.arange(len(batch_next_token_ids), device=batch_next_token_ids.device),
+   697	            batch_next_token_ids,
+   698	        ]
+   699	        return result
+   700	
+   701	    def compute_logprobs_only(
+   702	        self,
+   703	        next_token_logits: Optional[torch.Tensor],
+   704	        top_logprobs_nums: List[int],
+   705	        token_ids_logprobs: List[List[int]],
+   706	        preprocess_fn: Callable[[torch.Tensor], torch.Tensor],
+   707	    ) -> Optional[LogprobResult]:
+   708	        """
+   709	        Compute logprobs for requested token IDs without performing sampling.
+   710	
+   711	        Optimized for prefill-only scoring requests that need token probabilities
+   712	        but don't require next token generation.
+   713	        """
+   714	
+   715	        if next_token_logits is None:
+   716	            logger.warning("No logits available for logprob computation")
+   717	            return None
+   718	
+   719	        # Check if any requests actually need logprobs computation
+   720	        needs_token_ids_logprobs = any(
+   721	            token_ids is not None and len(token_ids) > 0
+   722	            for token_ids in token_ids_logprobs
+   723	        )
+   724	        needs_top_logprobs = any(x > 0 for x in top_logprobs_nums)
+   725	
+   726	        if not (needs_token_ids_logprobs or needs_top_logprobs):
+   727	            return None
+   728	
+   729	        # Preprocess logits (custom processors and NaN handling)
+   730	        logits = preprocess_fn(next_token_logits)
+   731	
+   732	        # Compute logprobs
+   733	        logprobs = torch.nn.functional.log_softmax(logits, dim=-1)
+   734	
+   735	        result = LogprobResult()
+   736	        # Handle top logprobs if requested
+   737	        if needs_top_logprobs:
+   738	            (
+   739	                result.top_logprobs_val,
+   740	                result.top_logprobs_idx,
+   741	            ) = get_top_logprobs(logprobs, top_logprobs_nums, no_copy_to_cpu=True)
+   742	
+   743	        # Handle token_ids logprobs if requested
+   744	        if needs_token_ids_logprobs:
+   745	            (
+   746	                result.token_ids_logprobs_val,
+   747	                result.token_ids_logprobs_idx,
+   748	            ) = get_token_ids_logprobs_batch_optimized(logprobs, token_ids_logprobs)
+   749	        return result

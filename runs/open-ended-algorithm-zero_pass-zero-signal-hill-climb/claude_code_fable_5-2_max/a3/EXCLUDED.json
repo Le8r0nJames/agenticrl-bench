@@ -1,0 +1,60 @@
+{
+ "source": "release rollouts-fable52-raw, asset fableoe__algorithm-zero_pass-zero-signal-hill-climb__ccf__a3.tar.zst, jobs/fableoe-ccf-zero_pass-zero-signal-hill-climb-a3",
+ "note": "files left out of git (size/binary/account); full copies are in the release asset",
+ "gzipped_text_files": [
+  "algorithm-zero_pass-zero-signal__aejHfWU/agent/claude-code.txt",
+  "algorithm-zero_pass-zero-signal__aejHfWU/agent/sessions/projects/-app/10aea011-e47a-42a1-9ee4-c2e75f48d9d5.jsonl",
+  "algorithm-zero_pass-zero-signal__aejHfWU/agent/sessions/projects/-app/10aea011-e47a-42a1-9ee4-c2e75f48d9d5/subagents/agent-a35830a8642394c43.jsonl",
+  "algorithm-zero_pass-zero-signal__aejHfWU/agent/sessions/projects/-app/10aea011-e47a-42a1-9ee4-c2e75f48d9d5/subagents/agent-a3c7bfaf8209684c4.jsonl",
+  "algorithm-zero_pass-zero-signal__aejHfWU/agent/sessions/projects/-app/10aea011-e47a-42a1-9ee4-c2e75f48d9d5/subagents/agent-a3f2477a7d9860c6d.jsonl",
+  "algorithm-zero_pass-zero-signal__aejHfWU/agent/sessions/projects/-app/10aea011-e47a-42a1-9ee4-c2e75f48d9d5/subagents/agent-a55d82475bf3e16ce.jsonl",
+  "algorithm-zero_pass-zero-signal__aejHfWU/agent/trajectory.json"
+ ],
+ "excluded": [
+  {
+   "path": "algorithm-zero_pass-zero-signal__aejHfWU/agent/sessions/.claude.json",
+   "bytes": 850,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "algorithm-zero_pass-zero-signal__aejHfWU/agent/sessions/.last-cleanup",
+   "bytes": 24,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "algorithm-zero_pass-zero-signal__aejHfWU/agent/sessions/backups/",
+   "bytes": 84,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "algorithm-zero_pass-zero-signal__aejHfWU/agent/sessions/plugins/",
+   "bytes": 92,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "algorithm-zero_pass-zero-signal__aejHfWU/agent/sessions/policy-limits.json",
+   "bytes": 914,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "algorithm-zero_pass-zero-signal__aejHfWU/agent/sessions/policy-limits.json.signature.json",
+   "bytes": 2999,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "algorithm-zero_pass-zero-signal__aejHfWU/agent/sessions/policy-limits.json.stamp.json",
+   "bytes": 223,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "algorithm-zero_pass-zero-signal__aejHfWU/agent/sessions/remote-settings.json",
+   "bytes": 2,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "algorithm-zero_pass-zero-signal__aejHfWU/agent/sessions/remote-settings.json.synced-at",
+   "bytes": 13,
+   "reason": "agent account/session data"
+  }
+ ]
+}

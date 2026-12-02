@@ -1,0 +1,2 @@
+- [Fidelity check for the SQL-agent recipe](fidelity-check-sql-agent.md) — /app/fidelity/check + NOTES.md: the four rules, which constants are calibrated, which holds are judgement calls
+- [Screening box usage](screening-box-usage.md) — run_screen.sh service, how to launch own runs outside it, what a step dump contains

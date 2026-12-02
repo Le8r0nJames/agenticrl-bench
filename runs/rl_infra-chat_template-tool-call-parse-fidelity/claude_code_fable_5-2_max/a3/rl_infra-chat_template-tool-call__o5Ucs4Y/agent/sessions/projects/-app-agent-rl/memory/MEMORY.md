@@ -1,0 +1,1 @@
+- [agent_rl box layout](agent-rl-box-layout.md) — paths for Miles/SGLang/tokenizers, live engine commands, and the rule that the live batch must be rerun after any code change

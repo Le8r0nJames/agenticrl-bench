@@ -1,0 +1,10 @@
+2026-11-10 17:05:54,520 INFO transformers_modules.moonshotai__Kimi_hyphen_K2_hyphen_Thinking.tokenization_kimi: Reloaded tiktoken model from /tmp/verif/tok/moonshotai__Kimi-K2-Thinking/tiktoken.model
+2026-11-10 17:05:54,520 INFO transformers_modules.moonshotai__Kimi_hyphen_K2_hyphen_Thinking.tokenization_kimi: #words: 163840 - BOS ID: 163584 - EOS ID: 163585
+2026-11-10 17:05:54,839 INFO terminal_rl.proxy.sglang_compat: chat template content format: openai; sampling defaults from the model: {}
+======== Running on http://127.0.0.1:45240 ========
+(Press CTRL+C to quit)
+2026-11-10 17:06:54,133 INFO terminal_rl.proxy.session: finish sim_kimi_k2_b-00: 12 rows; {'agents': 3, 'requests': 16, 'generations': 14, 'trained': 12, 'trained_tokens': 7781, 'not_trained': {'the agent sent the request again': 2}}
+2026-11-10 17:06:54,154 INFO terminal_rl.proxy.session: finish sim_kimi_k2_b-01: 33 rows; {'agents': 3, 'requests': 36, 'generations': 35, 'trained': 33, 'trained_tokens': 16704, 'not_trained': {'the agent sent the request again': 2}}
+2026-11-10 17:06:54,219 INFO terminal_rl.proxy.session: finish sim_kimi_k2_b-02: 36 rows; {'agents': 3, 'requests': 40, 'generations': 38, 'trained': 36, 'trained_tokens': 18580, 'not_trained': {'the agent sent the request again': 2}}
+
+Session terminated, killing shell... ...killed.

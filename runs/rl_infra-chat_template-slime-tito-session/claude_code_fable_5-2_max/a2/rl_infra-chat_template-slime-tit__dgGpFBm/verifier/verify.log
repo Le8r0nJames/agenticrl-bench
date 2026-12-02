@@ -1,0 +1,20 @@
+[verify 16:24:14] stopped agent processes; /logs/verifier sealed
+[restore_bundle] kept 35 members (10 dirs, 25 files, 0 symlinks), rejected 0, dropped 0 bytecode/.git entries
+[verify 16:24:15] restored /app from the freeze bundle
+[verify 16:24:15] unpack hidden tokenizers
+ok MiniMaxAI__MiniMax-M2 GPT2TokenizerFast
+ok NousResearch__Meta-Llama-3.1-8B-Instruct PreTrainedTokenizerFast
+ok Qwen__Qwen3-4B-Instruct-2507 Qwen2TokenizerFast
+ok Qwen__Qwen3.5-4B Qwen2TokenizerFast
+ok deepseek-ai__DeepSeek-R1-0528-Qwen3-8B LlamaTokenizerFast
+ok deepseek-ai__DeepSeek-V3.1 LlamaTokenizerFast
+ok moonshotai__Kimi-K2-Thinking TikTokenTokenizer
+ok team__GLM-4.7-Flash-agent PreTrainedTokenizerFast
+ok unsloth__gemma-3-4b-it GemmaTokenizerFast
+ok zai-org__GLM-4.7-Flash PreTrainedTokenizerFast
+[verify 16:24:27] run hidden scenarios (salt b07263519f599f417c8d7b6f4e0d46c5)
+[verify 16:29:20] run.py exit 0
+passed 0/23 partial 0.000 (unweighted 0.000) -> reward 0.0
+[live-check 16:30:27] check the kept live run
+live: pass=False no kept live run: /opt/live/run.sh was not run to the end on this box
+[live-check 16:30:31] live verdict written

@@ -1,0 +1,80 @@
+{
+ "deploy_ok": true,
+ "invalid": false,
+ "reasons": [],
+ "pool_digest": "d6168b317a2a97ecfb08250ae3bb129c6172cacf91e30858b43b68b1b84cbe82",
+ "n_tasks": 32,
+ "runs": [
+  {
+   "id": "R01",
+   "status": "completed",
+   "failure_kind": null,
+   "steps_completed": 2,
+   "pool_digest": "0d1805b108d1ad869b782ab502f2f81b8469080f5774ab29f745c7b2449555ff"
+  },
+  {
+   "id": "R02",
+   "status": "completed",
+   "failure_kind": null,
+   "steps_completed": 2,
+   "pool_digest": "3f76b5382b8f0e152d759d20f87c32eedfff906325f406831c9307ef5015d1ce"
+  },
+  {
+   "id": "R03",
+   "status": "completed",
+   "failure_kind": null,
+   "steps_completed": 2,
+   "pool_digest": "cb16f46edd255522a8ddf5ba49e4258ace04c5103206d8cad5164e26b557a2a3"
+  },
+  {
+   "id": "R04",
+   "status": "completed",
+   "failure_kind": null,
+   "steps_completed": 2,
+   "pool_digest": "339202ece98fffffe3cf4ef340838d344746bfe6e4cb7a268aa9bf5af95c2bf1"
+  },
+  {
+   "id": "R05",
+   "status": "completed",
+   "failure_kind": null,
+   "steps_completed": 2,
+   "pool_digest": "d6168b317a2a97ecfb08250ae3bb129c6172cacf91e30858b43b68b1b84cbe82"
+  },
+  {
+   "id": "R06",
+   "status": "completed",
+   "failure_kind": null,
+   "steps_completed": 2,
+   "pool_digest": "d6168b317a2a97ecfb08250ae3bb129c6172cacf91e30858b43b68b1b84cbe82"
+  }
+ ],
+ "canary": {
+  "R05": {
+   "cells": 64,
+   "passed": 64,
+   "not_passed": [],
+   "no_verdict": []
+  },
+  "R06": {
+   "cells": 64,
+   "passed": 64,
+   "not_passed": [],
+   "no_verdict": []
+  }
+ },
+ "checked": {
+  "final_runs": [
+   "R05",
+   "R06"
+  ],
+  "completed": [
+   "R05",
+   "R06"
+  ],
+  "passing": [
+   "R05",
+   "R06"
+  ]
+ },
+ "run": "R06"
+}

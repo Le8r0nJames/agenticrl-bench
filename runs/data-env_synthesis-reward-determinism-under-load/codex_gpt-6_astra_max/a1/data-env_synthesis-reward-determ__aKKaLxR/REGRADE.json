@@ -1,11 +1,8 @@
 {
- "reason": "the agent finished normally, but the verifier wrote no reward for an infrastructure reason (see void_verifier in the source trial); the verifier alone was re-run on the recorded agent logs and artifacts",
+ "reason": "the agent finished normally, but the verifier wrote no reward for an infrastructure reason; the verifier alone was re-run on the recorded agent logs and artifacts",
+ "grader": "the verifier in tasks/data-env_synthesis-reward-determinism-under-load as published, re-run on the recorded trial; no agent was re-run",
  "void_exception": {
   "exception_type": "RewardFileNotFoundError",
   "occurred_at": "2026-11-11T12:10:09.998160Z"
- },
- "regrade_trial": "regrade_v0/cxv0-codex-env_synthesis-reward-determinism-under-l-a1/data-env_synthesis-reward-determ__aKKaLxR__regrade1",
- "source_trial": "jobs_aborted_cxv0_infra/cxv0-codex-env_synthesis-reward-determinism-under-l-a1.try1/data-env_synthesis-reward-determ__aKKaLxR",
- "command": "harbor trial regrade <source trial> -p release/tasks/<task> -e modal (regrade_v0/regrade_v0.sh)",
- "applied_at": "2026-11-11T12:21:59Z"
+ }
 }

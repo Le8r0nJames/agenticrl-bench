@@ -1,0 +1,1 @@
+- [uv venvs share hard links](uv-venvs-share-hardlinks.md) — build scratch venvs with UV_LINK_MODE=copy before patching files in them

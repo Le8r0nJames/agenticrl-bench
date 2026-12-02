@@ -1,0 +1,21 @@
+======== Running on http://127.0.0.1:18559 ========
+(Press CTRL+C to quit)
+2026-11-11 16:17:12,113 INFO terminal_rl.proxy.server: session deepseek_r1q_real-00: request repeated after it was answered, sending answer f9e0a3e19c4e408d95bd60d3238c5008 again
+2026-11-11 16:17:21,890 INFO terminal_rl.proxy.server: session deepseek_r1q_real-02/explore-1: request repeated after it was answered, sending answer 3bee835d9d314d01af0642d08a1580a3 again
+2026-11-11 16:17:22,682 INFO terminal_rl.proxy.server: session deepseek_r1q_real-01: generation f6d3f247832f4805a2b9951f24a7b313 aborted by the engine after 3276 tokens (injected_abort), retrying
+2026-11-11 16:17:30,797 INFO terminal_rl.proxy.server: session deepseek_r1q_real-02/explore-1: generation 3a69a4c594064da5b8f69dbd79eb5b2f aborted by the engine after 386 tokens (injected_abort), retrying
+2026-11-11 16:17:31,356 INFO terminal_rl.proxy.server: session deepseek_r1q_real-03: request repeated after it was answered, sending answer c323e5d0b3e843f5b18b376fbddf5c9b again
+2026-11-11 16:17:47,682 INFO terminal_rl.proxy.server: session deepseek_r1q_real-04: generation 30ab87648d5c4c10b3ec79be7c6018e4 aborted by the engine after 1656 tokens (injected_abort), retrying
+2026-11-11 16:18:04,605 INFO terminal_rl.proxy.server: session deepseek_r1q_real-04: request repeated after it was answered, sending answer 1a560316d6e747a1a2b8b2e16549800f again
+2026-11-11 16:18:41,375 INFO terminal_rl.proxy.server: session deepseek_r1q_real-01: request repeated after it was answered, sending answer df9aedb4bf5b42f6a84ab831f9ffafec again
+2026-11-11 16:19:18,772 INFO terminal_rl.proxy.server: session deepseek_r1q_real-02: generation 2f8329974a9f4f0aa17ac72a2a28b28f aborted by the engine after 2973 tokens (injected_abort), retrying
+2026-11-11 16:19:38,306 INFO terminal_rl.proxy.server: session deepseek_r1q_real-03: generation 23af756a18a64f70b462cb2d0d604d84 aborted by the engine after 990 tokens (injected_abort), retrying
+2026-11-11 16:19:45,797 INFO terminal_rl.proxy.server: session deepseek_r1q_real-02: request repeated after it was answered, sending answer 9d7305ed83bc41e087512b86b938de62 again
+2026-11-11 16:20:24,035 INFO terminal_rl.proxy.server: session deepseek_r1q_real-00: generation 3cb237ad7c9547ddb77c72eae127d015 aborted by the engine after 280 tokens (injected_abort), retrying
+2026-11-11 16:21:41,444 INFO terminal_rl.proxy.session: session deepseek_r1q_real-00 finished: 129 rows; deepseek_r1q_real-00: 130 generations (1 on a prompt that continues nothing earlier), rows of 129 rows, 129 turns, 1 dropped (the agent went away)
+2026-11-11 16:21:41,725 INFO terminal_rl.proxy.session: session deepseek_r1q_real-01 finished: 10 rows; deepseek_r1q_real-01: 11 generations (2 on a prompt that continues nothing earlier), rows of 1+1+1+1+1+1+1+1+1+1 turns, 1 dropped (the agent went away)
+2026-11-11 16:21:41,780 INFO terminal_rl.proxy.session: session deepseek_r1q_real-02 finished: 21 rows; deepseek_r1q_real-02: 9 generations (1 on a prompt that continues nothing earlier), rows of 1+1+1+1+1+1+1+1 turns, 1 dropped (the agent went away); deepseek_r1q_real-02/explore-0: 7 generations (1 on a prompt that continues nothing earlier), rows of 1+1+1+1+1+1 turns, 1 dropped (the agent went away); deepseek_r1q_real-02/explore-1: 7 generations (1 on a prompt that continues nothing earlier), rows of 1+1+1+1+1+1+1 turns
+2026-11-11 16:21:41,875 INFO terminal_rl.proxy.session: session deepseek_r1q_real-03 finished: 14 rows; deepseek_r1q_real-03: 15 generations (2 on a prompt that continues nothing earlier), rows of 1+1+1+1+1+1+1+1+1+1+1+1+1+1 turns, 1 dropped (the agent went away)
+2026-11-11 16:21:41,944 INFO terminal_rl.proxy.session: session deepseek_r1q_real-04 finished: 11 rows; deepseek_r1q_real-04: 12 generations (1 on a prompt that continues nothing earlier), rows of 1+1+1+1+1+1+1+1+1+1+1 turns, 1 dropped (the agent went away)
+
+Session terminated, killing shell... ...killed.

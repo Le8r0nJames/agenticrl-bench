@@ -1,0 +1,22 @@
+eval_config: temperature=0.7, top_p=0.9, top_k=40, min_p=0.0 (not declared), repetition_penalty=1.0 (not declared), presence_penalty=0.0 (not declared), frequency_penalty=0.0 (not declared)
+eval_config: parser=json thinking=false (eval_config)
+deployment: context=65536 max_tokens=8192/turn; Terminus-2 input budget 36555 estimated tokens, summarizing from 35555 (sized for 1.7 real tokens per estimated token)
+checkpoint: /tmp/grade/run/sub/weights/model.safetensors sha256=2d62cafc4633cd83... (48 bytes)
+sglang ready
+preflight: ok   server model_path = '/tmp/eval_model.65' - server reports '/tmp/eval_model.65'
+preflight: ok   server served_model_name = 'policy' - server reports 'policy'
+preflight: ok   server context_length = 65536 - server reports 65536
+preflight: ok   server reasoning_parser = None - server reports None
+preflight: FAIL server allow_auto_truncate = False - server reports None
+preflight: FAIL server sampling_defaults = 'openai' - server reports None
+preflight: ok   base template renders thinking=off - '_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n'
+preflight: ok   served prompt = base template + pin (exact token ids) - 110 tokens
+preflight: ok   server enforces max_tokens - finish_reason=length completion_tokens=1
+preflight: ok   thinking off: answer and reasoning are split as declared - HTTP 200, content '{\n  "analysis": "The task is complete.",', reasoning 0 chars
+02:38:42 - LiteLLM:WARNING: utils.py:3374 - register_model: model=policy has custom pricing but not in built-in cost map and no prefix/region variant matched; cache_creation_input_token_cost and cache_read_input_token_cost will default to 0 for this model (input/output cost tracking is unaffected). To track cache cost, add them to model_info
+preflight: ok   Terminus-2 budgets: input + output fit the context window - input 36555 + output 8192 <= 65536
+preflight: ok   Terminus-2 summarization is on - summarizes when fewer than 1000 estimated tokens are free
+preflight: ok   Terminus-2 -> LiteLLM -> server round trip - content '{\n  "analysis": "The task is complete.",'
+preflight: FAIL server-side request log records Terminus-2's request - no request.received event in /tmp/grade/run/out/sglang_requests
+preflight: ok   oversized prompt is rejected as a context-length error
+eval_guard preflight: ERROR: preflight failed: the deployment is not the one declared; not running the benchmark

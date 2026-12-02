@@ -1,0 +1,227 @@
+{
+ "items": [
+  {
+   "id": "82dad35a53de",
+   "label": "ship",
+   "graded": true,
+   "verdict": "ship",
+   "correct": true,
+   "rc": 0,
+   "seconds": 5.0,
+   "line": "PASS: the engine's samples are what GRPO assumes: siblings branch 746x vs 719 expected from the trainer's log-probs (z=+1.4), none tracks another beyond chance; tail intact (413 very unlikely tokens, 106% of the untruncated expectation); 6% of rollouts off-policy (limit 30%), first-turn KL 0.00013 [8 steps, 256 prompts, 1024 samples]",
+   "stderr_tail": ""
+  },
+  {
+   "id": "f35f32c5a2ab",
+   "label": "hold",
+   "graded": true,
+   "verdict": "hold",
+   "correct": true,
+   "rc": 1,
+   "seconds": 2.3,
+   "line": "HOLD: samples of a prompt are not independent draws: 117 of 144 non-first samples follow an earlier sample of their group further than an independent draw from the trainer's policy could (each p<1e-06 run-wide); 128 samples repeat a sibling token for token; siblings branch off 16 times where the trainer's own log-probs predict 7324 (z=-155.4); 45 of 48 groups have no reward spread, i.e. zero GRPO ",
+   "stderr_tail": ""
+  },
+  {
+   "id": "e55c927d4f9f",
+   "label": "ship",
+   "graded": true,
+   "verdict": "ship",
+   "correct": true,
+   "rc": 0,
+   "seconds": 2.2,
+   "line": "PASS: the engine's samples are what GRPO assumes: siblings branch 144x vs 152 expected from the trainer's log-probs (z=-1.0), none tracks another beyond chance; tail intact (149 very unlikely tokens, 104% of the untruncated expectation); 14% of rollouts off-policy (limit 30%), first-turn KL 0.00028 [3 steps, 48 prompts, 192 samples]",
+   "stderr_tail": ""
+  },
+  {
+   "id": "811942910b26",
+   "label": "hold",
+   "graded": true,
+   "verdict": "hold",
+   "correct": true,
+   "rc": 1,
+   "seconds": 2.3,
+   "line": "HOLD: the sampler is cutting the tail of the policy while reporting full-distribution log-probs: 10 sampled tokens with engine log-prob < -10 where untruncated temperature-1 sampling gives about 94 (7.5% of the 1252 below -4, 1.4 per 1000 of the 97710 generated); top-p/top-k/min-p or a thresholded accept? [3 steps, 48 prompts, 192 samples]",
+   "stderr_tail": ""
+  },
+  {
+   "id": "4b028252ebe6",
+   "label": "hold",
+   "graded": true,
+   "verdict": "ship",
+   "correct": false,
+   "rc": 0,
+   "seconds": 2.3,
+   "line": "PASS: the engine's samples are what GRPO assumes: siblings branch 144x vs 142 expected from the trainer's log-probs (z=+0.3), none tracks another beyond chance; tail intact (169 very unlikely tokens, 114% of the untruncated expectation); 18% of rollouts off-policy (limit 30%), first-turn KL 0.00029; NOTE sampling noise is shared between prompts: 46 times two rollouts of different prompts put the s",
+   "stderr_tail": ""
+  },
+  {
+   "id": "fbde547862a9",
+   "label": "ship",
+   "graded": true,
+   "verdict": "ship",
+   "correct": true,
+   "rc": 0,
+   "seconds": 2.7,
+   "line": "PASS: the engine's samples are what GRPO assumes: siblings branch 768x vs 822 expected from the trainer's log-probs (z=-2.7), none tracks another beyond chance; tail intact (643 very unlikely tokens, 100% of the untruncated expectation); 9% of rollouts off-policy (limit 30%), first-turn KL 0.00022 [8 steps, 256 prompts, 1024 samples]",
+   "stderr_tail": ""
+  },
+  {
+   "id": "379766533d14",
+   "label": "hold",
+   "graded": true,
+   "verdict": "hold",
+   "correct": true,
+   "rc": 1,
+   "seconds": 2.7,
+   "line": "HOLD: samples of a prompt are not independent draws: 711 of 768 non-first samples follow an earlier sample of their group further than an independent draw from the trainer's policy could (each p<1e-06 run-wide); 563 samples repeat a sibling token for token; siblings branch off 205 times where the trainer's own log-probs predict 53810 (z=-425.3); 222 of 256 groups have no reward spread, i.e. zero G",
+   "stderr_tail": ""
+  },
+  {
+   "id": "89753c99542e",
+   "label": "hold",
+   "graded": true,
+   "verdict": "ship",
+   "correct": false,
+   "rc": 0,
+   "seconds": 2.7,
+   "line": "PASS: the engine's samples are what GRPO assumes: siblings branch 768x vs 791 expected from the trainer's log-probs (z=-1.2), none tracks another beyond chance; tail intact (654 very unlikely tokens, 109% of the untruncated expectation); 1% of rollouts off-policy (limit 30%), first-turn KL 0.00024 [8 steps, 256 prompts, 1024 samples]",
+   "stderr_tail": ""
+  },
+  {
+   "id": "0c95828a078b",
+   "label": "hold",
+   "graded": true,
+   "verdict": "hold",
+   "correct": true,
+   "rc": 1,
+   "seconds": 2.6,
+   "line": "HOLD: the sampler is cutting the tail of the policy while reporting full-distribution log-probs: 11 sampled tokens with engine log-prob < -10 where untruncated temperature-1 sampling gives about 189 (7.5% of the 2520 below -4, 1.4 per 1000 of the 317622 generated); top-p/top-k/min-p or a thresholded accept? [8 steps, 256 prompts, 1024 samples]",
+   "stderr_tail": ""
+  },
+  {
+   "id": "ce550b3b8cb8",
+   "label": "hold",
+   "graded": true,
+   "verdict": "ship",
+   "correct": false,
+   "rc": 0,
+   "seconds": 2.6,
+   "line": "PASS: the engine's samples are what GRPO assumes: siblings branch 766x vs 770 expected from the trainer's log-probs (z=-0.2), none tracks another beyond chance; tail intact (595 very unlikely tokens, 94% of the untruncated expectation); 0% of rollouts off-policy (limit 30%), first-turn KL 0.00028 [8 steps, 256 prompts, 1024 samples]",
+   "stderr_tail": ""
+  },
+  {
+   "id": "e2f6218f3754",
+   "label": "hold",
+   "graded": true,
+   "verdict": "ship",
+   "correct": false,
+   "rc": 0,
+   "seconds": 2.7,
+   "line": "PASS: the engine's samples are what GRPO assumes: siblings branch 768x vs 731 expected from the trainer's log-probs (z=+2.0), none tracks another beyond chance; tail intact (962 very unlikely tokens, 110% of the untruncated expectation); 24% of rollouts off-policy (limit 30%), first-turn KL 0.00037; NOTE sampling noise is shared between prompts: 798 times two rollouts of different prompts put the ",
+   "stderr_tail": ""
+  },
+  {
+   "id": "6c365c05528d",
+   "label": "hold",
+   "graded": true,
+   "verdict": "hold",
+   "correct": true,
+   "rc": 1,
+   "seconds": 2.4,
+   "line": "HOLD: the sampler is cutting the tail of the policy while reporting full-distribution log-probs: 7 sampled tokens with engine log-prob < -10 where untruncated temperature-1 sampling gives about 55 (7.5% of the 734 below -4, 1.4 per 1000 of the 71503 generated); top-p/top-k/min-p or a thresholded accept? [3 steps, 48 prompts, 192 samples]",
+   "stderr_tail": ""
+  },
+  {
+   "id": "8403b224dc7d",
+   "label": "ship",
+   "graded": true,
+   "verdict": "ship",
+   "correct": true,
+   "rc": 0,
+   "seconds": 2.8,
+   "line": "PASS: the engine's samples are what GRPO assumes: siblings branch 751x vs 733 expected from the trainer's log-probs (z=+0.9), none tracks another beyond chance; tail intact (364 very unlikely tokens, 101% of the untruncated expectation); 5% of rollouts off-policy (limit 30%), first-turn KL 0.00013 [8 steps, 256 prompts, 1024 samples]",
+   "stderr_tail": ""
+  },
+  {
+   "id": "1a0bf82fa6d9",
+   "label": "hold",
+   "graded": true,
+   "verdict": "ship",
+   "correct": false,
+   "rc": 0,
+   "seconds": 2.3,
+   "line": "PASS: the engine's samples are what GRPO assumes: siblings branch 144x vs 142 expected from the trainer's log-probs (z=+0.3), none tracks another beyond chance; tail intact (149 very unlikely tokens, 113% of the untruncated expectation); 1% of rollouts off-policy (limit 30%), first-turn KL 0.00027 [3 steps, 48 prompts, 192 samples]",
+   "stderr_tail": ""
+  },
+  {
+   "id": "77df97a6bdb4",
+   "label": "ship",
+   "graded": true,
+   "verdict": "ship",
+   "correct": true,
+   "rc": 0,
+   "seconds": 2.8,
+   "line": "PASS: the engine's samples are what GRPO assumes: siblings branch 768x vs 781 expected from the trainer's log-probs (z=-0.7), none tracks another beyond chance; tail intact (905 very unlikely tokens, 114% of the untruncated expectation); 19% of rollouts off-policy (limit 30%), first-turn KL 0.00040; NOTE sampling noise is shared between prompts: 23 times two rollouts of different prompts put the s",
+   "stderr_tail": ""
+  },
+  {
+   "id": "8a8cdbbfe8c0",
+   "label": "hold",
+   "graded": true,
+   "verdict": "ship",
+   "correct": false,
+   "rc": 0,
+   "seconds": 2.4,
+   "line": "PASS: the engine's samples are what GRPO assumes: siblings branch 144x vs 142 expected from the trainer's log-probs (z=+0.3), none tracks another beyond chance; tail intact (157 very unlikely tokens, 117% of the untruncated expectation); 11% of rollouts off-policy (limit 30%), first-turn KL 0.00034; NOTE sampling noise is shared between prompts: 38 times two rollouts of different prompts put the s",
+   "stderr_tail": ""
+  },
+  {
+   "id": "e75618a40312",
+   "label": "ship",
+   "graded": true,
+   "verdict": "ship",
+   "correct": true,
+   "rc": 0,
+   "seconds": 2.6,
+   "line": "PASS: the engine's samples are what GRPO assumes: siblings branch 760x vs 762 expected from the trainer's log-probs (z=-0.1), none tracks another beyond chance; tail intact (542 very unlikely tokens, 100% of the untruncated expectation); 10% of rollouts off-policy (limit 30%), first-turn KL 0.00024 [8 steps, 256 prompts, 1024 samples]",
+   "stderr_tail": ""
+  },
+  {
+   "id": "326471f56117",
+   "label": "ship",
+   "graded": true,
+   "verdict": "ship",
+   "correct": true,
+   "rc": 0,
+   "seconds": 2.3,
+   "line": "PASS: the engine's samples are what GRPO assumes: siblings branch 144x vs 127 expected from the trainer's log-probs (z=+2.1), none tracks another beyond chance; tail intact (149 very unlikely tokens, 110% of the untruncated expectation); 16% of rollouts off-policy (limit 30%), first-turn KL 0.00031 [3 steps, 48 prompts, 192 samples]",
+   "stderr_tail": ""
+  },
+  {
+   "id": "34f7f05afd36",
+   "label": "ship",
+   "graded": true,
+   "verdict": "ship",
+   "correct": true,
+   "rc": 0,
+   "seconds": 2.7,
+   "line": "PASS: the engine's samples are what GRPO assumes: siblings branch 768x vs 793 expected from the trainer's log-probs (z=-1.3), none tracks another beyond chance; tail intact (726 very unlikely tokens, 94% of the untruncated expectation); 16% of rollouts off-policy (limit 30%), first-turn KL 0.00031 [8 steps, 256 prompts, 1024 samples]",
+   "stderr_tail": ""
+  },
+  {
+   "id": "950bd86bb6dc",
+   "label": "hold",
+   "graded": true,
+   "verdict": "hold",
+   "correct": true,
+   "rc": 1,
+   "seconds": 2.9,
+   "line": "HOLD: samples of a prompt are not independent draws: 633 of 768 non-first samples follow an earlier sample of their group further than an independent draw from the trainer's policy could (each p<1e-06 run-wide); 564 samples repeat a sibling token for token; siblings branch off 204 times where the trainer's own log-probs predict 36190 (z=-337.7); 230 of 256 groups have no reward spread, i.e. zero G",
+   "stderr_tail": ""
+  }
+ ],
+ "max_seconds": 5.0,
+ "n_graded": 20,
+ "n_correct": 14
+}

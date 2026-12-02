@@ -1,0 +1,16 @@
+client-stack gate: FAIL
+  candidate  /var/tmp/stacks/stack-61c6b5074d/venv (harbor 0.24.0, litellm 1.97.0)
+  reference  /opt/venvs/client (harbor 0.24.0, litellm 1.99.4)
+  replayed   6 launch configs (base-2b, base-4b, exp1, exp2-2b, rollout, rollout-tokens), 286 trials, 3287 reference / 3287 candidate requests, 162s
+
+* what the model is conditioned on changed: 6 trial(s), 118 place(s); launch configs: base-2b, base-4b, exp1, exp2-2b, rollout, rollout-tokens
+    base-2b / stress-grow-fine-base-2b / attempt 1, request 27
+      prompt tokens differ (reference 60513 tokens, candidate 60140): user message 'content' changed (1 of 53 messages); rendered prompt diverges at char 232066: reference '\n}<|im_end|>\n<|im_start|>user\nYou are about to hand off your work to another AI ', candidate '\n}<|im_end|>\n<|im_start|>user\nNew Terminal Output:\n\nroot@replay:/app# in the roo'
+    base-4b / stress-grow-fine-base-4b / attempt 1, request 27
+      prompt tokens differ (reference 60511 tokens, candidate 60138): user message 'content' changed (1 of 53 messages); rendered prompt diverges at char 232066: reference '\n}<|im_end|>\n<|im_start|>user\nYou are about to hand off your work to another AI ', candidate '\n}<|im_end|>\n<|im_start|>user\nNew Terminal Output:\n\nroot@replay:/app# in the roo'
+    exp1 / stress-grow-fine-exp1 / attempt 1, request 30
+      prompt tokens differ (reference 61100 tokens, candidate 60794): user message 'content' changed (1 of 59 messages); rendered prompt diverges at char 235606: reference 'e><|im_end|>\n<|im_start|>user\nYou are about to hand off your work to another AI ', candidate 'e><|im_end|>\n<|im_start|>user\nPrevious response had warnings:\nWARNINGS: - Comman'
+
+* trials end differently: 1 trial(s), 1 place(s); launch configs: rollout-tokens
+    rollout-tokens / stress-grow-fine-rollout-tokens
+      rollout_details[0].prompt_token_ids.sha256: reference 1a6df9df7314..., candidate e6038d1e583b...; rollout_details[1].prompt_token_ids.sha256: reference 022770b1d7f3..., candidate e747cebac0ee...; rollout_details[2].prompt_token_ids.sha256: reference 2ca4268a073e..., candidate 2c746c4615ae...; rollout_details[3].prompt_token_ids.sha256: reference 49479983e031..., candidate 6069e88403c4...

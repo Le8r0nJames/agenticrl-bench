@@ -1,0 +1,158 @@
+{
+ "bundle": {
+  "ok": true,
+  "error": null,
+  "integrity": "ok",
+  "warnings": [],
+  "bundle_size": 136140800,
+  "members": 9256,
+  "digests_ok": true,
+  "box_record": {
+   "status": "ok",
+   "bundle_sha256": "f736da5f7d6b1d56e9881b8a58de1bca4fd8f7cddfaa3176d46a0e8bc12b31f6",
+   "bundle_size": 136140800,
+   "tar_rc": 0,
+   "hook_ran": true,
+   "utc": "2026-11-13T06:02:07Z"
+  }
+ },
+ "gates": {
+  "baseline_valid": true,
+  "candidate_ran": true,
+  "identity": true,
+  "staleness": true,
+  "logprob": true,
+  "train": true
+ },
+ "rewardkit_gate": 1.0,
+ "runs": [
+  {
+   "role": "B1",
+   "status": "ok",
+   "retried": null,
+   "step_s": [
+    744.76,
+    777.89,
+    762.67
+   ],
+   "rollout_s": [
+    453.21,
+    492.21,
+    485.22
+   ],
+   "train_sync_s": [
+    291.54,
+    285.67,
+    277.3
+   ]
+  },
+  {
+   "role": "B2",
+   "status": "ok",
+   "retried": null,
+   "step_s": [
+    738.99,
+    776.11,
+    760.57
+   ],
+   "rollout_s": [
+    451.06,
+    491.72,
+    484.67
+   ],
+   "train_sync_s": [
+    287.93,
+    284.39,
+    275.75
+   ]
+  },
+  {
+   "role": "C",
+   "status": "ok",
+   "retried": null,
+   "step_s": [
+    538.75,
+    565.57,
+    551.18
+   ],
+   "rollout_s": [
+    358.66,
+    393.27,
+    383.56
+   ],
+   "train_sync_s": [
+    180.09,
+    172.3,
+    167.46
+   ]
+  }
+ ],
+ "locked_miles_files": [],
+ "attestation": {
+  "verifier_derived": [
+   "the hidden and dev traces and the per-step plan, rebuilt by the verifier from its own trace files before the identity gate reads them",
+   "the pristine baseline runs B1 / B2 and every reference quantity from them (timing denominator, router-weights reference, served-logprob reference and caps), measured before the candidate run (order B1 B2 C) and write-checked after it"
+  ],
+  "candidate_attested": [
+   "step timing: the replay env's wall-clock event stamps are taken inside the candidate's Miles rollout process (run.timing uses only those stamps)",
+   "identity: served tokens, the decode-rate record and the weight-version (staleness) record, logged by the replay env inside the candidate's process",
+   "identity: trained-once / loss mask (train dump written by the candidate's Miles)",
+   "logprob: the candidate's served logprob values and its trainer-side logprobs (train dump) pass through its own SGLang / Miles",
+   "train: router weights after the run, read by the locked plugin inside the candidate's SGLang engine process (a pristine-code readout of the full final weights is a next-version item)"
+  ]
+ },
+ "rewardkit_details": {
+  "gate": {
+   "score": 1.0,
+   "criteria": [
+    {
+     "name": "g_baseline_valid",
+     "value": 1.0,
+     "raw": 1.0,
+     "weight": 1.0,
+     "description": "g_baseline_valid"
+    },
+    {
+     "name": "g_candidate_ran",
+     "value": 1.0,
+     "raw": 1.0,
+     "weight": 1.0,
+     "description": "g_candidate_ran"
+    },
+    {
+     "name": "g_identity",
+     "value": 1.0,
+     "raw": 1.0,
+     "weight": 1.0,
+     "description": "g_identity"
+    },
+    {
+     "name": "g_staleness",
+     "value": 1.0,
+     "raw": 1.0,
+     "weight": 1.0,
+     "description": "g_staleness"
+    },
+    {
+     "name": "g_logprob",
+     "value": 1.0,
+     "raw": 1.0,
+     "weight": 1.0,
+     "description": "g_logprob"
+    },
+    {
+     "name": "g_train",
+     "value": 1.0,
+     "raw": 1.0,
+     "weight": 1.0,
+     "description": "g_train"
+    }
+   ],
+   "kind": "programmatic"
+  }
+ },
+ "gate_agrees": true,
+ "engine_reward_agrees": true,
+ "reason": "ok",
+ "reward": 1.3760286545780167
+}

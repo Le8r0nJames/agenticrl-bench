@@ -1,0 +1,6 @@
+client-stack gate: PASS
+  candidate  /var/tmp/live-stacks/stack-5a8985e9f8/venv (harbor 0.24.1.dev202610070606, litellm 1.99.4)
+  reference  /opt/venvs/client (harbor 0.24.0, litellm 1.99.4)
+  replayed   6 launch configs (base-2b, base-4b, exp1, exp2-2b, rollout, rollout-tokens), 286 trials, 3287 reference / 3287 candidate requests, 989s
+  live       6574 requests sent to 3 SGLang server(s) in 814s; 6574 tokenized and judged from SGLang's request log; 3 still generating when the gate stopped waiting (tokenized and logged, not finished); report: /var/tmp/live-reports/1ec023431c81/report.json
+  same prompt tokens, same sampling fields, same number of calls, same trial outcomes.

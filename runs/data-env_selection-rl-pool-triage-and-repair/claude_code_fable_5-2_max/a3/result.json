@@ -1,0 +1,45 @@
+{
+    "id": "3cb58fd3-e088-4071-8212-0a46eb6d921e",
+    "started_at": "2026-11-11T11:16:03.418568",
+    "updated_at": "2026-11-11T15:58:43.402491",
+    "finished_at": "2026-11-11T15:58:43.402491",
+    "n_total_trials": 1,
+    "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "api-claude-code__claude-fable-5-2__data-env_selection-rl-pool-triage-and-repair": {
+                "n_trials": 1,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "reward": 0.6289,
+                        "score": 0.6289
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "score": {
+                        "0.6289": [
+                            "data-env_selection-rl-pool-triag__iJjvkCQ"
+                        ]
+                    },
+                    "reward": {
+                        "0.6289": [
+                            "data-env_selection-rl-pool-triag__iJjvkCQ"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": 739143608,
+        "n_cache_tokens": 718140745,
+        "n_output_tokens": 3252962,
+        "cost_usd": 483.76862699999975
+    }
+}

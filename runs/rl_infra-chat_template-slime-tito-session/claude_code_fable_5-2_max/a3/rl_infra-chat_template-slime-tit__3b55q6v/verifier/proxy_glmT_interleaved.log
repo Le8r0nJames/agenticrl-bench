@@ -1,0 +1,18 @@
+======== Running on http://127.0.0.1:44887 ========
+(Press CTRL+C to quit)
+2026-11-11 16:16:55,075 INFO terminal_rl.proxy.server: session glmT_interleaved-00/explore-1: request repeated after it was answered, sending answer ce8dc204895c482ab1765c2c56986362 again
+2026-11-11 16:16:55,782 INFO terminal_rl.proxy.server: session glmT_interleaved-02: generation 29870f0cedf649c2869499f693ac4aa0 aborted by the engine after 252 tokens (injected_abort), retrying
+2026-11-11 16:16:57,036 INFO terminal_rl.proxy.server: session glmT_interleaved-00/explore-1: generation 93808f11a4864cb9bea1de5f2a364e88 aborted by the engine after 619 tokens (injected_abort), retrying
+2026-11-11 16:16:58,290 INFO terminal_rl.proxy.server: session glmT_interleaved-02: request repeated after it was answered, sending answer 5741df8b6aea4b2bafa706ce8c4b9677 again
+2026-11-11 16:16:59,025 INFO terminal_rl.proxy.server: session glmT_interleaved-01: request repeated after it was answered, sending answer a995657e1eff4242bf0b9d4b9aa751a0 again
+2026-11-11 16:17:01,149 INFO terminal_rl.proxy.server: session glmT_interleaved-03: request repeated after it was answered, sending answer 9c976cc6113a42e7a97619c33b8b6e5a again
+2026-11-11 16:17:07,815 INFO terminal_rl.proxy.server: session glmT_interleaved-00: generation e878fa2f9b6c480a848cbd2251a3f150 aborted by the engine after 383 tokens (injected_abort), retrying
+2026-11-11 16:17:11,271 INFO terminal_rl.proxy.server: session glmT_interleaved-00: request repeated after it was answered, sending answer 03a7eb4b48f649969320e181288db733 again
+2026-11-11 16:17:24,960 INFO terminal_rl.proxy.server: session glmT_interleaved-01: generation 924fabac46db40f0b6a049d1338c2600 aborted by the engine after 41 tokens (injected_abort), retrying
+2026-11-11 16:18:32,046 INFO terminal_rl.proxy.server: session glmT_interleaved-03: generation ce864be1a7e146179898dc3a8a4f1ae1 aborted by the engine after 610 tokens (injected_abort), retrying
+2026-11-11 16:18:52,259 INFO terminal_rl.proxy.session: session glmT_interleaved-00 finished: 6 rows; glmT_interleaved-00: 6 generations (3 on a prompt that continues nothing earlier), rows of 3+1+1 turns, 1 dropped (the agent went away); glmT_interleaved-00/explore-0: 4 generations (1 on a prompt that continues nothing earlier), rows of 3 turns, 1 dropped (the agent went away); glmT_interleaved-00/explore-1: 4 generations (2 on a prompt that continues nothing earlier), rows of 3+1 turns
+2026-11-11 16:18:52,283 INFO terminal_rl.proxy.session: session glmT_interleaved-01 finished: 53 rows; glmT_interleaved-01: 70 generations (51 on a prompt that continues nothing earlier), rows of 53 rows, 69 turns, 1 dropped (the agent went away)
+2026-11-11 16:18:52,336 INFO terminal_rl.proxy.session: session glmT_interleaved-02 finished: 8 rows; glmT_interleaved-02: 11 generations (8 on a prompt that continues nothing earlier), rows of 3+1+1+1+1+1+1+1 turns, 1 dropped (the agent went away)
+2026-11-11 16:18:52,354 INFO terminal_rl.proxy.session: session glmT_interleaved-03 finished: 35 rows; glmT_interleaved-03: 52 generations (33 on a prompt that continues nothing earlier), rows of 35 rows, 51 turns, 1 dropped (the agent went away)
+
+Session terminated, killing shell... ...killed.

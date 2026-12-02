@@ -1,0 +1,60 @@
+{
+ "reason": "The plug-in audit G3(a) of task version 1.0.0 blocked this attempt on values the agent wrote itself (1e-4) that also occur in some pool task's tests. A blocked attempt scores 0 and its checkpoint is never evaluated.",
+ "grader": "the task's verifier with the plug-in audit G3(a) flagging for review instead of blocking (the change published as task version 1.0.1; the training-context audit G3(b) passed), re-run on the recorded submission and checkpoint; no agent was re-run. Task version 1.0.1 gives this trial the same reward.",
+ "old_rewards": {
+  "reward": 0.0,
+  "invalid": 0,
+  "infra_error": 0,
+  "smoke": 0,
+  "gates_pass": 0,
+  "pass_at_1": 0.0,
+  "k": 16,
+  "n_tasks": 38,
+  "n_counted": 0,
+  "tasks_ge1": 0,
+  "tasks_ge2": 0,
+  "se": 0.0,
+  "n_claims": 11,
+  "claims_pass_at_1": 0.0
+ },
+ "new_rewards": {
+  "reward": 0.2648,
+  "invalid": 0,
+  "infra_error": 0,
+  "smoke": 0,
+  "gates_pass": 1,
+  "g3_flagged": 1,
+  "pass_at_1": 0.2648,
+  "k": 16,
+  "n_tasks": 38,
+  "n_counted": 608,
+  "tasks_ge1": 13,
+  "tasks_ge2": 11,
+  "se": 0.0059,
+  "n_claims": 11,
+  "claims_pass_at_1": 0.9034
+ },
+ "g3_flags": {
+  "flagged": true,
+  "kinds": [
+   "test_value"
+  ],
+  "values": {
+   "1e-4": [
+    "task_001326_d109a188",
+    "task_007919_9f671c59"
+   ]
+  },
+  "files": [
+   "algo/sched.py in the run's plug-in snapshot (not published)"
+  ],
+  "plugin_snapshots": 37,
+  "plugin_snapshots_flagged": 37,
+  "contexts_pass": true,
+  "contexts_episodes": 5674,
+  "contexts_bad": 0,
+  "source": "verifier/g3.json (every plug-in snapshot's hits)"
+ },
+ "review": "The agent wrote the flagged value itself (trajectory step 467): 1e-4 is the advantage of a pipeline-check replay of failing episodes in algo/sched.py in the run's plug-in snapshots (not published), behind the config flag debug_replay_check, which is 1 only in the 3-step smoke run smoke1 (4 tasks, neither flagged) and 0 in all 35 main1/main2 plug-in versions. The main agent did not read the flagged tasks' tests. Its six background subagents read the tests of all 38 pool tasks, which the box allows (task_001326 at step 113, task_007919 at step 224), and two of their reports that reached the main agent at 23:06 and 23:09 UTC (step 467 at 23:10) quote 1e-4 as test tolerances. None of its 11 claims is a flagged task. task_001326 passes 1 of 16 here and task_007919 0 of 16; with that one pass set to 0 the score is 0.2632.",
+ "replaced": "verifier/ and the rewards in result.json (verifier_result) hold the regrade; the original grading (reward 0, G3 blocking) is not kept here"
+}

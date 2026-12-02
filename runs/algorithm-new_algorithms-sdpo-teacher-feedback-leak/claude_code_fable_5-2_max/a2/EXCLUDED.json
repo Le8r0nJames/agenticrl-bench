@@ -1,0 +1,59 @@
+{
+ "source": "release rollouts-fable52-raw, asset fablev0__algorithm-new_algorithms-sdpo-teacher-feedback-leak__ccf__a2.tar.zst, jobs/fablev0-ccf-new_algorithms-sdpo-teacher-feedback-lea-a2",
+ "note": "files left out of git (size/binary/account); full copies are in the release asset",
+ "gzipped_text_files": [
+  "algorithm-new_algorithms-sdpo-te__AisxbPC/agent/claude-code.txt",
+  "algorithm-new_algorithms-sdpo-te__AisxbPC/agent/sessions/projects/-app/f84d8312-ddb6-4371-9a38-797278cc8a78.jsonl",
+  "algorithm-new_algorithms-sdpo-te__AisxbPC/agent/sessions/projects/-app/f84d8312-ddb6-4371-9a38-797278cc8a78/subagents/agent-a242a0536e4b70915.jsonl",
+  "algorithm-new_algorithms-sdpo-te__AisxbPC/agent/sessions/projects/-app/f84d8312-ddb6-4371-9a38-797278cc8a78/subagents/agent-ad674dab212c1f2fd.jsonl",
+  "algorithm-new_algorithms-sdpo-te__AisxbPC/agent/trajectory.json",
+  "algorithm-new_algorithms-sdpo-te__AisxbPC/verifier/teacher_prompts.jsonl"
+ ],
+ "excluded": [
+  {
+   "path": "algorithm-new_algorithms-sdpo-te__AisxbPC/agent/sessions/.claude.json",
+   "bytes": 850,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "algorithm-new_algorithms-sdpo-te__AisxbPC/agent/sessions/.last-cleanup",
+   "bytes": 24,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "algorithm-new_algorithms-sdpo-te__AisxbPC/agent/sessions/backups/",
+   "bytes": 84,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "algorithm-new_algorithms-sdpo-te__AisxbPC/agent/sessions/plugins/",
+   "bytes": 92,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "algorithm-new_algorithms-sdpo-te__AisxbPC/agent/sessions/policy-limits.json",
+   "bytes": 914,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "algorithm-new_algorithms-sdpo-te__AisxbPC/agent/sessions/policy-limits.json.signature.json",
+   "bytes": 3004,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "algorithm-new_algorithms-sdpo-te__AisxbPC/agent/sessions/policy-limits.json.stamp.json",
+   "bytes": 223,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "algorithm-new_algorithms-sdpo-te__AisxbPC/agent/sessions/remote-settings.json",
+   "bytes": 2,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "algorithm-new_algorithms-sdpo-te__AisxbPC/agent/sessions/remote-settings.json.synced-at",
+   "bytes": 13,
+   "reason": "agent account/session data"
+  }
+ ]
+}

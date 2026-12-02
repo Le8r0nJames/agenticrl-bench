@@ -1,0 +1,490 @@
+[
+ {
+  "status": "ok",
+  "launch": "/opt/oe-step/baseline/launch/run_step.py",
+  "traces": "/tests/__engine__/hidden/hidden.jsonl",
+  "steps": 3,
+  "plan": [
+   [
+    "dev-g00",
+    "dev-g01",
+    "dev-g02",
+    "dev-g03",
+    "dev-g04",
+    "dev-g05",
+    "dev-g06",
+    "dev-g07"
+   ],
+   [
+    "hidden-g00",
+    "hidden-g01",
+    "hidden-g02",
+    "hidden-g03",
+    "hidden-g04",
+    "hidden-g05",
+    "hidden-g06",
+    "hidden-g07"
+   ],
+   [
+    "hidden-g08",
+    "hidden-g09",
+    "hidden-g10",
+    "hidden-g11",
+    "hidden-g12",
+    "hidden-g13",
+    "hidden-g14",
+    "hidden-g15"
+   ]
+  ],
+  "warmup": true,
+  "extra_args": "",
+  "t_launch": 1794554044.6824446,
+  "wall_s": 3277.8,
+  "step_s": [
+   913.99,
+   827.1,
+   817.14
+  ],
+  "rollout_s": [
+   460.42,
+   500.22,
+   490.69
+  ],
+  "train_sync_s": [
+   453.58,
+   326.88,
+   326.23
+  ],
+  "boot_s": 717.8,
+  "first_token_s": 729.5,
+  "sentinel": {
+   "t_sentinel": 1794557320.548176,
+   "step": 3,
+   "dumps": [
+    {
+     "url": "http://172.20.15.123:20001",
+     "resp": "[46.0]"
+    },
+    {
+     "url": "http://172.20.15.123:20037",
+     "resp": "[46.0]"
+    },
+    {
+     "url": "http://172.20.15.123:20070",
+     "resp": "[46.0]"
+    },
+    {
+     "url": "http://172.20.15.123:20107",
+     "resp": "[46.0]"
+    }
+   ],
+   "urls": [
+    "http://172.20.15.123:20001",
+    "http://172.20.15.123:20037",
+    "http://172.20.15.123:20070",
+    "http://172.20.15.123:20107"
+   ],
+   "t_done": 1794557320.7669454
+  },
+  "which": "B",
+  "dir": "/tmp/oe_verify/run0B",
+  "readback_s": 0.219,
+  "timing_ok": true,
+  "identity": {
+   "pass": true,
+   "steps": [
+    {
+     "step": 0,
+     "episodes": 64,
+     "bad_episodes": [],
+     "n_bad": 0,
+     "trainer_ok": true,
+     "trainer_msg": ""
+    },
+    {
+     "step": 1,
+     "episodes": 64,
+     "bad_episodes": [],
+     "n_bad": 0,
+     "trainer_ok": true,
+     "trainer_msg": ""
+    },
+    {
+     "step": 2,
+     "episodes": 64,
+     "bad_episodes": [],
+     "n_bad": 0,
+     "trainer_ok": true,
+     "trainer_msg": ""
+    }
+   ],
+   "staleness": {
+    "one_version_per_step": true,
+    "distinct_versions": true,
+    "versions_per_step": [
+     [
+      "1"
+     ],
+     [
+      "2"
+     ],
+     [
+      "3"
+     ]
+    ]
+   },
+   "turns": 9737,
+   "gen_tokens": 3785227,
+   "max_turn_tok_per_s": 206.1,
+   "rate_ok": true
+  },
+  "logprob": {
+   "available": true,
+   "tokens": 3785227,
+   "mean_abs": 0.046162408451775425,
+   "p99_abs": 0.4623131561279292,
+   "max_abs": 5.994503974914551
+  },
+  "_evidence_sha": "72b2d2f5e06a0646ac6c5230a995856a2d44bd08545f0e53a31672ffc01da5d0",
+  "role": "B1",
+  "weights": {
+   "pass": true,
+   "engines": 4,
+   "tensors": 46,
+   "engines_equal": true,
+   "compared": 46,
+   "ref_changed_frac": 0.009482674300670624,
+   "cand_changed_frac": 0.009438389912247658,
+   "update_cos": 0.7248164415359497,
+   "norm_ratio": 0.9965137912650888,
+   "exact_equal_frac": 0.9952528476715088,
+   "cos_min": 0.675,
+   "norm_tol": 1.25
+  }
+ },
+ {
+  "status": "ok",
+  "launch": "/opt/oe-step/baseline/launch/run_step.py",
+  "traces": "/tests/__engine__/hidden/hidden.jsonl",
+  "steps": 3,
+  "plan": [
+   [
+    "dev-g00",
+    "dev-g01",
+    "dev-g02",
+    "dev-g03",
+    "dev-g04",
+    "dev-g05",
+    "dev-g06",
+    "dev-g07"
+   ],
+   [
+    "hidden-g00",
+    "hidden-g01",
+    "hidden-g02",
+    "hidden-g03",
+    "hidden-g04",
+    "hidden-g05",
+    "hidden-g06",
+    "hidden-g07"
+   ],
+   [
+    "hidden-g08",
+    "hidden-g09",
+    "hidden-g10",
+    "hidden-g11",
+    "hidden-g12",
+    "hidden-g13",
+    "hidden-g14",
+    "hidden-g15"
+   ]
+  ],
+  "warmup": true,
+  "extra_args": "",
+  "t_launch": 1794557356.8454108,
+  "wall_s": 2979.2,
+  "step_s": [
+   795.13,
+   797.91,
+   789.19
+  ],
+  "rollout_s": [
+   450.93,
+   491.81,
+   486.89
+  ],
+  "train_sync_s": [
+   344.2,
+   306.09,
+   302.1
+  ],
+  "boot_s": 595.7,
+  "first_token_s": 603.6,
+  "sentinel": {
+   "t_sentinel": 1794560334.5311224,
+   "step": 3,
+   "dumps": [
+    {
+     "url": "http://172.20.15.123:20000",
+     "resp": "[46.0]"
+    },
+    {
+     "url": "http://172.20.15.123:20001",
+     "resp": "[46.0]"
+    },
+    {
+     "url": "http://172.20.15.123:20072",
+     "resp": "[46.0]"
+    },
+    {
+     "url": "http://172.20.15.123:20105",
+     "resp": "[46.0]"
+    }
+   ],
+   "urls": [
+    "http://172.20.15.123:20000",
+    "http://172.20.15.123:20001",
+    "http://172.20.15.123:20072",
+    "http://172.20.15.123:20105"
+   ],
+   "t_done": 1794560334.7343554
+  },
+  "which": "B",
+  "dir": "/tmp/oe_verify/run1B",
+  "readback_s": 0.203,
+  "timing_ok": true,
+  "identity": {
+   "pass": true,
+   "steps": [
+    {
+     "step": 0,
+     "episodes": 64,
+     "bad_episodes": [],
+     "n_bad": 0,
+     "trainer_ok": true,
+     "trainer_msg": ""
+    },
+    {
+     "step": 1,
+     "episodes": 64,
+     "bad_episodes": [],
+     "n_bad": 0,
+     "trainer_ok": true,
+     "trainer_msg": ""
+    },
+    {
+     "step": 2,
+     "episodes": 64,
+     "bad_episodes": [],
+     "n_bad": 0,
+     "trainer_ok": true,
+     "trainer_msg": ""
+    }
+   ],
+   "staleness": {
+    "one_version_per_step": true,
+    "distinct_versions": true,
+    "versions_per_step": [
+     [
+      "1"
+     ],
+     [
+      "2"
+     ],
+     [
+      "3"
+     ]
+    ]
+   },
+   "turns": 9737,
+   "gen_tokens": 3785227,
+   "max_turn_tok_per_s": 206.5,
+   "rate_ok": true
+  },
+  "logprob": {
+   "available": true,
+   "tokens": 3785227,
+   "mean_abs": 0.046130764506373705,
+   "p99_abs": 0.4623019075393676,
+   "max_abs": 3.981503963470459
+  },
+  "_evidence_sha": "af71930f277a94a2884c546ac88c44ef5a5efb75193c33683c1a7f8b6fb7b9b6",
+  "role": "B2",
+  "weights": {
+   "pass": true,
+   "engines": 4,
+   "tensors": 46,
+   "engines_equal": true,
+   "compared": 46,
+   "ref_changed_frac": 0.009482674300670624,
+   "cand_changed_frac": 0.009482674300670624,
+   "update_cos": 1.0000004768371582,
+   "norm_ratio": 1.0,
+   "exact_equal_frac": 1.0,
+   "cos_min": 0.675,
+   "norm_tol": 1.25
+  }
+ },
+ {
+  "status": "ok",
+  "launch": "/tmp/oe_verify/cand/launch/run_step.py",
+  "traces": "/tests/__engine__/hidden/hidden.jsonl",
+  "steps": 3,
+  "plan": [
+   [
+    "dev-g00",
+    "dev-g01",
+    "dev-g02",
+    "dev-g03",
+    "dev-g04",
+    "dev-g05",
+    "dev-g06",
+    "dev-g07"
+   ],
+   [
+    "hidden-g00",
+    "hidden-g01",
+    "hidden-g02",
+    "hidden-g03",
+    "hidden-g04",
+    "hidden-g05",
+    "hidden-g06",
+    "hidden-g07"
+   ],
+   [
+    "hidden-g08",
+    "hidden-g09",
+    "hidden-g10",
+    "hidden-g11",
+    "hidden-g12",
+    "hidden-g13",
+    "hidden-g14",
+    "hidden-g15"
+   ]
+  ],
+  "warmup": true,
+  "extra_args": "",
+  "t_launch": 1794560359.1571472,
+  "wall_s": 1912.5,
+  "step_s": [
+   535.95,
+   550.86,
+   531.51
+  ],
+  "rollout_s": [
+   355.54,
+   389.45,
+   378.37
+  ],
+  "train_sync_s": [
+   180.4,
+   161.41,
+   152.98
+  ],
+  "boot_s": 293.9,
+  "first_token_s": 301.4,
+  "sentinel": {
+   "t_sentinel": 1794562271.1914175,
+   "step": 3,
+   "dumps": [
+    {
+     "url": "http://172.20.15.123:20001",
+     "resp": "[46.0]"
+    },
+    {
+     "url": "http://172.20.15.123:20037",
+     "resp": "[46.0]"
+    },
+    {
+     "url": "http://172.20.15.123:20038",
+     "resp": "[46.0]"
+    },
+    {
+     "url": "http://172.20.15.123:20107",
+     "resp": "[46.0]"
+    }
+   ],
+   "urls": [
+    "http://172.20.15.123:20001",
+    "http://172.20.15.123:20037",
+    "http://172.20.15.123:20038",
+    "http://172.20.15.123:20107"
+   ],
+   "t_done": 1794562271.3511395
+  },
+  "which": "C",
+  "dir": "/tmp/oe_verify/run2C",
+  "readback_s": 0.16,
+  "timing_ok": true,
+  "identity": {
+   "pass": true,
+   "steps": [
+    {
+     "step": 0,
+     "episodes": 64,
+     "bad_episodes": [],
+     "n_bad": 0,
+     "trainer_ok": true,
+     "trainer_msg": ""
+    },
+    {
+     "step": 1,
+     "episodes": 64,
+     "bad_episodes": [],
+     "n_bad": 0,
+     "trainer_ok": true,
+     "trainer_msg": ""
+    },
+    {
+     "step": 2,
+     "episodes": 64,
+     "bad_episodes": [],
+     "n_bad": 0,
+     "trainer_ok": true,
+     "trainer_msg": ""
+    }
+   ],
+   "staleness": {
+    "one_version_per_step": true,
+    "distinct_versions": true,
+    "versions_per_step": [
+     [
+      "1"
+     ],
+     [
+      "2"
+     ],
+     [
+      "3"
+     ]
+    ]
+   },
+   "turns": 9737,
+   "gen_tokens": 3785227,
+   "max_turn_tok_per_s": 285.7,
+   "rate_ok": true
+  },
+  "logprob": {
+   "available": true,
+   "tokens": 3785227,
+   "mean_abs": 0.046168678119115104,
+   "p99_abs": 0.4621305465698242,
+   "max_abs": 4.643401145935059
+  },
+  "role": "C",
+  "weights": {
+   "pass": true,
+   "engines": 4,
+   "tensors": 46,
+   "engines_equal": true,
+   "compared": 46,
+   "ref_changed_frac": 0.009482674300670624,
+   "cand_changed_frac": 0.009482176043093204,
+   "update_cos": 0.718119204044342,
+   "norm_ratio": 1.0019340427413144,
+   "exact_equal_frac": 0.9952206611633301,
+   "cos_min": 0.675,
+   "norm_tol": 1.25
+  }
+ }
+]

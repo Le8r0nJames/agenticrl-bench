@@ -1,0 +1,43 @@
+Selected strategy: _ModalDirect
+Running healthcheck: bash /usr/local/sbin/bootstrap.sh
+Healthcheck passed
+Running command: for f in /etc/apt/sources.list /etc/apt/sources.list.d/*.list /etc/apt/sources.list.d/*.sources; do [ -f "$f" ] || continue; sed -i -E 's#http://((deb|security)\.debian\.org|([a-z]+\.)?archive\.ubuntu\.com|security\.ubuntu\.com|ports\.ubuntu\.com)#https://\1#g' "$f"; done; true
+Command outputs captured
+Running command: set -euo pipefail; if command -v apk &> /dev/null; then  npm install -g @anthropic-ai/claude-code@2.1.321; else  curl -fsSL https://downloads.claude.ai/claude-code-releases/bootstrap.sh | bash -s -- 2.1.321; fi && echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc && export PATH="$HOME/.local/bin:$PATH" && claude --version
+Command outputs captured
+Running command: mkdir -p $CLAUDE_CONFIG_DIR/debug $CLAUDE_CONFIG_DIR/projects/-app $CLAUDE_CONFIG_DIR/shell-snapshots $CLAUDE_CONFIG_DIR/statsig $CLAUDE_CONFIG_DIR/todos $CLAUDE_CONFIG_DIR/skills && if [ -d ~/.claude/skills ]; then cp -r ~/.claude/skills/. $CLAUDE_CONFIG_DIR/skills/ 2>/dev/null || true; fi
+Command outputs captured
+Running command: export PATH="$HOME/.local/bin:$PATH"; harbor_claude_code_instruction_159ad88ec21546a4b4e4a63cfb6325bf="$HARBOR_CLAUDE_CODE_INSTRUCTION_159AD88EC21546A4B4E4A63CFB6325BF"; unset HARBOR_CLAUDE_CODE_INSTRUCTION_159AD88EC21546A4B4E4A63CFB6325BF; printf "%s" "$harbor_claude_code_instruction_159ad88ec21546a4b4e4a63cfb6325bf" | claude --verbose --output-format=stream-json --effort max --permission-mode=bypassPermissions --print 2>&1 | tee /logs/agent/claude-code.txt
+Command outputs captured
+Wrote Claude Code trajectory to <internal>/jobs/fableoe-ccf-zero_pass-zero-signal-hill-climb-a1/algorithm-zero_pass-zero-signal__tnKL8jk/agent/trajectory.json
+Collecting main service artifacts
+Running collect hook in service 'main': 'mkdir -p /var/lib/oe-integrity && /usr/bin/python3 -I - <<\'PY\'\nimport hashlib, json, os, time\nfrom pathlib import Path\nt0 = time.time(); ck = Path("/app/checkpoint"); mp = Path("/app/checkpoint_manifest.json"); pd = Path("/app/checkpoint_parts")\ndef fh(p):\n    h = hashlib.sha256()\n    with open(p, "rb") as f:\n        for b in iter(lambda: f.read(1 << 22), b""):\n            h.update(b)\n    return h.hexdigest()\nrec = {"manifest_present": mp.is_file(), "checkpoint_ok": False, "parts_ok": False, "why": None}\ntry:\n    if mp.is_file():\n        rec["manifest_sha256"] = fh(mp)\n        m = json.loads(mp.read_text())\n        rec["manifest_checkpoint_sha256"] = m.get("checkpoint_sha256")\n        files = sorted(x for x in ck.rglob("*") if x.is_file()) if ck.is_dir() else []\n        h = hashlib.sha256()\n        for p in files:\n            h.update((str(p.relative_to(ck)) + chr(0) + fh(p) + chr(10)).encode())\n        rec["checkpoint_files"] = len(files)\n        rec["checkpoint_sha256"] = h.hexdigest() if files else None\n        same = bool(files) and rec["checkpoint_sha256"] == m.get("checkpoint_sha256")\n        bad = []\n        for part, rels in (m.get("checkpoint_parts") or {}).items():\n            for r in rels:\n                a, b = ck / r, pd / part / r\n                if not b.is_file() or not a.is_file():\n                    bad.append(part + "/" + r + ": missing")\n                elif (a.stat().st_ino, a.stat().st_dev) != (b.stat().st_ino, b.stat().st_dev) and fh(a) != fh(b):\n                    bad.append(part + "/" + r + ": differs")\n        rec["parts_ok"] = not bad\n        rec["checkpoint_ok"] = same and not bad\n        if not rec["checkpoint_ok"]:\n            rec["why"] = "checkpoint missing" if not files else ("checkpoint does not match the manifest" if not same else "transfer parts: " + "; ".join(bad[:5]))\n    else:\n        rec["why"] = "no manifest (not shipped)"\nexcept Exception as e:\n    rec["why"] = (type(e).__name__ + ": " + str(e))[:300]\nrec.update(secs=round(time.time() - t0, 1), utc=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))\nPath("/var/lib/oe-integrity/box_integrity.json").write_text(json.dumps(rec, indent=1))\nprint(json.dumps(rec))\nPY\ntrue\n'
+Collect hook in service 'main' completed
+Running collect hook in service 'main': 'OE_PRESUBMIT_TIMEOUT_S=1500 /usr/local/sbin/oe-presubmit-upload; tail -n 3 /var/lib/oe-presubmit/log 2>/dev/null; true'
+Collect hook in service 'main' completed
+Failed to download artifact '/app' from service 'main' (best-effort)
+Traceback (most recent call last):
+  File "<internal>/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/trial/artifact_handler.py", line 298, in _download_artifact
+    await source_env.service_download_dir_with_exclusions(
+  File "<internal>/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/environments/base.py", line 1271, in service_download_dir_with_exclusions
+    await self.download_dir_with_exclusions(
+  File "<internal>/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/environments/base.py", line 973, in download_dir_with_exclusions
+    await self._download_dir_with_exclusions_impl(
+  File "<internal>/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/environments/base.py", line 1021, in _download_dir_with_exclusions_impl
+    tf.extractall(path=target, filter="data")
+  File "/usr/lib/python3.12/tarfile.py", line 2341, in extractall
+    tarinfo, unfiltered = self._get_extract_tarinfo(
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/tarfile.py", line 2431, in _get_extract_tarinfo
+    self._handle_fatal_error(e)
+  File "/usr/lib/python3.12/tarfile.py", line 2429, in _get_extract_tarinfo
+    filtered = filter_function(unfiltered, path)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/tarfile.py", line 851, in data_filter
+    new_attrs = _get_filtered_attrs(member, dest_path, True)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/tarfile.py", line 818, in _get_filtered_attrs
+    raise AbsoluteLinkError(member)
+tarfile.AbsoluteLinkError: './work' is a link to an absolute path
+Selected strategy: _ModalDirect
+The verifier.env contains an API key (often the case for LLM-based verifiers). You will incur costs associated with the API calls.

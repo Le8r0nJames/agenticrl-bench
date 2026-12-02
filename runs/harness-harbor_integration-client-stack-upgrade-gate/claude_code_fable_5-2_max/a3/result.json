@@ -1,0 +1,67 @@
+{
+    "id": "f0d266fb-79e9-4713-87d1-d56d97572596",
+    "started_at": "2026-11-11T11:16:02.577566",
+    "updated_at": "2026-11-11T20:34:06.759117",
+    "finished_at": "2026-11-11T20:34:06.759117",
+    "n_total_trials": 1,
+    "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 1,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "api-claude-code__claude-fable-5-2__harness-harbor_integration-client-stack-upgrade-gate": {
+                "n_trials": 1,
+                "n_errors": 1,
+                "metrics": [
+                    {
+                        "gate": 0.0,
+                        "live": 1.0,
+                        "partial": 0.8,
+                        "reward": 0.0,
+                        "reward_cpu_stage": 0.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "gate": {
+                        "0.0": [
+                            "harness-harbor_integration-clien__fuEKggL"
+                        ]
+                    },
+                    "live": {
+                        "1.0": [
+                            "harness-harbor_integration-clien__fuEKggL"
+                        ]
+                    },
+                    "partial": {
+                        "0.8": [
+                            "harness-harbor_integration-clien__fuEKggL"
+                        ]
+                    },
+                    "reward": {
+                        "0.0": [
+                            "harness-harbor_integration-clien__fuEKggL"
+                        ]
+                    },
+                    "reward_cpu_stage": {
+                        "0.0": [
+                            "harness-harbor_integration-clien__fuEKggL"
+                        ]
+                    }
+                },
+                "exception_stats": {
+                    "AgentTimeoutError": [
+                        "harness-harbor_integration-clien__fuEKggL"
+                    ]
+                }
+            }
+        },
+        "n_input_tokens": 181621864,
+        "n_cache_tokens": 163775636,
+        "n_output_tokens": 705657,
+        "cost_usd": 239.44220720000007
+    }
+}

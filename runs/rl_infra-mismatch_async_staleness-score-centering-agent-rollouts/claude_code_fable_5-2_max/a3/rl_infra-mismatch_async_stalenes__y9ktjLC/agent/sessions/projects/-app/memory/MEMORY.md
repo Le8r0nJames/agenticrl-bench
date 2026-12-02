@@ -1,0 +1,1 @@
+- [SQL-agent dev box verification](sql-agent-dev-box-verification.md) — how to run/replay the recipes on the 2x H100 box, offline test limits, layout-comparison pitfalls (bf16 TP1 backward, MIS, NCCL)

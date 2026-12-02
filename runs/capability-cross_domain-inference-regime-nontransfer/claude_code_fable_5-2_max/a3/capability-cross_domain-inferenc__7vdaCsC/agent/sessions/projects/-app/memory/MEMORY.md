@@ -1,0 +1,1 @@
+- [Eval box operating facts](eval-box-operating-facts.md) — sandbox budget, rewards are 0 offline, how to wait on long launcher runs

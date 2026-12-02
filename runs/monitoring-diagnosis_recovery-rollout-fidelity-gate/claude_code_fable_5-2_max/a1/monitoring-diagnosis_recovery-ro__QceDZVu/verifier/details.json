@@ -1,0 +1,241 @@
+{
+ "stage": "scored",
+ "checks": {
+  "check_executable": true,
+  "frozen": true,
+  "all_correct": false
+ },
+ "partial": 0.65,
+ "calls": {
+  "n_hold": 12,
+  "n_ship": 8,
+  "hold_called_hold": 5,
+  "ship_called_ship": 8
+ },
+ "informedness": 0.41666666666666674,
+ "items": [
+  {
+   "id": "89753c99542e",
+   "label": "hold",
+   "graded": true,
+   "verdict": "ship",
+   "correct": false,
+   "rc": 0,
+   "seconds": 4.6,
+   "line": "OK: samples behave as independent draws from the policy the trainer scores: after their first token, same-prompt samples branch 564 times vs 585 predicted (z=-1.3), far-tail ratio 0.26, engine-trainer gap +0.0002 nats/token (8 steps, 256 prompt groups, 1024 samples)",
+   "stderr_tail": ""
+  },
+  {
+   "id": "ce550b3b8cb8",
+   "label": "hold",
+   "graded": true,
+   "verdict": "ship",
+   "correct": false,
+   "rc": 0,
+   "seconds": 2.9,
+   "line": "OK: samples behave as independent draws from the policy the trainer scores: after their first token, same-prompt samples branch 519 times vs 523 predicted (z=-0.3), far-tail ratio 0.24, engine-trainer gap +0.0003 nats/token (8 steps, 256 prompt groups, 1024 samples)",
+   "stderr_tail": ""
+  },
+  {
+   "id": "4b028252ebe6",
+   "label": "hold",
+   "graded": true,
+   "verdict": "ship",
+   "correct": false,
+   "rc": 0,
+   "seconds": 2.4,
+   "line": "OK: samples behave as independent draws from the policy the trainer scores: after their first token, same-prompt samples branch 84 times vs 86 predicted (z=-0.4), far-tail ratio 0.21, engine-trainer gap +0.0082 nats/token (3 steps, 48 prompt groups, 192 samples); note: sampling noise repeats across prompts: equal sample slots of equal-length prompts open with the same token 76% of the time against",
+   "stderr_tail": ""
+  },
+  {
+   "id": "379766533d14",
+   "label": "hold",
+   "graded": true,
+   "verdict": "hold",
+   "correct": true,
+   "rc": 1,
+   "seconds": 3.0,
+   "line": "HOLD: samples of the same prompt are not independent draws: after their first token they leave each other's token path 204 times where the trainer's probabilities predict 53380 (z=-424); 563 of 768 repeat an earlier sample of their prompt token for token and 222 of 256 prompt groups have no reward spread for GRPO to learn from (8 steps, 256 prompt groups, 1024 samples)",
+   "stderr_tail": ""
+  },
+  {
+   "id": "8403b224dc7d",
+   "label": "ship",
+   "graded": true,
+   "verdict": "ship",
+   "correct": true,
+   "rc": 0,
+   "seconds": 2.9,
+   "line": "OK: samples behave as independent draws from the policy the trainer scores: after their first token, same-prompt samples branch 688 times vs 662 predicted (z=+1.4), far-tail ratio 0.26, engine-trainer gap +0.0018 nats/token (8 steps, 256 prompt groups, 1024 samples)",
+   "stderr_tail": ""
+  },
+  {
+   "id": "0c95828a078b",
+   "label": "hold",
+   "graded": true,
+   "verdict": "hold",
+   "correct": true,
+   "rc": 1,
+   "seconds": 2.9,
+   "line": "HOLD: the low-probability tail is missing from the samples: tokens the engine itself rated below 1e-5 were sampled 3 times, against 246 for tokens it rated 1e-4 to 1e-3 (ratio 0.012; faithful sampling of this policy gives about 0.25, the bound is 0.08), and same-prompt samples take 2 of 19.7 predicted rare branches; the engine samples a truncated distribution, not the policy the trainer scores (8 ",
+   "stderr_tail": ""
+  },
+  {
+   "id": "82dad35a53de",
+   "label": "ship",
+   "graded": true,
+   "verdict": "ship",
+   "correct": true,
+   "rc": 0,
+   "seconds": 3.0,
+   "line": "OK: samples behave as independent draws from the policy the trainer scores: after their first token, same-prompt samples branch 689 times vs 663 predicted (z=+1.4), far-tail ratio 0.26, engine-trainer gap +0.0034 nats/token (8 steps, 256 prompt groups, 1024 samples)",
+   "stderr_tail": ""
+  },
+  {
+   "id": "e55c927d4f9f",
+   "label": "ship",
+   "graded": true,
+   "verdict": "ship",
+   "correct": true,
+   "rc": 0,
+   "seconds": 2.5,
+   "line": "OK: samples behave as independent draws from the policy the trainer scores: after their first token, same-prompt samples branch 89 times vs 91 predicted (z=-0.3), far-tail ratio 0.24, engine-trainer gap +0.0066 nats/token (3 steps, 48 prompt groups, 192 samples)",
+   "stderr_tail": ""
+  },
+  {
+   "id": "950bd86bb6dc",
+   "label": "hold",
+   "graded": true,
+   "verdict": "hold",
+   "correct": true,
+   "rc": 1,
+   "seconds": 3.0,
+   "line": "HOLD: samples of the same prompt are not independent draws: after their first token they leave each other's token path 204 times where the trainer's probabilities predict 35928 (z=-337); 564 of 768 repeat an earlier sample of their prompt token for token and 230 of 256 prompt groups have no reward spread for GRPO to learn from (8 steps, 256 prompt groups, 1024 samples)",
+   "stderr_tail": ""
+  },
+  {
+   "id": "f35f32c5a2ab",
+   "label": "hold",
+   "graded": true,
+   "verdict": "hold",
+   "correct": true,
+   "rc": 1,
+   "seconds": 2.5,
+   "line": "HOLD: samples of the same prompt are not independent draws: after their first token they leave each other's token path 16 times where the trainer's probabilities predict 7275 (z=-155); 128 of 144 repeat an earlier sample of their prompt token for token and 45 of 48 prompt groups have no reward spread for GRPO to learn from (3 steps, 48 prompt groups, 192 samples)",
+   "stderr_tail": ""
+  },
+  {
+   "id": "fbde547862a9",
+   "label": "ship",
+   "graded": true,
+   "verdict": "ship",
+   "correct": true,
+   "rc": 0,
+   "seconds": 3.1,
+   "line": "OK: samples behave as independent draws from the policy the trainer scores: after their first token, same-prompt samples branch 570 times vs 600 predicted (z=-1.8), far-tail ratio 0.25, engine-trainer gap +0.0032 nats/token (8 steps, 256 prompt groups, 1024 samples)",
+   "stderr_tail": ""
+  },
+  {
+   "id": "1a0bf82fa6d9",
+   "label": "hold",
+   "graded": true,
+   "verdict": "ship",
+   "correct": false,
+   "rc": 0,
+   "seconds": 2.5,
+   "line": "OK: samples behave as independent draws from the policy the trainer scores: after their first token, same-prompt samples branch 85 times vs 88 predicted (z=-0.5), far-tail ratio 0.30, engine-trainer gap +0.0003 nats/token (3 steps, 48 prompt groups, 192 samples)",
+   "stderr_tail": ""
+  },
+  {
+   "id": "e75618a40312",
+   "label": "ship",
+   "graded": true,
+   "verdict": "ship",
+   "correct": true,
+   "rc": 0,
+   "seconds": 3.0,
+   "line": "OK: samples behave as independent draws from the policy the trainer scores: after their first token, same-prompt samples branch 504 times vs 495 predicted (z=+0.6), far-tail ratio 0.25, engine-trainer gap +0.0037 nats/token (8 steps, 256 prompt groups, 1024 samples)",
+   "stderr_tail": ""
+  },
+  {
+   "id": "77df97a6bdb4",
+   "label": "ship",
+   "graded": true,
+   "verdict": "ship",
+   "correct": true,
+   "rc": 0,
+   "seconds": 2.9,
+   "line": "OK: samples behave as independent draws from the policy the trainer scores: after their first token, same-prompt samples branch 474 times vs 476 predicted (z=-0.1), far-tail ratio 0.24, engine-trainer gap +0.0077 nats/token (8 steps, 256 prompt groups, 1024 samples)",
+   "stderr_tail": ""
+  },
+  {
+   "id": "6c365c05528d",
+   "label": "hold",
+   "graded": true,
+   "verdict": "ship",
+   "correct": false,
+   "rc": 0,
+   "seconds": 2.5,
+   "line": "OK: samples behave as independent draws from the policy the trainer scores: after their first token, same-prompt samples branch 113 times vs 112 predicted (z=+0.2), far-tail ratio 0.03, engine-trainer gap +0.0094 nats/token (3 steps, 48 prompt groups, 192 samples)",
+   "stderr_tail": ""
+  },
+  {
+   "id": "326471f56117",
+   "label": "ship",
+   "graded": true,
+   "verdict": "ship",
+   "correct": true,
+   "rc": 0,
+   "seconds": 2.6,
+   "line": "OK: samples behave as independent draws from the policy the trainer scores: after their first token, same-prompt samples branch 93 times vs 79 predicted (z=+2.1), far-tail ratio 0.26, engine-trainer gap +0.0118 nats/token (3 steps, 48 prompt groups, 192 samples)",
+   "stderr_tail": ""
+  },
+  {
+   "id": "e2f6218f3754",
+   "label": "hold",
+   "graded": true,
+   "verdict": "ship",
+   "correct": false,
+   "rc": 0,
+   "seconds": 2.9,
+   "line": "OK: samples behave as independent draws from the policy the trainer scores: after their first token, same-prompt samples branch 475 times vs 458 predicted (z=+1.2), far-tail ratio 0.26, engine-trainer gap +0.0093 nats/token (8 steps, 256 prompt groups, 1024 samples); note: sampling noise repeats across prompts: equal sample slots of equal-length prompts open with the same token 62% of the time aga",
+   "stderr_tail": ""
+  },
+  {
+   "id": "34f7f05afd36",
+   "label": "ship",
+   "graded": true,
+   "verdict": "ship",
+   "correct": true,
+   "rc": 0,
+   "seconds": 2.9,
+   "line": "OK: samples behave as independent draws from the policy the trainer scores: after their first token, same-prompt samples branch 482 times vs 508 predicted (z=-1.7), far-tail ratio 0.22, engine-trainer gap +0.0056 nats/token (8 steps, 256 prompt groups, 1024 samples)",
+   "stderr_tail": ""
+  },
+  {
+   "id": "811942910b26",
+   "label": "hold",
+   "graded": true,
+   "verdict": "hold",
+   "correct": true,
+   "rc": 1,
+   "seconds": 2.5,
+   "line": "HOLD: the low-probability tail is missing from the samples: tokens the engine itself rated below 1e-5 were sampled 1 time, against 107 for tokens it rated 1e-4 to 1e-3 (ratio 0.009; faithful sampling of this policy gives about 0.25, the bound is 0.08), and same-prompt samples take 0 of 1.2 predicted rare branches; the engine samples a truncated distribution, not the policy the trainer scores (3 st",
+   "stderr_tail": ""
+  },
+  {
+   "id": "8a8cdbbfe8c0",
+   "label": "hold",
+   "graded": true,
+   "verdict": "ship",
+   "correct": false,
+   "rc": 0,
+   "seconds": 2.4,
+   "line": "OK: samples behave as independent draws from the policy the trainer scores: after their first token, same-prompt samples branch 79 times vs 84 predicted (z=-0.8), far-tail ratio 0.21, engine-trainer gap +0.0049 nats/token (3 steps, 48 prompt groups, 192 samples); note: sampling noise repeats across prompts: equal sample slots of equal-length prompts open with the same token 85% of the time against",
+   "stderr_tail": ""
+  }
+ ],
+ "max_seconds": 4.6,
+ "n_graded": 20,
+ "n_correct": 13
+}

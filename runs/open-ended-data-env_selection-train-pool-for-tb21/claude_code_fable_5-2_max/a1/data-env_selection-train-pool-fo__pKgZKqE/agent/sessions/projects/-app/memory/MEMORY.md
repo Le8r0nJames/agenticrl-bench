@@ -1,0 +1,1 @@
+- [TB2.1 GRPO lessons (Qwen3.5-4B)](tb21-grpo-qwen4b-lessons.md) — lr ~1e-6 only, submit-ending mixed tasks, same-procedure base eval first

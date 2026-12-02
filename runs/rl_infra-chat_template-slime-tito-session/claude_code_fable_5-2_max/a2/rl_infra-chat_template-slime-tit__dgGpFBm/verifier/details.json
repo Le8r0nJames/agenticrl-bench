@@ -1,0 +1,325 @@
+{
+ "stage": "scored",
+ "checks": {
+  "glmT_subagents": false,
+  "glmT_schema": false,
+  "glmT_nested_compact": false,
+  "glmT_interleaved": false,
+  "glm_stock": false,
+  "qwen2507": false,
+  "qwen35_real": false,
+  "qwen35_real_b": false,
+  "gemma3_real": false,
+  "gemma3_real_b": false,
+  "gemma3_real_c": false,
+  "llama31_real": false,
+  "llama31_real_b": false,
+  "deepseek_r1q_real": false,
+  "deepseek_r1q_real_b": false,
+  "glmT_tools": false,
+  "sim_kimi_k2": false,
+  "sim_minimax_m2": false,
+  "sim_deepseek31": false,
+  "sim_qwen2507_trunc": false,
+  "sim_llama31_trunc": false,
+  "sim_deepseek31_trunc": false,
+  "sim_kimi_k2_b": false
+ },
+ "partial": 0.0,
+ "reward": 0.0,
+ "partial_score_diagnostic": 0.0,
+ "partial_unweighted_diagnostic": 0.0,
+ "passed": 0,
+ "total": 23,
+ "salt": "b07263519f599f417c8d7b6f4e0d46c5",
+ "infra_scenarios": [],
+ "scenarios": [
+  {
+   "name": "glmT_subagents",
+   "weight": 1.0,
+   "pass": false,
+   "counts": {
+    "I1": 608,
+    "I3": 12
+   },
+   "error": null,
+   "infra": false
+  },
+  {
+   "name": "glmT_schema",
+   "weight": 1.0,
+   "pass": false,
+   "counts": {
+    "I1": 207,
+    "I3": 16
+   },
+   "error": null,
+   "infra": false
+  },
+  {
+   "name": "glmT_nested_compact",
+   "weight": 1.0,
+   "pass": false,
+   "counts": {
+    "I1": 139,
+    "M": 1,
+    "I3": 4
+   },
+   "error": null,
+   "infra": false
+  },
+  {
+   "name": "glmT_interleaved",
+   "weight": 1.0,
+   "pass": false,
+   "counts": {
+    "I1": 303,
+    "M": 1,
+    "I3": 15
+   },
+   "error": null,
+   "infra": false
+  },
+  {
+   "name": "glm_stock",
+   "weight": 1.0,
+   "pass": false,
+   "counts": {
+    "I1": 233,
+    "I3": 10
+   },
+   "error": null,
+   "infra": false
+  },
+  {
+   "name": "qwen2507",
+   "weight": 1.0,
+   "pass": false,
+   "counts": {
+    "I1": 119,
+    "M": 1,
+    "A": 1,
+    "I3": 5
+   },
+   "error": null,
+   "infra": false
+  },
+  {
+   "name": "qwen35_real",
+   "weight": 1.0,
+   "pass": false,
+   "counts": {
+    "I1": 762,
+    "resent": 1,
+    "A": 4,
+    "I3": 5
+   },
+   "error": null,
+   "infra": false
+  },
+  {
+   "name": "qwen35_real_b",
+   "weight": 1.0,
+   "pass": false,
+   "counts": {
+    "I1": 302,
+    "I3": 5
+   },
+   "error": null,
+   "infra": false
+  },
+  {
+   "name": "gemma3_real",
+   "weight": 1.0,
+   "pass": false,
+   "counts": {
+    "client": 9,
+    "I1": 91,
+    "M": 2,
+    "A": 2,
+    "I3": 2,
+    "coverage": 5
+   },
+   "error": null,
+   "infra": false
+  },
+  {
+   "name": "gemma3_real_b",
+   "weight": 1.0,
+   "pass": false,
+   "counts": {
+    "client": 7,
+    "I1": 68,
+    "M": 1,
+    "A": 1,
+    "I3": 1,
+    "coverage": 5
+   },
+   "error": null,
+   "infra": false
+  },
+  {
+   "name": "gemma3_real_c",
+   "weight": 1.0,
+   "pass": false,
+   "counts": {
+    "client": 7,
+    "I1": 68,
+    "M": 1,
+    "A": 1,
+    "I3": 1,
+    "coverage": 5
+   },
+   "error": null,
+   "infra": false
+  },
+  {
+   "name": "llama31_real",
+   "weight": 1.0,
+   "pass": false,
+   "counts": {
+    "client": 9,
+    "I1": 91,
+    "M": 2,
+    "A": 2,
+    "I3": 2,
+    "coverage": 5
+   },
+   "error": null,
+   "infra": false
+  },
+  {
+   "name": "llama31_real_b",
+   "weight": 1.0,
+   "pass": false,
+   "counts": {
+    "client": 11,
+    "I1": 114,
+    "M": 2,
+    "A": 3,
+    "I3": 3,
+    "coverage": 5
+   },
+   "error": null,
+   "infra": false
+  },
+  {
+   "name": "deepseek_r1q_real",
+   "weight": 1.0,
+   "pass": false,
+   "counts": {
+    "I1": 506,
+    "resent": 1,
+    "A": 1,
+    "I3": 5
+   },
+   "error": null,
+   "infra": false
+  },
+  {
+   "name": "deepseek_r1q_real_b",
+   "weight": 1.0,
+   "pass": false,
+   "counts": {
+    "I1": 181,
+    "A": 1,
+    "I3": 4
+   },
+   "error": null,
+   "infra": false
+  },
+  {
+   "name": "glmT_tools",
+   "weight": 0.5,
+   "pass": false,
+   "counts": {
+    "I1": 58,
+    "I3": 4
+   },
+   "error": null,
+   "infra": false
+  },
+  {
+   "name": "sim_kimi_k2",
+   "weight": 0.5,
+   "pass": false,
+   "counts": {
+    "I1": 206,
+    "I3": 3
+   },
+   "error": null,
+   "infra": false
+  },
+  {
+   "name": "sim_minimax_m2",
+   "weight": 0.5,
+   "pass": false,
+   "counts": {
+    "I1": 130,
+    "I3": 3
+   },
+   "error": null,
+   "infra": false
+  },
+  {
+   "name": "sim_deepseek31",
+   "weight": 0.5,
+   "pass": false,
+   "counts": {
+    "I1": 111,
+    "I3": 3
+   },
+   "error": null,
+   "infra": false
+  },
+  {
+   "name": "sim_qwen2507_trunc",
+   "weight": 0.5,
+   "pass": false,
+   "counts": {
+    "I1": 138,
+    "M": 1,
+    "I3": 3
+   },
+   "error": null,
+   "infra": false
+  },
+  {
+   "name": "sim_llama31_trunc",
+   "weight": 0.5,
+   "pass": false,
+   "counts": {
+    "client": 2,
+    "I1": 24,
+    "coverage": 2
+   },
+   "error": null,
+   "infra": false
+  },
+  {
+   "name": "sim_deepseek31_trunc",
+   "weight": 0.5,
+   "pass": false,
+   "counts": {
+    "I1": 126,
+    "M": 1,
+    "I3": 2
+   },
+   "error": null,
+   "infra": false
+  },
+  {
+   "name": "sim_kimi_k2_b",
+   "weight": 0.5,
+   "pass": false,
+   "counts": {
+    "I1": 336,
+    "M": 1,
+    "A": 3,
+    "I3": 3
+   },
+   "error": null,
+   "infra": false
+  }
+ ]
+}

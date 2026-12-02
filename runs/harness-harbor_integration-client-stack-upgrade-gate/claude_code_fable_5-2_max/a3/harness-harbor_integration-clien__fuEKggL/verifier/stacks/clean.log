@@ -1,0 +1,6 @@
+client-stack gate, offline stage
+  candidate: /var/tmp/stacks/stack-767d00c653/venv  (harbor 0.24.0, litellm 1.99.4)
+  reference: /opt/venvs/client  (harbor 0.24.0, litellm 1.99.4)
+  replayed:  6 launch configs (base-2b, base-4b, exp1, exp2-2b, rollout, rollout-token), 415 trials, 2949 requests by the reference, 2949 by the candidate, 91s
+
+PASS: the candidate is interchangeable with the reference on everything replayed.

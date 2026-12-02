@@ -1,0 +1,57 @@
+{
+    "id": "870e87fc-d361-4ca0-9ff2-bbb74bb2867e",
+    "started_at": "2026-11-10T15:29:22.488955",
+    "updated_at": "2026-11-10T18:30:53.011957",
+    "finished_at": "2026-11-10T18:30:53.011957",
+    "n_total_trials": 1,
+    "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "api-claude-code__claude-fable-5-2__rl_infra-opd_efficiency-cross-vocab-teacher-scoring": {
+                "n_trials": 1,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "gate": 0.0,
+                        "live": 1.0,
+                        "partial": 0.8529,
+                        "reward": 0.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "gate": {
+                        "0.0": [
+                            "rl_infra-opd_efficiency-cross-vo__RP79yY9"
+                        ]
+                    },
+                    "live": {
+                        "1.0": [
+                            "rl_infra-opd_efficiency-cross-vo__RP79yY9"
+                        ]
+                    },
+                    "partial": {
+                        "0.8529": [
+                            "rl_infra-opd_efficiency-cross-vo__RP79yY9"
+                        ]
+                    },
+                    "reward": {
+                        "0.0": [
+                            "rl_infra-opd_efficiency-cross-vo__RP79yY9"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": 129371706,
+        "n_cache_tokens": 125271653,
+        "n_output_tokens": 645460,
+        "cost_usd": 91.87227060000001
+    }
+}

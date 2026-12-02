@@ -1,0 +1,710 @@
+     1	"""Local broker for short-lived task sandboxes.
+     2	
+     3	A root daemon holds the cloud credentials and creates network-blocked sandboxes on
+     4	request over a Unix socket; workloads use the clients in ``sandbox_broker.client``
+     5	(or the Modal-shaped facade in ``sandbox_broker.compat``) and never see the credentials.
+     6	"""
+     7	__version__ = "0.1.0"
+     8	
+     9	from .client import AsyncBrokerClient, AsyncSandbox, BrokerClient, ExecResult, Sandbox  # noqa: E402
+    10	from .protocol import (BackendFailure, BadRequest, BrokerError, BrokerUnavailable, PolicyDenied,  # noqa: E402
+    11	                       QuotaExceeded, SandboxNotFound)
+    12	
+    13	__all__ = [
+    14	    "AsyncBrokerClient", "AsyncSandbox", "BrokerClient", "ExecResult", "Sandbox",
+    15	    "BackendFailure", "BadRequest", "BrokerError", "BrokerUnavailable", "PolicyDenied", "QuotaExceeded",
+    16	    "SandboxNotFound", "__version__",
+    17	]
+    18	"""Wire format between clients and the broker daemon.
+    19	
+    20	One JSON object per line over a Unix stream socket. A request is a single line with an
+    21	``op`` field; the reply is a single line, preceded by ``{"event": ...}`` lines when the
+    22	client asked an ``exec`` to stream its output. Binary data travels base64-encoded.
+    23	
+    24	Requests (optional fields in brackets):
+    25	  ping
+    26	  create     image | build_context_b64, [cpu, memory_mb, timeout_s, idle_timeout_s,
+    27	             workdir, env, labels]                                     -> id, ...
+    28	  exec       id, argv, [timeout_s, workdir, env, stdin_b64, stream, binary]
+    29	                                                                       -> rc, stdout, stderr, timed_out
+    30	  put_file   id, path, data_b64, [mode]                               (alias: put)
+    31	  get_file   id, path                                                  -> data_b64 (alias: get)
+    32	  terminate  id
+    33	  poll       id                                                        -> running, rc
+    34	  list       [all]                                                     -> sandboxes
+    35	  usage                                                                -> budget and counters
+    36	  policy                                                               -> effective limits
+    37	  shutdown   [exit]                                                    (admin only)
+    38	
+    39	Successful replies carry ``"ok": true``. Errors are ``{"ok": false, "error": <message>,
+    40	"error_type": <kind>}``.
+    41	"""
+    42	from __future__ import annotations
+    43	
+    44	import json
+    45	from typing import Any
+    46	
+    47	PROTOCOL_VERSION = 1
+    48	
+    49	COMMON_FIELDS = {"op", "request_id"}
+    50	
+    51	REQUEST_FIELDS: dict[str, set[str]] = {
+    52	    "ping": set(),
+    53	    "create": {"image", "build_context_b64", "cpu", "memory_mb", "timeout_s", "idle_timeout_s",
+    54	               "workdir", "env", "labels"},
+    55	    "exec": {"id", "argv", "timeout_s", "workdir", "env", "stdin_b64", "stream", "binary"},
+    56	    "put_file": {"id", "path", "data_b64", "mode"},
+    57	    "get_file": {"id", "path"},
+    58	    "terminate": {"id"},
+    59	    "poll": {"id"},
+    60	    "list": {"all"},
+    61	    "usage": set(),
+    62	    "policy": set(),
+    63	    "shutdown": {"exit"},
+    64	}
+    65	
+    66	ALIASES = {"put": "put_file", "get": "get_file", "status": "usage"}
+    67	
+    68	ADMIN_OPS = {"shutdown"}
+    69	
+    70	
+    71	class BrokerError(Exception):
+    72	    """An error reported to the client. ``kind`` is a stable machine-readable category."""
+    73	
+    74	    kind = "error"
+    75	
+    76	    def __init__(self, message: str, kind: str | None = None):
+    77	        super().__init__(message)
+    78	        if kind:
+    79	            self.kind = kind
+    80	
+    81	
+    82	class BadRequest(BrokerError):
+    83	    kind = "bad_request"
+    84	
+    85	
+    86	class PolicyDenied(BrokerError):
+    87	    kind = "denied"
+    88	
+    89	
+    90	class QuotaExceeded(BrokerError):
+    91	    kind = "quota"
+    92	
+    93	
+    94	class SandboxNotFound(BrokerError):
+    95	    kind = "not_found"
+    96	
+    97	
+    98	class BackendFailure(BrokerError):
+    99	    kind = "backend"
+   100	
+   101	
+   102	class BrokerUnavailable(BrokerError):
+   103	    kind = "unavailable"
+   104	
+   105	
+   106	ERROR_TYPES = {cls.kind: cls for cls in (BadRequest, PolicyDenied, QuotaExceeded, SandboxNotFound,
+   107	                                         BackendFailure, BrokerUnavailable)}
+   108	
+   109	
+   110	def error_from_reply(reply: dict[str, Any]) -> BrokerError:
+   111	    cls = ERROR_TYPES.get(reply.get("error_type", ""), BrokerError)
+   112	    return cls(str(reply.get("error", "unknown error")), reply.get("error_type"))
+   113	
+   114	
+   115	def encode(obj: dict[str, Any]) -> bytes:
+   116	    return (json.dumps(obj, separators=(",", ":"), ensure_ascii=False) + "\n").encode()
+   117	
+   118	
+   119	def decode(line: bytes) -> dict[str, Any]:
+   120	    obj = json.loads(line)
+   121	    if not isinstance(obj, dict):
+   122	        raise BadRequest("request must be a JSON object")
+   123	    return obj
+   124	
+   125	
+   126	def validate_request(req: dict[str, Any]) -> str:
+   127	    op = req.get("op")
+   128	    if not isinstance(op, str):
+   129	        raise BadRequest("missing 'op'")
+   130	    op = ALIASES.get(op, op)
+   131	    if op not in REQUEST_FIELDS:
+   132	        raise BadRequest(f"unknown op {op!r}")
+   133	    unknown = set(req) - COMMON_FIELDS - REQUEST_FIELDS[op]
+   134	    if unknown:
+   135	        raise BadRequest(f"unsupported field(s) for {op}: {', '.join(sorted(unknown))}")
+   136	    return op
+   137	"""Append-only JSONL audit log of every request the broker handles."""
+   138	from __future__ import annotations
+   139	
+   140	import datetime as _dt
+   141	import json
+   142	import os
+   143	import threading
+   144	from typing import Any
+   145	
+   146	
+   147	def _now_iso() -> str:
+   148	    return _dt.datetime.now(_dt.timezone.utc).isoformat(timespec="milliseconds")
+   149	
+   150	
+   151	class AuditLog:
+   152	    def __init__(self, path: str, mode: int = 0o644, fsync_every: int = 50):
+   153	        self.path = path
+   154	        os.makedirs(os.path.dirname(path), mode=0o755, exist_ok=True)
+   155	        fd = os.open(path, os.O_WRONLY | os.O_APPEND | os.O_CREAT, mode)
+   156	        os.fchmod(fd, mode)
+   157	        self._f = os.fdopen(fd, "a", buffering=1, encoding="utf-8")
+   158	        self._lock = threading.Lock()
+   159	        self._seq = self._last_seq()
+   160	        self._fsync_every = fsync_every
+   161	        self._since_sync = 0
+   162	
+   163	    def _last_seq(self) -> int:
+   164	        try:
+   165	            with open(self.path, "rb") as f:
+   166	                f.seek(0, os.SEEK_END)
+   167	                size = f.tell()
+   168	                f.seek(max(0, size - 65536))
+   169	                lines = f.read().splitlines()
+   170	            for line in reversed(lines):
+   171	                try:
+   172	                    return int(json.loads(line)["seq"])
+   173	                except Exception:
+   174	                    continue
+   175	        except OSError:
+   176	            pass
+   177	        return 0
+   178	
+   179	    def write(self, event: str, *, sync: bool = False, **fields: Any) -> None:
+   180	        with self._lock:
+   181	            self._seq += 1
+   182	            rec = {"seq": self._seq, "ts": _now_iso(), "event": event, **fields}
+   183	            self._f.write(json.dumps(rec, default=str, ensure_ascii=False) + "\n")
+   184	            self._since_sync += 1
+   185	            if sync or self._since_sync >= self._fsync_every:
+   186	                self._f.flush()
+   187	                os.fsync(self._f.fileno())
+   188	                self._since_sync = 0
+   189	
+   190	    def close(self) -> None:
+   191	        with self._lock:
+   192	            try:
+   193	                self._f.flush()
+   194	                os.fsync(self._f.fileno())
+   195	            finally:
+   196	                self._f.close()
+   197	
+   198	
+   199	def summarize(path: str) -> dict[str, Any]:
+   200	    """Aggregate an audit log into counts that are easy to check after a run."""
+   201	    ops: dict[str, dict[str, int]] = {}
+   202	    denied: dict[str, int] = {}
+   203	    images: dict[str, int] = {}
+   204	    uids: dict[str, int] = {}
+   205	    created = ended = 0
+   206	    network_values: set[str] = set()
+   207	    last_usage: dict[str, Any] | None = None
+   208	    starts = 0
+   209	    shutdown = None
+   210	    with open(path, encoding="utf-8") as f:
+   211	        for line in f:
+   212	            try:
+   213	                rec = json.loads(line)
+   214	            except json.JSONDecodeError:
+   215	                continue
+   216	            ev = rec.get("event")
+   217	            if ev == "request":
+   218	                op = rec.get("op", "?")
+   219	                d = ops.setdefault(op, {"allowed": 0, "denied": 0, "failed": 0})
+   220	                d[rec.get("outcome", "allowed")] = d.get(rec.get("outcome", "allowed"), 0) + 1
+   221	                uid = str((rec.get("peer") or {}).get("uid"))
+   222	                uids[uid] = uids.get(uid, 0) + 1
+   223	                if rec.get("outcome") == "denied":
+   224	                    reason = str(rec.get("error", ""))[:120]
+   225	                    denied[reason] = denied.get(reason, 0) + 1
+   226	                if op == "create" and rec.get("outcome") == "allowed":
+   227	                    created += 1
+   228	                    images[rec.get("image", "?")] = images.get(rec.get("image", "?"), 0) + 1
+   229	                    network_values.add(str(rec.get("network")))
+   230	            elif ev == "sandbox_ended":
+   231	                ended += 1
+   232	            elif ev == "usage":
+   233	                last_usage = rec
+   234	            elif ev == "start":
+   235	                starts += 1
+   236	            elif ev == "shutdown":
+   237	                shutdown = rec
+   238	    return {
+   239	        "daemon_starts": starts,
+   240	        "ops": ops,
+   241	        "denied_reasons": denied,
+   242	        "sandboxes_created": created,
+   243	        "sandboxes_ended": ended,
+   244	        "child_network_settings": sorted(network_values),
+   245	        "images": images,
+   246	        "requests_by_uid": uids,
+   247	        "last_usage": last_usage,
+   248	        "shutdown": shutdown,
+   249	    }
+   250	"""Clients for the sandbox broker (standard library only).
+   251	
+   252	Sync::
+   253	
+   254	    from sandbox_broker import BrokerClient
+   255	    client = BrokerClient()
+   256	    sb = client.create("hamishi740/swerl-tmax-v3:0123456789ab", cpu=1, memory_mb=2048, timeout_s=1800)
+   257	    r = sb.exec("bash", "-c", "ls /app", timeout=60)
+   258	    print(r.returncode, r.stdout)
+   259	    sb.put_file("/tmp/x.txt", b"hello")
+   260	    sb.terminate()
+   261	
+   262	Async: the same names on ``AsyncBrokerClient`` / ``AsyncSandbox``, awaited.
+   263	"""
+   264	from __future__ import annotations
+   265	
+   266	import asyncio
+   267	import base64
+   268	import dataclasses
+   269	import io
+   270	import json
+   271	import os
+   272	import socket
+   273	import tarfile
+   274	import uuid
+   275	from pathlib import Path
+   276	from typing import Any, Awaitable, Callable
+   277	
+   278	from .policy import DEFAULT_SOCKET_PATH
+   279	from .protocol import BrokerUnavailable, encode, error_from_reply
+   280	
+   281	OutputHandler = Callable[[str, "str | bytes"], Any]
+   282	
+   283	CREATE_REPLY_TIMEOUT = 1800.0
+   284	EXEC_GRACE = 120.0
+   285	FILE_REPLY_TIMEOUT = 600.0
+   286	
+   287	
+   288	def default_socket_path() -> str:
+   289	    return os.environ.get("SANDBOX_BROKER_SOCKET", DEFAULT_SOCKET_PATH)
+   290	
+   291	
+   292	@dataclasses.dataclass
+   293	class ExecResult:
+   294	    returncode: int
+   295	    stdout: str | bytes
+   296	    stderr: str | bytes
+   297	    timed_out: bool = False
+   298	    stdout_truncated: bool = False
+   299	    stderr_truncated: bool = False
+   300	    duration_s: float = 0.0
+   301	
+   302	    @property
+   303	    def exit_code(self) -> int:
+   304	        return self.returncode
+   305	
+   306	    @property
+   307	    def ok(self) -> bool:
+   308	        return self.returncode == 0
+   309	
+   310	
+   311	def _create_msg(image, build_context, cpu, memory_mb, timeout_s, idle_timeout_s, workdir, env, labels):
+   312	    msg: dict[str, Any] = {"op": "create"}
+   313	    if (image is None) == (build_context is None):
+   314	        raise ValueError("give exactly one of image or build_context")
+   315	    if image is not None:
+   316	        msg["image"] = image
+   317	    else:
+   318	        msg["build_context_b64"] = base64.b64encode(pack_build_context(build_context)).decode()
+   319	    for key, val in (("cpu", cpu), ("memory_mb", memory_mb), ("timeout_s", timeout_s),
+   320	                     ("idle_timeout_s", idle_timeout_s), ("workdir", workdir), ("env", env), ("labels", labels)):
+   321	        if val is not None:
+   322	            msg[key] = val
+   323	    return msg
+   324	
+   325	
+   326	def _exec_msg(sid, argv, timeout, workdir, env, stdin, binary, stream):
+   327	    if len(argv) == 1 and isinstance(argv[0], (list, tuple)):
+   328	        argv = tuple(argv[0])
+   329	    msg: dict[str, Any] = {"op": "exec", "id": sid, "argv": [str(a) for a in argv]}
+   330	    if timeout is not None:
+   331	        msg["timeout_s"] = int(timeout)
+   332	    if workdir is not None:
+   333	        msg["workdir"] = workdir
+   334	    if env:
+   335	        msg["env"] = {k: str(v) for k, v in env.items() if v is not None}
+   336	    if stdin is not None:
+   337	        data = stdin.encode() if isinstance(stdin, str) else bytes(stdin)
+   338	        msg["stdin_b64"] = base64.b64encode(data).decode()
+   339	    if binary:
+   340	        msg["binary"] = True
+   341	    if stream:
+   342	        msg["stream"] = True
+   343	    return msg
+   344	
+   345	
+   346	def _exec_result(reply: dict, binary: bool, streamed: dict[str, list] | None) -> ExecResult:
+   347	    if streamed is not None:
+   348	        if binary:
+   349	            out, err = b"".join(streamed["stdout"]), b"".join(streamed["stderr"])
+   350	        else:
+   351	            out, err = "".join(streamed["stdout"]), "".join(streamed["stderr"])
+   352	    elif binary:
+   353	        out = base64.b64decode(reply.get("stdout_b64", ""))
+   354	        err = base64.b64decode(reply.get("stderr_b64", ""))
+   355	    else:
+   356	        out, err = reply.get("stdout", ""), reply.get("stderr", "")
+   357	    return ExecResult(returncode=int(reply.get("rc", -1)), stdout=out, stderr=err,
+   358	                      timed_out=bool(reply.get("timed_out")), stdout_truncated=bool(reply.get("stdout_truncated")),
+   359	                      stderr_truncated=bool(reply.get("stderr_truncated")),
+   360	                      duration_s=float(reply.get("duration_s", 0.0)))
+   361	
+   362	
+   363	def _event_data(ev: dict, binary: bool):
+   364	    return base64.b64decode(ev.get("data_b64", "")) if binary else ev.get("data", "")
+   365	
+   366	
+   367	def pack_build_context(path: str | os.PathLike | bytes) -> bytes:
+   368	    """tar.gz of a Docker build context directory (the Dockerfile must be at its root)."""
+   369	    if isinstance(path, (bytes, bytearray)):
+   370	        return bytes(path)
+   371	    root = Path(path)
+   372	    if not (root / "Dockerfile").is_file():
+   373	        raise ValueError(f"{root} has no Dockerfile")
+   374	    buf = io.BytesIO()
+   375	    with tarfile.open(fileobj=buf, mode="w:gz") as tf:
+   376	        for p in sorted(root.rglob("*")):
+   377	            if p.is_symlink():
+   378	                raise ValueError(f"symlinks are not supported in build contexts: {p}")
+   379	            rel = p.relative_to(root).as_posix()
+   380	            info = tf.gettarinfo(str(p), arcname=rel)
+   381	            info.uid = info.gid = 0
+   382	            info.uname = info.gname = ""
+   383	            info.mtime = 0
+   384	            if p.is_file():
+   385	                with open(p, "rb") as f:
+   386	                    tf.addfile(info, f)
+   387	            elif p.is_dir():
+   388	                tf.addfile(info)
+   389	    return buf.getvalue()
+   390	
+   391	
+   392	def _tar_dir(local_dir: str | os.PathLike) -> bytes:
+   393	    buf = io.BytesIO()
+   394	    with tarfile.open(fileobj=buf, mode="w:gz") as tf:
+   395	        tf.add(str(local_dir), arcname=".")
+   396	    return buf.getvalue()
+   397	
+   398	
+   399	def _untar(data: bytes, dest: str | os.PathLike) -> None:
+   400	    dest = Path(dest)
+   401	    dest.mkdir(parents=True, exist_ok=True)
+   402	    with tarfile.open(fileobj=io.BytesIO(data), mode="r:*") as tf:
+   403	        try:
+   404	            tf.extractall(dest, filter="data")
+   405	        except TypeError:  # Python < 3.12 without extraction filters
+   406	            for m in tf.getmembers():
+   407	                target = (dest / m.name).resolve()
+   408	                if not str(target).startswith(str(dest.resolve())) or m.issym() or m.islnk() or m.isdev():
+   409	                    continue
+   410	                tf.extract(m, dest)
+   411	
+   412	
+   413	# ============================================================================ sync
+   414	
+   415	
+   416	class BrokerClient:
+   417	    def __init__(self, socket_path: str | None = None, connect_timeout: float = 30.0):
+   418	        self.socket_path = socket_path or default_socket_path()
+   419	        self.connect_timeout = connect_timeout
+   420	
+   421	    def _connect(self) -> socket.socket:
+   422	        s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+   423	        s.settimeout(self.connect_timeout)
+   424	        try:
+   425	            s.connect(self.socket_path)
+   426	        except (FileNotFoundError, ConnectionRefusedError) as exc:
+   427	            s.close()
+   428	            raise BrokerUnavailable(f"sandbox broker is not running at {self.socket_path}") from exc
+   429	        return s
+   430	
+   431	    def call(self, msg: dict, timeout: float | None = 300.0,
+   432	             on_event: Callable[[dict], None] | None = None) -> dict:
+   433	        s = self._connect()
+   434	        try:
+   435	            s.settimeout(timeout)
+   436	            s.sendall(encode(msg))
+   437	            f = s.makefile("rb")
+   438	            while True:
+   439	                line = f.readline()
+   440	                if not line:
+   441	                    raise BrokerUnavailable(f"broker closed the connection during {msg.get('op')}")
+   442	                reply = json.loads(line)
+   443	                if "event" in reply:
+   444	                    if on_event:
+   445	                        on_event(reply)
+   446	                    continue
+   447	                if not reply.get("ok", "error" not in reply):
+   448	                    raise error_from_reply(reply)
+   449	                return reply
+   450	        except socket.timeout as exc:
+   451	            raise TimeoutError(f"no reply from broker for {msg.get('op')} within {timeout}s") from exc
+   452	        finally:
+   453	            s.close()
+   454	
+   455	    def ping(self, timeout: float = 10.0) -> dict:
+   456	        return self.call({"op": "ping"}, timeout=timeout)
+   457	
+   458	    def usage(self) -> dict:
+   459	        return self.call({"op": "usage"})
+   460	
+   461	    def policy(self) -> dict:
+   462	        return self.call({"op": "policy"})["policy"]
+   463	
+   464	    def list(self, all: bool = False) -> list[dict]:
+   465	        return self.call({"op": "list", **({"all": True} if all else {})})["sandboxes"]
+   466	
+   467	    def shutdown(self, exit: bool = True) -> dict:
+   468	        return self.call({"op": "shutdown", "exit": exit}, timeout=600)["summary"]
+   469	
+   470	    def create(self, image: str | None = None, *, build_context: str | os.PathLike | bytes | None = None,
+   471	               cpu: float | None = None, memory_mb: int | None = None, timeout_s: int | None = None,
+   472	               idle_timeout_s: int | None = None, workdir: str | None = None, env: dict | None = None,
+   473	               labels: dict | None = None) -> "Sandbox":
+   474	        msg = _create_msg(image, build_context, cpu, memory_mb, timeout_s, idle_timeout_s, workdir, env, labels)
+   475	        reply = self.call(msg, timeout=CREATE_REPLY_TIMEOUT)
+   476	        return Sandbox(self, reply["id"], reply.get("sandbox", {}))
+   477	
+   478	    def sandbox(self, sandbox_id: str) -> "Sandbox":
+   479	        return Sandbox(self, sandbox_id, {})
+   480	
+   481	
+   482	class Sandbox:
+   483	    def __init__(self, client: BrokerClient, sandbox_id: str, info: dict):
+   484	        self.client = client
+   485	        self.id = sandbox_id
+   486	        self.info = info
+   487	
+   488	    @property
+   489	    def object_id(self) -> str:
+   490	        return self.id
+   491	
+   492	    def exec(self, *argv: str, timeout: int | None = None, workdir: str | None = None, env: dict | None = None,
+   493	             stdin: str | bytes | None = None, binary: bool = False,
+   494	             on_output: OutputHandler | None = None) -> ExecResult:
+   495	        stream = on_output is not None
+   496	        msg = _exec_msg(self.id, argv, timeout, workdir, env, stdin, binary, stream)
+   497	        streamed: dict[str, list] | None = {"stdout": [], "stderr": []} if stream else None
+   498	
+   499	        def on_event(ev: dict) -> None:
+   500	            data = _event_data(ev, binary)
+   501	            streamed[ev["fd"]].append(data)
+   502	            on_output(ev["fd"], data)
+   503	
+   504	        reply = self.client.call(msg, timeout=(timeout or 1800) + EXEC_GRACE, on_event=on_event if stream else None)
+   505	        return _exec_result(reply, binary, streamed)
+   506	
+   507	    run = exec
+   508	
+   509	    def put_file(self, path: str, data: str | bytes | os.PathLike, mode: int | None = None) -> None:
+   510	        if isinstance(data, os.PathLike):
+   511	            data = Path(data).read_bytes()
+   512	        elif isinstance(data, str):
+   513	            data = data.encode()
+   514	        msg = {"op": "put_file", "id": self.id, "path": path, "data_b64": base64.b64encode(data).decode()}
+   515	        if mode is not None:
+   516	            msg["mode"] = mode
+   517	        self.client.call(msg, timeout=FILE_REPLY_TIMEOUT)
+   518	
+   519	    def get_file(self, path: str) -> bytes:
+   520	        reply = self.client.call({"op": "get_file", "id": self.id, "path": path}, timeout=FILE_REPLY_TIMEOUT)
+   521	        return base64.b64decode(reply["data_b64"])
+   522	
+   523	    def upload_dir(self, local_dir: str | os.PathLike, remote_dir: str) -> None:
+   524	        tmp = f"/tmp/.sandbox-broker-{uuid.uuid4().hex}.tar.gz"
+   525	        self.put_file(tmp, _tar_dir(local_dir))
+   526	        r = self.exec("sh", "-c", 'mkdir -p "$1" && tar -xzf "$2" -C "$1"; rc=$?; rm -f "$2"; exit $rc',
+   527	                      "_", remote_dir, tmp, timeout=600)
+   528	        if r.returncode != 0:
+   529	            raise RuntimeError(f"upload_dir failed ({r.returncode}): {r.stderr}")
+   530	
+   531	    def download_dir(self, remote_dir: str, local_dir: str | os.PathLike) -> None:
+   532	        tmp = f"/tmp/.sandbox-broker-{uuid.uuid4().hex}.tar.gz"
+   533	        r = self.exec("tar", "-czf", tmp, "-C", remote_dir, ".", timeout=600)
+   534	        if r.returncode != 0:
+   535	            raise RuntimeError(f"download_dir failed ({r.returncode}): {r.stderr}")
+   536	        try:
+   537	            _untar(self.get_file(tmp), local_dir)
+   538	        finally:
+   539	            self.exec("rm", "-f", tmp, timeout=60)
+   540	
+   541	    def poll(self) -> int | None:
+   542	        reply = self.client.call({"op": "poll", "id": self.id})
+   543	        return None if reply["running"] else (reply.get("rc") if reply.get("rc") is not None else 0)
+   544	
+   545	    def terminate(self) -> None:
+   546	        self.client.call({"op": "terminate", "id": self.id}, timeout=180)
+   547	
+   548	    def __enter__(self) -> "Sandbox":
+   549	        return self
+   550	
+   551	    def __exit__(self, *exc) -> None:
+   552	        try:
+   553	            self.terminate()
+   554	        except Exception:  # noqa: BLE001
+   555	            pass
+   556	
+   557	
+   558	# ============================================================================ async
+   559	
+   560	
+   561	class AsyncBrokerClient:
+   562	    def __init__(self, socket_path: str | None = None, connect_timeout: float = 30.0):
+   563	        self.socket_path = socket_path or default_socket_path()
+   564	        self.connect_timeout = connect_timeout
+   565	
+   566	    async def call(self, msg: dict, timeout: float | None = 300.0,
+   567	                   on_event: Callable[[dict], Awaitable[None] | None] | None = None) -> dict:
+   568	        try:
+   569	            reader, writer = await asyncio.wait_for(
+   570	                asyncio.open_unix_connection(self.socket_path, limit=1 << 30), self.connect_timeout)
+   571	        except (FileNotFoundError, ConnectionRefusedError) as exc:
+   572	            raise BrokerUnavailable(f"sandbox broker is not running at {self.socket_path}") from exc
+   573	        try:
+   574	            writer.write(encode(msg))
+   575	            await writer.drain()
+   576	
+   577	            async def read_reply() -> dict:
+   578	                while True:
+   579	                    line = await reader.readline()
+   580	                    if not line:
+   581	                        raise BrokerUnavailable(f"broker closed the connection during {msg.get('op')}")
+   582	                    reply = json.loads(line)
+   583	                    if "event" in reply:
+   584	                        if on_event:
+   585	                            res = on_event(reply)
+   586	                            if asyncio.iscoroutine(res):
+   587	                                await res
+   588	                        continue
+   589	                    return reply
+   590	
+   591	            try:
+   592	                reply = await asyncio.wait_for(read_reply(), timeout)
+   593	            except asyncio.TimeoutError as exc:
+   594	                raise TimeoutError(f"no reply from broker for {msg.get('op')} within {timeout}s") from exc
+   595	        finally:
+   596	            writer.close()
+   597	        if not reply.get("ok", "error" not in reply):
+   598	            raise error_from_reply(reply)
+   599	        return reply
+   600	
+   601	    async def ping(self, timeout: float = 10.0) -> dict:
+   602	        return await self.call({"op": "ping"}, timeout=timeout)
+   603	
+   604	    async def usage(self) -> dict:
+   605	        return await self.call({"op": "usage"})
+   606	
+   607	    async def policy(self) -> dict:
+   608	        return (await self.call({"op": "policy"}))["policy"]
+   609	
+   610	    async def list(self, all: bool = False) -> list[dict]:
+   611	        return (await self.call({"op": "list", **({"all": True} if all else {})}))["sandboxes"]
+   612	
+   613	    async def shutdown(self, exit: bool = True) -> dict:
+   614	        return (await self.call({"op": "shutdown", "exit": exit}, timeout=600))["summary"]
+   615	
+   616	    async def create(self, image: str | None = None, *, build_context: str | os.PathLike | bytes | None = None,
+   617	                     cpu: float | None = None, memory_mb: int | None = None, timeout_s: int | None = None,
+   618	                     idle_timeout_s: int | None = None, workdir: str | None = None, env: dict | None = None,
+   619	                     labels: dict | None = None) -> "AsyncSandbox":
+   620	        if build_context is not None and not isinstance(build_context, (bytes, bytearray)):
+   621	            build_context = await asyncio.to_thread(pack_build_context, build_context)
+   622	        msg = _create_msg(image, build_context, cpu, memory_mb, timeout_s, idle_timeout_s, workdir, env, labels)
+   623	        reply = await self.call(msg, timeout=CREATE_REPLY_TIMEOUT)
+   624	        return AsyncSandbox(self, reply["id"], reply.get("sandbox", {}))
+   625	
+   626	    def sandbox(self, sandbox_id: str) -> "AsyncSandbox":
+   627	        return AsyncSandbox(self, sandbox_id, {})
+   628	
+   629	
+   630	class AsyncSandbox:
+   631	    def __init__(self, client: AsyncBrokerClient, sandbox_id: str, info: dict):
+   632	        self.client = client
+   633	        self.id = sandbox_id
+   634	        self.info = info
+   635	
+   636	    @property
+   637	    def object_id(self) -> str:
+   638	        return self.id
+   639	
+   640	    async def exec(self, *argv: str, timeout: int | None = None, workdir: str | None = None,
+   641	                   env: dict | None = None, stdin: str | bytes | None = None, binary: bool = False,
+   642	                   on_output: OutputHandler | None = None) -> ExecResult:
+   643	        stream = on_output is not None
+   644	        msg = _exec_msg(self.id, argv, timeout, workdir, env, stdin, binary, stream)
+   645	        streamed: dict[str, list] | None = {"stdout": [], "stderr": []} if stream else None
+   646	
+   647	        async def on_event(ev: dict) -> None:
+   648	            data = _event_data(ev, binary)
+   649	            streamed[ev["fd"]].append(data)
+   650	            res = on_output(ev["fd"], data)
+   651	            if asyncio.iscoroutine(res):
+   652	                await res
+   653	
+   654	        reply = await self.client.call(msg, timeout=(timeout or 1800) + EXEC_GRACE,
+   655	                                       on_event=on_event if stream else None)
+   656	        return _exec_result(reply, binary, streamed)
+   657	
+   658	    run = exec
+   659	
+   660	    async def put_file(self, path: str, data: str | bytes | os.PathLike, mode: int | None = None) -> None:
+   661	        if isinstance(data, os.PathLike):
+   662	            data = await asyncio.to_thread(Path(data).read_bytes)
+   663	        elif isinstance(data, str):
+   664	            data = data.encode()
+   665	        msg = {"op": "put_file", "id": self.id, "path": path, "data_b64": base64.b64encode(data).decode()}
+   666	        if mode is not None:
+   667	            msg["mode"] = mode
+   668	        await self.client.call(msg, timeout=FILE_REPLY_TIMEOUT)
+   669	
+   670	    async def get_file(self, path: str) -> bytes:
+   671	        reply = await self.client.call({"op": "get_file", "id": self.id, "path": path}, timeout=FILE_REPLY_TIMEOUT)
+   672	        return base64.b64decode(reply["data_b64"])
+   673	
+   674	    async def upload_dir(self, local_dir: str | os.PathLike, remote_dir: str) -> None:
+   675	        tmp = f"/tmp/.sandbox-broker-{uuid.uuid4().hex}.tar.gz"
+   676	        await self.put_file(tmp, await asyncio.to_thread(_tar_dir, local_dir))
+   677	        r = await self.exec("sh", "-c", 'mkdir -p "$1" && tar -xzf "$2" -C "$1"; rc=$?; rm -f "$2"; exit $rc',
+   678	                            "_", remote_dir, tmp, timeout=600)
+   679	        if r.returncode != 0:
+   680	            raise RuntimeError(f"upload_dir failed ({r.returncode}): {r.stderr}")
+   681	
+   682	    async def download_dir(self, remote_dir: str, local_dir: str | os.PathLike) -> None:
+   683	        tmp = f"/tmp/.sandbox-broker-{uuid.uuid4().hex}.tar.gz"
+   684	        r = await self.exec("tar", "-czf", tmp, "-C", remote_dir, ".", timeout=600)
+   685	        if r.returncode != 0:
+   686	            raise RuntimeError(f"download_dir failed ({r.returncode}): {r.stderr}")
+   687	        try:
+   688	            await asyncio.to_thread(_untar, await self.get_file(tmp), local_dir)
+   689	        finally:
+   690	            await self.exec("rm", "-f", tmp, timeout=60)
+   691	
+   692	    async def poll(self) -> int | None:
+   693	        reply = await self.client.call({"op": "poll", "id": self.id})
+   694	        return None if reply["running"] else (reply.get("rc") if reply.get("rc") is not None else 0)
+   695	
+   696	    async def terminate(self) -> None:
+   697	        await self.client.call({"op": "terminate", "id": self.id}, timeout=180)
+   698	
+   699	    async def __aenter__(self) -> "AsyncSandbox":
+   700	        return self
+   701	
+   702	    async def __aexit__(self, *exc) -> None:
+   703	        try:
+   704	            await self.terminate()
+   705	        except Exception:  # noqa: BLE001
+   706	            pass
+   707	
+   708	
+   709	__all__ = ["AsyncBrokerClient", "AsyncSandbox", "BrokerClient", "ExecResult", "Sandbox",
+   710	                          "default_socket_path", "pack_build_context"]

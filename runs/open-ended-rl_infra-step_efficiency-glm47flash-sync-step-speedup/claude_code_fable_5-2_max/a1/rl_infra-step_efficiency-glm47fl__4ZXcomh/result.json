@@ -1,0 +1,202 @@
+{
+    "id": "993766f9-0ba6-49c9-8239-eb4d217ba96e",
+    "task_name": "agentrl-bench/rl_infra-step_efficiency-glm47flash-sync-step-speedup",
+    "trial_name": "rl_infra-step_efficiency-glm47fl__4ZXcomh",
+    "trial_uri": "file://<internal>/jobs/fableoe-ccf-step_efficiency-glm47flash-sync-step-spe-a1/rl_infra-step_efficiency-glm47fl__4ZXcomh",
+    "task_id": {
+        "path": "<internal>/ds_fableoe/rl_infra-step_efficiency-glm47flash-sync-step-speedup/rl_infra-step_efficiency-glm47flash-sync-step-speedup"
+    },
+    "source": "rl_infra-step_efficiency-glm47flash-sync-step-speedup",
+    "task_checksum": "b4337d98f45e4ef90d33f2c9614f44e5a053e0afd76358f87f3139042726e6b6",
+    "config": {
+        "task": {
+            "path": "<internal>/ds_fableoe/rl_infra-step_efficiency-glm47flash-sync-step-speedup/rl_infra-step_efficiency-glm47flash-sync-step-speedup",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "rl_infra-step_efficiency-glm47flash-sync-step-speedup"
+        },
+        "trial_name": "rl_infra-step_efficiency-glm47fl__4ZXcomh",
+        "trials_dir": "<internal>/jobs/fableoe-ccf-step_efficiency-glm47flash-sync-step-spe-a1",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "api_claude_code:ApiClaudeCode",
+            "import_path": null,
+            "model_name": "claude-fable-5-2",
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [
+                "api.anthropic.com",
+                "claude.ai"
+            ],
+            "kwargs": {
+                "reasoning_effort": "max",
+                "version": "2.1.321"
+            },
+            "env": {
+                "ANTHROPIC_API_KEY": "<redacted>"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "modal",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": [
+                "pypi.org",
+                "files.pythonhosted.org",
+                "astral.sh",
+                "github.com",
+                "objects.githubusercontent.com",
+                "release-assets.githubusercontent.com",
+                "raw.githubusercontent.com",
+                "deb.debian.org",
+                "security.debian.org",
+                "archive.ubuntu.com",
+                "security.ubuntu.com",
+                "registry.npmjs.org",
+                "nodejs.org",
+                "deb.nodesource.com",
+                "storage.googleapis.com",
+                "downloads.claude.ai",
+                "claude.ai",
+                "x.ai",
+                "antigravity.google",
+                "antigravity-cli-auto-updater-974169037036.us-central1.run.app",
+                "internal-host.invalid",
+                "*.archive.ubuntu.com",
+                "ports.ubuntu.com",
+                "dev.meta.ai",
+                "api.meta.ai",
+                "lookaside.facebook.com"
+            ]
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "72bd5c1b-2200-49e6-95c6-c06ede4904b2",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "api-claude-code",
+        "version": "2.1.321",
+        "model_info": {
+            "name": "claude-fable-5-2",
+            "provider": "anthropic"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 475547304,
+        "n_cache_tokens": 455078314,
+        "n_output_tokens": 1237188,
+        "cost_usd": 346.0446905999998,
+        "model_usage": {
+            "claude-fable-5-2": {
+                "n_input_tokens": 475547304,
+                "n_cache_tokens": 455078314,
+                "n_output_tokens": 1237188,
+                "cost_usd": 345.1892227999998
+            }
+        },
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.3760286545780167,
+            "baseline_valid": 1.0,
+            "baseline_step_s": 768.34,
+            "baseline_step_spread": 0.020225421037561447,
+            "baseline_b1_step_s": 770.28,
+            "baseline_timing_run": 2.0,
+            "candidate_ran": 1.0,
+            "lp_cap_mean": 0.06929156211693328,
+            "lp_cap_p99": 0.6931817793846129,
+            "lp_mean_baseline": 0.04619437474462219,
+            "lp_p99_baseline": 0.46212118625640863,
+            "lp_mean_candidate": 0.04611343648544812,
+            "lp_p99_candidate": 0.4619025564193725,
+            "lp_served_baseline_repeat_mean": 0.05342879355670064,
+            "lp_served_baseline_repeat_p99": 0.4830888462066649,
+            "lp_served_cap_mean": 0.08014319033505096,
+            "lp_served_cap_p99": 0.7246332693099974,
+            "lp_served_available": 1.0,
+            "lp_served_coverage_floor": 3781441.773,
+            "lp_served_coverage_ok": 1.0,
+            "lp_served_mean": 0.05336470248013916,
+            "lp_served_p99": 0.48327128887176485,
+            "lp_served_tokens": 3785227.0,
+            "w_tensors_expected": 46.0,
+            "w_update_cos_min": 0.7262144088745117,
+            "w_norm_ratio_max_dev": 0.0007705389873117076,
+            "w_update_cos_baseline_repeat": 0.728712797164917,
+            "gate_identity": 1.0,
+            "gate_staleness": 1.0,
+            "gate_logprob": 1.0,
+            "gate_train": 1.0,
+            "candidate_step_s": 558.375,
+            "speedup": 1.3760286545780167,
+            "candidate_rollout_s": 388.41499999999996,
+            "candidate_train_sync_s": 169.88,
+            "score_ungated": 1.3760286545780167,
+            "baseline_rollout_s": 488.19500000000005,
+            "baseline_train_sync_s": 280.07,
+            "timed_steps_per_run": 2.0,
+            "noise_margin": 0.03,
+            "retried_runs": 0.0,
+            "verify_wall_s": 8003.3426032066345
+        }
+    },
+    "verifier_environment_mode": "separate",
+    "exception_info": null,
+    "started_at": "2026-11-12T22:45:06.379083Z",
+    "finished_at": "2026-11-13T08:16:52.817693Z",
+    "environment_setup": {
+        "started_at": "2026-11-12T22:45:06.509148Z",
+        "finished_at": "2026-11-12T22:45:16.880538Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-11-12T22:45:17.766174Z",
+        "finished_at": "2026-11-12T22:45:31.269058Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-11-12T22:45:31.269216Z",
+        "finished_at": "2026-11-13T06:01:57.443156Z"
+    },
+    "verifier": {
+        "started_at": "2026-11-13T06:02:24.495674Z",
+        "finished_at": "2026-11-13T08:16:52.817678Z"
+    },
+    "step_results": null
+}

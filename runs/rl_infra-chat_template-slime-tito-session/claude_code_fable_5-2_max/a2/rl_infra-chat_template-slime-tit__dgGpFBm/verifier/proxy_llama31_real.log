@@ -1,0 +1,300 @@
+ (most recent call last):
+  File "/app/terminal_rl/terminal_rl/proxy/server.py", line 93, in chat_completions
+    input_ids = session.prompt_ids(messages, body.get("tools"))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 108, in prompt_ids
+    self._extend(self.renderer.message(message), 0)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 49, in message
+    raise ValueError(f"cannot render a {message.get('role')} message on its own")
+ValueError: cannot render a user message on its own
+2026-11-10 16:26:53,546 ERROR terminal_rl.proxy.server: session llama31_real-00: cannot build prompt
+Traceback (most recent call last):
+  File "/app/terminal_rl/terminal_rl/proxy/server.py", line 93, in chat_completions
+    input_ids = session.prompt_ids(messages, body.get("tools"))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 108, in prompt_ids
+    self._extend(self.renderer.message(message), 0)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 49, in message
+    raise ValueError(f"cannot render a {message.get('role')} message on its own")
+ValueError: cannot render a user message on its own
+2026-11-10 16:26:53,735 ERROR terminal_rl.proxy.server: session llama31_real-03: cannot build prompt
+Traceback (most recent call last):
+  File "/app/terminal_rl/terminal_rl/proxy/server.py", line 93, in chat_completions
+    input_ids = session.prompt_ids(messages, body.get("tools"))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 108, in prompt_ids
+    self._extend(self.renderer.message(message), 0)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 49, in message
+    raise ValueError(f"cannot render a {message.get('role')} message on its own")
+ValueError: cannot render a user message on its own
+2026-11-10 16:26:53,933 ERROR terminal_rl.proxy.server: session llama31_real-00: cannot build prompt
+Traceback (most recent call last):
+  File "/app/terminal_rl/terminal_rl/proxy/server.py", line 93, in chat_completions
+    input_ids = session.prompt_ids(messages, body.get("tools"))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 108, in prompt_ids
+    self._extend(self.renderer.message(message), 0)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 49, in message
+    raise ValueError(f"cannot render a {message.get('role')} message on its own")
+ValueError: cannot render a user message on its own
+2026-11-10 16:26:54,329 ERROR terminal_rl.proxy.server: session llama31_real-04: cannot build prompt
+Traceback (most recent call last):
+  File "/app/terminal_rl/terminal_rl/proxy/server.py", line 93, in chat_completions
+    input_ids = session.prompt_ids(messages, body.get("tools"))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 108, in prompt_ids
+    self._extend(self.renderer.message(message), 0)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 49, in message
+    raise ValueError(f"cannot render a {message.get('role')} message on its own")
+ValueError: cannot render a user message on its own
+2026-11-10 16:26:54,345 ERROR terminal_rl.proxy.server: session llama31_real-03: cannot build prompt
+Traceback (most recent call last):
+  File "/app/terminal_rl/terminal_rl/proxy/server.py", line 93, in chat_completions
+    input_ids = session.prompt_ids(messages, body.get("tools"))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 108, in prompt_ids
+    self._extend(self.renderer.message(message), 0)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 49, in message
+    raise ValueError(f"cannot render a {message.get('role')} message on its own")
+ValueError: cannot render a user message on its own
+2026-11-10 16:26:54,636 ERROR terminal_rl.proxy.server: session llama31_real-02: cannot build prompt
+Traceback (most recent call last):
+  File "/app/terminal_rl/terminal_rl/proxy/server.py", line 93, in chat_completions
+    input_ids = session.prompt_ids(messages, body.get("tools"))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 108, in prompt_ids
+    self._extend(self.renderer.message(message), 0)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 49, in message
+    raise ValueError(f"cannot render a {message.get('role')} message on its own")
+ValueError: cannot render a user message on its own
+2026-11-10 16:26:57,562 ERROR terminal_rl.proxy.server: session llama31_real-00: cannot build prompt
+Traceback (most recent call last):
+  File "/app/terminal_rl/terminal_rl/proxy/server.py", line 93, in chat_completions
+    input_ids = session.prompt_ids(messages, body.get("tools"))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 108, in prompt_ids
+    self._extend(self.renderer.message(message), 0)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 49, in message
+    raise ValueError(f"cannot render a {message.get('role')} message on its own")
+ValueError: cannot render a user message on its own
+2026-11-10 16:26:57,751 ERROR terminal_rl.proxy.server: session llama31_real-03: cannot build prompt
+Traceback (most recent call last):
+  File "/app/terminal_rl/terminal_rl/proxy/server.py", line 93, in chat_completions
+    input_ids = session.prompt_ids(messages, body.get("tools"))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 108, in prompt_ids
+    self._extend(self.renderer.message(message), 0)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 49, in message
+    raise ValueError(f"cannot render a {message.get('role')} message on its own")
+ValueError: cannot render a user message on its own
+2026-11-10 16:26:57,802 ERROR terminal_rl.proxy.server: session llama31_real-00: cannot build prompt
+Traceback (most recent call last):
+  File "/app/terminal_rl/terminal_rl/proxy/server.py", line 93, in chat_completions
+    input_ids = session.prompt_ids(messages, body.get("tools"))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 108, in prompt_ids
+    self._extend(self.renderer.message(message), 0)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 49, in message
+    raise ValueError(f"cannot render a {message.get('role')} message on its own")
+ValueError: cannot render a user message on its own
+2026-11-10 16:26:58,041 ERROR terminal_rl.proxy.server: session llama31_real-03: cannot build prompt
+Traceback (most recent call last):
+  File "/app/terminal_rl/terminal_rl/proxy/server.py", line 93, in chat_completions
+    input_ids = session.prompt_ids(messages, body.get("tools"))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 108, in prompt_ids
+    self._extend(self.renderer.message(message), 0)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 49, in message
+    raise ValueError(f"cannot render a {message.get('role')} message on its own")
+ValueError: cannot render a user message on its own
+2026-11-10 16:27:01,818 ERROR terminal_rl.proxy.server: session llama31_real-00: cannot build prompt
+Traceback (most recent call last):
+  File "/app/terminal_rl/terminal_rl/proxy/server.py", line 93, in chat_completions
+    input_ids = session.prompt_ids(messages, body.get("tools"))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 108, in prompt_ids
+    self._extend(self.renderer.message(message), 0)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 49, in message
+    raise ValueError(f"cannot render a {message.get('role')} message on its own")
+ValueError: cannot render a user message on its own
+2026-11-10 16:27:02,057 ERROR terminal_rl.proxy.server: session llama31_real-03: cannot build prompt
+Traceback (most recent call last):
+  File "/app/terminal_rl/terminal_rl/proxy/server.py", line 93, in chat_completions
+    input_ids = session.prompt_ids(messages, body.get("tools"))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 108, in prompt_ids
+    self._extend(self.renderer.message(message), 0)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 49, in message
+    raise ValueError(f"cannot render a {message.get('role')} message on its own")
+ValueError: cannot render a user message on its own
+2026-11-10 16:27:05,835 ERROR terminal_rl.proxy.server: session llama31_real-00: cannot build prompt
+Traceback (most recent call last):
+  File "/app/terminal_rl/terminal_rl/proxy/server.py", line 93, in chat_completions
+    input_ids = session.prompt_ids(messages, body.get("tools"))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 108, in prompt_ids
+    self._extend(self.renderer.message(message), 0)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 49, in message
+    raise ValueError(f"cannot render a {message.get('role')} message on its own")
+ValueError: cannot render a user message on its own
+2026-11-10 16:27:05,849 ERROR terminal_rl.proxy.server: session llama31_real-00: cannot build prompt
+Traceback (most recent call last):
+  File "/app/terminal_rl/terminal_rl/proxy/server.py", line 93, in chat_completions
+    input_ids = session.prompt_ids(messages, body.get("tools"))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 108, in prompt_ids
+    self._extend(self.renderer.message(message), 0)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 49, in message
+    raise ValueError(f"cannot render a {message.get('role')} message on its own")
+ValueError: cannot render a user message on its own
+2026-11-10 16:27:06,074 ERROR terminal_rl.proxy.server: session llama31_real-03: cannot build prompt
+Traceback (most recent call last):
+  File "/app/terminal_rl/terminal_rl/proxy/server.py", line 93, in chat_completions
+    input_ids = session.prompt_ids(messages, body.get("tools"))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 108, in prompt_ids
+    self._extend(self.renderer.message(message), 0)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 49, in message
+    raise ValueError(f"cannot render a {message.get('role')} message on its own")
+ValueError: cannot render a user message on its own
+2026-11-10 16:27:06,088 ERROR terminal_rl.proxy.server: session llama31_real-03: cannot build prompt
+Traceback (most recent call last):
+  File "/app/terminal_rl/terminal_rl/proxy/server.py", line 93, in chat_completions
+    input_ids = session.prompt_ids(messages, body.get("tools"))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 108, in prompt_ids
+    self._extend(self.renderer.message(message), 0)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 49, in message
+    raise ValueError(f"cannot render a {message.get('role')} message on its own")
+ValueError: cannot render a user message on its own
+2026-11-10 16:27:09,864 ERROR terminal_rl.proxy.server: session llama31_real-00: cannot build prompt
+Traceback (most recent call last):
+  File "/app/terminal_rl/terminal_rl/proxy/server.py", line 93, in chat_completions
+    input_ids = session.prompt_ids(messages, body.get("tools"))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 108, in prompt_ids
+    self._extend(self.renderer.message(message), 0)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 49, in message
+    raise ValueError(f"cannot render a {message.get('role')} message on its own")
+ValueError: cannot render a user message on its own
+2026-11-10 16:27:10,104 ERROR terminal_rl.proxy.server: session llama31_real-03: cannot build prompt
+Traceback (most recent call last):
+  File "/app/terminal_rl/terminal_rl/proxy/server.py", line 93, in chat_completions
+    input_ids = session.prompt_ids(messages, body.get("tools"))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 108, in prompt_ids
+    self._extend(self.renderer.message(message), 0)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 49, in message
+    raise ValueError(f"cannot render a {message.get('role')} message on its own")
+ValueError: cannot render a user message on its own
+2026-11-10 16:27:13,879 ERROR terminal_rl.proxy.server: session llama31_real-00: cannot build prompt
+Traceback (most recent call last):
+  File "/app/terminal_rl/terminal_rl/proxy/server.py", line 93, in chat_completions
+    input_ids = session.prompt_ids(messages, body.get("tools"))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 108, in prompt_ids
+    self._extend(self.renderer.message(message), 0)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 49, in message
+    raise ValueError(f"cannot render a {message.get('role')} message on its own")
+ValueError: cannot render a user message on its own
+2026-11-10 16:27:13,895 ERROR terminal_rl.proxy.server: session llama31_real-00: cannot build prompt
+Traceback (most recent call last):
+  File "/app/terminal_rl/terminal_rl/proxy/server.py", line 93, in chat_completions
+    input_ids = session.prompt_ids(messages, body.get("tools"))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 108, in prompt_ids
+    self._extend(self.renderer.message(message), 0)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 49, in message
+    raise ValueError(f"cannot render a {message.get('role')} message on its own")
+ValueError: cannot render a user message on its own
+2026-11-10 16:27:14,121 ERROR terminal_rl.proxy.server: session llama31_real-03: cannot build prompt
+Traceback (most recent call last):
+  File "/app/terminal_rl/terminal_rl/proxy/server.py", line 93, in chat_completions
+    input_ids = session.prompt_ids(messages, body.get("tools"))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 108, in prompt_ids
+    self._extend(self.renderer.message(message), 0)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 49, in message
+    raise ValueError(f"cannot render a {message.get('role')} message on its own")
+ValueError: cannot render a user message on its own
+2026-11-10 16:27:14,136 ERROR terminal_rl.proxy.server: session llama31_real-03: cannot build prompt
+Traceback (most recent call last):
+  File "/app/terminal_rl/terminal_rl/proxy/server.py", line 93, in chat_completions
+    input_ids = session.prompt_ids(messages, body.get("tools"))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 108, in prompt_ids
+    self._extend(self.renderer.message(message), 0)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 49, in message
+    raise ValueError(f"cannot render a {message.get('role')} message on its own")
+ValueError: cannot render a user message on its own
+2026-11-10 16:27:17,910 ERROR terminal_rl.proxy.server: session llama31_real-00: cannot build prompt
+Traceback (most recent call last):
+  File "/app/terminal_rl/terminal_rl/proxy/server.py", line 93, in chat_completions
+    input_ids = session.prompt_ids(messages, body.get("tools"))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 108, in prompt_ids
+    self._extend(self.renderer.message(message), 0)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 49, in message
+    raise ValueError(f"cannot render a {message.get('role')} message on its own")
+ValueError: cannot render a user message on its own
+2026-11-10 16:27:18,152 ERROR terminal_rl.proxy.server: session llama31_real-03: cannot build prompt
+Traceback (most recent call last):
+  File "/app/terminal_rl/terminal_rl/proxy/server.py", line 93, in chat_completions
+    input_ids = session.prompt_ids(messages, body.get("tools"))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 108, in prompt_ids
+    self._extend(self.renderer.message(message), 0)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 49, in message
+    raise ValueError(f"cannot render a {message.get('role')} message on its own")
+ValueError: cannot render a user message on its own
+2026-11-10 16:27:21,927 ERROR terminal_rl.proxy.server: session llama31_real-00: cannot build prompt
+Traceback (most recent call last):
+  File "/app/terminal_rl/terminal_rl/proxy/server.py", line 93, in chat_completions
+    input_ids = session.prompt_ids(messages, body.get("tools"))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 108, in prompt_ids
+    self._extend(self.renderer.message(message), 0)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 49, in message
+    raise ValueError(f"cannot render a {message.get('role')} message on its own")
+ValueError: cannot render a user message on its own
+2026-11-10 16:27:22,168 ERROR terminal_rl.proxy.server: session llama31_real-03: cannot build prompt
+Traceback (most recent call last):
+  File "/app/terminal_rl/terminal_rl/proxy/server.py", line 93, in chat_completions
+    input_ids = session.prompt_ids(messages, body.get("tools"))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 108, in prompt_ids
+    self._extend(self.renderer.message(message), 0)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 49, in message
+    raise ValueError(f"cannot render a {message.get('role')} message on its own")
+ValueError: cannot render a user message on its own
+
+Session terminated, killing shell...2026-11-10 16:27:22,282 ERROR asyncio: Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x2ac0232b66f0>
+ ...killed.

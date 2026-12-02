@@ -1,0 +1,21 @@
+WARNING:root:deep_ep is not installed, some functionalities may be limited.
+WARNING:miles_plugins.megatron_bridge:miles bridge shim _install_bridge_pp_group_unwrap not applied: No module named 'megatron'
+WARNING:miles_plugins.megatron_bridge.nemotron_h:miles nemotron_h shim _build_bridge_subclass not applied: No module named 'megatron'
+/opt/sglang/python/sglang/kernels/ops/attention/fla/utils.py:223: UserWarning: Triton is not supported on current platform, roll back to CPU.
+  warnings.warn(
+[replay] glm-4.7-flash/data: 4 episodes, 16s
+[replay] glm-4.7-flash/sql: 7 episodes, 18s
+[replay] gpt-oss-20b/data: 29 episodes, 22s
+[replay] gpt-oss-20b/sql: 20 episodes, 24s
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+[replay] llama-3.1-8b-instruct/data: 33 episodes, 27s
+[replay] llama-3.1-8b-instruct/sql: 26 episodes, 28s
+[replay] qwen3-1.7b/sql: 69 episodes, 31s
+[replay] qwen3-4b-instruct-2507/data: 15 episodes, 33s
+[replay] qwen3-4b-instruct-2507/sql: 8 episodes, 34s
+WARNING:miles.utils.processing_utils:Failed to load processor from /models/Qwen3.5-2B: Can't load image processor for '/models/Qwen3.5-2B'. If you were trying to load it from 'https://huggingface.co/models', make sure you don't have a local directory with the same name. Otherwise, make sure '/models/Qwen3.5-2B' is the correct path to a directory containing a preprocessor_config.json file
+[replay] qwen3.5-2b/sql: 225 episodes, 39s
+WARNING:miles.utils.processing_utils:Failed to load processor from /models/Qwen3.5-4B: Can't load image processor for '/models/Qwen3.5-4B'. If you were trying to load it from 'https://huggingface.co/models', make sure you don't have a local directory with the same name. Otherwise, make sure '/models/Qwen3.5-4B' is the correct path to a directory containing a preprocessor_config.json file
+[replay] qwen3.5-4b/data: 35 episodes, 42s
+WARNING:miles.utils.processing_utils:Failed to load processor from /models/Qwen3.5-4B: Can't load image processor for '/models/Qwen3.5-4B'. If you were trying to load it from 'https://huggingface.co/models', make sure you don't have a local directory with the same name. Otherwise, make sure '/models/Qwen3.5-4B' is the correct path to a directory containing a preprocessor_config.json file
+[replay] qwen3.5-4b/sql: 8 episodes, 42s

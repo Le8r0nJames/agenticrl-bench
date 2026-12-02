@@ -1,0 +1,1 @@
+- [Terminal pool verifier facts](terminal-pool-verifier-facts.md) — /app/pool rules from the user, gVisor/Modal sandbox facts, load-emulation recipe, training-job constraints

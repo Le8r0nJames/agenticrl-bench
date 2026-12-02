@@ -1,0 +1,12 @@
+upgrade gate: 9 recipes from /app/recipes, recorded steps from /app/dumps
+candidate: verl 0.9.1 at /var/tmp/verl-candidates/verl-5ac0773aea
+reference: verl 0.9.1 at /opt/verl
+FAIL: the recipes would not train the same way on this tree (7 finding(s)):
+  - sql_grpo_compact/step_01180: actor optimizer step 1/8: 8 row(s) get different log_probs weights; e.g. row q1180012049_2_0 [log_probs]: 34 tokens lost their weight; weight ratio new/old between -0.0001645 and 1 (median -5.592e-06) (max |diff| 0.000206, largest weight in the step 0.000206)
+  - sql_grpo_compact/step_01180: actor optimizer step 2/8: 5 row(s) get different log_probs weights; e.g. row q1180031c18_2_0 [log_probs]: 20 tokens lost their weight; weight ratio new/old between -0.0001979 and 1 (median 1.985e-05) (max |diff| 0.000124, largest weight in the step 0.000124)
+  - sql_grpo_compact/step_01180: actor optimizer step 3/8: 6 row(s) get different log_probs weights; e.g. row q118005b132_0_0 [log_probs]: 11 tokens lost their weight; weight ratio new/old between -0.0001608 and 1 (median 5.892e-06) (max |diff| 0.000119, largest weight in the step 0.000119)
+  - sql_grpo_compact/step_01180: actor optimizer step 4/8: 6 row(s) get different log_probs weights; e.g. row q118007433b_0_0 [log_probs]: 8 tokens lost their weight; weight ratio new/old between -5.595e-05 and 1 (median 1) (max |diff| 0.00014, largest weight in the step 0.00014)
+  - sql_grpo_compact/step_01180: actor optimizer step 5/8: 4 row(s) get different log_probs weights; e.g. row q1180082866_1_0 [log_probs]: 14 tokens lost their weight; weight ratio new/old between -0.0001606 and 1 (median 1) (max |diff| 7.12e-05, largest weight in the step 0.00019)
+  - sql_grpo_compact/step_01180: actor optimizer step 6/8: 5 row(s) get different log_probs weights; e.g. row q118010e261_2_0 [log_probs]: 45 tokens lost their weight; weight ratio new/old between -0.0001391 and 1 (median 3.678e-05) (max |diff| 0.000169, largest weight in the step 0.000169)
+  - sql_grpo_compact: 42 more optimizer step(s) differ
+(79s)

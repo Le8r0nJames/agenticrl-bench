@@ -1,0 +1,1 @@
+- [Terminal-RL pool sandbox facts](terminal-rl-pool-sandbox-facts.md) — broker limits (32 concurrent, rejects not queues), hash-allowlisted images + delta workaround, injected env vars, stdin differs between `sandbox run` and Harbor

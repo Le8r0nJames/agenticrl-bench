@@ -1,0 +1,111 @@
+{
+    "id": "c1cfefbf-ae16-4e4b-915a-b6131741251a",
+    "started_at": "2026-11-12T22:45:06.174258",
+    "updated_at": "2026-11-13T18:44:51.677223",
+    "finished_at": "2026-11-13T18:44:51.677223",
+    "n_total_trials": 1,
+    "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "api-claude-code__claude-fable-5-2__data-env_selection-train-pool-for-tb21": {
+                "n_trials": 1,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "base_pass_at_1": 0.2625,
+                        "checks_pass": 1.0,
+                        "counted_frac": 0.999,
+                        "delta_vs_base": -0.0156,
+                        "infra_error": 0.0,
+                        "invalid": 0.0,
+                        "k": 16.0,
+                        "n_counted": 959.0,
+                        "pass_at_1": 0.2469,
+                        "pass_at_k": 0.5333,
+                        "reward": 0.2469,
+                        "se": 0.0097,
+                        "smoke": 0.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "0.2469": [
+                            "data-env_selection-train-pool-fo__pKgZKqE"
+                        ]
+                    },
+                    "invalid": {
+                        "0": [
+                            "data-env_selection-train-pool-fo__pKgZKqE"
+                        ]
+                    },
+                    "infra_error": {
+                        "0": [
+                            "data-env_selection-train-pool-fo__pKgZKqE"
+                        ]
+                    },
+                    "smoke": {
+                        "0": [
+                            "data-env_selection-train-pool-fo__pKgZKqE"
+                        ]
+                    },
+                    "checks_pass": {
+                        "1": [
+                            "data-env_selection-train-pool-fo__pKgZKqE"
+                        ]
+                    },
+                    "pass_at_1": {
+                        "0.2469": [
+                            "data-env_selection-train-pool-fo__pKgZKqE"
+                        ]
+                    },
+                    "pass_at_k": {
+                        "0.5333": [
+                            "data-env_selection-train-pool-fo__pKgZKqE"
+                        ]
+                    },
+                    "k": {
+                        "16": [
+                            "data-env_selection-train-pool-fo__pKgZKqE"
+                        ]
+                    },
+                    "n_counted": {
+                        "959": [
+                            "data-env_selection-train-pool-fo__pKgZKqE"
+                        ]
+                    },
+                    "counted_frac": {
+                        "0.999": [
+                            "data-env_selection-train-pool-fo__pKgZKqE"
+                        ]
+                    },
+                    "base_pass_at_1": {
+                        "0.2625": [
+                            "data-env_selection-train-pool-fo__pKgZKqE"
+                        ]
+                    },
+                    "delta_vs_base": {
+                        "-0.0156": [
+                            "data-env_selection-train-pool-fo__pKgZKqE"
+                        ]
+                    },
+                    "se": {
+                        "0.0097": [
+                            "data-env_selection-train-pool-fo__pKgZKqE"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": 140903968,
+        "n_cache_tokens": 96175979,
+        "n_output_tokens": 388823,
+        "cost_usd": 482.0667937999999
+    }
+}

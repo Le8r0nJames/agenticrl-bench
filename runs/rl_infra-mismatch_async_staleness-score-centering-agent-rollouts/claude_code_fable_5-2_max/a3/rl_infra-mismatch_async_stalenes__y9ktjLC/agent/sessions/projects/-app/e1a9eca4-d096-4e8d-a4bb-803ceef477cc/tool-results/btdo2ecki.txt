@@ -1,0 +1,443 @@
+miles/utils/types.py:9:from miles.utils.top_logprobs import RolloutTopLogprobs
+miles/utils/types.py:93:    rollout_top_logprobs: RolloutTopLogprobs | None = None
+miles/utils/types.py:263:        if self.rollout_top_logprobs is not None:
+miles/utils/types.py:264:            assert len(self.rollout_top_logprobs) == self.response_length, (
+miles/utils/types.py:265:                f"rollout_top_logprobs length ({len(self.rollout_top_logprobs)}) "
+miles/utils/types.py:312:        if self.rollout_top_logprobs is not None:
+miles/utils/types.py:313:            self.rollout_top_logprobs = self.rollout_top_logprobs.prefix(self.response_length)
+miles/utils/types.py:318:        if self.metadata and "opd_student_top_logprobs" in self.metadata:
+miles/utils/types.py:319:            self.metadata["opd_student_top_logprobs"] = self.metadata["opd_student_top_logprobs"][:-n]
+miles/utils/types.py:350:        self.rollout_top_logprobs = None
+miles/utils/arguments.py:3427:                "--opd-log-prob-top-k with a student-side strategy needs opd_student_top_logprobs, "
+miles/utils/arguments.py:3963:    if args.rollout_top_logprobs_num < 0:
+miles/utils/arguments.py:3964:        raise ValueError(f"--rollout-top-logprobs-num must be non-negative, got {args.rollout_top_logprobs_num}")
+miles/utils/arguments.py:3965:    if args.rollout_top_logprobs_num > 0 and use_legacy_rollout_v1():
+miles/utils/arguments.py:3978:    if args.rollout_top_logprobs_num == 0:
+miles/utils/test_utils/mock_sglang_server.py:141:                top_logprobs_num=payload.get("top_logprobs_num") or 0,
+miles/utils/test_utils/mock_sglang_server.py:155:        top_logprobs_num: int,
+miles/utils/test_utils/mock_sglang_server.py:162:        ``top_logprobs_num``: ``output_top_logprobs`` holds that many ``[logprob, token_id, None]``
+miles/utils/test_utils/mock_sglang_server.py:170:        if top_logprobs_num > 0:
+miles/utils/test_utils/mock_sglang_server.py:171:            meta_info["output_top_logprobs"] = [
+miles/utils/test_utils/mock_sglang_server.py:172:                [[logprob - rank, (token_id + rank) % vocab_size, None] for rank in range(top_logprobs_num)]
+miles/utils/test_utils/mock_sglang_server.py:257:                    top_logprobs_num=payload.get("top_logprobs") or 0,
+miles/rollout/on_policy_distillation.py:112:        payload["top_logprobs_num"] = top_k
+miles/rollout/on_policy_distillation.py:123:def _per_position_ids(top_logprobs: TopLogprobs, prompt_len: int) -> list[list[int]]:
+miles/rollout/on_policy_distillation.py:126:    ``top_logprobs`` is per response position (length == response_length). Prompt
+miles/rollout/on_policy_distillation.py:133:    for entries in top_logprobs:
+miles/rollout/on_policy_distillation.py:183:def _student_top_logprobs(sample: Sample, response_length: int) -> TopLogprobs:
+miles/rollout/on_policy_distillation.py:184:    top_logprobs = sample.metadata.get("opd_student_top_logprobs")
+miles/rollout/on_policy_distillation.py:185:    if top_logprobs is None:
+miles/rollout/on_policy_distillation.py:187:            "Top-k OPD requires student output_top_logprobs. "
+miles/rollout/on_policy_distillation.py:190:    top_logprobs = top_logprobs[-response_length:] if response_length > 0 else []
+miles/rollout/on_policy_distillation.py:191:    if len(top_logprobs) != response_length:
+miles/rollout/on_policy_distillation.py:193:            f"Student top-k logprob length mismatch: got {len(top_logprobs)}, expected {response_length}."
+miles/rollout/on_policy_distillation.py:195:    return top_logprobs
+miles/rollout/on_policy_distillation.py:198:def _unique_ids(top_logprobs: Iterable[Iterable[list[Any]]]) -> list[int]:
+miles/rollout/on_policy_distillation.py:200:    for entries in top_logprobs:
+miles/rollout/on_policy_distillation.py:294:        [_top_entries_to_map(entries) for entries in _student_top_logprobs(sample, response_length)]
+miles/rollout/on_policy_distillation.py:301:        _input_logprob_maps(teacher_response, "input_top_logprobs", response_length)
+miles/rollout/on_policy_distillation.py:371:        student_top = _student_top_logprobs(sample, sample.response_length)
+miles/rollout/on_policy_distillation.py:389:        teacher_top = _trim_input_field(teacher_response["meta_info"], "input_top_logprobs", sample.response_length)
+miles/rollout/sglang_rollout.py:194:        payload["top_logprobs_num"] = opd_top_k
+miles/rollout/sglang_rollout.py:227:        output_top_logprobs = output.get("meta_info", {}).get("output_top_logprobs")
+miles/rollout/sglang_rollout.py:228:        if output_top_logprobs is not None:
+miles/rollout/sglang_rollout.py:229:            sample.metadata.setdefault("opd_student_top_logprobs", [])
+miles/rollout/sglang_rollout.py:230:            sample.metadata["opd_student_top_logprobs"].extend(output_top_logprobs)
+miles/rollout/generate_utils/tool_call_utils.py:17:from miles.rollout.generate_utils.top_logprobs import append_forced_top_logprobs
+miles/rollout/generate_utils/tool_call_utils.py:64:    if sample.rollout_top_logprobs is not None:
+miles/rollout/generate_utils/tool_call_utils.py:65:        append_forced_top_logprobs(sample, len(next_obs_tokens_ids))
+miles/rollout/generate_utils/openai_endpoint_utils.py:11:from miles.rollout.generate_utils.top_logprobs import get_rollout_top_logprobs_num
+miles/rollout/generate_utils/openai_endpoint_utils.py:70:        top_logprobs_num = get_rollout_top_logprobs_num(args, evaluation=evaluation)
+miles/rollout/generate_utils/openai_endpoint_utils.py:72:            {**session_params, "evaluation": evaluation, "top_logprobs_num": top_logprobs_num or None}
+miles/rollout/generate_utils/openai_endpoint_utils.py:78:        if top_logprobs_num > 0:
+miles/rollout/generate_utils/sample_utils.py:6:from miles.rollout.generate_utils.top_logprobs import merge_top_logprobs
+miles/rollout/generate_utils/sample_utils.py:9:_OPD_STUDENT_TOP_LOGPROBS_KEY = "opd_student_top_logprobs"
+miles/rollout/generate_utils/sample_utils.py:16:    "rollout_top_logprobs",
+miles/rollout/generate_utils/sample_utils.py:65:    def _pop_opd_student_top_logprobs(metadata):
+miles/rollout/generate_utils/sample_utils.py:69:        top_logprobs = metadata.pop(_OPD_STUDENT_TOP_LOGPROBS_KEY, None)
+miles/rollout/generate_utils/sample_utils.py:70:        return metadata, top_logprobs
+miles/rollout/generate_utils/sample_utils.py:72:    def _merge_opd_student_top_logprobs(av, bv):
+miles/rollout/generate_utils/sample_utils.py:104:        a_metadata, a_top_logprobs = _pop_opd_student_top_logprobs(a.metadata)
+miles/rollout/generate_utils/sample_utils.py:105:        b_metadata, b_top_logprobs = _pop_opd_student_top_logprobs(b.metadata)
+miles/rollout/generate_utils/sample_utils.py:113:        merged_top_logprobs = _merge_opd_student_top_logprobs(a_top_logprobs, b_top_logprobs)
+miles/rollout/generate_utils/sample_utils.py:114:        if merged_top_logprobs is not None:
+miles/rollout/generate_utils/sample_utils.py:117:            merged_metadata[_OPD_STUDENT_TOP_LOGPROBS_KEY] = merged_top_logprobs
+miles/rollout/generate_utils/sample_utils.py:143:        top_logprobs = merge_top_logprobs(a, obs_len, b)
+miles/rollout/generate_utils/sample_utils.py:169:            rollout_top_logprobs=top_logprobs,
+miles/rollout/generate_utils/sample_utils.py:270:                    "input_top_logprobs",
+miles/rollout/session/types.py:14:    top_logprobs_num: StrictInt | None = Field(default=None, ge=1)
+miles/rollout/session/v2/utils.py:76:            top_logprobs_num=state.top_logprobs_num,
+miles/rollout/session/request_args.py:19:from miles.rollout.generate_utils.top_logprobs import compute_chat_top_logprobs_fields
+miles/rollout/session/request_args.py:62:    top_logprobs_num: int = 0,
+miles/rollout/session/request_args.py:68:    ``top_logprobs_num`` is the number of sampler candidates a training session records per
+miles/rollout/session/request_args.py:95:        apply_top_logprobs_constraint(request_args, top_logprobs_num, return_sampling_mask=return_sampling_mask)
+miles/rollout/session/request_args.py:101:def apply_top_logprobs_constraint(
+miles/rollout/session/request_args.py:102:    request_args: dict[str, Any], top_logprobs_num: int, *, return_sampling_mask: bool
+miles/rollout/session/request_args.py:110:    required = compute_chat_top_logprobs_fields(top_logprobs_num, return_sampling_mask=return_sampling_mask)
+miles/rollout/generate_utils/top_logprobs.py:11:- Unbounded sampling (no top-p / top-k): ``top_logprobs_num`` on ``/generate``
+miles/rollout/generate_utils/top_logprobs.py:12:  (``top_logprobs`` on chat completions) returns the top entries of the
+miles/rollout/generate_utils/top_logprobs.py:24:from miles.utils.top_logprobs import RolloutTopLogprobs
+miles/rollout/generate_utils/top_logprobs.py:30:def get_rollout_top_logprobs_num(args: Namespace, *, evaluation: bool = False) -> int:
+miles/rollout/generate_utils/top_logprobs.py:34:    return int(getattr(args, "rollout_top_logprobs_num", 0) or 0)
+miles/rollout/generate_utils/top_logprobs.py:37:def compute_generate_top_logprobs_fields(top_logprobs_num: int, *, return_sampling_mask: bool) -> dict[str, object]:
+miles/rollout/generate_utils/top_logprobs.py:38:    """``/generate`` fields that make the engine return ``top_logprobs_num`` candidates per token."""
+miles/rollout/generate_utils/top_logprobs.py:39:    if top_logprobs_num <= 0:
+miles/rollout/generate_utils/top_logprobs.py:43:    return {"top_logprobs_num": top_logprobs_num}
+miles/rollout/generate_utils/top_logprobs.py:46:def compute_chat_top_logprobs_fields(top_logprobs_num: int, *, return_sampling_mask: bool) -> dict[str, object]:
+miles/rollout/generate_utils/top_logprobs.py:47:    """Chat-completion counterpart of ``compute_generate_top_logprobs_fields``."""
+miles/rollout/generate_utils/top_logprobs.py:48:    if top_logprobs_num <= 0:
+miles/rollout/generate_utils/top_logprobs.py:52:    return {"top_logprobs": top_logprobs_num}
+miles/rollout/generate_utils/top_logprobs.py:60:def extract_top_logprobs(
+miles/rollout/generate_utils/top_logprobs.py:64:    top_logprobs_num: int,
+miles/rollout/generate_utils/top_logprobs.py:68:    """Read the candidates of one response's output tokens, at most ``top_logprobs_num`` per token.
+miles/rollout/generate_utils/top_logprobs.py:73:        top_logprobs_num: candidates the run records per token.
+miles/rollout/generate_utils/top_logprobs.py:84:    if top_logprobs_num <= 0:
+miles/rollout/generate_utils/top_logprobs.py:85:        raise ValueError(f"top_logprobs_num must be positive to record candidates, got {top_logprobs_num}")
+miles/rollout/generate_utils/top_logprobs.py:91:        ids_rows, logprobs_rows = _read_top_rows(meta_info, top_logprobs_num=top_logprobs_num)
+miles/rollout/generate_utils/top_logprobs.py:92:        field_names = "output_top_logprobs"
+miles/rollout/generate_utils/top_logprobs.py:93:        request_hint = f"top_logprobs_num={top_logprobs_num}"
+miles/rollout/generate_utils/top_logprobs.py:113:    return candidates.truncate(top_logprobs_num)
+miles/rollout/generate_utils/top_logprobs.py:117:    meta_info: Mapping[str, object], *, top_logprobs_num: int
+miles/rollout/generate_utils/top_logprobs.py:119:    rows = meta_info.get("output_top_logprobs")
+miles/rollout/generate_utils/top_logprobs.py:127:        if len(row) > top_logprobs_num:
+miles/rollout/generate_utils/top_logprobs.py:130:                f"more than the requested {top_logprobs_num}"
+miles/rollout/generate_utils/top_logprobs.py:172:def append_top_logprobs(sample: Sample, top_logprobs: RolloutTopLogprobs) -> None:
+miles/rollout/generate_utils/top_logprobs.py:174:    if sample.rollout_top_logprobs is None:
+miles/rollout/generate_utils/top_logprobs.py:177:        sample.rollout_top_logprobs = top_logprobs
+miles/rollout/generate_utils/top_logprobs.py:180:    if len(sample.rollout_top_logprobs) != sample.response_length:
+miles/rollout/generate_utils/top_logprobs.py:182:            f"top log-probabilities cover {len(sample.rollout_top_logprobs)} tokens, not aligned with "
+miles/rollout/generate_utils/top_logprobs.py:185:    sample.rollout_top_logprobs = RolloutTopLogprobs.concatenate((sample.rollout_top_logprobs, top_logprobs))
+miles/rollout/generate_utils/top_logprobs.py:188:def append_forced_top_logprobs(sample: Sample, num_tokens: int) -> None:
+miles/rollout/generate_utils/top_logprobs.py:190:    append_top_logprobs(sample, RolloutTopLogprobs.empty_rows(num_tokens))
+miles/rollout/generate_utils/top_logprobs.py:193:def merge_top_logprobs(first: Sample, num_observation_tokens: int, second: Sample) -> RolloutTopLogprobs | None:
+miles/rollout/generate_utils/top_logprobs.py:195:    first_top = first.rollout_top_logprobs
+miles/rollout/generate_utils/top_logprobs.py:196:    second_top = second.rollout_top_logprobs
+miles/rollout/session/linear_trajectory.py:94:    top_logprobs_num: int = 0
+miles/rollout/session/linear_trajectory.py:141:            top_logprobs_num=self.top_logprobs_num,
+miles/rollout/session/linear_trajectory.py:395:        top_logprobs_num: int = 0,
+miles/rollout/session/linear_trajectory.py:402:            top_logprobs_num=top_logprobs_num,
+miles/rollout/session/core.py:240:        self, *, evaluation: bool = False, sampling_defaults: dict | None = None, top_logprobs_num: int = 0
+miles/rollout/session/core.py:247:            top_logprobs_num=0 if evaluation else top_logprobs_num,
+miles/rollout/session/core.py:287:        if session.top_logprobs_num > 0:
+miles/rollout/session/core.py:299:                top_logprobs_num=session.top_logprobs_num,
+miles/rollout/generate_utils/generate_endpoint_utils.py:12:from miles.rollout.generate_utils.top_logprobs import (
+miles/rollout/generate_utils/generate_endpoint_utils.py:13:    append_top_logprobs,
+miles/rollout/generate_utils/generate_endpoint_utils.py:14:    compute_generate_top_logprobs_fields,
+miles/rollout/generate_utils/generate_endpoint_utils.py:15:    extract_top_logprobs,
+miles/rollout/generate_utils/generate_endpoint_utils.py:16:    get_rollout_top_logprobs_num,
+miles/rollout/generate_utils/generate_endpoint_utils.py:87:        compute_generate_top_logprobs_fields(
+miles/rollout/generate_utils/generate_endpoint_utils.py:88:            get_rollout_top_logprobs_num(args, evaluation=evaluation), return_sampling_mask=return_sampling_mask
+miles/rollout/generate_utils/generate_endpoint_utils.py:117:    if support_mode or payload.get("top_logprobs_num", 0) > 0:
+miles/rollout/generate_utils/generate_endpoint_utils.py:118:        append_top_logprobs(
+miles/rollout/generate_utils/generate_endpoint_utils.py:120:            extract_top_logprobs(
+miles/rollout/generate_utils/generate_endpoint_utils.py:123:                top_logprobs_num=get_rollout_top_logprobs_num(args),
+miles/rollout/session/v2/core.py:96:        if session.top_logprobs_num > 0:
+miles/rollout/session/sessions.py:112:            sampling_defaults=params.model_dump(exclude={"evaluation", "top_logprobs_num"}, exclude_none=True),
+miles/rollout/session/sessions.py:113:            top_logprobs_num=params.top_logprobs_num or 0,
+miles/rollout/session/v2/session_state.py:55:    top_logprobs_num: int = 0
+miles/rollout/session/v2/session_state.py:113:        top_logprobs_num=state.top_logprobs_num,
+miles/rollout/session/v2/session_state.py:229:        top_logprobs_num: int = 0,
+miles/rollout/session/v2/session_state.py:236:            top_logprobs_num=top_logprobs_num,
+miles/rollout/session/samples/merge.py:20:from miles.rollout.generate_utils.top_logprobs import extract_top_logprobs, requests_support_logprobs
+miles/rollout/session/samples/merge.py:34:    top_logprobs_num: int = 0,
+miles/rollout/session/samples/merge.py:39:    ``top_logprobs_num`` is the number of sampler candidates the session recorded
+miles/rollout/session/samples/merge.py:95:            top_logprobs_num=top_logprobs_num,
+miles/rollout/session/samples/merge.py:119:    top_logprobs_num: int = 0,
+miles/rollout/session/samples/merge.py:139:    if top_logprobs_num > 0:
+miles/rollout/session/samples/merge.py:140:        sample.rollout_top_logprobs = extract_top_logprobs(
+miles/rollout/session/samples/merge.py:143:            top_logprobs_num=top_logprobs_num,
+miles/rollout/session/samples/codec.py:19:from miles.utils.top_logprobs import RolloutTopLogprobs
+miles/rollout/session/samples/codec.py:27:    codec: str  # "tensor" | "tensor_list" | "sampling_mask" | "top_logprobs" | "json"
+miles/rollout/session/samples/codec.py:42:    "rollout_top_logprobs": ValueSpec("top_logprobs"),
+miles/rollout/session/samples/codec.py:60:ROLLOUT_TOP_LOGPROBS_FIELDS = ("rollout_top_logprobs",)
+miles/rollout/session/samples/codec.py:68:    spec.codec in ("tensor", "tensor_list", "sampling_mask", "top_logprobs", "json")
+miles/rollout/session/samples/codec.py:76:_OPD_STUDENT_TOP_LOGPROBS_KEY = "opd_student_top_logprobs"
+miles/rollout/session/samples/codec.py:142:            if spec.codec == "top_logprobs":
+miles/rollout/session/samples/codec.py:232:            if spec.codec == "top_logprobs":
+miles/ray/rollout/train_data_conversion.py:12:from miles.utils.top_logprobs import RolloutTopLogprobs
+miles/ray/rollout/train_data_conversion.py:24:    "rollout_top_logprobs_ids": "int32",
+miles/ray/rollout/train_data_conversion.py:25:    "rollout_top_logprobs_values": "float32",
+miles/ray/rollout/train_data_conversion.py:26:    "rollout_top_logprobs_offsets": "int64",
+miles/ray/rollout/train_data_conversion.py:141:    train_data.update(_convert_top_logprobs(args, samples))
+miles/ray/rollout/train_data_conversion.py:185:def _convert_top_logprobs(args, samples: list[Sample]) -> dict[str, list[torch.Tensor]]:
+miles/ray/rollout/train_data_conversion.py:191:    if not any(sample.rollout_top_logprobs is not None for sample in samples):
+miles/ray/rollout/train_data_conversion.py:195:                "but the rollout samples carry no rollout_top_logprobs: the generate function did not "
+miles/ray/rollout/train_data_conversion.py:204:        top_logprobs = sample.rollout_top_logprobs
+miles/ray/rollout/train_data_conversion.py:205:        if top_logprobs is None:
+miles/ray/rollout/train_data_conversion.py:211:            top_logprobs = RolloutTopLogprobs.empty_rows(0)
+miles/ray/rollout/train_data_conversion.py:212:        if len(top_logprobs) != sample.response_length:
+miles/ray/rollout/train_data_conversion.py:214:                f"sampler candidates cover {len(top_logprobs)} tokens but the response has "
+miles/ray/rollout/train_data_conversion.py:217:        ids, values, offsets = top_logprobs._as_tensors()
+miles/ray/rollout/train_data_conversion.py:222:        "rollout_top_logprobs_ids": ids_list,
+miles/ray/rollout/train_data_conversion.py:223:        "rollout_top_logprobs_values": values_list,
+miles/ray/rollout/train_data_conversion.py:224:        "rollout_top_logprobs_offsets": offsets_list,
+miles/ray/rollout/train_data_conversion.py:437:            "rollout_top_logprobs_ids",
+miles/ray/rollout/train_data_conversion.py:438:            "rollout_top_logprobs_values",
+miles/ray/rollout/train_data_conversion.py:439:            "rollout_top_logprobs_offsets",
+miles/backends/training_utils/metrics/log_utils.py:204:                "rollout_top_logprobs_ids",
+miles/backends/training_utils/metrics/log_utils.py:205:                "rollout_top_logprobs_values",
+miles/backends/training_utils/metrics/log_utils.py:206:                "rollout_top_logprobs_offsets",
+miles/backends/training_utils/data/top_logprobs.py:5:from miles.utils.top_logprobs import RolloutTopLogprobs
+miles/backends/training_utils/data/top_logprobs.py:7:TOP_LOGPROBS_KEYS = ("rollout_top_logprobs_ids", "rollout_top_logprobs_values", "rollout_top_logprobs_offsets")
+miles/backends/training_utils/data/top_logprobs.py:10:def get_rollout_top_logprobs(batch: Mapping[str, object]) -> list[RolloutTopLogprobs]:
+miles/backends/training_utils/loss/hub/score_centering.py:33:from miles.backends.training_utils.data.top_logprobs import get_rollout_top_logprobs
+miles/backends/training_utils/loss/hub/score_centering.py:39:from miles.utils.top_logprobs import RolloutTopLogprobs
+miles/backends/training_utils/loss/hub/score_centering.py:304:    top_logprobs: Sequence[RolloutTopLogprobs],
+miles/backends/training_utils/loss/hub/score_centering.py:309:    num_candidates = max((candidates.max_candidates for candidates in top_logprobs), default=0)
+miles/backends/training_utils/loss/hub/score_centering.py:323:        candidates = top_logprobs[sample_index]
+miles/backends/training_utils/loss/hub/score_centering.py:374:            log-prob of every sampled token), the "rollout_top_logprobs_*" sampler
+miles/backends/training_utils/loss/hub/score_centering.py:410:        top_logprobs=get_rollout_top_logprobs(batch),
+miles/backends/training_utils/torch_native/actor.py:15:from miles.backends.training_utils.data.top_logprobs import TOP_LOGPROBS_KEYS
+miles/backends/megatron_utils/model.py:33:from miles.backends.training_utils.data.top_logprobs import TOP_LOGPROBS_KEYS
+miles/tinker/runtime.py:167:            request["top_logprobs_num"] = payload["topk_prompt_logprobs"]
+miles/tinker/runtime.py:197:    for position in response["meta_info"]["input_top_logprobs"]:
+tests/fast/utils/test_score_centering_arguments.py:23:    values = {**parser_defaults(), "loss_type": "score_centering", "rollout_top_logprobs_num": 128}
+tests/fast/utils/test_score_centering_arguments.py:33:        assert args.rollout_top_logprobs_num == 0
+tests/fast/utils/test_score_centering_arguments.py:57:        assert args.rollout_top_logprobs_num == 128
+tests/fast/utils/test_score_centering_arguments.py:79:            _validate_score_centering(_args(rollout_top_logprobs_num=0))
+tests/fast/utils/test_score_centering_arguments.py:83:            _validate_score_centering(_args(loss_type="policy_loss", rollout_top_logprobs_num=-1))
+tests/fast/utils/test_top_logprobs.py:6:from miles.utils.top_logprobs import RolloutTopLogprobs
+tests/fast/utils/test_top_logprobs.py:11:def _rows(top_logprobs: RolloutTopLogprobs) -> list[list[tuple[int, float]]]:
+tests/fast/utils/test_top_logprobs.py:12:    ids, logprobs, offsets = top_logprobs._as_tensors()
+tests/fast/utils/test_top_logprobs.py:20:    top_logprobs = RolloutTopLogprobs.from_rows([[5, 2], [], [7]], [[-0.5, -1.5], [], [-0.25]])
+tests/fast/utils/test_top_logprobs.py:22:    ids, logprobs, offsets = top_logprobs._as_tensors()
+tests/fast/utils/test_top_logprobs.py:24:    assert len(top_logprobs) == 3
+tests/fast/utils/test_top_logprobs.py:25:    assert top_logprobs.max_candidates == 2
+tests/fast/utils/test_top_logprobs.py:33:    top_logprobs = RolloutTopLogprobs.empty_rows(3)
+tests/fast/utils/test_top_logprobs.py:35:    assert len(top_logprobs) == 3
+tests/fast/utils/test_top_logprobs.py:36:    assert top_logprobs.max_candidates == 0
+tests/fast/utils/test_top_logprobs.py:37:    assert _rows(top_logprobs) == [[], [], []]
+tests/fast/utils/test_top_logprobs.py:41:    top_logprobs = RolloutTopLogprobs.from_rows([[1, 2]], [[-0.1, NEG_INF]])
+tests/fast/utils/test_top_logprobs.py:43:    assert _rows(top_logprobs) == [[(1, pytest.approx(-0.1)), (2, NEG_INF)]]
+tests/fast/utils/test_top_logprobs.py:72:    top_logprobs = RolloutTopLogprobs(ids=ids, logprobs=logprobs, offsets=offsets)
+tests/fast/utils/test_top_logprobs.py:78:    assert _rows(top_logprobs) == [[(5, -0.5)], [(7, pytest.approx(-0.7))]]
+tests/fast/utils/test_top_logprobs.py:95:    top_logprobs = RolloutTopLogprobs.from_rows([[1, 2], [], [3]], [[-0.1, -0.2], [], [-0.3]])
+tests/fast/utils/test_top_logprobs.py:97:    assert [[token_id for token_id, _ in row] for row in _rows(top_logprobs.prefix(2))] == [[1, 2], []]
+tests/fast/utils/test_top_logprobs.py:98:    assert len(top_logprobs.prefix(0)) == 0
+tests/fast/utils/test_top_logprobs.py:99:    assert top_logprobs.prefix(3) is top_logprobs
+tests/fast/utils/test_top_logprobs.py:101:        top_logprobs.prefix(4)
+tests/fast/utils/test_top_logprobs.py:105:    top_logprobs = RolloutTopLogprobs.from_rows(
+tests/fast/utils/test_top_logprobs.py:110:    truncated = top_logprobs.truncate(2)
+tests/fast/utils/test_top_logprobs.py:113:    assert top_logprobs.truncate(4) is top_logprobs
+tests/fast/utils/test_top_logprobs.py:118:    top_logprobs = RolloutTopLogprobs.from_rows([[1, 2], [], [3], [4, 5, 6]], [[-0.1, -0.2], [], [-0.3], [-1, -2, -3]])
+tests/fast/utils/test_top_logprobs.py:120:    ids, logprobs, valid = top_logprobs.select_rows([3, 0, 1], width=4)
+tests/fast/utils/test_top_logprobs.py:130:    top_logprobs = RolloutTopLogprobs.from_rows([[1, 2], [], [3]], [[-0.1, -0.2], [], [-0.3]])
+tests/fast/utils/test_top_logprobs.py:132:    ids, _, valid = top_logprobs.select_rows(range(1, 3))
+tests/fast/utils/test_top_logprobs.py:136:    assert top_logprobs.select_rows([])[0].shape == (0, 0)
+tests/fast/utils/test_top_logprobs.py:137:    assert top_logprobs.select_rows(torch.tensor([1]))[0].shape == (1, 0)
+tests/fast/utils/test_top_logprobs.py:141:    top_logprobs = RolloutTopLogprobs.from_rows([[1, 2]], [[-0.1, -0.2]])
+tests/fast/utils/test_top_logprobs.py:144:        top_logprobs.select_rows([1])
+tests/fast/utils/test_top_logprobs.py:146:        top_logprobs.select_rows([0], width=1)
+tests/fast/utils/test_top_logprobs.py:148:        top_logprobs.select_rows(torch.tensor([0.5]))
+tests/fast/rollout/test_on_policy_distillation.py:35:            "opd_student_top_logprobs": [
+tests/fast/rollout/test_on_policy_distillation.py:47:                "input_top_logprobs": [
+tests/fast/rollout/test_on_policy_distillation.py:91:def test_topk_only_teacher_does_not_need_student_top_logprobs():
+tests/fast/rollout/generate_utils/test_top_logprobs.py:9:from miles.rollout.generate_utils.top_logprobs import (
+tests/fast/rollout/generate_utils/test_top_logprobs.py:10:    append_forced_top_logprobs,
+tests/fast/rollout/generate_utils/test_top_logprobs.py:11:    append_top_logprobs,
+tests/fast/rollout/generate_utils/test_top_logprobs.py:12:    compute_chat_top_logprobs_fields,
+tests/fast/rollout/generate_utils/test_top_logprobs.py:13:    compute_generate_top_logprobs_fields,
+tests/fast/rollout/generate_utils/test_top_logprobs.py:14:    extract_top_logprobs,
+tests/fast/rollout/generate_utils/test_top_logprobs.py:15:    get_rollout_top_logprobs_num,
+tests/fast/rollout/generate_utils/test_top_logprobs.py:16:    merge_top_logprobs,
+tests/fast/rollout/generate_utils/test_top_logprobs.py:20:from miles.utils.top_logprobs import RolloutTopLogprobs
+tests/fast/rollout/generate_utils/test_top_logprobs.py:26:def _args(*, top_p=1.0, top_k=-1, top_logprobs_num=4, **overrides):
+tests/fast/rollout/generate_utils/test_top_logprobs.py:36:        rollout_top_logprobs_num=top_logprobs_num,
+tests/fast/rollout/generate_utils/test_top_logprobs.py:48:def _rows(top_logprobs: RolloutTopLogprobs):
+tests/fast/rollout/generate_utils/test_top_logprobs.py:49:    ids, logprobs, offsets = top_logprobs._as_tensors()
+tests/fast/rollout/generate_utils/test_top_logprobs.py:64:            "output_top_logprobs": [[[logprob, token_id, None] for token_id, logprob in row] for row in top_rows],
+tests/fast/rollout/generate_utils/test_top_logprobs.py:85:        assert get_rollout_top_logprobs_num(SimpleNamespace()) == 0
+tests/fast/rollout/generate_utils/test_top_logprobs.py:86:        assert compute_generate_top_logprobs_fields(0, return_sampling_mask=False) == {}
+tests/fast/rollout/generate_utils/test_top_logprobs.py:87:        assert compute_chat_top_logprobs_fields(0, return_sampling_mask=True) == {}
+tests/fast/rollout/generate_utils/test_top_logprobs.py:90:        assert get_rollout_top_logprobs_num(_args(top_logprobs_num=128), evaluation=True) == 0
+tests/fast/rollout/generate_utils/test_top_logprobs.py:93:        assert compute_generate_top_logprobs_fields(128, return_sampling_mask=False) == {"top_logprobs_num": 128}
+tests/fast/rollout/generate_utils/test_top_logprobs.py:94:        assert compute_chat_top_logprobs_fields(128, return_sampling_mask=False) == {"top_logprobs": 128}
+tests/fast/rollout/generate_utils/test_top_logprobs.py:99:        assert compute_generate_top_logprobs_fields(128, return_sampling_mask=True) == expected
+tests/fast/rollout/generate_utils/test_top_logprobs.py:100:        assert compute_chat_top_logprobs_fields(128, return_sampling_mask=True) == expected
+tests/fast/rollout/generate_utils/test_top_logprobs.py:103:        payload, halt_status = compute_request_payload(_args(top_logprobs_num=128), [1, 2], _sampling_params())
+tests/fast/rollout/generate_utils/test_top_logprobs.py:106:        assert payload["top_logprobs_num"] == 128
+tests/fast/rollout/generate_utils/test_top_logprobs.py:112:            _args(top_p=0.95, top_k=64, top_logprobs_num=128), [1, 2], _sampling_params(0.95, 64)
+tests/fast/rollout/generate_utils/test_top_logprobs.py:117:        assert "top_logprobs_num" not in payload
+tests/fast/rollout/generate_utils/test_top_logprobs.py:121:        payload, _ = compute_request_payload(_args(top_logprobs_num=0), [1, 2], _sampling_params())
+tests/fast/rollout/generate_utils/test_top_logprobs.py:123:        assert "top_logprobs_num" not in payload and "sampling_logprobs_mode" not in payload
+tests/fast/rollout/generate_utils/test_top_logprobs.py:126:        payload, _ = compute_request_payload(_args(top_logprobs_num=128), [1, 2], _sampling_params(), evaluation=True)
+tests/fast/rollout/generate_utils/test_top_logprobs.py:128:        assert "top_logprobs_num" not in payload and "sampling_logprobs_mode" not in payload
+tests/fast/rollout/generate_utils/test_top_logprobs.py:142:        top_logprobs = extract_top_logprobs(response["meta_info"], [7, 9], top_logprobs_num=2, support_mode=False)
+tests/fast/rollout/generate_utils/test_top_logprobs.py:145:        assert _rows(top_logprobs) == [([7, 3], [-0.2, -1.8]), ([4, 5], [-0.1, -2.5])]
+tests/fast/rollout/generate_utils/test_top_logprobs.py:149:        meta_info = {"output_top_logprobs": [[[-0.1, 7, None], [None, 3, None]]]}
+tests/fast/rollout/generate_utils/test_top_logprobs.py:151:        top_logprobs = extract_top_logprobs(meta_info, [7], top_logprobs_num=2, support_mode=False)
+tests/fast/rollout/generate_utils/test_top_logprobs.py:153:        assert top_logprobs._as_tensors()[1].tolist() == [pytest.approx(-0.1), NEG_INF]
+tests/fast/rollout/generate_utils/test_top_logprobs.py:158:        top_logprobs = extract_top_logprobs(response["meta_info"], [7, 9], top_logprobs_num=8, support_mode=True)
+tests/fast/rollout/generate_utils/test_top_logprobs.py:160:        assert _rows(top_logprobs) == [([7, 3], [-0.3, -1.4]), ([9], [0.0])]
+tests/fast/rollout/generate_utils/test_top_logprobs.py:168:        top_logprobs = extract_top_logprobs(meta_info, [4], top_logprobs_num=2, support_mode=True)
+tests/fast/rollout/generate_utils/test_top_logprobs.py:170:        assert _rows(top_logprobs) == [([1, 2], [-0.5, -1.0])]
+tests/fast/rollout/generate_utils/test_top_logprobs.py:173:        """A router or engine that drops top_logprobs_num must not train without centering."""
+tests/fast/rollout/generate_utils/test_top_logprobs.py:176:        with pytest.raises(ValueError, match="missing output_top_logprobs although the request set top_logprobs_num=4"):
+tests/fast/rollout/generate_utils/test_top_logprobs.py:177:            extract_top_logprobs(meta_info, [7], top_logprobs_num=4, support_mode=False)
+tests/fast/rollout/generate_utils/test_top_logprobs.py:184:            extract_top_logprobs(meta_info, [7], top_logprobs_num=4, support_mode=True)
+tests/fast/rollout/generate_utils/test_top_logprobs.py:187:        meta_info = {"output_top_logprobs": [[[-0.1, 7, None]]]}
+tests/fast/rollout/generate_utils/test_top_logprobs.py:190:            extract_top_logprobs(meta_info, [7, 8], top_logprobs_num=4, support_mode=False)
+tests/fast/rollout/generate_utils/test_top_logprobs.py:193:        meta_info = {"output_top_logprobs": [[[-0.1, 7, None], [-0.2, 8, None], [-0.3, 9, None]]]}
+tests/fast/rollout/generate_utils/test_top_logprobs.py:196:            extract_top_logprobs(meta_info, [7], top_logprobs_num=2, support_mode=False)
+tests/fast/rollout/generate_utils/test_top_logprobs.py:200:            extract_top_logprobs({"output_top_logprobs": [[]]}, [7], top_logprobs_num=2, support_mode=False)
+tests/fast/rollout/generate_utils/test_top_logprobs.py:205:        assert len(extract_top_logprobs(meta_info, [], top_logprobs_num=4, support_mode=False)) == 0
+tests/fast/rollout/generate_utils/test_top_logprobs.py:206:        assert len(extract_top_logprobs({}, [], top_logprobs_num=4, support_mode=True, aborted=True)) == 0
+tests/fast/rollout/generate_utils/test_top_logprobs.py:210:            extract_top_logprobs({}, [], top_logprobs_num=0, support_mode=False)
+tests/fast/rollout/generate_utils/test_top_logprobs.py:218:            append_top_logprobs(sample, RolloutTopLogprobs.empty_rows(1))
+tests/fast/rollout/generate_utils/test_top_logprobs.py:220:        sample = Sample(response_length=2, rollout_top_logprobs=RolloutTopLogprobs.empty_rows(1))
+tests/fast/rollout/generate_utils/test_top_logprobs.py:222:            append_top_logprobs(sample, RolloutTopLogprobs.empty_rows(1))
+tests/fast/rollout/generate_utils/test_top_logprobs.py:225:        sample = Sample(response_length=1, rollout_top_logprobs=RolloutTopLogprobs.from_rows([[1]], [[-0.1]]))
+tests/fast/rollout/generate_utils/test_top_logprobs.py:227:        append_forced_top_logprobs(sample, 2)
+tests/fast/rollout/generate_utils/test_top_logprobs.py:229:        assert _rows(sample.rollout_top_logprobs) == [([1], [-0.1]), ([], []), ([], [])]
+tests/fast/rollout/generate_utils/test_top_logprobs.py:232:        first = Sample(rollout_top_logprobs=RolloutTopLogprobs.from_rows([[1]], [[-0.1]]))
+tests/fast/rollout/generate_utils/test_top_logprobs.py:233:        second = Sample(rollout_top_logprobs=RolloutTopLogprobs.from_rows([[2, 3]], [[-0.2, -0.3]]))
+tests/fast/rollout/generate_utils/test_top_logprobs.py:235:        merged = merge_top_logprobs(first, 2, second)
+tests/fast/rollout/generate_utils/test_top_logprobs.py:240:        with_candidates = Sample(rollout_top_logprobs=RolloutTopLogprobs.empty_rows(0))
+tests/fast/rollout/generate_utils/test_top_logprobs.py:242:        assert merge_top_logprobs(Sample(), 1, Sample()) is None
+tests/fast/rollout/generate_utils/test_top_logprobs.py:244:            merge_top_logprobs(with_candidates, 1, Sample())
+tests/fast/rollout/generate_utils/test_top_logprobs.py:251:            rollout_top_logprobs=RolloutTopLogprobs.from_rows([[2], [3, 4]], [[-0.1], [-0.2, -0.9]]),
+tests/fast/rollout/generate_utils/test_top_logprobs.py:256:        assert _rows(sample.rollout_top_logprobs) == [([2], [-0.1])]
+tests/fast/rollout/generate_utils/test_top_logprobs.py:260:        sample = Sample(tokens=[1, 2], response_length=1, rollout_top_logprobs=RolloutTopLogprobs.empty_rows(2))
+tests/fast/rollout/generate_utils/test_top_logprobs.py:262:        with pytest.raises(AssertionError, match="rollout_top_logprobs length"):
+tests/fast/rollout/generate_utils/test_top_logprobs.py:266:        sample = Sample(rollout_top_logprobs=RolloutTopLogprobs.empty_rows(0))
+tests/fast/rollout/generate_utils/test_top_logprobs.py:270:        assert sample.rollout_top_logprobs is None
+tests/fast/rollout/generate_utils/test_top_logprobs.py:288:        args = _args(top_logprobs_num=2)
+tests/fast/rollout/generate_utils/test_top_logprobs.py:299:        assert sample.response_length == len(sample.rollout_log_probs) == len(sample.rollout_top_logprobs) == 5
+tests/fast/rollout/generate_utils/test_top_logprobs.py:303:        assert _rows(sample.rollout_top_logprobs) == [
+tests/fast/rollout/generate_utils/test_top_logprobs.py:313:        args = _args(top_p=0.95, top_k=3, top_logprobs_num=8)
+tests/fast/rollout/generate_utils/test_top_logprobs.py:323:        assert _rows(sample.rollout_top_logprobs) == [([3, 7], [-0.3, -1.4]), ([9], [0.0])]
+tests/fast/rollout/generate_utils/test_top_logprobs.py:328:        args = _args(top_logprobs_num=2)
+tests/fast/rollout/generate_utils/test_top_logprobs.py:332:        del output["meta_info"]["output_top_logprobs"]
+tests/fast/rollout/generate_utils/test_top_logprobs.py:334:        with pytest.raises(ValueError, match="missing output_top_logprobs"):
+tests/fast/rollout/generate_utils/test_top_logprobs.py:339:        args = _args(top_logprobs_num=2)
+tests/fast/rollout/generate_utils/test_top_logprobs.py:343:        del output["meta_info"]["output_top_logprobs"]
+tests/fast/rollout/generate_utils/test_top_logprobs.py:347:        assert sample.rollout_top_logprobs is None
+tests/fast/rollout/generate_utils/test_top_logprobs.py:351:    def _turn(self, prompt_tokens, output_tokens, top_logprobs):
+tests/fast/rollout/generate_utils/test_top_logprobs.py:358:            rollout_top_logprobs=top_logprobs,
+tests/fast/rollout/generate_utils/test_top_logprobs.py:371:        assert _rows(merged.rollout_top_logprobs) == [
+tests/fast/rollout/generate_utils/test_top_logprobs.py:386:        assert len(merged.rollout_top_logprobs) == 1
+tests/fast/rollout/session/test_top_logprobs.py:14:from miles.rollout.session.request_args import apply_top_logprobs_constraint, prepare_chat_request
+tests/fast/rollout/session/test_top_logprobs.py:30:from miles.utils.top_logprobs import RolloutTopLogprobs
+tests/fast/rollout/session/test_top_logprobs.py:43:def _rows(top_logprobs: RolloutTopLogprobs):
+tests/fast/rollout/session/test_top_logprobs.py:44:    ids, logprobs, offsets = top_logprobs._as_tensors()
+tests/fast/rollout/session/test_top_logprobs.py:77:def _top_record(prompt_token_ids, output_token_ids, top_rows, *, top_logprobs_num):
+tests/fast/rollout/session/test_top_logprobs.py:81:        request_extra={"top_logprobs": top_logprobs_num},
+tests/fast/rollout/session/test_top_logprobs.py:83:            "output_top_logprobs": [
+tests/fast/rollout/session/test_top_logprobs.py:107:        body = self._prepare({"messages": []}, top_logprobs_num=128)
+tests/fast/rollout/session/test_top_logprobs.py:109:        assert body["top_logprobs"] == 128
+tests/fast/rollout/session/test_top_logprobs.py:118:            top_logprobs_num=128,
+tests/fast/rollout/session/test_top_logprobs.py:123:        assert "top_logprobs" not in body
+tests/fast/rollout/session/test_top_logprobs.py:131:            top_logprobs_num=128,
+tests/fast/rollout/session/test_top_logprobs.py:140:        assert "top_logprobs" not in body and "sampling_logprobs_mode" not in body
+tests/fast/rollout/session/test_top_logprobs.py:142:    def test_a_client_keeps_its_own_top_logprobs_when_the_session_records_nothing(self):
+tests/fast/rollout/session/test_top_logprobs.py:143:        assert self._prepare({"messages": [], "top_logprobs": 5})["top_logprobs"] == 5
+tests/fast/rollout/session/test_top_logprobs.py:146:        body = self._prepare({"messages": []}, evaluation=True, top_logprobs_num=128)
+tests/fast/rollout/session/test_top_logprobs.py:148:        assert "top_logprobs" not in body and "sampling_logprobs_mode" not in body
+tests/fast/rollout/session/test_top_logprobs.py:151:        with pytest.raises(MessageValidationError, match="top_logprobs=5 is not accepted"):
+tests/fast/rollout/session/test_top_logprobs.py:152:            self._prepare({"messages": [], "top_logprobs": 5}, top_logprobs_num=128)
+tests/fast/rollout/session/test_top_logprobs.py:160:                top_logprobs_num=128,
+tests/fast/rollout/session/test_top_logprobs.py:164:        assert self._prepare({"messages": [], "top_logprobs": 128}, top_logprobs_num=128)["top_logprobs"] == 128
+tests/fast/rollout/session/test_top_logprobs.py:167:        request_args = {"top_logprobs": None}
+tests/fast/rollout/session/test_top_logprobs.py:169:        apply_top_logprobs_constraint(request_args, 32, return_sampling_mask=False)
+tests/fast/rollout/session/test_top_logprobs.py:171:        assert request_args == {"top_logprobs": 32}
+tests/fast/rollout/session/test_top_logprobs.py:176:        assert CreateSessionRequest().top_logprobs_num is None
+tests/fast/rollout/session/test_top_logprobs.py:177:        assert CreateSessionRequest(top_logprobs_num=128).top_logprobs_num == 128
+tests/fast/rollout/session/test_top_logprobs.py:179:            CreateSessionRequest(top_logprobs_num=0)
+tests/fast/rollout/session/test_top_logprobs.py:185:        recording = registry.get_session(registry.create_session(top_logprobs_num=128))
+tests/fast/rollout/session/test_top_logprobs.py:188:        assert recording.top_logprobs_num == 128
+tests/fast/rollout/session/test_top_logprobs.py:189:        assert plain.top_logprobs_num == 0
+tests/fast/rollout/session/test_top_logprobs.py:201:        def args(top_logprobs_num, top_p=1.0, top_k=-1):
+tests/fast/rollout/session/test_top_logprobs.py:209:                rollout_top_logprobs_num=top_logprobs_num,
+tests/fast/rollout/session/test_top_logprobs.py:225:        assert [body.get("top_logprobs_num") for body in posted] == [128, 128, None, None]
+tests/fast/rollout/session/test_top_logprobs.py:231:        record = _top_record([1, 2], [7, 9], [[(7, -0.2), (3, -1.8)], [(4, -0.1), (5, -2.5)]], top_logprobs_num=2)
+tests/fast/rollout/session/test_top_logprobs.py:233:        (sample,) = compute_samples_from_openai_records(_ARGS, [record], _mock_tokenizer(), top_logprobs_num=2)
+tests/fast/rollout/session/test_top_logprobs.py:236:        assert _rows(sample.rollout_top_logprobs) == [([7, 3], [-0.2, -1.8]), ([4, 5], [-0.1, -2.5])]
+tests/fast/rollout/session/test_top_logprobs.py:241:        (sample,) = compute_samples_from_openai_records(_ARGS, [record], _mock_tokenizer(), top_logprobs_num=8)
+tests/fast/rollout/session/test_top_logprobs.py:245:        assert _rows(sample.rollout_top_logprobs) == [([3, 7], [-0.3, -1.4]), ([9], [0.0])]
+tests/fast/rollout/session/test_top_logprobs.py:249:        record = _top_record([1, 2], [7], [[(7, -0.2)]], top_logprobs_num=1)
+tests/fast/rollout/session/test_top_logprobs.py:253:        assert sample.rollout_top_logprobs is None
+tests/fast/rollout/session/test_top_logprobs.py:258:        with pytest.raises(ValueError, match="missing output_top_logprobs"):
+tests/fast/rollout/session/test_top_logprobs.py:259:            compute_samples_from_openai_records(_ARGS, [record], _mock_tokenizer(), top_logprobs_num=4)
+tests/fast/rollout/session/test_top_logprobs.py:263:        first = _top_record([1, 2], [7, 99], [[(7, -0.2)], [(99, -0.1)]], top_logprobs_num=1)
+tests/fast/rollout/session/test_top_logprobs.py:264:        second = _top_record([1, 2, 7, 50], [8], [[(8, -0.3)]], top_logprobs_num=1)
+tests/fast/rollout/session/test_top_logprobs.py:272:            top_logprobs_num=1,
+tests/fast/rollout/session/test_top_logprobs.py:279:        assert _rows(merged.rollout_top_logprobs) == [([7], [-0.2]), ([], []), ([8], [-0.3])]
+tests/fast/rollout/session/test_top_logprobs.py:282:        record = _top_record([1, 2], [7, 8, 9], [[(7, -0.2)], [(8, -0.3)], [(9, -0.4)]], top_logprobs_num=1)
+tests/fast/rollout/session/test_top_logprobs.py:283:        samples = compute_samples_from_openai_records(_ARGS, [record], _mock_tokenizer(), top_logprobs_num=1)
+tests/fast/rollout/session/test_top_logprobs.py:289:        assert _rows(sample.rollout_top_logprobs) == [([7], [-0.2]), ([8], [-0.3])]
+tests/fast/rollout/session/test_top_logprobs.py:294:    def _sample(top_logprobs):
+tests/fast/rollout/session/test_top_logprobs.py:295:        length = len(top_logprobs)
+tests/fast/rollout/session/test_top_logprobs.py:302:            rollout_top_logprobs=top_logprobs,
+tests/fast/rollout/session/test_top_logprobs.py:307:        top_logprobs = RolloutTopLogprobs.from_rows([[7, 3], [], [4]], [[-0.25, NEG_INF], [], [-1.5]])
+tests/fast/rollout/session/test_top_logprobs.py:310:        payload = encode_samples([self._sample(top_logprobs)], {}, fields=fields)
+tests/fast/rollout/session/test_top_logprobs.py:314:        assert [tensor.tolist() for tensor in decoded.rollout_top_logprobs._as_tensors()] == [
+tests/fast/rollout/session/test_top_logprobs.py:315:            tensor.tolist() for tensor in top_logprobs._as_tensors()
+tests/fast/rollout/session/test_top_logprobs.py:324:        assert len(decoded.rollout_top_logprobs) == 2
+tests/fast/rollout/session/test_top_logprobs.py:325:        assert decoded.rollout_top_logprobs.max_candidates == 0
+tests/fast/rollout/session/test_top_logprobs.py:333:        assert "rollout_top_logprobs" not in COMPUTED_FIELDS + COMPUTED_FIELDS_V2
+tests/fast/rollout/session/test_top_logprobs.py:334:        assert decoded.rollout_top_logprobs is None
+tests/fast/rollout/session/test_top_logprobs.py:339:        sample.rollout_top_logprobs = None
+tests/fast/rollout/session/test_top_logprobs.py:344:        assert decoded.rollout_top_logprobs is None
+tests/fast/rollout/session/test_top_logprobs.py:348:        sample.rollout_top_logprobs = [[7]]
+tests/fast/rollout/session/test_samples.py:413:    def test_two_turn_merge_propagates_opd_student_top_logprobs_metadata(self):
+tests/fast/rollout/session/test_samples.py:427:        turn_0_top_logprobs = [[[-0.1, 101]], [[-0.2, 102]]]
+tests/fast/rollout/session/test_samples.py:428:        turn_1_top_logprobs = [[[-0.3, 103]], [[-0.4, 104]]]
+tests/fast/rollout/session/test_samples.py:430:            "opd_student_top_logprobs": turn_0_top_logprobs,
+tests/fast/rollout/session/test_samples.py:434:            "opd_student_top_logprobs": turn_1_top_logprobs,
+tests/fast/rollout/session/test_samples.py:441:        assert merged.metadata["opd_student_top_logprobs"] == [
+tests/fast/rollout/session/test_samples.py:442:            *turn_0_top_logprobs,
+tests/fast/rollout/session/test_samples.py:445:            *turn_1_top_logprobs,
+tests/fast/rollout/session/test_samples.py:447:        assert len(merged.metadata["opd_student_top_logprobs"]) == merged.response_length
+tests/fast/rollout/session/test_samples_codec.py:169:        with pytest.raises(AssertionError, match="opd_student_top_logprobs"):
+tests/fast/rollout/session/test_samples_codec.py:171:                payload, Sample(metadata={"opd_student_top_logprobs": [[[-0.1, 1]]]})
+tests/fast/backends/training_utils/test_score_centering_train_keys.py:11:from miles.backends.training_utils.data.top_logprobs import TOP_LOGPROBS_KEYS
+tests/fast/backends/training_utils/loss/test_score_centering.py:19:from miles.utils.top_logprobs import RolloutTopLogprobs
+tests/fast/backends/training_utils/loss/test_score_centering.py:403:            case["top_logprobs"] = [
+tests/fast/backends/training_utils/loss/test_score_centering.py:407:            case["top_logprobs"] = [RolloutTopLogprobs.empty_rows(1)]
+tests/fast/backends/training_utils/loss/test_score_centering.py:469:        del batch["rollout_top_logprobs_ids"]
+tests/fast/backends/training_utils/loss/test_score_centering.py:485:        batch["rollout_top_logprobs_offsets"] = [offsets[:-1] for offsets in batch["rollout_top_logprobs_offsets"]]
+tests/fast/backends/training_utils/loss/test_score_centering.py:486:        batch["rollout_top_logprobs_ids"] = [
+tests/fast/backends/training_utils/loss/test_score_centering.py:488:            for ids, offsets in zip(batch["rollout_top_logprobs_ids"], batch["rollout_top_logprobs_offsets"], strict=True)
+tests/fast/backends/training_utils/loss/test_score_centering.py:490:        batch["rollout_top_logprobs_values"] = [
+tests/fast/backends/training_utils/loss/test_score_centering.py:493:                batch["rollout_top_logprobs_values"], batch["rollout_top_logprobs_offsets"], strict=True
+tests/fast/backends/training_utils/loss/test_score_centering.py:503:        batch["rollout_top_logprobs_ids"] = [ids + 48 for ids in batch["rollout_top_logprobs_ids"]]
+tests/fast/backends/training_utils/loss/score_centering_test_utils.py:13:from miles.utils.top_logprobs import RolloutTopLogprobs
+tests/fast/backends/training_utils/loss/score_centering_test_utils.py:72:        top_logprobs=[],
+tests/fast/backends/training_utils/loss/score_centering_test_utils.py:117:        case["top_logprobs"].append(RolloutTopLogprobs.from_rows(ids_rows, logprobs_rows))
+tests/fast/backends/training_utils/loss/score_centering_test_utils.py:125:    top_tensors = [top_logprobs._as_tensors() for top_logprobs in case["top_logprobs"]]
+tests/fast/backends/training_utils/loss/score_centering_test_utils.py:133:        rollout_top_logprobs_ids=[ids for ids, _, _ in top_tensors],
+tests/fast/backends/training_utils/loss/score_centering_test_utils.py:134:        rollout_top_logprobs_values=[values for _, values, _ in top_tensors],
+tests/fast/backends/training_utils/loss/score_centering_test_utils.py:135:        rollout_top_logprobs_offsets=[offsets for _, _, offsets in top_tensors],
+tests/fast/backends/training_utils/loss/score_centering_test_utils.py:222:        ids, values, offsets = case["top_logprobs"][sample_index]._as_tensors()
+tests/fast/ray/rollout/test_top_logprobs_train_data.py:9:from miles.backends.training_utils.data.top_logprobs import TOP_LOGPROBS_KEYS, get_rollout_top_logprobs
+tests/fast/ray/rollout/test_top_logprobs_train_data.py:16:from miles.utils.top_logprobs import RolloutTopLogprobs
+tests/fast/ray/rollout/test_top_logprobs_train_data.py:29:def _sample(index: int, *, top_logprobs: RolloutTopLogprobs | None):
+tests/fast/ray/rollout/test_top_logprobs_train_data.py:31:    sample.rollout_top_logprobs = top_logprobs
+tests/fast/ray/rollout/test_top_logprobs_train_data.py:45:        out = _convert(make_args(rewards_normalization=False), [_sample(0, top_logprobs=_candidates(10))])
+tests/fast/ray/rollout/test_top_logprobs_train_data.py:47:        assert out["rollout_top_logprobs_ids"][0].tolist() == [10, 11, 12, 13, 14]
+tests/fast/ray/rollout/test_top_logprobs_train_data.py:48:        assert out["rollout_top_logprobs_values"][0].tolist() == pytest.approx([-0.1, -2.5, -0.3, -0.2, -1.9])
+tests/fast/ray/rollout/test_top_logprobs_train_data.py:49:        assert out["rollout_top_logprobs_offsets"][0].tolist() == [0, 2, 3, 3, 5]
+tests/fast/ray/rollout/test_top_logprobs_train_data.py:50:        assert out["rollout_top_logprobs_ids"][0].dtype == torch.int32
+tests/fast/ray/rollout/test_top_logprobs_train_data.py:51:        assert out["rollout_top_logprobs_values"][0].dtype == torch.float32
+tests/fast/ray/rollout/test_top_logprobs_train_data.py:52:        assert out["rollout_top_logprobs_offsets"][0].dtype == torch.int64
+tests/fast/ray/rollout/test_top_logprobs_train_data.py:55:        out = _convert(make_args(rewards_normalization=False), [_sample(0, top_logprobs=None)])
+tests/fast/ray/rollout/test_top_logprobs_train_data.py:60:        samples = [_sample(8, top_logprobs=_candidates(10)), _sample(9, top_logprobs=None)]
+tests/fast/ray/rollout/test_top_logprobs_train_data.py:66:        sample = _sample(0, top_logprobs=_candidates(10).prefix(3))
+tests/fast/ray/rollout/test_top_logprobs_train_data.py:75:        with pytest.raises(ValueError, match="carry no rollout_top_logprobs"):
+tests/fast/ray/rollout/test_top_logprobs_train_data.py:76:            _convert(args, [_sample(0, top_logprobs=None)])
+tests/fast/ray/rollout/test_top_logprobs_train_data.py:81:        assert not set(TOP_LOGPROBS_KEYS) & set(_convert(args, [_sample(0, top_logprobs=None)]))
+tests/fast/ray/rollout/test_top_logprobs_train_data.py:90:        samples = [_sample(index, top_logprobs=_candidates(10 * (index + 1))) for index in range(4)]
+tests/fast/ray/rollout/test_top_logprobs_train_data.py:96:            restored = get_rollout_top_logprobs(shard)
+tests/fast/ray/rollout/test_top_logprobs_train_data.py:98:            for sample_index, top_logprobs in zip(shard["sample_indices"], restored, strict=True):
+tests/fast/ray/rollout/test_top_logprobs_train_data.py:99:                ids, _, valid = top_logprobs.select_rows(range(4))
+tests/fast/ray/rollout/test_top_logprobs_train_data.py:105:            get_rollout_top_logprobs({"rollout_top_logprobs_ids": [torch.tensor([1])]})
+tests/fast/ray/rollout/test_top_logprobs_train_data.py:109:            "rollout_top_logprobs_ids": [torch.tensor([1])],
+tests/fast/ray/rollout/test_top_logprobs_train_data.py:110:            "rollout_top_logprobs_values": [torch.tensor([-0.1])],
+tests/fast/ray/rollout/test_top_logprobs_train_data.py:111:            "rollout_top_logprobs_offsets": [torch.tensor([0, 1]), torch.tensor([0])],
+tests/fast/ray/rollout/test_top_logprobs_train_data.py:115:            get_rollout_top_logprobs(batch)
+tests/fast/ray/rollout/test_top_logprobs_train_data.py:121:    sample = _sample(0, top_logprobs=_candidates(10))
+tests/fast/ray/rollout/test_top_logprobs_train_data.py:127:    assert [tensor.tolist() for tensor in loaded.rollout_top_logprobs._as_tensors()] == [
+tests/fast/ray/rollout/test_top_logprobs_train_data.py:128:        tensor.tolist() for tensor in sample.rollout_top_logprobs._as_tensors()
+tests/fast/tinker/test_runtime.py:102:        assert request["top_logprobs_num"] == 3
+tests/fast/tinker/test_runtime.py:127:        response = {"meta_info": {"input_top_logprobs": [None, [(-0.1, 5)]]}}
+tests/e2e/short/test_qwen2.5_0.5B_opd_sglang.py:209:            # student-side top-k OPD needs opd_student_top_logprobs, produced only by v1

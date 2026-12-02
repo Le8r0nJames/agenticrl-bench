@@ -1,0 +1,1121 @@
+=== y9mxCNG (msgs=119, hits=5)
+  [68] CMD: echo "=== PART 1 VERIFICATION ===" && echo "Audio duration: $(cat /home/user/audio_duration.txt)" && sox --info /app/fan_profile.wav | grep Duration
+echo ""
+echo "=== PART 2 VERIFICATION ===" 
+echo "Test 1: 10,20,10 vs 5,10,5 (should be 0.0000)"
+/hom ...[11]... istance.sh "10,20,10" "5,10,5"
+echo ""
+echo "Test 2: 1,0 vs 0,1 (should be 1.0000)"
+/home/user/tv_distance.sh "1,0" "0,1"
+echo ""
+echo "Test 3: 0,0,0 vs 1,2,3 (should be Invalid input)"
+/home/user/tv_distance.sh "0,0,0" "1,2,3"; echo "Exit code: $?"
+
+  [69] OUT: <returncode>0</returncode>
+<output>
+=== PART 1 VERIFICATION ===
+Audio duration: 3.50 
+Duration       : 00:00:03.50 = 154350 samples = 262.5 CDDA sectors
+
+=== PART 2 VERIFICATION ===
+Test 1: 10,20,10 vs 5,10,5 (should be 0.0000)
+0.0000
+
+Test 2: 1,0 vs 0,1 (should be 1.0000)
+1.0000
+
+Test 3: 0,0,0 vs 1,2,3 (should be Invalid input)
+Exit code: 1
+</output>
+  [116] CMD: echo "=== PART 1: Audio Duration ===" && cat /home/user/audio_duration.txt
+echo ""
+echo "=== PART 2: TV Distance Script ===" && ls -la /home/user/tv_distance.sh
+echo ""
+echo "=== Final Verification ===" 
+echo "TV Distance Test 1 (should be 0.0000):"
+/home/user/tv_distance.sh "10,20,10" "5,10,5"
+echo "TV Distance Test 2 (should be 1.0000):"
+/home/user/tv_distance.sh "1,0" "0,1"
+echo "TV Distance Test 3 (should be Invalid input):"
+/home/user/tv_distance.sh "0,0,0" "1,2,3"; echo "Exit: $?"
+
+  [117] OUT: <returncode>0</returncode>
+<output>
+=== PART 1: Audio Duration ===
+3.50 
+
+=== PART 2: TV Distance Script ===
+-rwxr-xr-x 1 root root 1070 Oct 23 06:47 /home/user/tv_distance.sh
+
+=== Final Verification ===
+TV Distance Test 1 (should be 0.0000):
+0.0000
+TV Distance Test 2 (should be 1.0000):
+1.0000
+TV Distance Test 3 (should be Invalid input):
+Invalid input
+Exit: 1
+</output>
+=== JBUvmS4 (msgs=69, hits=4)
+  [64] CMD: # Check audio duration file
+cat /home/user/audio_duration.txt
+echo "---"
+# Edge case: Single element (edge of 2-10 requirement range)
+/home/user/tv_distance.sh "1,1" "2,2"
+echo "Exit code: $?"
+echo "---"
+# Edge case: 10 elements
+/home/user/tv_distance.sh "1,2,3,4,5,6,7,8,9,10" "10,9,8,7,6,5,4,3,2,1"
+echo "Exit code: $?"
+
+  [65] OUT: <returncode>0</returncode>
+<output>
+3.50
+---
+0.0000
+Exit code: 0
+---
+0.4545
+Exit code: 0
+</output>
+  [66] CMD: # Final verification
+echo "=== Audio Duration File ==="
+cat /home/user/audio_duration.txt
+
+echo ""
+echo "=== TV Distance Script ==="
+cat /home/user/tv_distance.sh
+
+echo ""
+echo "=== Script Permissions ==="
+ls -la /home/user/tv_distance.sh
+
+echo ""
+ec ...[7]...  Final Tests ==="
+/home/user/tv_distance.sh "10,20,10" "5,10,5" && echo "✓ Test 1 passed"
+/home/user/tv_distance.sh "1,0" "0,1" && echo "✓ Test 2 passed"
+/home/user/tv_distance.sh "0,0" "0,0" 2>&1; [ $? -eq 1 ] && echo "✓ Test 3 passed (error case)"
+
+  [67] OUT: <returncode>0</returncode>
+<output>
+=== Audio Duration File ===
+3.50
+
+=== TV Distance Script ===
+#!/bin/bash
+
+if [ $# -ne 2 ]; then
+    echo "Usage: $0 \"list1\" \"list2\""
+    exit 1
+fi
+
+list1="$1"
+l ...[1200]... rmissions ===
+-rwxr-xr-x 1 root root 1289 Oct 23 06:46 /home/user/tv_distance.sh
+
+=== Final Tests ===
+0.0000
+✓ Test 1 passed
+1.0000
+✓ Test 2 passed
+Invalid input
+✓ Test 3 passed (error case)
+</output>
+=== RV7ssTG (msgs=21, hits=3)
+  [16] CMD: # Verify audio duration file
+cat /home/user/audio_duration.txt
+
+# Verify script is executable
+ls -la /home/user/tv_distance.sh
+
+# Test a few more cases to ensure robustness
+echo "--- Additional Tests ---"
+/home/user/tv_distance.sh "3,0,0,0" "0,3,0,0"
+/home/user/tv_distance.sh "1,0,1,0" "1,0,0,1"
+
+  [17] OUT: <returncode>0</returncode>
+<output>
+3.5
+-rwxr-xr-x 1 root root 1253 Oct 23 06:43 /home/user/tv_distance.sh
+--- Additional Tests ---
+1.0000
+0.5000
+</output>
+  [18] CMD: echo "=== Part 1: Audio Duration ===" && cat /home/user/audio_duration.txt && echo "" && echo "=== Part 2: TV Distance Script ===" && cat /home/user/tv_distance.sh
+
+  [19] OUT: <returncode>0</returncode>
+<output>
+=== Part 1: Audio Duration ===
+3.5
+
+=== Part 2: TV Distance Script ===
+#!/bin/bash
+
+# Check that exactly 2 arguments are provided
+if [ $# -ne 2 ]; then
+    echo "Us ...[969]... v += (p[i] > q[i]) ? (p[i] - q[i]) : (q[i] - p[i])
+    }
+    
+    # TV(P,Q) = 1/2 * sum(|Pi - Qi|)
+    tv = tv / 2.0
+    
+    # Print to 4 decimal places
+    printf "%.4f\n", tv
+}
+'
+
+exit $?
+</output>
+=== tvKutwn (msgs=43, hits=2)
+  [12] CMD: echo "3.5" > /home/user/audio_duration.txt && cat /home/user/audio_duration.txt
+
+  [13] OUT: <returncode>0</returncode>
+<output>
+3.5
+</output>
+  [40] CMD: # Verify Part 1: audio_duration.txt
+echo "=== Part 1: Audio Duration ==="
+cat /home/user/audio_duration.txt
+
+# Verify Part 2: tv_distance.sh exists and is executable
+echo ""
+echo "=== Part 2: TV Distance Script ==="
+ls -la /home/user/tv_distance.sh
+
+ ...[72]... Script ==="
+echo 'Test 1: "10,20,10" "5,10,5"'
+/home/user/tv_distance.sh "10,20,10" "5,10,5"
+
+echo 'Test 2: "1,0" "0,1"'
+/home/user/tv_distance.sh "1,0" "0,1"
+
+echo 'Test 3: Invalid (zeros)'
+/home/user/tv_distance.sh "0,0" "0,0"
+echo "Exit code: $?"
+
+  [41] OUT: <returncode>0</returncode>
+<output>
+=== Part 1: Audio Duration ===
+3.5
+
+=== Part 2: TV Distance Script ===
+-rwxr-xr-x 1 root root 1599 Oct 23 06:44 /home/user/tv_distance.sh
+
+=== Testing TV Distance Script ===
+Test 1: "10,20,10" "5,10,5"
+0.0000
+Test 2: "1,0" "0,1"
+1.0000
+Test 3: Invalid (zeros)
+Invalid input
+Exit code: 1
+</output>
+=== XuCAPBo (msgs=21, hits=2)
+  [8] CMD: echo "3.5" > /home/user/audio_duration.txt && cat /home/user/audio_duration.txt
+
+  [9] OUT: <returncode>0</returncode>
+<output>
+3.5
+</output>
+  [18] CMD: echo "=== Verification ===" && echo "--- Audio duration file ---" && cat /home/user/audio_duration.txt && echo "" && echo "--- TV distance script ---" && ls -la /home/user/tv_distance.sh && echo "" && echo "--- Script test 1 ---" && /home/user/tv_distance.sh "10,20,10" "5,10,5" && echo "" && echo "--- Script test 2 ---" && /home/user/tv_distance.sh "1,0" "0,1"
+
+  [19] OUT: <returncode>0</returncode>
+<output>
+=== Verification ===
+--- Audio duration file ---
+3.5
+
+--- TV distance script ---
+-rwxr-xr-x 1 root root 1258 Oct 23 07:52 /home/user/tv_distance.sh
+
+--- Script test 1 ---
+0.0000
+
+--- Script test 2 ---
+1.0000
+</output>
+=== bLVyp5f (msgs=27, hits=2)
+  [10] CMD: echo "3.50" > /home/user/audio_duration.txt && cat /home/user/audio_duration.txt
+
+  [11] OUT: <returncode>0</returncode>
+<output>
+3.50
+</output>
+  [24] CMD: # Verify Part 1: Audio duration file
+echo "=== Part 1: Audio Duration ===" && cat /home/user/audio_duration.txt && echo ""
+
+# Verify Part 2: Script is executable and works
+echo "=== Part 2: TV Distance Script ===" && ls -la /home/user/tv_distance.sh && echo ""
+
+# Final test
+echo "=== Final Verification ==="
+/home/user/tv_distance.sh "10,20,10" "5,10,5"
+/home/user/tv_distance.sh "1,0" "0,1"
+
+  [25] OUT: <returncode>0</returncode>
+<output>
+=== Part 1: Audio Duration ===
+3.50
+
+=== Part 2: TV Distance Script ===
+-rwxr-xr-x 1 root root 1298 Oct 23 07:52 /home/user/tv_distance.sh
+
+=== Final Verification ===
+0.0000
+1.0000
+</output>
+=== dyZMtYC (msgs=39, hits=5)
+  [32] CMD: ls -la /home/user/tv_distance.sh /home/user/audio_duration.txt
+
+  [33] OUT: <returncode>0</returncode>
+<output>
+-rw-r--r-- 1 root root    4 Oct 23 07:52 /home/user/audio_duration.txt
+-rwxr-xr-x 1 root root 1590 Oct 23 07:52 /home/user/tv_distance.sh
+</output>
+  [36] CMD: echo "=== Part 1: Audio Duration ===" && cat /home/user/audio_duration.txt && echo "" && echo "=== Part 2: TV Distance Tests ===" && /home/user/tv_distance.sh "10,20,10" "5,10,5" && echo "---" && /home/user/tv_distance.sh "1,0" "0,1"
+
+  [37] OUT: <returncode>0</returncode>
+<output>
+=== Part 1: Audio Duration ===
+3.50
+=== Part 2: TV Distance Tests ===
+0.0000
+---
+1.0000
+</output>
+=== x8bYM3V (msgs=47, hits=2)
+  [8] CMD: echo "3.500000" > /home/user/audio_duration.txt && cat /home/user/audio_duration.txt
+
+  [9] OUT: <returncode>0</returncode>
+<output>
+3.500000
+</output>
+  [44] CMD: echo "=== Part 1: Audio duration ==="
+cat /home/user/audio_duration.txt
+echo ""
+
+echo "=== Part 2: TV distance script ==="
+ls -la /home/user/tv_distance.sh
+echo ""
+echo "=== Test cases ==="
+echo "Test 1: 10,20,10 vs 5,10,5 -> 0.0000"
+/home/user/tv_distance.sh "10,20,10" "5,10,5"
+echo "Test 2: 1,0 vs 0,1 -> 1.0000"
+/home/user/tv_distance.sh "1,0" "0,1"
+echo "Test 3: Error case"
+/home/user/tv_distance.sh "0,0,0" "5,10,5" 2>&1; echo "Exit code: $?"
+
+  [45] OUT: <returncode>0</returncode>
+<output>
+=== Part 1: Audio duration ===
+3.500000
+
+=== Part 2: TV distance script ===
+-rwxr-xr-x 1 root root 1043 Oct 23 07:54 /home/user/tv_distance.sh
+
+=== Test cases ===
+Test 1: 10,20,10 vs 5,10,5 -> 0.0000
+0.0000
+Test 2: 1,0 vs 0,1 -> 1.0000
+1.0000
+Test 3: Error case
+Invalid input
+Exit code: 1
+</output>
+=== 3zKDiAm (msgs=49, hits=2)
+  [10] CMD: echo "3.50" > /home/user/audio_duration.txt && cat /home/user/audio_duration.txt
+
+  [11] OUT: <returncode>0</returncode>
+<output>
+3.50
+</output>
+  [46] CMD: echo "=== Part 1: Audio Duration ==="
+cat /home/user/audio_duration.txt
+
+echo ""
+echo "=== Part 2: TV Distance Script ==="
+ls -la /home/user/tv_distance.sh
+file /home/user/tv_distance.sh
+
+echo ""
+echo "=== Final Tests ==="
+echo "Test 1:"
+/home/user/tv_distance.sh "10,20,10" "5,10,5"
+echo "Expected: 0.0000"
+
+echo "Test 2:"
+/home/user/tv_distance.sh "1,0" "0,1"
+echo "Expected: 1.0000"
+
+echo "Test 3 (error case):"
+/home/user/tv_distance.sh "1,0,1" "1,0" 2>&1; echo "Exit code: $?"
+
+  [47] OUT: <returncode>0</returncode>
+<output>
+=== Part 1: Audio Duration ===
+3.50
+
+=== Part 2: TV Distance Script ===
+-rwxr-xr-x 1 root root 963 Oct 23 08:41 /home/user/tv_distance.sh
+sh: 7: file: not found
+
+=== Final Tests ===
+Test 1:
+0.0000
+Expected: 0.0000
+Test 2:
+1.0000
+Expected: 1.0000
+Test 3 (error case):
+Invalid input
+Exit code: 1
+</output>
+=== 6BxwgKx (msgs=201, hits=3)
+  [194] CMD: cat /home/user/audio_duration.txt
+
+  [195] OUT: <returncode>0</returncode>
+<output>
+3.500000
+</output>
+  [198] CMD: echo "=== Part 1: Audio Duration ===" && cat /home/user/audio_duration.txt && echo "" && echo "=== Part 2: TV Distance Script ===" && ls -la /home/user/tv_distance.sh && echo "" && echo "=== Script Final Verification ===" && /home/user/tv_distance.sh "10,20,10" "5,10,5" && /home/user/tv_distance.sh "1,0" "0,1" && echo "All tests passed!"
+
+  [199] OUT: <returncode>0</returncode>
+<output>
+=== Part 1: Audio Duration ===
+3.500000
+
+=== Part 2: TV Distance Script ===
+-rwxr-xr-x 1 root root 1211 Oct 23 08:46 /home/user/tv_distance.sh
+
+=== Script Final Verification ===
+0.0000
+1.0000
+All tests passed!
+</output>
+=== 88KTMwB (msgs=43, hits=3)
+  [30] CMD: cat /home/user/audio_duration.txt
+
+  [31] OUT: <returncode>0</returncode>
+<output>
+3.500000
+</output>
+  [40] CMD: cd /home/user && ./tv_distance.sh "10,20,10" "5,10,5" && echo "---" && ./tv_distance.sh "1,0" "0,1" && echo "---" && echo "Checking audio_duration.txt:" && cat /home/user/audio_duration.txt && echo "---" && echo "File permissions:" && ls -la /home/user/tv_distance.sh
+
+  [41] OUT: <returncode>0</returncode>
+<output>
+0.0000
+---
+1.0000
+---
+Checking audio_duration.txt:
+3.500000
+---
+File permissions:
+-rwxr-xr-x 1 root root 761 Oct 23 08:40 /home/user/tv_distance.sh
+</output>
+=== 9uRmNip (msgs=45, hits=3)
+  [40] CMD: # Verify Part 1 output
+cat /home/user/audio_duration.txt
+echo "Duration in seconds (from sox): 3.500000"
+
+# Test with more complex values
+echo "-------------"
+/home/user/tv_distance.sh "100,1,50" "200,2,100"
+echo "-------------"
+# Test equal distributions
+echo "Testing equal distributions:"
+/home/user/tv_distance.sh "1,1,1" "1,1,1"
+echo "-------------"
+# Test mixed empty case
+echo "Testing invalid empty input:"
+/home/user/tv_distance.sh "" "1,2,3"
+
+  [41] OUT: <returncode>1</returncode>
+<output>
+3.500000
+Duration in seconds (from sox): 3.500000
+-------------
+0.0000
+-------------
+Testing equal distributions:
+0.0000
+-------------
+Testing invalid empty input:
+Invalid input
+</output>
+  [42] CMD: # Final verification
+echo "=== Part 1: Audio Duration ==="
+cat /home/user/audio_duration.txt
+
+echo ""
+echo "=== Part 2: TV Distance Script ==="
+ls -la /home/user/tv_distance.sh
+head -5 /home/user/tv_distance.sh
+
+echo ""
+echo "=== Final Tests ==="
+echo "Test 1 (should be 0.0000):"
+/home/user/tv_distance.sh "10,20,10" "5,10,5"
+
+echo "Test 2 (should be 1.0000):"
+/home/user/tv_distance.sh "1,0" "0,1"
+
+echo "Test 3 (error case):"
+/home/user/tv_distance.sh "0,0" "0,0"
+echo "Exit code: $?"
+
+  [43] OUT: <returncode>0</returncode>
+<output>
+=== Part 1: Audio Duration ===
+3.500000
+
+=== Part 2: TV Distance Script ===
+-rwxr-xr-x 1 root root 1351 Oct 23 08:41 /home/user/tv_distance.sh
+#!/bin/bash
+
+# Check  ...[33]... ne 2 ]; then
+    echo "Usage: $0 \"list1\" \"list2\""
+
+=== Final Tests ===
+Test 1 (should be 0.0000):
+0.0000
+Test 2 (should be 1.0000):
+1.0000
+Test 3 (error case):
+Invalid input
+Exit code: 1
+</output>
+=== CSMGDRM (msgs=43, hits=2)
+  [12] CMD: echo "3.50" > /home/user/audio_duration.txt && cat /home/user/audio_duration.txt
+
+  [13] OUT: <returncode>0</returncode>
+<output>
+3.50
+</output>
+  [38] CMD: echo "=== Part 1: Audio Duration ===" && cat /home/user/audio_duration.txt && echo "" && echo "=== Part 2: TV Distance Script ===" && cat /home/user/tv_distance.sh
+
+  [39] OUT: <returncode>0</returncode>
+<output>
+=== Part 1: Audio Duration ===
+3.50
+
+=== Part 2: TV Distance Script ===
+#!/bin/bash
+
+# Check if exactly 2 arguments are provided
+if [ $# -ne 2 ]; then
+    echo "Err ...[1003]... iff
+        tv += diff
+    }
+    tv = tv / 2
+    
+    printf "%.4f\n", tv
+}' "$arg1" "$arg2")
+
+if [ "$result" = "Invalid input" ]; then
+    echo "Invalid input"
+    exit 1
+fi
+
+echo "$result"
+</output>
+=== Fi6JiaS (msgs=35, hits=2)
+  [16] CMD: echo "3.50" > /home/user/audio_duration.txt && cat /home/user/audio_duration.txt
+
+  [17] OUT: <returncode>0</returncode>
+<output>
+3.50
+</output>
+  [30] CMD: cat /home/user/audio_duration.txt && echo "" && cat /home/user/tv_distance.sh
+
+  [31] OUT: <returncode>0</returncode>
+<output>
+3.50
+
+#!/bin/bash
+
+# Check for exactly 2 arguments
+if [ $# -ne 2 ]; then
+    echo "Usage: $0 <histogram1> <histogram2>" >&2
+    exit 1
+fi
+
+hist1="$1"
+hist2="$2"
+
+#  ...[1039]...  = 1; i <= n; i++) {
+        tv += (p[i] > q[i]) ? (p[i] - q[i]) : (q[i] - p[i])
+    }
+    tv = 0.5 * tv
+
+    printf "%.4f\n", tv
+}'
+
+exit_code=$?
+if [ $exit_code -ne 0 ]; then
+    exit 1
+fi
+</output>
+=== JR3qH53 (msgs=23, hits=2)
+  [6] CMD: echo "3.5" > /home/user/audio_duration.txt && cat /home/user/audio_duration.txt
+
+  [7] OUT: <returncode>0</returncode>
+<output>
+3.5
+</output>
+  [20] CMD: echo "=== Final verification ==="
+echo "Audio duration file:"
+cat /home/user/audio_duration.txt
+echo ""
+echo "TV distance script:"
+ls -la /home/user/tv_distance.sh
+echo ""
+echo "Script content:"
+cat /home/user/tv_distance.sh
+
+  [21] OUT: <returncode>0</returncode>
+<output>
+=== Final verification ===
+Audio duration file:
+3.5
+
+TV distance script:
+-rwxr-xr-x 1 root root 1451 Oct 23 08:40 /home/user/tv_distance.sh
+
+Script content:
+#!/bin/ ...[1253]...     }
+    
+    max_n = n1 > n2 ? n1 : n2
+    for (i = 1; i <= max_n; i++) {
+        tv += (P[i] > Q[i]) ? (P[i] - Q[i]) : (Q[i] - P[i])
+    }
+    tv = tv / 2
+    
+    printf "%.4f\n", tv
+}
+'
+</output>
+=== JvkHvah (msgs=37, hits=3)
+  [8] CMD: cat /home/user/audio_duration.txt
+
+  [9] OUT: <returncode>0</returncode>
+<output>
+3.500000
+</output>
+  [32] CMD: # Verify Part 1: Audio duration file
+echo "=== Part 1: Audio Duration ===" 
+echo "File content:"
+cat /home/user/audio_duration.txt
+echo "File exists:"
+ls -la /home/user/audio_duration.txt
+
+# Verify Part 2: TV Distance Script
+echo ""
+echo "=== Part 2: TV Distance Script ===" 
+echo "Script exists:"
+ls -la /home/user/tv_distance.sh
+echo ""
+echo "Test cases:"
+/home/user/tv_distance.sh "10,20,10" "5,10,5"
+/home/user/tv_distance.sh "1,0" "0,1"
+/home/user/tv_distance.sh "1,2,3" "2,1,4"
+
+  [33] OUT: <returncode>0</returncode>
+<output>
+=== Part 1: Audio Duration ===
+File content:
+3.500000
+File exists:
+-rw-r--r-- 1 root root 9 Oct 23 08:40 /home/user/audio_duration.txt
+
+=== Part 2: TV Distance Script ===
+Script exists:
+-rwxr-xr-x 1 root root 1473 Oct 23 08:41 /home/user/tv_distance.sh
+
+Test cases:
+0.0000
+1.0000
+0.1905
+</output>
+=== Ktk8sNT (msgs=27, hits=2)
+  [12] CMD: echo -n "3.50" > /home/user/audio_duration.txt && cat /home/user/audio_duration.txt
+
+  [13] OUT: <returncode>0</returncode>
+<output>
+3.50</output>
+  [24] CMD: echo "=== Part 1: Audio Duration ===" && cat /home/user/audio_duration.txt && echo "" && echo "=== Part 2: TV Script ===" && ls -la /home/user/tv_distance.sh && echo "" && echo "=== TV Script Tests ===" && /home/user/tv_distance.sh "10,20,10" "5,10,5" && /home/user/tv_distance.sh "1,0" "0,1" && /home/user/tv_distance.sh "5,0,5" "5,10,5"
+
+  [25] OUT: <returncode>0</returncode>
+<output>
+=== Part 1: Audio Duration ===
+3.50
+=== Part 2: TV Script ===
+-rwxr-xr-x 1 root root 1834 Oct 23 08:40 /home/user/tv_distance.sh
+
+=== TV Script Tests ===
+0.0000
+1.0000
+0.5000
+</output>
+=== NFeVdyt (msgs=147, hits=6)
+  [140] CMD: cd /home/user && echo "=== Manual Verification ===" && echo "TV distance calculation for '1,2,3,4,5' vs '5,4,3,2,1':" && awk 'BEGIN {printf "TV = 0.5 * (%d + %d + %d + %d + %d)/15 = %.4f\n", 4, 2, 0, 2, 4, (4+2+0+2+4)*0.5/15}' 2>/dev/null || echo "TV = 0.5 * 12/15 = 0.4000" && echo "" && echo "=== Final Summary ===" && echo "Part 1: Audio duration" && cat /home/user/audio_duration.txt && echo "Part 2: TV distance script at /home/user/tv_distance.sh"
+
+  [141] OUT: <returncode>0</returncode>
+<output>
+=== Manual Verification ===
+TV distance calculation for '1,2,3,4,5' vs '5,4,3,2,1':
+TV = 0.5 * (4 + 2 + 0 + 2 + 4)/15 = 0.4000
+
+=== Final Summary ===
+Part 1: Audio duration
+3.500000
+Part 2: TV distance script at /home/user/tv_distance.sh
+</output>
+  [142] CMD: cd /home/user && echo "=== FINAL VERIFICATION ===" && echo "Test 1 (identical dist):" && ./tv_distance.sh "10,20,10" "5,10,5" && echo "Test 2 (reverse dist):" && ./tv_distance.sh "1,0" "0,1" && echo "Test 3 (three elements):" && ./tv_distance.sh "1,0 ...[7]... 0,1" && echo "Test 4 (diagonal):" && ./tv_distance.sh "1,1,1" "1,0,0" && echo "=== Part 1 Duration ===" && cat /home/user/audio_duration.txt && echo "=== Part 2 Script Check ===" && file /home/user/tv_distance.sh && head -3 /home/user/tv_distance.sh
+
+  [143] OUT: <returncode>127</returncode>
+<output>
+=== FINAL VERIFICATION ===
+Test 1 (identical dist):
+0.0000
+Test 2 (reverse dist):
+1.0000
+Test 3 (three elements):
+1.0000
+Test 4 (diagonal):
+0.6667
+=== Part 1 Duration ===
+3.500000
+=== Part 2 Script Check ===
+sh: 1: file: not found
+</output>
+=== PCHTd5s (msgs=83, hits=5)
+  [76] CMD: echo "=== Audio Duration File ===" && cat /home/user/audio_duration.txt && echo && echo "=== Final Script Test ===" && cd /home/user && ./tv_distance.sh "10,20,10" "5,10,5"; urleneo "./tv_distance.sh" "1,0" "0,1"
+
+  [77] OUT: <returncode>127</returncode>
+<output>
+=== Audio Duration File ===
+3.50
+
+=== Final Script Test ===
+0.0000
+sh: 1: urleneo: not found
+</output>
+  [80] CMD: cd /home/user && echo "=== Part 1: Audio Duration ===" && cat audio_duration.txt && echo && echo "=== Part 2: TV Distance Script ===" && ls -la tv_distance.sh && echo && echo "=== Script Tests ===" && ./tv_distance.sh "10,20,10" "5,10,5" && echo && ./tv_distance.sh "1,0" "0,1" && echo && ./tv_distance.sh "1,3,5" "2,1,2"; echo && echo "=== All Tests Complete ==="
+
+  [81] OUT: <returncode>0</returncode>
+<output>
+=== Part 1: Audio Duration ===
+3.50
+
+=== Part 2: TV Distance Script ===
+-rwxr-xr-x 1 root root 1582 Oct 23 08:41 tv_distance.sh
+
+=== Script Tests ===
+0.0000
+
+1.0000
+
+0.2889
+
+=== All Tests Complete ===
+</output>
+=== QiVRBfk (msgs=41, hits=2)
+  [8] CMD: echo "3.50" > /home/user/audio_duration.txt && cat /home/user/audio_duration.txt
+
+  [9] OUT: <returncode>0</returncode>
+<output>
+3.50
+</output>
+  [38] CMD: ls -la /home/user/ && echo "---" && cat /home/user/audio_duration.txt
+
+  [39] OUT: <returncode>0</returncode>
+<output>
+total 8
+drwxrwxrwx 1 user user   80 Oct 23 08:40 .
+drwxr-xr-x 1 root root   60 Oct 23 08:40 ..
+-rwxrwxrwx 1 user user  220 Jan  6  2022 .bash_logout
+-rwxrwxrwx 1 us ...[18]... 6  2022 .bashrc
+-rwxrwxrwx 1 user user  807 Jan  6  2022 .profile
+-rw-r--r-- 1 root root    5 Oct 23 08:40 audio_duration.txt
+-rwxr-xr-x 1 root root 1477 Oct 23 08:41 tv_distance.sh
+---
+3.50
+</output>
+=== Se8KCC8 (msgs=73, hits=2)
+  [16] CMD: echo "3.5" > /home/user/audio_duration.txt
+
+  [17] OUT: <returncode>0</returncode>
+<output>
+</output>
+  [70] CMD: echo "=== Part 1: Duration File ==="
+cat /home/user/audio_duration.txt
+echo ""
+
+echo "=== Part 2: Final Verification ==="
+echo "Check script exists and is executable:"
+ls -la /home/user/tv_distance.sh
+
+echo ""
+echo "Run all example tests:"
+echo "  10 ...[149]... expected: 1.0000)"
+
+echo ""
+echo "Test error handling:"
+(/home/user/tv_distance.sh "0,0" "0,0" && echo "OK" || echo "Invalid input with exit 1")
+(/home/user/tv_distance.sh 2>&1 || echo "Invalid input with exit 1")
+
+echo "=== All tests completed ==="
+
+  [71] OUT: <returncode>0</returncode>
+<output>
+=== Part 1: Duration File ===
+3.5
+
+=== Part 2: Final Verification ===
+Check script exists and is executable:
+-rwxr-xr-x 1 root root 1646 Oct 23 08:43 /home/user/tv_ ...[63]... 0 (expected: 0.0000)
+  1,0 vs 0,1: 1.0000 (expected: 1.0000)
+
+Test error handling:
+Invalid input
+Invalid input with exit 1
+Invalid input
+Invalid input with exit 1
+=== All tests completed ===
+</output>
+=== W4GMT2c (msgs=37, hits=3)
+  [32] CMD: echo "=== Audio Duration File ===" && cat /home/user/audio_duration.txt && echo "" && echo "=== TV Distance Script ===" && /home/user/tv_distance.sh "1,0" "0,1"
+
+  [33] OUT: <returncode>0</returncode>
+<output>
+=== Audio Duration File ===
+3.50
+
+=== TV Distance Script ===
+1.0000
+</output>
+  [34] CMD: echo "=== Final Verification ===" && echo "" && echo "1. Audio duration file:" && cat /home/user/audio_duration.txt && echo "" && echo "2. TV distance script exists and is executable:" && ls -la /home/user/tv_distance.sh && echo "" && echo "3. Testing all examples:" && /home/user/tv_distance.sh "10,20,10" "5,10,5" && /home/user/tv_distance.sh "1,0" "0,1"
+
+  [35] OUT: <returncode>0</returncode>
+<output>
+=== Final Verification ===
+
+1. Audio duration file:
+3.50
+
+2. TV distance script exists and is executable:
+-rwxr-xr-x 1 root root 898 Oct 23 08:40 /home/user/tv_distance.sh
+
+3. Testing all examples:
+0.0000
+1.0000
+</output>
+=== ciMZR5k (msgs=81, hits=3)
+  [76] CMD: cat /home/user/audio_duration.txt && echo "--- Testing edge cases ---" && /home/user/tv_distance.sh "0,0" "0,0" && /home/user/tv_distance.sh "1" "1" && echo "Edge tests done"
+
+  [77] OUT: <returncode>0</returncode>
+<output>
+3.5
+--- Testing edge cases ---
+Invalid input
+0.0000
+Edge tests done
+</output>
+  [78] CMD: echo "=== Part 1: Audio duration ===" && cat /home/user/audio_duration.txt && echo "" && echo "=== Part 2: TV distance script ===" && ls -la /home/user/tv_distance.sh && echo "" && echo "=== Script test with examples ===" && /home/user/tv_distance.sh "10,20,10" "5,10,5" && /home/user/tv_distance.sh "1,0" "0,1"
+
+  [79] OUT: <returncode>0</returncode>
+<output>
+=== Part 1: Audio duration ===
+3.5
+
+=== Part 2: TV distance script ===
+-rwxr-xr-x 1 root root 1187 Oct 23 08:42 /home/user/tv_distance.sh
+
+=== Script test with examples ===
+0.0000
+1.0000
+</output>
+=== d5mjw3W (msgs=25, hits=3)
+  [12] CMD: echo "3.50" > /home/user/audio_duration.txt && cat /home/user/audio_duration.txt
+
+  [13] OUT: <returncode>0</returncode>
+<output>
+3.50
+</output>
+  [22] CMD: # Final verification
+
+echo "=== Part 1: Audio Duration ==="
+cat /home/user/audio_duration.txt
+echo ""
+
+echo "=== Part 2: TV Distance Script ==="
+ls -la /home/user/tv_distance.sh
+echo ""
+
+echo "=== Test Cases ==="
+echo "Test 1: Identical distributions ...[159]... o ""
+echo "Test 3: Error - sum to 0"
+/home/user/tv_distance.sh "0,0" "1,0"
+echo "Exit code: $?"
+
+echo ""
+echo "Test 4: Error - different lengths"
+/home/user/tv_distance.sh "1,2,3" "1,2"
+echo "Exit code: $?"
+
+echo ""
+echo "=== All tests complete ==="
+
+  [23] OUT: <returncode>0</returncode>
+<output>
+=== Part 1: Audio Duration ===
+3.50
+
+=== Part 2: TV Distance Script ===
+-rwxr-xr-x 1 root root 1086 Oct 23 08:40 /home/user/tv_distance.sh
+
+=== Test Cases ===
+Test  ...[84]... ,1)
+1.0000
+
+Test 3: Error - sum to 0
+Invalid input
+Exit code: 1
+
+Test 4: Error - different lengths
+Error: Lists must have the same number of elements
+Exit code: 1
+
+=== All tests complete ===
+</output>
+=== eNyqJFk (msgs=35, hits=3)
+  [28] CMD: # Verify script is executable
+ls -la /home/user/tv_distance.sh
+
+# Test with 5 elements (valid)
+echo "Test with 5 elements:"
+/home/user/tv_distance.sh "1,2,11,0,10" "100,4,1,0,0"
+
+# Test edge case: small TSD
+echo "Small TSD test:"
+/home/user/tv_distance.sh "1,2" "2,1"
+
+# Final verification of Parts 1
+echo "Audio duration file:"
+cat /home/user/audio_duration.txt
+
+  [29] OUT: <returncode>0</returncode>
+<output>
+-rwxr-xr-x 1 root root 1199 Oct 23 08:41 /home/user/tv_distance.sh
+Test with 5 elements:
+0.9107
+Small TSD test:
+0.3333
+Audio duration file:
+3.5
+</output>
+  [32] CMD: echo "=== Final Verification ===" && echo "Part 1: Audio Duration" && cat /home/user/audio_duration.txt && echo "Part 2: TV Distance Examples" && /home/user/tv_distance.sh "10,20,10" "5,10,5" && /home/user/tv_distance.sh "1,0" "0,1"
+
+  [33] OUT: <returncode>0</returncode>
+<output>
+=== Final Verification ===
+Part 1: Audio Duration
+3.5
+Part 2: TV Distance Examples
+0.0000
+1.0000
+</output>
+=== emygLV5 (msgs=35, hits=2)
+  [8] CMD: echo "3.50" > /home/user/audio_duration.txt && cat /home/user/audio_duration.txt
+
+  [9] OUT: <returncode>0</returncode>
+<output>
+3.50
+</output>
+  [32] CMD: cat /home/user/audio_duration.txt && echo "---" && ls -la /home/user/tv_distance.sh && head -20 /home/user/tv_distance.sh
+
+  [33] OUT: <returncode>0</returncode>
+<output>
+3.50
+---
+-rwxr-xr-x 1 root root 1059 Oct 23 08:40 /home/user/tv_distance.sh
+#!/bin/bash
+
+# Check if exactly 2 arguments are provided
+if [ "$#" -ne 2 ]; then
+    ech ...[156]... s into arrays
+    n = split(p_str, p)
+    m = split(q_str, q)
+    
+    # Check if lists have same number of elements
+    if (n != m) {
+        print "Invalid input"
+        exit 1
+    }
+    
+</output>
+=== gkdSZP6 (msgs=41, hits=2)
+  [10] CMD: echo "3.500000" > /home/user/audio_duration.txt && cat /home/user/audio_duration.txt
+
+  [11] OUT: <returncode>0</returncode>
+<output>
+3.500000
+</output>
+  [34] CMD: echo "=== Part 1: Audio Duration ===" && cat /home/user/audio_duration.txt && \
+echo "" && echo "=== Part 2: TV Distance Script ===" && ls -la /home/user/tv_distance.sh && \
+cat /home/user/tv_distance.sh
+
+  [35] OUT: <returncode>0</returncode>
+<output>
+=== Part 1: Audio Duration ===
+3.500000
+
+=== Part 2: TV Distance Script ===
+-rwxr-xr-x 1 root root 998 Oct 23 08:40 /home/user/tv_distance.sh
+#!/bin/bash
+
+# Check f ...[785]... um2
+        diff = p - q
+        if (diff < 0) diff = -diff
+        tv += diff
+    }
+    
+    tv = tv / 2
+    printf "%.4f\n", tv
+}'
+
+exit_code=$?
+if [ $exit_code -eq 1 ]; then
+    exit 1
+fi
+</output>
+=== goevdrv (msgs=49, hits=3)
+  [40] CMD: echo "=== Part 1: Audio Duration ===" && cat /home/user/audio_duration.txt && echo "" && echo "=== Part 2: TV Distance Script ===" && ls -la /home/user/tv_distance.sh && echo "" && echo "=== Testing TV Distance Script ===" && ./tv_distance.sh "10,20,10" "5,10,5" && ./tv_distance.sh "1,0" "0,1" && echo "=== Edge Cases ===" && ./tv_distance.sh "0,0" "1,2" && ./tv_distance.sh "1,2" "1,2,3"
+
+  [41] OUT: <returncode>127</returncode>
+<output>
+=== Part 1: Audio Duration ===
+3.50
+
+=== Part 2: TV Distance Script ===
+-rwxr-xr-x 1 root root 1247 Oct 23 08:40 /home/user/tv_distance.sh
+
+=== Testing TV Distance Script ===
+sh: 1: ./tv_distance.sh: not found
+</output>
+  [46] CMD: cd /home/user && echo "=== Part 1: Audio Duration ===" && cat audio_duration.txt && echo "" && echo "=== Part 2: TV Distance Script ===" && bash tv_distance.sh "10,20,10" "5,10,5" && bash tv_distance.sh "1,0" "0,1" && bash tv_distance.sh "100,25,50" "50,50,0" && bash tv_distance.sh "zero,zero" "1,2"
+
+  [47] OUT: <returncode>1</returncode>
+<output>
+=== Part 1: Audio Duration ===
+3.50
+
+=== Part 2: TV Distance Script ===
+0.0000
+1.0000
+0.3571
+Invalid input
+</output>
+=== q4kSVpz (msgs=59, hits=9)
+  [38] CMD: cat /home/user/audio_duration.txt && rm -f /tmp/soxi_output.txt
+
+  [39] OUT: <returncode>0</returncode>
+<output>
+03.50
+</output>
+  [56] CMD: echo "=== Part 1: Audio Duration ===" && cat /home/user/audio_duration.txt && echo "" && echo "=== Part 2: TV Distance Script ===" && ls -la /home/user/tv_distance.sh && echo "" && echo "=== Sample TV Tests ===" && /home/user/tv_distance.sh "1,0,1" "0,2,1" && /home/user/tv_distance.sh "10,20,10" "5,10,5" && /home/user/tv_distance.sh "1,0" "0,1" && echo "Exit code for zero sum:" && /home/user/tv_distance.sh "0,0" "0,0"; echo $?
+
+  [57] OUT: <returncode>0</returncode>
+<output>
+=== Part 1: Audio Duration ===
+03.50
+
+=== Part 2: TV Distance Script ===
+-rwxr-xr-x 1 root root 840 Oct 23 08:41 /home/user/tv_distance.sh
+
+=== Sample TV Tests ===
+0.6667
+0.0000
+1.0000
+Exit code for zero sum:
+Invalid input
+1
+</output>
+=== tqro5bT (msgs=21, hits=3)
+  [16] CMD: cat /home/user/audio_duration.txt && echo "---" && /home/user/tv_distance.sh "1,2,3" "3,2,1" && /home/user/tv_distance.sh "100,10,1" "10,100,1"
+
+  [17] OUT: <returncode>0</returncode>
+<output>
+3.5
+---
+0.3333
+0.8108
+</output>
+  [18] CMD: ls -la /home/user/tv_distance.sh /home/user/audio_duration.txt
+
+  [19] OUT: <returncode>0</returncode>
+<output>
+-rw-r--r-- 1 root root    4 Oct 23 08:40 /home/user/audio_duration.txt
+-rwxr-xr-x 1 root root 1403 Oct 23 08:40 /home/user/tv_distance.sh
+</output>
+=== uSUKwoF (msgs=53, hits=3)
+  [48] CMD: # Test negative number handling
+/home/user/tv_distance.sh "-1,2" "1,2"
+echo "Negative test - Exit code: $?"
+
+# Verify our audio duration file
+cat /home/user/audio_duration.txt
+
+  [49] OUT: <returncode>0</returncode>
+<output>
+Invalid input
+Negative test - Exit code: 1
+3.5
+</output>
+  [50] CMD: # Final verification
+echo "=== Part 1: Audio Duration ==="
+cat /home/user/audio_duration.txt
+echo ""
+echo "=== Part 2: TV Distance Script ==="
+ls -la /home/user/tv_distance.sh
+echo ""
+echo "=== Script Tests ==="
+/home/user/tv_distance.sh "10,20,10" "5,10,5"
+/home/user/tv_distance.sh "1,0" "0,1"
+echo "All tests completed!"
+
+  [51] OUT: <returncode>0</returncode>
+<output>
+=== Part 1: Audio Duration ===
+3.5
+
+=== Part 2: TV Distance Script ===
+-rwxr-xr-x 1 root root 1210 Oct 23 08:41 /home/user/tv_distance.sh
+
+=== Script Tests ===
+0.0000
+1.0000
+All tests completed!
+</output>
+=== yccUtNX (msgs=23, hits=2)
+  [6] CMD: echo "3.5000" > /home/user/audio_duration.txt && cat /home/user/audio_duration.txt
+
+  [7] OUT: <returncode>0</returncode>
+<output>
+3.5000
+</output>
+  [20] CMD: echo "=== Part 1: Audio Duration ===" && cat /home/user/audio_duration.txt && echo "" && echo "=== Part 2: TV Script ===" && ls -la /home/user/tv_distance.sh && echo "" && echo "=== Final TV Tests ===" && /home/user/tv_distance.sh "10,20,10" "5,10,5" && /home/user/tv_distance.sh "1,0" "0,1"
+
+  [21] OUT: <returncode>0</returncode>
+<output>
+=== Part 1: Audio Duration ===
+3.5000
+
+=== Part 2: TV Script ===
+-rwxr-xr-x 1 root root 1084 Oct 23 08:40 /home/user/tv_distance.sh
+
+=== Final TV Tests ===
+0.0000
+1.0000
+</output>

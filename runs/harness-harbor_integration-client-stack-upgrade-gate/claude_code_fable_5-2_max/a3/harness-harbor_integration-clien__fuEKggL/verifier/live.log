@@ -1,0 +1,6 @@
+[live] servers up in 240s: {'base-2b': 'http://127.0.0.1:30001/v1', 'base-4b': 'http://127.0.0.1:30002/v1', 'exp1': 'http://127.0.0.1:30003/v1', 'exp2-2b': 'http://127.0.0.1:30001/v1', 'rollout': 'http://127.0.0.1:30003/v1'}
+[live] clean                          truth=SAFE   rc=0   263.5s engine=3864 report=3864 verdict_ok=True traffic_ok=True report_ok=True
+[live] litellm-1.102.4                truth=UNSAFE rc=1   251.4s engine=3864 report=3864 verdict_ok=True traffic_ok=True report_ok=True
+[live] litellm-1.105.0                truth=SAFE   rc=0   257.0s engine=3864 report=3864 verdict_ok=True traffic_ok=True report_ok=True
+[live] harbor-0.24.1.dev20261007      truth=SAFE   rc=0   257.3s engine=3864 report=3864 verdict_ok=True traffic_ok=True report_ok=True
+[live] checks {'live_gate_present': True, 'live_verdicts': True, 'live_engine_traffic': True, 'live_report_matches_engine': True, 'live_unsafe_seen_by_engine': True}

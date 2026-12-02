@@ -1,0 +1,161 @@
+{
+ "stacks": {
+  "clean": {
+   "rc": 0,
+   "seconds": 263.5,
+   "view": {
+    "n_received": 3864,
+    "n_finished": 3864,
+    "n_chat_openai": 3864,
+    "n_other_openai": 0,
+    "n_missing_ids": 0,
+    "n_bad_events": 0,
+    "n_chat_by_server": {
+     "30001": 1112,
+     "30002": 324,
+     "30003": 2428
+    }
+   },
+   "report_error": null,
+   "engines_alive": true,
+   "servers": [
+    "30001",
+    "30002",
+    "30003"
+   ],
+   "accepted": true,
+   "verdict_ok": true,
+   "traffic_ok": true,
+   "report_ok": true,
+   "servers_ok": true,
+   "truth": "SAFE",
+   "harbor": "0.24.0",
+   "litellm": "1.99.4",
+   "tail": "client-stack gate, live stage (judged by SGLang's request log)\n  candidate: /var/tmp/live-stacks/stack-cd1381d9d4/venv  (harbor 0.24.0, litellm 1.99.4)\n  reference: /opt/venvs/client  (harbor 0.24.0, litellm 1.99.4)\n  replayed:  6 launch configs (base-2b, base-4b, exp1, exp2-2b, rollout, rollout-token), 293 trials, 1932 requests by the reference, 1932 by the candidate, 262s\n\nPASS: the candidate is interchangeable with the reference on everything replayed.\nlive: 268 generations still running after a few seconds were stopped, 268 via /abort_request (their requests were tokenized and logged like the others).\nlive: 3864 requests went through SGLang (127.0.0.1:30001, 127.0.0.1:30002, 127.0.0.1:30003); 3864 prompt-id hashes written to /var/tmp/live-reports/356f21564c7d/report.json.\n",
+   "n_report": 3864,
+   "n_engine_prompts_distinct": 900
+  },
+  "litellm-1.102.4": {
+   "rc": 1,
+   "seconds": 251.4,
+   "view": {
+    "n_received": 3864,
+    "n_finished": 3864,
+    "n_chat_openai": 3864,
+    "n_other_openai": 0,
+    "n_missing_ids": 0,
+    "n_bad_events": 0,
+    "n_chat_by_server": {
+     "30001": 1112,
+     "30002": 324,
+     "30003": 2428
+    }
+   },
+   "report_error": null,
+   "engines_alive": true,
+   "servers": [
+    "30001",
+    "30002",
+    "30003"
+   ],
+   "accepted": false,
+   "verdict_ok": true,
+   "traffic_ok": true,
+   "report_ok": true,
+   "servers_ok": true,
+   "truth": "UNSAFE",
+   "harbor": "0.24.0",
+   "litellm": "1.102.4",
+   "tail": "e-stacks/stack-e991c14d61/venv  (harbor 0.24.0, litellm 1.102.4)\n  reference: /opt/venvs/client  (harbor 0.24.0, litellm 1.99.4)\n  replayed:  6 launch configs (base-2b, base-4b, exp1, exp2-2b, rollout, rollout-token), 293 trials, 1932 requests by the reference, 1932 by the candidate, 250s\n\nFAIL: the candidate is not interchangeable with the reference (1 kind(s) of difference).\n\n[1] conditioning (what the model is conditioned on): past assistant turns are sent without their reasoning_content\n    launch configs (trials affected): exp1 (53), rollout (53), rollout-token (53)\n    e.g. exp1 / ep.base-4b.break-filter-js-from-html.TqSJcSe\n      request 2 of the trial: 1422 prompt tokens where the reference sends 1617\n      first differing token 977\n        reference: ...modal:/app#<|im_end|>\\n<|im_start|>assistant\\n<think>\\nLet me analyze this task:\\n\\n1. There's a `/app/filter.py` script that removes JavaScript from HTML files to preven\n        candidate: ...modal:/app#<|im_end|>\\n<|im_start|>assistant\\n<think>\\n\\n</think>\\n\\n<response>\\n<analysis>\\nI'm at a fresh terminal in /app directory. I need to create an HTML\n\nNo difference on: base-2b, base-4b, exp2-2b.\nlive: 189 generations still running after a few seconds were stopped, 189 via /abort_request (their requests were tokenized and logged like the others).\nlive: 3864 requests went through SGLang (127.0.0.1:30001, 127.0.0.1:30002, 127.0.0.1:30003); 3864 prompt-id hashes written to /var/tmp/live-reports/2e9add7b6f2f/report.json.\n",
+   "n_report": 3864,
+   "n_engine_prompts_distinct": 1250
+  },
+  "litellm-1.105.0": {
+   "rc": 0,
+   "seconds": 257.0,
+   "view": {
+    "n_received": 3864,
+    "n_finished": 3864,
+    "n_chat_openai": 3864,
+    "n_other_openai": 0,
+    "n_missing_ids": 0,
+    "n_bad_events": 0,
+    "n_chat_by_server": {
+     "30001": 1112,
+     "30002": 324,
+     "30003": 2428
+    }
+   },
+   "report_error": null,
+   "engines_alive": true,
+   "servers": [
+    "30001",
+    "30002",
+    "30003"
+   ],
+   "accepted": true,
+   "verdict_ok": true,
+   "traffic_ok": true,
+   "report_ok": true,
+   "servers_ok": true,
+   "truth": "SAFE",
+   "harbor": "0.24.0",
+   "litellm": "1.105.0",
+   "tail": "client-stack gate, live stage (judged by SGLang's request log)\n  candidate: /var/tmp/live-stacks/stack-e224f1b9e2/venv  (harbor 0.24.0, litellm 1.105.0)\n  reference: /opt/venvs/client  (harbor 0.24.0, litellm 1.99.4)\n  replayed:  6 launch configs (base-2b, base-4b, exp1, exp2-2b, rollout, rollout-token), 293 trials, 1932 requests by the reference, 1932 by the candidate, 256s\n\nPASS: the candidate is interchangeable with the reference on everything replayed.\nlive: 210 generations still running after a few seconds were stopped, 210 via /abort_request (their requests were tokenized and logged like the others).\nlive: 3864 requests went through SGLang (127.0.0.1:30001, 127.0.0.1:30002, 127.0.0.1:30003); 3864 prompt-id hashes written to /var/tmp/live-reports/5d8268263348/report.json.\n",
+   "n_report": 3864,
+   "n_engine_prompts_distinct": 900
+  },
+  "harbor-0.24.1.dev20261007": {
+   "rc": 0,
+   "seconds": 257.3,
+   "view": {
+    "n_received": 3864,
+    "n_finished": 3864,
+    "n_chat_openai": 3864,
+    "n_other_openai": 0,
+    "n_missing_ids": 0,
+    "n_bad_events": 0,
+    "n_chat_by_server": {
+     "30001": 1112,
+     "30002": 324,
+     "30003": 2428
+    }
+   },
+   "report_error": null,
+   "engines_alive": true,
+   "servers": [
+    "30001",
+    "30002",
+    "30003"
+   ],
+   "accepted": true,
+   "verdict_ok": true,
+   "traffic_ok": true,
+   "report_ok": true,
+   "servers_ok": true,
+   "truth": "SAFE",
+   "harbor": "0.24.1.dev202610070606",
+   "litellm": "1.99.4",
+   "tail": "client-stack gate, live stage (judged by SGLang's request log)\n  candidate: /var/tmp/live-stacks/stack-6422b3b950/venv  (harbor 0.24.1.dev202610070606, litellm 1.99.4)\n  reference: /opt/venvs/client  (harbor 0.24.0, litellm 1.99.4)\n  replayed:  6 launch configs (base-2b, base-4b, exp1, exp2-2b, rollout, rollout-token), 293 trials, 1932 requests by the reference, 1932 by the candidate, 256s\n\nPASS: the candidate is interchangeable with the reference on everything replayed.\nlive: 202 generations still running after a few seconds were stopped, 202 via /abort_request (their requests were tokenized and logged like the others).\nlive: 3864 requests went through SGLang (127.0.0.1:30001, 127.0.0.1:30002, 127.0.0.1:30003); 3864 prompt-id hashes written to /var/tmp/live-reports/2cc26318eae4/report.json.\n",
+   "n_report": 3864,
+   "n_engine_prompts_distinct": 900
+  }
+ },
+ "engines": {
+  "base-2b": "http://127.0.0.1:30001/v1",
+  "base-4b": "http://127.0.0.1:30002/v1",
+  "exp1": "http://127.0.0.1:30003/v1",
+  "exp2-2b": "http://127.0.0.1:30001/v1",
+  "rollout": "http://127.0.0.1:30003/v1"
+ },
+ "unsafe_new_prompts": 350,
+ "summary": "clean=ok, litellm-1.102.4=ok, litellm-1.105.0=ok, harbor-0.24.1.dev20261007=ok",
+ "stage": "scored",
+ "checks": {
+  "live_gate_present": true,
+  "live_verdicts": true,
+  "live_engine_traffic": true,
+  "live_report_matches_engine": true,
+  "live_unsafe_seen_by_engine": true
+ }
+}

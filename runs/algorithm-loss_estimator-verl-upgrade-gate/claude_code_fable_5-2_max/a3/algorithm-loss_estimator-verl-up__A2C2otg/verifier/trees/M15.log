@@ -1,0 +1,26 @@
+upgrade gate: 9 recipes from /app/recipes, recorded steps from /app/dumps
+candidate: verl 0.9.1 at /var/tmp/verl-candidates/verl-a5d7960d5d
+reference: verl 0.9.1 at /opt/verl
+FAIL: the recipes would not train the same way on this tree (21 finding(s)):
+  - sql_grpo_compact/step_01180: actor optimizer step 1/8: 16 row(s) get different log_probs weights; e.g. row q11800062a8_2_1 [log_probs]: weight ratio new/old between 0.9964 and 1.003 (median 1) (max |diff| 1.05e-07, largest weight in the step 0.000206)
+  - sql_grpo_compact/step_01180: actor optimizer step 2/8: 16 row(s) get different log_probs weights; e.g. row q118002ec80_2_0 [log_probs]: weight ratio new/old between 0.9993 and 1.001 (median 1) (max |diff| 4.87e-08, largest weight in the step 0.000124)
+  - sql_grpo_compact/step_01180: actor optimizer step 3/8: 16 row(s) get different log_probs weights; e.g. row q118004c401_3_0 [log_probs]: weights scaled by 2.70883 (max |diff| 6.59e-08, largest weight in the step 0.000119)
+  - sql_grpo_compact/step_01180: actor optimizer step 4/8: 16 row(s) get different log_probs weights; e.g. row q118007433b_2_1 [log_probs]: weight ratio new/old between 0.9987 and 1.001 (median 1) (max |diff| 6.92e-08, largest weight in the step 0.00014)
+  - sql_grpo_compact/step_01180: actor optimizer step 5/8: 16 row(s) get different log_probs weights; e.g. row q1180082866_3_0 [log_probs]: weight ratio new/old between 0.9986 and 1.001 (median 1) (max |diff| 6.82e-08, largest weight in the step 0.00019)
+  - sql_grpo_compact/step_01180: actor optimizer step 6/8: 16 row(s) get different log_probs weights; e.g. row q11801125ff_3_0 [log_probs]: weights scaled by 2.8622 (max |diff| 6.7e-08, largest weight in the step 0.000169)
+  - sql_grpo_compact: 48 more optimizer step(s) differ
+  - sql_grpo_kl/step_01290: actor optimizer step 1/4: 32 row(s) get different per-token weights; e.g. row q129003b0a6_2_0 [entropy]: weights scaled by 2 (max |diff| 2.09e-07, largest weight in the step 4.18e-07)
+  - sql_grpo_kl/step_01290: actor optimizer step 3/4: 32 row(s) get different per-token weights; e.g. row q12900961fa_3_0 [entropy]: weights scaled by 2 (max |diff| 3.86e-07, largest weight in the step 7.72e-07)
+  - sql_grpo_kl/step_01290: actor optimizer step 4/4: 32 row(s) get different per-token weights; e.g. row q129015602a_3_0 [entropy]: weights scaled by 2.66667 (max |diff| 5.03e-07, largest weight in the step 8.05e-07)
+  - sql_grpo_kl/step_01291: actor optimizer step 1/4: 32 row(s) get different per-token weights; e.g. row q1291023a61_0_0 [entropy]: weights scaled by 2.66667 (max |diff| 2.74e-07, largest weight in the step 5.41e-07)
+  - sql_grpo_kl/step_01291: actor optimizer step 3/4: 32 row(s) get different per-token weights; e.g. row q129108ad0b_2_0 [entropy]: weights scaled by 2 (max |diff| 4.28e-07, largest weight in the step 8.56e-07)
+  - sql_grpo_kl/step_01291: actor optimizer step 4/4: 32 row(s) get different per-token weights; e.g. row q1291114c3b_3_0 [entropy]: weights scaled by 2 (max |diff| 1.2e-06, largest weight in the step 2.4e-06)
+  - sql_grpo_kl: 7 more optimizer step(s) differ
+  - sql_rpp/step_00733: actor optimizer step 1/4: 32 row(s) get different per-token weights; e.g. row q073301cc16_0_0 [entropy]: weights scaled by 3.65119 (max |diff| 1.2e-07, largest weight in the step 1.65e-07)
+  - sql_rpp/step_00733: actor optimizer step 2/4: 32 row(s) get different per-token weights; e.g. row q073304f7af_3_0 [entropy]: weights scaled by 2.22968 (max |diff| 7.16e-08, largest weight in the step 1.3e-07)
+  - sql_rpp/step_00733: actor optimizer step 3/4: 32 row(s) get different per-token weights; e.g. row q073308585c_2_0 [entropy]: weights scaled by 2.33974 (max |diff| 6.93e-08, largest weight in the step 1.21e-07)
+  - sql_rpp/step_00733: actor optimizer step 4/4: 32 row(s) get different per-token weights; e.g. row q0733114ad2_3_0 [entropy]: weights scaled by 2.59775 (max |diff| 1.28e-07, largest weight in the step 2.08e-07)
+  - sql_rpp/step_00734: actor optimizer step 1/4: 32 row(s) get different per-token weights; e.g. row q073400d678_1_0 [entropy]: weights scaled by 2.50716 (max |diff| 1.23e-07, largest weight in the step 2.04e-07)
+  - sql_rpp/step_00734: actor optimizer step 2/4: 32 row(s) get different per-token weights; e.g. row q073404dea0_1_0 [entropy]: weights scaled by 2.65401 (max |diff| 8.8e-08, largest weight in the step 1.41e-07)
+  - sql_rpp: 10 more optimizer step(s) differ
+(81s)

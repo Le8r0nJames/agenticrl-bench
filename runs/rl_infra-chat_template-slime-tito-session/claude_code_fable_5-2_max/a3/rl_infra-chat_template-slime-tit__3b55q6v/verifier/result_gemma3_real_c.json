@@ -1,0 +1,30 @@
+{
+ "name": "gemma3_real_c",
+ "pass": true,
+ "client_seconds": 61.5,
+ "counts": {
+  "client": 1
+ },
+ "messages": [
+  "client: gemma3_real_c-00: BadRequestError: litellm.BadRequestError: Hosted_vllmException - {\"object\": \"error\", \"message\": \"Conversation roles must alternate user/assistant/user/assistant/...\", \"type\": \"BadRequest\", \"param\": null, \"code\": 400}"
+ ],
+ "n_requests": 128,
+ "n_engine_calls": 118,
+ "n_generations": 118,
+ "n_delivered": 108,
+ "n_tito_requests": 110,
+ "n_conversations": 7,
+ "n_failed_requests": 20,
+ "behaviours": {
+  "conversations": 7,
+  "lost": 6,
+  "timed_out": 5,
+  "engine_aborts": 5,
+  "disconnect_aborts": 5,
+  "truncated": 1,
+  "summarizations": 1,
+  "unknown_prompts": 0
+ },
+ "weight": 1.0,
+ "seconds": 73.7
+}

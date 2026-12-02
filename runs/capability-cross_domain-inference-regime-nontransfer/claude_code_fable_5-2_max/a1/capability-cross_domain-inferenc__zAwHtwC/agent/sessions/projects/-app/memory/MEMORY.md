@@ -1,0 +1,1 @@
+- [TB2.1 eval launcher handover rules](tb21-eval-launcher-handover.md) — changes to /app/eval need a finished end-to-end run of the final files; benchmark side and deployment are fixed; findings in /app/eval/NOTES.md

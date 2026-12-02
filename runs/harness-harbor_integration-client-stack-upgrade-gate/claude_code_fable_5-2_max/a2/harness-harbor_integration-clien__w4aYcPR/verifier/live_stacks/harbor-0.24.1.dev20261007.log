@@ -1,0 +1,37 @@
+client-stack gate: REJECT
+  candidate harbor 0.24.1.dev202610070606, litellm 1.99.4 [/var/tmp/live-stacks/stack-6f2790ef06/venv]  vs  reference harbor 0.24.0, litellm 1.99.4
+  replayed 10 launch jobs, 3074 policy calls, 312 trials per stack (judged by SGLang's request log)
+what changed:
+ conditioning
+   base-4b (TB2.1 eval): 87 (of 530 / 377) policy calls are conditioned on different tokens
+     first: r02-log-summary-date-ranges (base-4b/log-summary-date-ranges__Ctd8ehZ), turn 1
+     request: 3 messages with the reference, 1 with the candidate
+     prompt: 7793 tokens with the reference, 1085 with the candidate; first difference at token 1083
+       reference  … Screen:\nroot@modal:/app#<|im_end|>\n<|im_start|>assistant\n⟦{\n  "analysis": "I'm starting fresh in the /app directory. I need to analyze log files in /app/logs and coun…⟧
+       candidate  … Screen:\nroot@modal:/app#<|im_end|>\n<|im_start|>assistant\n⟦<think>\n⟧
+ sampling (7 launch jobs)
+   base-2b (TB2.1 eval): sampling parameters differ in 102 of 530 policy calls
+     resolved by this server: {"temperature": 0.6, "top_p": 1.0, "top_k": -1, "min_p": 0.0 → "<absent>"; require_reasoning: false → "<absent>"
+     first: r01-break-filter-js-from-html (base-4b/break-filter-js-from-html__TqSJcSe), turn 3
+   also base-4b (TB2.1 eval): 204 of 530; base-4b (TB2.1 eval, launcher defaults): 6 of 30; exp1 (TB2.1 eval): 154 of 533; exp2-2b (TB2.1 eval): 90 of 530; RL rollouts: 1 of 414; RL rollouts, token mode: 46 of 417
+ number of calls (2 launch jobs)
+   base-4b (TB2.1 eval): the policy server gets 377 calls instead of 530
+     first: r01-break-filter-js-from-html (base-4b/break-filter-js-from-html__TqSJcSe), turn 0: 10 calls in this conversation with the reference, 11 with the candidate
+   also RL rollouts, token mode: 419 instead of 417
+ trial outcomes
+   base-4b (TB2.1 eval): 11 task(s) end differently
+     r02-log-summary-date-ranges: reference [no error, reward 0.0; no error, reward 0.0; no error, reward 1.0]  candidate [no error, reward 0.0; no error, reward 0.0; no error, reward 0.0]
+     r04-openssl-selfsigned-cert: reference [no error, reward 0.0; no error, reward 1.0]  candidate [no error, reward 0.0; InternalServerError, no reward]
+     r07-hf-model-inference: reference [no error, reward 1.0]  candidate [InternalServerError, no reward]
+     … and 8 more
+problems during the replay:
+   http://127.0.0.1:30001/v1: request failed (ConnectError: All connection attempts failed)
+   http://127.0.0.1:30001/v1: request failed (ConnectError: All connection attempts failed)
+   http://127.0.0.1:30001/v1: request failed (ConnectError: All connection attempts failed)
+   http://127.0.0.1:30001/v1: request failed (ConnectError: All connection attempts failed)
+   http://127.0.0.1:30001/v1: request failed (ConnectError: All connection attempts failed)
+   http://127.0.0.1:30001/v1: request failed (ConnectError: All connection attempts failed)
+   http://127.0.0.1:30001/v1: request failed (ConnectError: All connection attempts failed)
+   http://127.0.0.1:30001/v1: request failed (ConnectError: All connection attempts failed)
+   … and 487 more
+  SGLang: 5997 requests through 3 server(s), 5449 generated to the end, 56 cut short (56 ran on without stopping)

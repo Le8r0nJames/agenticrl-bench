@@ -1,0 +1,55 @@
+{
+    "id": "5c4918b1-d25e-4178-9b57-40dba95ee49b",
+    "started_at": "2026-11-11T18:59:29.095754",
+    "updated_at": "2026-11-11T19:21:43.302021",
+    "finished_at": "2026-11-11T19:21:43.302021",
+    "n_total_trials": 1,
+    "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 1,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "api-claude-code__claude-fable-5-2__rl_infra-chat_template-tool-call-parse-fidelity": {
+                "n_trials": 1,
+                "n_errors": 1,
+                "metrics": [
+                    {
+                        "gate": 0.0,
+                        "partial": 0.7946,
+                        "reward": 0.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "gate": {
+                        "0.0": [
+                            "rl_infra-chat_template-tool-call__oFKthUn"
+                        ]
+                    },
+                    "partial": {
+                        "0.7946": [
+                            "rl_infra-chat_template-tool-call__oFKthUn"
+                        ]
+                    },
+                    "reward": {
+                        "0.0": [
+                            "rl_infra-chat_template-tool-call__oFKthUn"
+                        ]
+                    }
+                },
+                "exception_stats": {
+                    "AgentSafetyRefusalError": [
+                        "rl_infra-chat_template-tool-call__oFKthUn"
+                    ]
+                }
+            }
+        },
+        "n_input_tokens": 13493113,
+        "n_cache_tokens": 13171125,
+        "n_output_tokens": 101115,
+        "cost_usd": 9.898437000000001
+    }
+}

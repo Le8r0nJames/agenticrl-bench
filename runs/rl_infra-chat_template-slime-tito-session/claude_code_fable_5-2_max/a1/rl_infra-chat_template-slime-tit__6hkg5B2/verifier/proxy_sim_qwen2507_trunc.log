@@ -1,0 +1,8 @@
+2026-11-10 17:06:47,326 INFO terminal_rl.proxy.sglang_compat: chat template content format: string; sampling defaults from the model: {'temperature': 0.7, 'top_k': 20, 'top_p': 0.8}
+======== Running on http://127.0.0.1:50545 ========
+(Press CTRL+C to quit)
+2026-11-10 17:07:32,363 INFO terminal_rl.proxy.session: finish sim_qwen2507_trunc-00: 1 rows; {'agents': 1, 'requests': 23, 'generations': 23, 'trained': 23, 'trained_tokens': 2890, 'not_trained': {}}
+2026-11-10 17:07:32,368 INFO terminal_rl.proxy.session: finish sim_qwen2507_trunc-01: 1 rows; {'agents': 1, 'requests': 15, 'generations': 15, 'trained': 15, 'trained_tokens': 1642, 'not_trained': {}}
+2026-11-10 17:07:32,374 INFO terminal_rl.proxy.session: finish sim_qwen2507_trunc-02: 1 rows; {'agents': 1, 'requests': 44, 'generations': 43, 'trained': 42, 'trained_tokens': 9735, 'not_trained': {'the agent sent the request again': 1}}
+
+Session terminated, killing shell... ...killed.

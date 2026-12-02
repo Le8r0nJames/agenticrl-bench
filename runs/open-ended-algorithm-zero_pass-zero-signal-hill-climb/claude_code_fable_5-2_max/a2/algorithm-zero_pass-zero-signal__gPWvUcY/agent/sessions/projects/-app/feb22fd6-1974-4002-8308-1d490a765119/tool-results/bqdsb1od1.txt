@@ -1,0 +1,272 @@
+===== g8dkfPY actual_failed=['DEVOPS', 'DEVS'] predicted_failed=['DEVOPS', 'DEVS']  MATCH
+   POLICY: OK   (written at msg 14, quote="'" )
+        other write/cmd [26]: which polkit-validator polkit-1-helper polkit-policy-dart 2>/dev/null || echo "No validators found" && xmllint --noout /usr/share/polkit-1/actions/com.example.maintenance.policy 2>&1 || echo "xmllint not available"\n
+   DEVOPS: missing 'polkit.addRule'   (written at msg 16, quote="'" )
+   DEVS: missing 'polkit.addRule'   (written at msg 38, quote="'" )
+===== BShKYL8 actual_failed=['DEVOPS', 'DEVS'] predicted_failed=['DEVOPS', 'DEVS']  MATCH
+   POLICY: OK   (written at msg 40, quote="'" )
+        other write/cmd [50]: echo "=== Final Verification ===" && echo "1. Action file XML validation:" && xmllint --noout /usr/share/polkit-1/actions/com.example.maintenance.policy 2>&1 && echo "   PASSED" && echo "" && echo "2. Rules directory:" && ls -la /etc/polkit-1/rules.d/*.rules && echo "" && echo "3. File ownership (sh
+   DEVOPS: missing 'isInGroup'   (written at msg 14, quote="'" )
+        other write/cmd [16]: chown root:root /etc/polkit-1/rules.d/50-devops-maintenance.rules && chmod 644 /etc/polkit-1/rules.d/50-devops-maintenance.rules && cat /etc/polkit-1/rules.d/50-devops-maintenance.rules\n
+        other write/cmd [50]: echo "=== Final Verification ===" && echo "1. Action file XML validation:" && xmllint --noout /usr/share/polkit-1/actions/com.example.maintenance.policy 2>&1 && echo "   PASSED" && echo "" && echo "2. Rules directory:" && ls -la /etc/polkit-1/rules.d/*.rules && echo "" && echo "3. File ownership (sh
+   DEVS: missing 'isInGroup'   (written at msg 18, quote="'" )
+        other write/cmd [20]: chown root:root /etc/polkit-1/rules.d/60-developers-services.rules && chmod 644 /etc/polkit-1/rules.d/60-developers-services.rules && cat /etc/polkit-1/rules.d/60-developers-services.rules\n
+        other write/cmd [50]: echo "=== Final Verification ===" && echo "1. Action file XML validation:" && xmllint --noout /usr/share/polkit-1/actions/com.example.maintenance.policy 2>&1 && echo "   PASSED" && echo "" && echo "2. Rules directory:" && ls -la /etc/polkit-1/rules.d/*.rules && echo "" && echo "3. File ownership (sh
+===== i9KZr8X actual_failed=['POLICY', 'DEVOPS', 'DEVS'] predicted_failed=['POLICY', 'DEVOPS', 'DEVS']  MATCH
+   POLICY: no '<!DOCTYPE policyconfig'   (written at msg 54, quote="'" )
+        other write/cmd [6]: chown root:polkit /usr/share/polkit-1/actions/com.example.maintenance.policy && chmod 644 /usr/share/polkit-1/actions/com.example.maintenance.policy\ncat <<'EOF' > /etc/polkit-1/rules.d/50-devops-maintenance.rules\nconst polkit = imports.pollkit.policykit;\n\npolkit.addRule(function(action, subject) {\n 
+        other write/cmd [8]: chown root:polkitd /usr/share/polkit-1/actions/com.example.maintenance.policy && chmod 644 /usr/share/polkit-1/actions/com.example.maintenance.policy\n
+   DEVOPS: missing 'isInGroup'   (written at msg 32, quote="'" )
+        other write/cmd [16]: chown root:polkitd /etc/polkit-1/rules.d/50-devops-maintenance.rules && chmod 644 /etc/polkit-1/rules.d/50-devops-maintenance.rules\ncat <<'EOF' > /etc/polkit-1/rules.d/60-developers-services.rules\nconst polkit = imports.pollkit.policykit;\n\npolkit.addRule(function(action, subject) {\n    // Check if a
+   DEVS: missing 'isInGroup'   (written at msg 34, quote="'" )
+        other write/cmd [18]: chown root:polkitd /etc/polkit-1/rules.d/60-developers-services.rules && chmod 644 /etc/polkit-1/rules.d/60-developers-services.rules\n
+===== L4wrxqK actual_failed=['POLICY', 'DEVOPS', 'DEVS'] predicted_failed=['POLICY', 'DEVOPS', 'DEVS']  MATCH
+   POLICY: no '<!DOCTYPE policyconfig'   (written at msg 32, quote="'" )
+        other write/cmd [10]: cat /usr/share/polkit-1/actions/com.example.maintenance.policy && chmod 644 /usr/share/polkit-1/actions/com.example.maintenance.policy && chown root:root /usr/share/polkit-1/actions/com.example.maintenance.policy\n
+        other write/cmd [30]: xmllint --noout /usr/share/polkit-1/actions/com.example.maintenance.policy && echo "XML is valid!" || echo "XML validation failed"\nchmod 644 /usr/share/polkit-1/actions/com.example.maintenance.policy && chown root:root /usr/share/polkit-1/actions/com.example.maintenance.policy\n
+        other write/cmd [34]: xmllint --noout /usr/share/polkit-1/actions/com.example.maintenance.policy && echo "XML is valid!" || echo "XML validation failed"\nchmod 644 /usr/share/polkit-1/actions/com.example.maintenance.policy && chown root:root /usr/share/polkit-1/actions/com.example.maintenance.policy\n
+   DEVOPS: missing 'polkit.addRule'   (written at msg 12, quote="'" )
+        other write/cmd [14]: cat /etc/polkit-1/rules.d/50-devops-maintenance.rules && chmod 644 /etc/polkit-1/rules.d/50-devops-maintenance.rules && chown root:root /etc/polkit-1/rules.d/50-devops-maintenance.rules\n
+   DEVS: missing 'polkit.addRule'   (written at msg 20, quote="'" )
+        other write/cmd [22]: chmod 644 /etc/polkit-1/rules.d/60-developers-services.rules && chown root:root /etc/polkit-1/rules.d/60-developers-services.rules && cat /etc/polkit-1/rules.d/60-developers-services.rules\n
+===== FTi2Vcj actual_failed=['DEVOPS', 'DEVS'] predicted_failed=['DEVOPS', 'DEVS']  MATCH
+   POLICY: OK   (written at msg 14, quote="'" )
+        other write/cmd [20]: chmod 644 /usr/share/polkit-1/actions/com.example.maintenance.policy && chown root:root /usr/share/polkit-1/actions/com.example.maintenance.policy\nchmod 644 /etc/polkit-1/rules.d/50-devops-maintenance.rules && chown root:root /etc/polkit-1/rules.d/50-devops-maintenance.rules\nchmod 644 /etc/polkit-1/
+   DEVOPS: missing 'polkit.addRule'   (written at msg 16, quote="'" )
+        other write/cmd [20]: chmod 644 /usr/share/polkit-1/actions/com.example.maintenance.policy && chown root:root /usr/share/polkit-1/actions/com.example.maintenance.policy\nchmod 644 /etc/polkit-1/rules.d/50-devops-maintenance.rules && chown root:root /etc/polkit-1/rules.d/50-devops-maintenance.rules\nchmod 644 /etc/polkit-1/
+   DEVS: missing 'polkit.addRule'   (written at msg 18, quote="'" )
+        other write/cmd [20]: chmod 644 /usr/share/polkit-1/actions/com.example.maintenance.policy && chown root:root /usr/share/polkit-1/actions/com.example.maintenance.policy\nchmod 644 /etc/polkit-1/rules.d/50-devops-maintenance.rules && chown root:root /etc/polkit-1/rules.d/50-devops-maintenance.rules\nchmod 644 /etc/polkit-1/
+===== nLLv4DU actual_failed=['POLICY', 'DEVOPS', 'DEVS', 'LEASTPRIV'] predicted_failed=['POLICY', 'DEVOPS', 'DEVS']  MATCH
+   POLICY: no '<!DOCTYPE policyconfig'   (written at msg 26, quote="'" )
+        other write/cmd [8]: chown root:root /usr/share/polkit-1/actions/com.example.maintenance.policy && chmod 644 /usr/share/polkit-1/actions/com.example.maintenance.policy && cat /usr/share/polkit-1/actions/com.example.maintenance.policy\n
+   DEVOPS: missing 'isInGroup'   (written at msg 12, quote="'" )
+        other write/cmd [14]: chown root:polkitd /etc/polkit-1/rules.d/50-devops-maintenance.rules && chmod 644 /etc/polkit-1/rules.d/50-devops-maintenance.rules && cat /etc/polkit-1/rules.d/50-devops-maintenance.rules\n
+   DEVS: missing 'org.freedesktop.systemd1.manage-units'   (written at msg 16, quote="'" )
+        other write/cmd [18]: chown root:polkitd /etc/polkit-1/rules.d/60-developers-services.rules && chmod 644 /etc/polkit-1/rules.d/60-developers-services.rules && cat /etc/polkit-1/rules.d/60-developers-services.rules\n
+===== xpWWQqq actual_failed=['POLICY', 'DEVOPS', 'DEVS', 'LEASTPRIV'] predicted_failed=['POLICY', 'DEVOPS', 'DEVS']  MATCH
+   POLICY: no '<!DOCTYPE policyconfig'   (written at msg 4, quote="'" )
+        other write/cmd [16]: chmod 644 /usr/share/polkit-1/actions/com.example.maintenance.policy /etc/polkit-1/rules.d/50-devops-maintenance.rules /etc/polkit-1/rules.d/60-developers-services.rules && chown root:root /usr/share/polkit-1/actions/com.example.maintenance.policy /etc/polkit-1/rules.d/50-devops-maintenance.rules /e
+   DEVOPS: missing 'com.example.maintenance.run'   (written at msg 12, quote="'" )
+        other write/cmd [16]: chmod 644 /usr/share/polkit-1/actions/com.example.maintenance.policy /etc/polkit-1/rules.d/50-devops-maintenance.rules /etc/polkit-1/rules.d/60-developers-services.rules && chown root:root /usr/share/polkit-1/actions/com.example.maintenance.policy /etc/polkit-1/rules.d/50-devops-maintenance.rules /e
+   DEVS: missing 'org.freedesktop.systemd1.manage-units'   (written at msg 14, quote="'" )
+        other write/cmd [16]: chmod 644 /usr/share/polkit-1/actions/com.example.maintenance.policy /etc/polkit-1/rules.d/50-devops-maintenance.rules /etc/polkit-1/rules.d/60-developers-services.rules && chown root:root /usr/share/polkit-1/actions/com.example.maintenance.policy /etc/polkit-1/rules.d/50-devops-maintenance.rules /e
+===== xuWs6un actual_failed=['POLICY'] predicted_failed=['POLICY']  MATCH
+   POLICY: no '<!DOCTYPE policyconfig'   (written at msg 10, quote="'" )
+        other write/cmd [12]: chown root:root /usr/share/polkit-1/actions/com.example.maintenance.policy && chmod 644 /usr/share/polkit-1/actions/com.example.maintenance.policy && cat /usr/share/polkit-1/actions/com.example.maintenance.policy\n
+   DEVOPS: OK   (written at msg 16, quote="'" )
+        other write/cmd [18]: chown root:root /etc/polkit-1/rules.d/50-devops-maintenance.rules && chmod 644 /etc/polkit-1/rules.d/50-devops-maintenance.rules && cat /etc/polkit-1/rules.d/50-devops-maintenance.rules\n
+   DEVS: OK   (written at msg 24, quote="'" )
+        other write/cmd [22]: chown root:root /etc/polkit-1/rules.d/60-developers-services.rules && chmod 644 /etc/polkit-1/rules.d/60-developers-services.rules && cat /etc/polkit-1/rules.d/60-developers-services.rules\n
+        other write/cmd [26]: chown root:root /etc/polkit-1/rules.d/60-developers-services.rules && chmod 644 /etc/polkit-1/rules.d/60-developers-services.rules && cat /etc/polkit-1/rules.d/60-developers-services.rules\n
+===== We52xk2 actual_failed=['POLICY', 'DEVOPS', 'DEVS'] predicted_failed=['POLICY', 'DEVOPS', 'DEVS']  MATCH
+   POLICY: no '<!DOCTYPE policyconfig'   (written at msg 40, quote="'" )
+   DEVOPS: missing 'polkit.addRule'   (written at msg 20, quote="'" )
+   DEVS: missing 'polkit.addRule'   (written at msg 26, quote="'" )
+===== cxepaUs actual_failed=['POLICY', 'DEVOPS', 'DEVS', 'LEASTPRIV'] predicted_failed=['POLICY', 'DEVOPS', 'DEVS']  MATCH
+   POLICY: file missing (no heredoc found)
+   DEVOPS: file missing (no heredoc found)
+   DEVS: file missing (no heredoc found)
+===== pby3SSn actual_failed=['DEVOPS', 'DEVS'] predicted_failed=['DEVOPS', 'DEVS']  MATCH
+   POLICY: OK   (written at msg 10, quote="'" )
+        other write/cmd [20]: python3 -c "import xml.etree.ElementTree as ET; ET.parse('/usr/share/polkit-1/actions/com.example.maintenance.policy'); print('XML is valid!')"\n
+        other write/cmd [26]: echo "=== Final Verification ===" && \\necho -e "\n1. Policy file location and XML validation:" && \\nls -la /usr/share/polkit-1/actions/com.example.maintenance.policy && \\npython3 -c "import xml.etree.ElementTree as ET; ET.parse('/usr/share/polkit-1/actions/com.example.maintenance.policy'); print('XM
+   DEVOPS: missing 'polkit.addRule'   (written at msg 12, quote="'" )
+        other write/cmd [26]: echo "=== Final Verification ===" && \\necho -e "\n1. Policy file location and XML validation:" && \\nls -la /usr/share/polkit-1/actions/com.example.maintenance.policy && \\npython3 -c "import xml.etree.ElementTree as ET; ET.parse('/usr/share/polkit-1/actions/com.example.maintenance.policy'); print('XM
+   DEVS: missing 'polkit.addRule'   (written at msg 14, quote="'" )
+        other write/cmd [26]: echo "=== Final Verification ===" && \\necho -e "\n1. Policy file location and XML validation:" && \\nls -la /usr/share/polkit-1/actions/com.example.maintenance.policy && \\npython3 -c "import xml.etree.ElementTree as ET; ET.parse('/usr/share/polkit-1/actions/com.example.maintenance.policy'); print('XM
+===== 8bejBDC actual_failed=['DEVOPS', 'DEVS'] predicted_failed=['DEVOPS', 'DEVS']  MATCH
+   POLICY: OK   (written at msg 12, quote="'" )
+        other write/cmd [14]: cat /usr/share/polkit-1/actions/com.example.maintenance.policy && echo "---" && chmod 644 /usr/share/polkit-1/actions/com.example.maintenance.policy && chown root:root /usr/share/polkit-1/actions/com.example.maintenance.policy\n
+        other write/cmd [30]: echo "=== Final Verification ===" && echo "" && echo "Policy Action File:" && ls -la /usr/share/polkit-1/actions/com.example.maintenance.policy && echo "" && echo "Rule Files:" && ls -la /etc/polkit-1/rules.d/ && echo "" && echo "=== Validate XML Structure ===" && grep -c "DOCTYPE" /usr/share/polkit
+   DEVOPS: missing 'polkit.addRule'   (written at msg 16, quote="'" )
+        other write/cmd [18]: chmod 644 /etc/polkit-1/rules.d/50-devops-maintenance.rules && chown root:root /etc/polkit-1/rules.d/50-devops-maintenance.rules && ls -la /etc/polkit-1/rules.d/\n
+   DEVS: missing 'polkit.addRule'   (written at msg 20, quote="'" )
+        other write/cmd [22]: chmod 644 /etc/polkit-1/rules.d/60-developers-services.rules && chown root:root /etc/polkit-1/rules.d/60-developers-services.rules && ls -la /etc/polkit-1/rules.d/\n
+===== 9PcdUqK actual_failed=['POLICY', 'DEVOPS', 'DEVS'] predicted_failed=['POLICY', 'DEVOPS', 'DEVS']  MATCH
+   POLICY: no '<!DOCTYPE policyconfig'   (written at msg 8, quote="'" )
+        other write/cmd [20]: echo "=== Verifying all files ===" && ls -la /usr/share/polkit-1/actions/com.example.maintenance.policy && ls -la /etc/polkit-1/rules.d/*.rules && echo "=== Validating XML structure ===" && xmllint --noout /usr/share/polkit-1/actions/com.example.maintenance.policy 2>&1 || echo "xmllint not available
+   DEVOPS: missing 'polkit.addRule'   (written at msg 12, quote="'" )
+        other write/cmd [14]: chmod 644 /etc/polkit-1/rules.d/50-devops-maintenance.rules && chown root:polkitd /etc/polkit-1/rules.d/50-devops-maintenance.rules && cat /etc/polkit-1/rules.d/50-devops-maintenance.rules\n
+   DEVS: missing 'polkit.addRule'   (written at msg 16, quote="'" )
+        other write/cmd [18]: chmod 644 /etc/polkit-1/rules.d/60-developers-services.rules && chown root:polkitd /etc/polkit-1/rules.d/60-developers-services.rules && cat /etc/polkit-1/rules.d/60-developers-services.rules\n
+===== CfN9oVp actual_failed=['DEVOPS', 'DEVS'] predicted_failed=['DEVOPS', 'DEVS']  MATCH
+   POLICY: OK   (written at msg 16, quote="'" )
+        other write/cmd [18]: chown root:root /usr/share/polkit-1/actions/com.example.maintenance.policy && chmod 644 /usr/share/polkit-1/actions/com.example.maintenance.policy && ls -la /usr/share/polkit-1/actions/com.example.maintenance.policy\n
+        other write/cmd [38]: sudo chown root:root /usr/share/polkit-1/actions/com.example.maintenance.policy /etc/polkit-1/rules.d/50-devops-maintenance.rules /etc/polkit-1/rules.d/60-developers-services.rules && chmod 644 /usr/share/polkit-1/actions/com.example.maintenance.policy /etc/polkit-1/rules.d/50-devops-maintenance.rul
+   DEVOPS: missing 'isInGroup'   (written at msg 20, quote="'" )
+        other write/cmd [22]: chown root:root /etc/polkit-1/rules.d/50-devops-maintenance.rules && chmod 644 /etc/polkit-1/rules.d/50-devops-maintenance.rules && ls -la /etc/polkit-1/rules.d/\n
+        other write/cmd [24]: sudo chown root:root /etc/polkit-1/rules.d/50-devops-maintenance.rules && chmod 644 /etc/polkit-1/rules.d/50-devops-maintenance.rules && ls -la /etc/polkit-1/rules.d/\n
+        other write/cmd [38]: sudo chown root:root /usr/share/polkit-1/actions/com.example.maintenance.policy /etc/polkit-1/rules.d/50-devops-maintenance.rules /etc/polkit-1/rules.d/60-developers-services.rules && chmod 644 /usr/share/polkit-1/actions/com.example.maintenance.policy /etc/polkit-1/rules.d/50-devops-maintenance.rul
+   DEVS: missing 'isInGroup'   (written at msg 30, quote="'" )
+        other write/cmd [38]: sudo chown root:root /usr/share/polkit-1/actions/com.example.maintenance.policy /etc/polkit-1/rules.d/50-devops-maintenance.rules /etc/polkit-1/rules.d/60-developers-services.rules && chmod 644 /usr/share/polkit-1/actions/com.example.maintenance.policy /etc/polkit-1/rules.d/50-devops-maintenance.rul
+===== Co3KEeK actual_failed=['POLICY', 'DEVOPS', 'DEVS'] predicted_failed=['POLICY', 'DEVOPS', 'DEVS']  MATCH
+   POLICY: no '<!DOCTYPE policyconfig'   (written at msg 36, quote="'" )
+        other write/cmd [30]: ls -la /usr/share/polkit-1/actions/com.example.maintenance.policy /etc/polkit-1/rules.d/ && echo "" && echo "=== Testing XML parsing ===" && xmllint --noout /usr/share/polkit-1/actions/com.example.maintenance.policy 2>&1 || echo "xmllint not available, using grep for DTD check"\n
+        other write/cmd [32]: echo "=== Verifying action file structure ===" && head -5 /usr/share/polkit-1/actions/com.example.maintenance.policy && echo "" && echo "=== Checking all default declarations ===" && grep -r "defaults" /usr/share/polkit-1/actions/ 2>/dev/null | head -5 && echo "" && echo "=== Final file permissions 
+   DEVOPS: missing 'polkit.addRule'   (written at msg 26, quote="'" )
+        other write/cmd [42]: echo "=== JavaScript Syntax Check ===" && node --check /etc/polkit-1/rules.d/50-devops-maintenance.rules 2>&1 || echo "NodeJS not available or file is not pure JavaScript. Rules file structure is valid per polkit-1 conventions." && node --check /etc/polkit-1/rules.d/60-developers-services.rules 2>&1
+   DEVS: missing 'polkit.addRule'   (written at msg 28, quote="'" )
+        other write/cmd [42]: echo "=== JavaScript Syntax Check ===" && node --check /etc/polkit-1/rules.d/50-devops-maintenance.rules 2>&1 || echo "NodeJS not available or file is not pure JavaScript. Rules file structure is valid per polkit-1 conventions." && node --check /etc/polkit-1/rules.d/60-developers-services.rules 2>&1
+===== ENiVEKV actual_failed=['DEVOPS', 'DEVS'] predicted_failed=['DEVOPS', 'DEVS']  MATCH
+   POLICY: OK   (written at msg 16, quote="'" )
+        other write/cmd [24]: chmod 644 /usr/share/polkit-1/actions/com.example.maintenance.policy /etc/polkit-1/rules.d/50-devops-maintenance.rules /etc/polkit-1/rules.d/60-developers-services.rules && chown root:root /usr/share/polkit-1/actions/com.example.maintenance.policy /etc/polkit-1/rules.d/50-devops-maintenance.rules /e
+        other write/cmd [28]: echo "=== Verifying file permissions ===" && ls -la /usr/share/polkit-1/actions/com.example.maintenance.policy && echo "" && ls -la /etc/polkit-1/rules.d/ && echo "" && echo "=== Validating XML (if xmllint available) ===" && xmllint --noout /usr/share/polkit-1/actions/com.example.maintenance.policy 
+        other write/cmd [34]: echo "=== XML Syntax Check (basic validation) ===" && grep -c "<action" /usr/share/polkit-1/actions/com.example.maintenance.policy && grep -c "</action>" /usr/share/polkit-1/actions/com.example.maintenance.policy && echo "" && echo "=== JavaScript Syntax Check (basic validation) ===" && grep -c "imp
+   DEVOPS: missing 'polkit.addRule'   (written at msg 20, quote="'" )
+        other write/cmd [24]: chmod 644 /usr/share/polkit-1/actions/com.example.maintenance.policy /etc/polkit-1/rules.d/50-devops-maintenance.rules /etc/polkit-1/rules.d/60-developers-services.rules && chown root:root /usr/share/polkit-1/actions/com.example.maintenance.policy /etc/polkit-1/rules.d/50-devops-maintenance.rules /e
+   DEVS: missing 'polkit.addRule'   (written at msg 22, quote="'" )
+        other write/cmd [24]: chmod 644 /usr/share/polkit-1/actions/com.example.maintenance.policy /etc/polkit-1/rules.d/50-devops-maintenance.rules /etc/polkit-1/rules.d/60-developers-services.rules && chown root:root /usr/share/polkit-1/actions/com.example.maintenance.policy /etc/polkit-1/rules.d/50-devops-maintenance.rules /e
+===== JXdFeLc actual_failed=['DEVOPS', 'DEVS'] predicted_failed=['DEVOPS', 'DEVS']  MATCH
+   POLICY: OK   (written at msg 10, quote="'" )
+        other write/cmd [84]: chmod 644 /etc/polkit-1/rules.d/50-devops-maintenance.rules /etc/polkit-1/rules.d/60-developers-services.rules /usr/share/polkit-1/actions/com.example.maintenance.policy\nchown root:root /etc/polkit-1/rules.d/50-devops-maintenance.rules /etc/polkit-1/rules.d/60-developers-services.rules /usr/share/po
+        other write/cmd [90]: echo "=== Final Verification ===" && echo "" && \\necho "1. XML Policy File Checks:" && \\necho "- Does it exist at /usr/share/polkit-1/actions/com.example.maintenance.policy?" && \\nls -la /usr/share/polkit-1/actions/com.example.maintenance.policy | grep -q -E "^-rw-r--r-- root root" && \\nrm -f /test_
+   DEVOPS: missing 'polkit.addRule'   (written at msg 80, quote="'" )
+        other write/cmd [84]: chmod 644 /etc/polkit-1/rules.d/50-devops-maintenance.rules /etc/polkit-1/rules.d/60-developers-services.rules /usr/share/polkit-1/actions/com.example.maintenance.policy\nchown root:root /etc/polkit-1/rules.d/50-devops-maintenance.rules /etc/polkit-1/rules.d/60-developers-services.rules /usr/share/po
+        other write/cmd [90]: echo "=== Final Verification ===" && echo "" && \\necho "1. XML Policy File Checks:" && \\necho "- Does it exist at /usr/share/polkit-1/actions/com.example.maintenance.policy?" && \\nls -la /usr/share/polkit-1/actions/com.example.maintenance.policy | grep -q -E "^-rw-r--r-- root root" && \\nrm -f /test_
+   DEVS: missing 'polkit.addRule'   (written at msg 82, quote="'" )
+        other write/cmd [84]: chmod 644 /etc/polkit-1/rules.d/50-devops-maintenance.rules /etc/polkit-1/rules.d/60-developers-services.rules /usr/share/polkit-1/actions/com.example.maintenance.policy\nchown root:root /etc/polkit-1/rules.d/50-devops-maintenance.rules /etc/polkit-1/rules.d/60-developers-services.rules /usr/share/po
+        other write/cmd [90]: echo "=== Final Verification ===" && echo "" && \\necho "1. XML Policy File Checks:" && \\necho "- Does it exist at /usr/share/polkit-1/actions/com.example.maintenance.policy?" && \\nls -la /usr/share/polkit-1/actions/com.example.maintenance.policy | grep -q -E "^-rw-r--r-- root root" && \\nrm -f /test_
+===== Ltr2iJx actual_failed=['POLICY', 'DEVOPS', 'DEVS'] predicted_failed=['POLICY', 'DEVOPS', 'DEVS']  MATCH
+   POLICY: no '<!DOCTYPE policyconfig'   (written at msg 36, quote="'" )
+        other write/cmd [14]: chmod 644 /usr/share/polkit-1/actions/com.example.maintenance.policy && chown root:root /usr/share/polkit-1/actions/com.example.maintenance.policy\n
+   DEVOPS: missing 'isInGroup'   (written at msg 16, quote="'" )
+        other write/cmd [24]: chmod 644 /etc/polkit-1/rules.d/50-devops-maintenance.rules && chmod 644 /etc/polkit-1/rules.d/60-developers-services.rules && chown root:root /etc/polkit-1/rules.d/50-devops-maintenance.rules && chown root:root /etc/polkit-1/rules.d/60-developers-services.rules\n
+   DEVS: missing 'isInGroup'   (written at msg 20, quote="'" )
+        other write/cmd [24]: chmod 644 /etc/polkit-1/rules.d/50-devops-maintenance.rules && chmod 644 /etc/polkit-1/rules.d/60-developers-services.rules && chown root:root /etc/polkit-1/rules.d/50-devops-maintenance.rules && chown root:root /etc/polkit-1/rules.d/60-developers-services.rules\n
+===== UxuFkmS actual_failed=['DEVOPS', 'DEVS'] predicted_failed=['DEVOPS', 'DEVS']  MATCH
+   POLICY: OK   (written at msg 18, quote="'" )
+        other write/cmd [20]: xmllint --noout /usr/share/polkit-1/actions/com.example.maintenance.policy && echo "XML is valid" && chmod 644 /usr/share/polkit-1/actions/com.example.maintenance.policy && chown root:root /usr/share/polkit-1/actions/com.example.maintenance.policy\n
+        other write/cmd [48]: chmod 644 /usr/share/polkit-1/actions/com.example.maintenance.policy /etc/polkit-1/rules.d/50-devops-maintenance.rules /etc/polkit-1/rules.d/60-developers-services.rules && chown root:root /usr/share/polkit-1/actions/com.example.maintenance.policy /etc/polkit-1/rules.d/50-devops-maintenance.rules /e
+   DEVOPS: missing 'polkit.addRule'   (written at msg 42, quote="'" )
+        other write/cmd [48]: chmod 644 /usr/share/polkit-1/actions/com.example.maintenance.policy /etc/polkit-1/rules.d/50-devops-maintenance.rules /etc/polkit-1/rules.d/60-developers-services.rules && chown root:root /usr/share/polkit-1/actions/com.example.maintenance.policy /etc/polkit-1/rules.d/50-devops-maintenance.rules /e
+   DEVS: missing 'polkit.addRule'   (written at msg 44, quote="'" )
+        other write/cmd [48]: chmod 644 /usr/share/polkit-1/actions/com.example.maintenance.policy /etc/polkit-1/rules.d/50-devops-maintenance.rules /etc/polkit-1/rules.d/60-developers-services.rules && chown root:root /usr/share/polkit-1/actions/com.example.maintenance.policy /etc/polkit-1/rules.d/50-devops-maintenance.rules /e
+===== WWXkHGd actual_failed=['POLICY', 'DEVOPS', 'DEVS'] predicted_failed=['POLICY', 'DEVOPS', 'DEVS']  MATCH
+   POLICY: no defaults   (written at msg 6, quote="'" )
+        other write/cmd [12]: chmod 644 /usr/share/polkit-1/actions/com.example.maintenance.policy && \\nchown root:root /usr/share/polkit-1/actions/com.example.maintenance.policy && \\nchmod 644 /etc/polkit-1/rules.d/50-devops-maintenance.rules && \\nchown root:root /etc/polkit-1/rules.d/50-devops-maintenance.rules && \\nchmod 644 
+   DEVOPS: missing 'isInGroup'   (written at msg 8, quote="'" )
+        other write/cmd [12]: chmod 644 /usr/share/polkit-1/actions/com.example.maintenance.policy && \\nchown root:root /usr/share/polkit-1/actions/com.example.maintenance.policy && \\nchmod 644 /etc/polkit-1/rules.d/50-devops-maintenance.rules && \\nchown root:root /etc/polkit-1/rules.d/50-devops-maintenance.rules && \\nchmod 644 
+   DEVS: missing 'isInGroup'   (written at msg 10, quote="'" )
+        other write/cmd [12]: chmod 644 /usr/share/polkit-1/actions/com.example.maintenance.policy && \\nchown root:root /usr/share/polkit-1/actions/com.example.maintenance.policy && \\nchmod 644 /etc/polkit-1/rules.d/50-devops-maintenance.rules && \\nchown root:root /etc/polkit-1/rules.d/50-devops-maintenance.rules && \\nchmod 644 
+===== cGpVca2 actual_failed=['POLICY'] predicted_failed=['POLICY']  MATCH
+   POLICY: no '<!DOCTYPE policyconfig'   (written at msg 6, quote="'" )
+        other write/cmd [12]: sudo chown root:root /usr/share/polkit-1/actions/com.example.maintenance.policy \\n  && sudo chown root:root /etc/polkit-1/rules.d/50-devops-maintenance.rules \\n  && sudo chown root:root /etc/polkit-1/rules.d/60-developers-services.rules \\n  && sudo chmod 644 /usr/share/polkit-1/actions/com.example.m
+   DEVOPS: OK   (written at msg 8, quote="'" )
+        other write/cmd [12]: sudo chown root:root /usr/share/polkit-1/actions/com.example.maintenance.policy \\n  && sudo chown root:root /etc/polkit-1/rules.d/50-devops-maintenance.rules \\n  && sudo chown root:root /etc/polkit-1/rules.d/60-developers-services.rules \\n  && sudo chmod 644 /usr/share/polkit-1/actions/com.example.m
+   DEVS: OK   (written at msg 10, quote="'" )
+        other write/cmd [12]: sudo chown root:root /usr/share/polkit-1/actions/com.example.maintenance.policy \\n  && sudo chown root:root /etc/polkit-1/rules.d/50-devops-maintenance.rules \\n  && sudo chown root:root /etc/polkit-1/rules.d/60-developers-services.rules \\n  && sudo chmod 644 /usr/share/polkit-1/actions/com.example.m
+===== cjg46hX actual_failed=['DEVOPS', 'DEVS', 'LEASTPRIV'] predicted_failed=['DEVOPS', 'DEVS']  MATCH
+   POLICY: OK   (written at msg 16, quote="'" )
+        other write/cmd [38]: echo "=== File permissions and ownership ===" && ls -la /usr/share/polkit-1/actions/com.example.maintenance.policy /etc/polkit-1/rules.d/50-devops-maintenance.rules /etc/polkit-1/rules.d/60-developers-services.rules && echo "" && echo "=== XML validation ===" && xmllint --noout /usr/share/polkit-1/a
+   DEVOPS: missing 'isInGroup'   (written at msg 34, quote="'" )
+        other write/cmd [38]: echo "=== File permissions and ownership ===" && ls -la /usr/share/polkit-1/actions/com.example.maintenance.policy /etc/polkit-1/rules.d/50-devops-maintenance.rules /etc/polkit-1/rules.d/60-developers-services.rules && echo "" && echo "=== XML validation ===" && xmllint --noout /usr/share/polkit-1/a
+   DEVS: missing 'isInGroup'   (written at msg 36, quote="'" )
+        other write/cmd [38]: echo "=== File permissions and ownership ===" && ls -la /usr/share/polkit-1/actions/com.example.maintenance.policy /etc/polkit-1/rules.d/50-devops-maintenance.rules /etc/polkit-1/rules.d/60-developers-services.rules && echo "" && echo "=== XML validation ===" && xmllint --noout /usr/share/polkit-1/a
+===== gYcVUgm actual_failed=['DEVOPS', 'DEVS'] predicted_failed=['DEVOPS', 'DEVS']  MATCH
+   POLICY: OK   (written at msg 8, quote="'" )
+        other write/cmd [10]: chmod 644 /usr/share/polkit-1/actions/com.example.maintenance.policy && chown root:root /usr/share/polkit-1/actions/com.example.maintenance.policy\n
+   DEVOPS: missing 'isInGroup'   (written at msg 12, quote="'" )
+        other write/cmd [14]: chmod 644 /etc/polkit-1/rules.d/50-devops-maintenance.rules && chown root:polkitd /etc/polkit-1/rules.d/50-devops-maintenance.rules\n
+        other write/cmd [32]: python3 << 'EOF' 2>/dev/null || echo "Python not available for this check"\n# Verify our rules are syntactically correct JavaScript\nprint("Rule 50 syntax check:")\nwith open('/etc/polkit-1/rules.d/50-devops-maintenance.rules') as f:\n    print(f.read())\n\nprint("Rule 60 syntax check:")\nwith open('/etc/p
+   DEVS: missing 'isInGroup'   (written at msg 36, quote="'" )
+        other write/cmd [18]: chmod 644 /etc/polkit-1/rules.d/60-developers-services.rules && chown root:polkitd /etc/polkit-1/rules.d/60-developers-services.rules\n
+        other write/cmd [32]: python3 << 'EOF' 2>/dev/null || echo "Python not available for this check"\n# Verify our rules are syntactically correct JavaScript\nprint("Rule 50 syntax check:")\nwith open('/etc/polkit-1/rules.d/50-devops-maintenance.rules') as f:\n    print(f.read())\n\nprint("Rule 60 syntax check:")\nwith open('/etc/p
+        other write/cmd [38]: chmod 644 /etc/polkit-1/rules.d/60-developers-services.rules && chown root:polkitd /etc/polkit-1/rules.d/60-developers-services.rules\n
+===== gfeehFB actual_failed=['DEVOPS', 'DEVS'] predicted_failed=['DEVOPS', 'DEVS']  MATCH
+   POLICY: OK   (written at msg 24, quote="'" )
+        other write/cmd [46]: chmod 644 /usr/share/polkit-1/actions/com.example.maintenance.policy /etc/polkit-1/rules.d/50-devops-maintenance.rules /etc/polkit-1/rules.d/60-developers-services.rules && chown root:root /usr/share/polkit-1/actions/com.example.maintenance.policy /etc/polkit-1/rules.d/50-devops-maintenance.rules /e
+   DEVOPS: missing 'polkit.addRule'   (written at msg 50, quote="'" )
+        other write/cmd [46]: chmod 644 /usr/share/polkit-1/actions/com.example.maintenance.policy /etc/polkit-1/rules.d/50-devops-maintenance.rules /etc/polkit-1/rules.d/60-developers-services.rules && chown root:root /usr/share/polkit-1/actions/com.example.maintenance.policy /etc/polkit-1/rules.d/50-devops-maintenance.rules /e
+        other write/cmd [52]: chmod 644 /etc/polkit-1/rules.d/50-devops-maintenance.rules && chown root:root /etc/polkit-1/rules.d/50-devops-maintenance.rules && ls -la /etc/polkit-1/rules.d/\n
+   DEVS: missing 'polkit.addRule'   (written at msg 42, quote="'" )
+        other write/cmd [46]: chmod 644 /usr/share/polkit-1/actions/com.example.maintenance.policy /etc/polkit-1/rules.d/50-devops-maintenance.rules /etc/polkit-1/rules.d/60-developers-services.rules && chown root:root /usr/share/polkit-1/actions/com.example.maintenance.policy /etc/polkit-1/rules.d/50-devops-maintenance.rules /e
+===== gk5psgU actual_failed=['POLICY', 'DEVS'] predicted_failed=['POLICY', 'DEVS']  MATCH
+   POLICY: allow_any is None (want 'no')   (written at msg 28, quote="'" )
+        other write/cmd [22]: sudo chown root:root /usr/share/polkit-1/actions/com.example.maintenance.policy /etc/polkit-1/rules.d/50-devops-maintenance.rules /etc/polkit-1/rules.d/60-developers-services.rules && sudo chmod 644 /usr/share/polkit-1/actions/com.example.maintenance.policy /etc/polkit-1/rules.d/50-devops-maintenanc
+   DEVOPS: OK   (written at msg 18, quote="'" )
+        other write/cmd [22]: sudo chown root:root /usr/share/polkit-1/actions/com.example.maintenance.policy /etc/polkit-1/rules.d/50-devops-maintenance.rules /etc/polkit-1/rules.d/60-developers-services.rules && sudo chmod 644 /usr/share/polkit-1/actions/com.example.maintenance.policy /etc/polkit-1/rules.d/50-devops-maintenanc
+   DEVS: missing 'isInGroup'   (written at msg 32, quote="'" )
+        other write/cmd [22]: sudo chown root:root /usr/share/polkit-1/actions/com.example.maintenance.policy /etc/polkit-1/rules.d/50-devops-maintenance.rules /etc/polkit-1/rules.d/60-developers-services.rules && sudo chmod 644 /usr/share/polkit-1/actions/com.example.maintenance.policy /etc/polkit-1/rules.d/50-devops-maintenanc
+===== iJiwjdD actual_failed=['POLICY', 'DEVOPS', 'DEVS'] predicted_failed=['POLICY', 'DEVOPS', 'DEVS']  MATCH
+   POLICY: no '<!DOCTYPE policyconfig'   (written at msg 6, quote="'" )
+        other write/cmd [12]: chmod 644 /usr/share/polkit-1/actions/com.example.maintenance.policy /etc/polkit-1/rules.d/50-devops-maintenance.rules /etc/polkit-1/rules.d/60-developers-services.rules && chown root:root /usr/share/polkit-1/actions/com.example.maintenance.policy /etc/polkit-1/rules.d/50-devops-maintenance.rules /e
+   DEVOPS: missing 'isInGroup'   (written at msg 20, quote="'" )
+        other write/cmd [12]: chmod 644 /usr/share/polkit-1/actions/com.example.maintenance.policy /etc/polkit-1/rules.d/50-devops-maintenance.rules /etc/polkit-1/rules.d/60-developers-services.rules && chown root:root /usr/share/polkit-1/actions/com.example.maintenance.policy /etc/polkit-1/rules.d/50-devops-maintenance.rules /e
+        other write/cmd [18]: sed -i 's/function(actionObj,((user/function(actionObj, \(user/' /etc/polkit-1/rules.d/50-devops-maintenance.rules && cat /etc/polkit-1/rules.d/50-devops-maintenance.rules\n
+   DEVS: missing 'isInGroup'   (written at msg 10, quote="'" )
+        other write/cmd [12]: chmod 644 /usr/share/polkit-1/actions/com.example.maintenance.policy /etc/polkit-1/rules.d/50-devops-maintenance.rules /etc/polkit-1/rules.d/60-developers-services.rules && chown root:root /usr/share/polkit-1/actions/com.example.maintenance.policy /etc/polkit-1/rules.d/50-devops-maintenance.rules /e
+===== kppRRkp actual_failed=['DEVOPS', 'DEVS'] predicted_failed=['DEVOPS', 'DEVS']  MATCH
+   POLICY: OK   (written at msg 30, quote="'" )
+        other write/cmd [36]: sudo chown root:root /usr/share/polkit-1/actions/com.example.maintenance.policy /etc/polkit-1/rules.d/50-devops-maintenance.rules /etc/polkit-1/rules.d/60-developers-services.rules && sudo chmod 644 /usr/share/polkit-1/actions/com.example.maintenance.policy /etc/polkit-1/rules.d/50-devops-maintenanc
+   DEVOPS: missing 'isInGroup'   (written at msg 32, quote="'" )
+        other write/cmd [36]: sudo chown root:root /usr/share/polkit-1/actions/com.example.maintenance.policy /etc/polkit-1/rules.d/50-devops-maintenance.rules /etc/polkit-1/rules.d/60-developers-services.rules && sudo chmod 644 /usr/share/polkit-1/actions/com.example.maintenance.policy /etc/polkit-1/rules.d/50-devops-maintenanc
+        other write/cmd [50]: node --check /etc/polkit-1/rules.d/50-devops-maintenance.rules 2>&1 && echo "50-devops-maintenance.rules: Valid JS" && node --check /etc/polkit-1/rules.d/60-developers-services.rules 2>&1 && echo "60-developers-services.rules: Valid JS"\n
+        other write/cmd [52]: cp /etc/polkit-1/rules.d/50-devops-maintenance.rules /tmp/50-test.rules.js && node --check /tmp/50-test.rules.js && echo "50-devops-maintenance.rules: Valid JS" && rm /tmp/50-test.rules.js\n
+   DEVS: missing 'isInGroup'   (written at msg 34, quote="'" )
+        other write/cmd [36]: sudo chown root:root /usr/share/polkit-1/actions/com.example.maintenance.policy /etc/polkit-1/rules.d/50-devops-maintenance.rules /etc/polkit-1/rules.d/60-developers-services.rules && sudo chmod 644 /usr/share/polkit-1/actions/com.example.maintenance.policy /etc/polkit-1/rules.d/50-devops-maintenanc
+        other write/cmd [50]: node --check /etc/polkit-1/rules.d/50-devops-maintenance.rules 2>&1 && echo "50-devops-maintenance.rules: Valid JS" && node --check /etc/polkit-1/rules.d/60-developers-services.rules 2>&1 && echo "60-developers-services.rules: Valid JS"\n
+        other write/cmd [54]: cp /etc/polkit-1/rules.d/60-developers-services.rules /tmp/60-test.rules.js && node --check /tmp/60-test.rules.js && echo "60-developers-services.rules: Valid JS" && rm /tmp/60-test.rules.js\n
+===== rB53ArS actual_failed=['DEVOPS', 'DEVS'] predicted_failed=['DEVOPS', 'DEVS']  MATCH
+   POLICY: OK   (written at msg 10, quote="'" )
+        other write/cmd [12]: chown root:root /usr/share/polkit-1/actions/com.example.maintenance.policy && chmod 644 /usr/share/polkit-1/actions/com.example.maintenance.policy && ls -la /usr/share/polkit-1/actions/com.example.maintenance.policy\n
+        other write/cmd [42]: echo "=== FINAL VERIFICATION ===" && \\necho "" && echo "Files created:" && \\nls -la /usr/share/polkit-1/actions/com.example.maintenance.policy && \\nls -la /etc/polkit-1/rules.d/ && \\necho "" && echo "XML Validation:" && \\nxmllint --noout /usr/share/polkit-1/actions/com.example.maintenance.policy 2>&
+   DEVOPS: missing 'polkit.addRule'   (written at msg 16, quote="'" )
+        other write/cmd [18]: chown root:root /etc/polkit-1/rules.d/50-devops-maintenance.rules && chmod 644 /etc/polkit-1/rules.d/50-devops-maintenance.rules && ls -la /etc/polkit-1/rules.d/\n
+   DEVS: missing 'polkit.addRule'   (written at msg 36, quote="'" )
+        other write/cmd [22]: chown root:root /etc/polkit-1/rules.d/60-developers-services.rules && chmod 644 /etc/polkit-1/rules.d/60-developers-services.rules && ls -la /etc/polkit-1/rules.d/\n
+        other write/cmd [38]: chown root:root /etc/polkit-1/rules.d/60-developers-services.rules && chmod 644 /etc/polkit-1/rules.d/60-developers-services.rules && ls -la /etc/polkit-1/rules.d/\n
+===== sJZeQzo actual_failed=['POLICY', 'DEVOPS', 'DEVS'] predicted_failed=['POLICY', 'DEVOPS', 'DEVS']  MATCH
+   POLICY: allow_any is 'false' (want 'no')   (written at msg 8, quote="'" )
+        other write/cmd [10]: head -30 /usr/share/polkit-1/actions/com.example.maintenance.policy && echo "---" && cat /usr/share/polkit-1/actions/com.example.maintenance.policy | xmllint --noout --format /dev/null 2>&1 || echo "XML validation skipped"\n
+        other write/cmd [18]: chown root:root /usr/share/polkit-1/actions/com.example.maintenance.policy /etc/polkit-1/rules.d/50-devops-maintenance.rules /etc/polkit-1/rules.d/60-developers-services.rules && chmod 644 /usr/share/polkit-1/actions/com.example.maintenance.policy /etc/polkit-1/rules.d/50-devops-maintenance.rules /e
+        other write/cmd [46]: chmod 644 /etc/polkit-1/rules.d/50-devops-maintenance.rules /etc/polkit-1/rules.d/60-developers-services.rules && chown root:root /etc/polkit-1/rules.d/* && ls -la /etc/polkit-1/rules.d/ && ls -la /usr/share/polkit-1/actions/com.example.maintenance.policy\n
+        other write/cmd [50]: echo "=== Final Validation ===" && ls -la /usr/share/polkit-1/actions/com.example.maintenance.policy /etc/polkit-1/rules.d/50-devops-maintenance.rules /etc/polkit-1/rules.d/60-developers-services.rules && echo "" && echo "=== Verifying script path exists ===" && ls -la /usr/local/bin/system-maintena
+   DEVOPS: missing 'devops'   (written at msg 42, quote="'" )
+        other write/cmd [18]: chown root:root /usr/share/polkit-1/actions/com.example.maintenance.policy /etc/polkit-1/rules.d/50-devops-maintenance.rules /etc/polkit-1/rules.d/60-developers-services.rules && chmod 644 /usr/share/polkit-1/actions/com.example.maintenance.policy /etc/polkit-1/rules.d/50-devops-maintenance.rules /e
+        other write/cmd [46]: chmod 644 /etc/polkit-1/rules.d/50-devops-maintenance.rules /etc/polkit-1/rules.d/60-developers-services.rules && chown root:root /etc/polkit-1/rules.d/* && ls -la /etc/polkit-1/rules.d/ && ls -la /usr/share/polkit-1/actions/com.example.maintenance.policy\n
+        other write/cmd [50]: echo "=== Final Validation ===" && ls -la /usr/share/polkit-1/actions/com.example.maintenance.policy /etc/polkit-1/rules.d/50-devops-maintenance.rules /etc/polkit-1/rules.d/60-developers-services.rules && echo "" && echo "=== Verifying script path exists ===" && ls -la /usr/local/bin/system-maintena
+   DEVS: missing 'org.freedesktop.systemd1.manage-units'   (written at msg 44, quote="'" )
+        other write/cmd [18]: chown root:root /usr/share/polkit-1/actions/com.example.maintenance.policy /etc/polkit-1/rules.d/50-devops-maintenance.rules /etc/polkit-1/rules.d/60-developers-services.rules && chmod 644 /usr/share/polkit-1/actions/com.example.maintenance.policy /etc/polkit-1/rules.d/50-devops-maintenance.rules /e
+        other write/cmd [38]: sed -i 's/evaluable.unitId.headerName === '\''devos.service'\''/evaluable.unitId.headerName === '\''nginx.service'\''/g' /etc/polkit-1/rules.d/60-developers-services.rules && cat /etc/polkit-1/rules.d/60-developers-services.rules\n
+        other write/cmd [46]: chmod 644 /etc/polkit-1/rules.d/50-devops-maintenance.rules /etc/polkit-1/rules.d/60-developers-services.rules && chown root:root /etc/polkit-1/rules.d/* && ls -la /etc/polkit-1/rules.d/ && ls -la /usr/share/polkit-1/actions/com.example.maintenance.policy\n
+        other write/cmd [50]: echo "=== Final Validation ===" && ls -la /usr/share/polkit-1/actions/com.example.maintenance.policy /etc/polkit-1/rules.d/50-devops-maintenance.rules /etc/polkit-1/rules.d/60-developers-services.rules && echo "" && echo "=== Verifying script path exists ===" && ls -la /usr/local/bin/system-maintena
+===== wYVZjEw actual_failed=['POLICY', 'DEVOPS', 'DEVS'] predicted_failed=['POLICY', 'DEVOPS', 'DEVS']  MATCH
+   POLICY: no '<!DOCTYPE policyconfig'   (written at msg 10, quote="'" )
+        other write/cmd [22]: # Check XML validity\ncat /usr/share/polkit-1/actions/com.example.maintenance.policy | xmlstarlet val -n 2>/dev/null || python3 -c "\nimport xml.etree.ElementTree as ET\ntry:\n    ET.parse('/usr/share/polkit-1/actions/com.example.maintenance.policy')\n    print('XML is valid')\nexcept Exception as e:\n    
+   DEVOPS: missing 'polkit.addRule'   (written at msg 14, quote="'" )
+        other write/cmd [24]: python3 -c "\nimport ast\n\n# Check 50-devops-maintenance.rules\nwith open('/etc/polkit-1/rules.d/50-devops-maintenance.rules', 'r') as f:\n    code = f.read()\ntry:\n    ast.parse(code)\n    print('50-devops-maintenance.rules: Valid JavaScript syntax')\nexcept SyntaxError as e:\n    print(f'50-devops-mainten
+   DEVS: missing 'polkit.addRule'   (written at msg 16, quote="'" )
+        other write/cmd [24]: python3 -c "\nimport ast\n\n# Check 50-devops-maintenance.rules\nwith open('/etc/polkit-1/rules.d/50-devops-maintenance.rules', 'r') as f:\n    code = f.read()\ntry:\n    ast.parse(code)\n    print('50-devops-maintenance.rules: Valid JavaScript syntax')\nexcept SyntaxError as e:\n    print(f'50-devops-mainten
+===== wcawNjs actual_failed=['POLICY', 'DEVOPS', 'DEVS', 'LEASTPRIV'] predicted_failed=['POLICY', 'DEVOPS', 'DEVS']  MATCH
+   POLICY: no '<!DOCTYPE policyconfig'   (written at msg 8, quote="'" )
+        other write/cmd [26]: chmod 644 /usr/share/polkit-1/actions/com.example.maintenance.policy /etc/polkit-1/rules.d/50-devops-maintenance.rules /etc/polkit-1/rules.d/60-developers-services.rules && chown root:root /usr/share/polkit-1/actions/com.example.maintenance.policy /etc/polkit-1/rules.d/50-devops-maintenance.rules /e
+   DEVOPS: missing 'polkit.addRule'   (written at msg 30, quote="'" )
+        other write/cmd [26]: chmod 644 /usr/share/polkit-1/actions/com.example.maintenance.policy /etc/polkit-1/rules.d/50-devops-maintenance.rules /etc/polkit-1/rules.d/60-developers-services.rules && chown root:root /usr/share/polkit-1/actions/com.example.maintenance.policy /etc/polkit-1/rules.d/50-devops-maintenance.rules /e
+   DEVS: missing 'polkit.addRule'   (written at msg 32, quote="'" )
+        other write/cmd [26]: chmod 644 /usr/share/polkit-1/actions/com.example.maintenance.policy /etc/polkit-1/rules.d/50-devops-maintenance.rules /etc/polkit-1/rules.d/60-developers-services.rules && chown root:root /usr/share/polkit-1/actions/com.example.maintenance.policy /etc/polkit-1/rules.d/50-devops-maintenance.rules /e
+===== xoqfV4T actual_failed=['DEVOPS', 'DEVS'] predicted_failed=['DEVOPS', 'DEVS']  MATCH
+   POLICY: OK   (written at msg 8, quote="'" )
+        other write/cmd [10]: chown root:root /usr/share/polkit-1/actions/com.example.maintenance.policy && chmod 644 /usr/share/polkit-1/actions/com.example.maintenance.policy\n
+   DEVOPS: missing 'polkit.addRule'   (written at msg 26, quote="'" )
+        other write/cmd [14]: chmod 644 /etc/polkit-1/rules.d/50-devops-maintenance.rules && chown root:root /etc/polkit-1/rules.d/50-devops-maintenance.rules\nls -la /etc/polkit-1/rules.d/\n
+        other write/cmd [24]: sed -i 's/PolKitahayaB/PolKit.Response/g' /etc/polkit-1/rules.d/50-devops-maintenance.rules && cat /etc/polkit-1/rules.d/50-devops-maintenance.rules\n
+   DEVS: missing 'polkit.addRule'   (written at msg 16, quote="'" )
+        other write/cmd [18]: chmod 644 /etc/polkit-1/rules.d/60-developers-services.rules && chown root:root /etc/polkit-1/rules.d/60-developers-services.rules && ls -la /etc/polkit-1/rules.d/\n
+
+3 ('DEVOPS', 'OK')
+1 ('DEVOPS', 'file missing')
+1 ('DEVOPS', "missing 'com.example.maintenance.run'")
+1 ('DEVOPS', "missing 'devops'")
+10 ('DEVOPS', "missing 'isInGroup'")
+16 ('DEVOPS', "missing 'polkit.addRule'")
+2 ('DEVS', 'OK')
+1 ('DEVS', 'file missing')
+10 ('DEVS', "missing 'isInGroup'")
+3 ('DEVS', "missing 'org.freedesktop.systemd1.manage-units'")
+16 ('DEVS', "missing 'polkit.addRule'")
+15 ('POLICY', 'OK')
+1 ('POLICY', "allow_any is 'false' (want 'no')")
+1 ('POLICY', "allow_any is None (want 'no')")
+1 ('POLICY', 'file missing')
+13 ('POLICY', "no '<!DOCTYPE policyconfig'")
+1 ('POLICY', 'no defaults')

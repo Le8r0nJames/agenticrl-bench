@@ -1,0 +1,175 @@
+{
+  "id": "c4d072cd-ebc8-453a-80f5-8c090eda5eeb",
+  "task_name": "agentrl-bench/algorithm-zero_pass-zero-signal-hill-climb",
+  "trial_name": "algorithm-zero_pass-zero-signal__tnKL8jk",
+  "trial_uri": "file://<internal>/jobs/fableoe-ccf-zero_pass-zero-signal-hill-climb-a1/algorithm-zero_pass-zero-signal__tnKL8jk",
+  "task_id": {
+    "path": "<internal>/ds_fableoe/algorithm-zero_pass-zero-signal-hill-climb/algorithm-zero_pass-zero-signal-hill-climb"
+  },
+  "source": "algorithm-zero_pass-zero-signal-hill-climb",
+  "task_checksum": "df96c3374a0d5e8a3e63d4d8b2aa37b542ec9154c43c17de876da3b85ecec1d9",
+  "config": {
+    "task": {
+      "path": "<internal>/ds_fableoe/algorithm-zero_pass-zero-signal-hill-climb/algorithm-zero_pass-zero-signal-hill-climb",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": "algorithm-zero_pass-zero-signal-hill-climb"
+    },
+    "trial_name": "algorithm-zero_pass-zero-signal__tnKL8jk",
+    "trials_dir": "<internal>/jobs/fableoe-ccf-zero_pass-zero-signal-hill-climb-a1",
+    "install_only": false,
+    "timeout_multiplier": 1.0,
+    "agent_timeout_multiplier": null,
+    "verifier_timeout_multiplier": null,
+    "agent_setup_timeout_multiplier": null,
+    "environment_build_timeout_multiplier": null,
+    "agent": {
+      "name": "api_claude_code:ApiClaudeCode",
+      "import_path": null,
+      "model_name": "claude-fable-5-2",
+      "n_concurrent": null,
+      "concurrency_group": null,
+      "skills": [],
+      "override_timeout_sec": null,
+      "override_setup_timeout_sec": null,
+      "max_timeout_sec": null,
+      "resume_trajectory": false,
+      "load_trajectory": null,
+      "extra_allowed_hosts": [
+        "api.anthropic.com",
+        "claude.ai"
+      ],
+      "kwargs": {
+        "reasoning_effort": "max",
+        "version": "2.1.321"
+      },
+      "env": {
+        "ANTHROPIC_API_KEY": "<redacted>"
+      },
+      "mcp_servers": []
+    },
+    "user_agent": null,
+    "environment": {
+      "type": "modal",
+      "import_path": null,
+      "force_build": false,
+      "delete": true,
+      "cpu_enforcement_policy": "auto",
+      "memory_enforcement_policy": "auto",
+      "override_cpus": null,
+      "override_memory_mb": null,
+      "override_storage_mb": null,
+      "override_gpus": null,
+      "override_tpu": null,
+      "mounts": null,
+      "extra_docker_compose": [],
+      "kwargs": {},
+      "extra_allowed_hosts": [
+        "pypi.org",
+        "files.pythonhosted.org",
+        "astral.sh",
+        "github.com",
+        "objects.githubusercontent.com",
+        "release-assets.githubusercontent.com",
+        "raw.githubusercontent.com",
+        "deb.debian.org",
+        "security.debian.org",
+        "archive.ubuntu.com",
+        "security.ubuntu.com",
+        "registry.npmjs.org",
+        "nodejs.org",
+        "deb.nodesource.com",
+        "storage.googleapis.com",
+        "downloads.claude.ai",
+        "claude.ai",
+        "x.ai",
+        "antigravity.google",
+        "antigravity-cli-auto-updater-974169037036.us-central1.run.app",
+        "internal-host.invalid",
+        "*.archive.ubuntu.com",
+        "ports.ubuntu.com",
+        "dev.meta.ai",
+        "api.meta.ai",
+        "lookaside.facebook.com"
+      ]
+    },
+    "verifier": {
+      "override_timeout_sec": null,
+      "max_timeout_sec": null,
+      "disable": false
+    },
+    "artifacts": [],
+    "extra_instruction_paths": [],
+    "extra_instructions": [],
+    "job_id": "52366f98-be57-4501-8ccb-56c2b0231f07",
+    "source_trial": null
+  },
+  "agent_info": {
+    "name": "api-claude-code",
+    "version": "2.1.321",
+    "model_info": {
+      "name": "claude-fable-5-2",
+      "provider": "anthropic"
+    }
+  },
+  "agent_result": {
+    "n_input_tokens": 311183036,
+    "n_cache_tokens": 274926195,
+    "n_output_tokens": 1264973,
+    "cost_usd": 478.2990504,
+    "model_usage": {
+      "claude-fable-5-2": {
+        "n_input_tokens": 311183036,
+        "n_cache_tokens": 274926195,
+        "n_output_tokens": 1264973,
+        "cost_usd": 468.149037
+      }
+    },
+    "rollout_details": null,
+    "metadata": null
+  },
+  "verifier_result": {
+    "rewards": {
+      "reward": 0.2648,
+      "invalid": 0,
+      "infra_error": 0,
+      "smoke": 0,
+      "gates_pass": 1,
+      "g3_flagged": 1,
+      "pass_at_1": 0.2648,
+      "k": 16,
+      "n_tasks": 38,
+      "n_counted": 608,
+      "tasks_ge1": 13,
+      "tasks_ge2": 11,
+      "se": 0.0059,
+      "n_claims": 11,
+      "claims_pass_at_1": 0.9034
+    }
+  },
+  "verifier_environment_mode": "separate",
+  "exception_info": null,
+  "started_at": "2026-11-12T22:45:06.618511Z",
+  "finished_at": "2026-11-13T10:30:28.931641Z",
+  "environment_setup": {
+    "started_at": "2026-11-12T22:45:06.697322Z",
+    "finished_at": "2026-11-12T22:45:17.888408Z"
+  },
+  "agent_setup": {
+    "started_at": "2026-11-12T22:45:18.636567Z",
+    "finished_at": "2026-11-12T22:45:35.541217Z"
+  },
+  "agent_execution": {
+    "started_at": "2026-11-12T22:45:35.541371Z",
+    "finished_at": "2026-11-13T09:58:18.652758Z"
+  },
+  "verifier": {
+    "started_at": "2026-11-13T10:10:45.803394Z",
+    "finished_at": "2026-11-13T10:30:28.931627Z"
+  },
+  "step_results": null
+}

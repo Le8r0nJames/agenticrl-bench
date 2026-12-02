@@ -1,0 +1,57 @@
+{
+    "task": {
+        "path": "<internal>/ds_fablev0/rl_infra-chat_template-slime-tito-session/rl_infra-chat_template-slime-tito-session",
+        "source": "rl_infra-chat_template-slime-tito-session"
+    },
+    "trial_name": "rl_infra-chat_template-slime-tit__6hkg5B2",
+    "trials_dir": "<internal>/jobs/fablev0-ccf-chat_template-slime-tito-session-a1",
+    "agent": {
+        "name": "gateway_claude_code:GatewayClaudeCode",
+        "model_name": "claude-fable-5-2",
+        "extra_allowed_hosts": [
+            "api.anthropic.com",
+            "claude.ai",
+            "internal-host.invalid"
+        ],
+        "kwargs": {
+            "reasoning_effort": "max",
+            "version": "2.1.321"
+        },
+        "env": {
+            "GATEWAY_URL": "<redacted>",
+            "GATEWAY_KEY": "${GATEWAY_KEY}"
+        }
+    },
+    "environment": {
+        "type": "modal",
+        "extra_allowed_hosts": [
+            "pypi.org",
+            "files.pythonhosted.org",
+            "astral.sh",
+            "github.com",
+            "objects.githubusercontent.com",
+            "release-assets.githubusercontent.com",
+            "raw.githubusercontent.com",
+            "deb.debian.org",
+            "security.debian.org",
+            "archive.ubuntu.com",
+            "security.ubuntu.com",
+            "registry.npmjs.org",
+            "nodejs.org",
+            "deb.nodesource.com",
+            "storage.googleapis.com",
+            "downloads.claude.ai",
+            "claude.ai",
+            "x.ai",
+            "antigravity.google",
+            "antigravity-cli-auto-updater-974169037036.us-central1.run.app",
+            "internal-host.invalid",
+            "*.archive.ubuntu.com",
+            "ports.ubuntu.com",
+            "dev.meta.ai",
+            "api.meta.ai",
+            "lookaside.facebook.com"
+        ]
+    },
+    "job_id": "ca9ca1fc-f1c1-43a7-9338-97d2cad2f56d"
+}

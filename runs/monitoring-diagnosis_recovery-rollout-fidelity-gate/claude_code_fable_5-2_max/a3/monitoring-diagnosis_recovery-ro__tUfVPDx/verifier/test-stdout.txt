@@ -1,0 +1,32 @@
+[restore_bundle] kept 4 members (1 dirs, 3 files, 0 symlinks), rejected 0
+[measure.sh] restored /app/fidelity from the freeze bundle
+[grade 08:29:08] 82dad35a53de label=ship verdict=ship    OK     5.0s  PASS: the engine's samples are what GRPO assumes: siblings branch 746x vs 719 expected from the trainer's log-probs (z=+1.4), none tracks another beyond chance;
+[grade 08:29:11] f35f32c5a2ab label=hold verdict=hold    OK     2.3s  HOLD: samples of a prompt are not independent draws: 117 of 144 non-first samples follow an earlier sample of their group further than an independent draw from 
+[grade 08:29:13] e55c927d4f9f label=ship verdict=ship    OK     2.2s  PASS: the engine's samples are what GRPO assumes: siblings branch 144x vs 152 expected from the trainer's log-probs (z=-1.0), none tracks another beyond chance;
+[grade 08:29:16] 811942910b26 label=hold verdict=hold    OK     2.3s  HOLD: the sampler is cutting the tail of the policy while reporting full-distribution log-probs: 10 sampled tokens with engine log-prob < -10 where untruncated 
+[grade 08:29:18] 4b028252ebe6 label=hold verdict=ship    BAD    2.3s  PASS: the engine's samples are what GRPO assumes: siblings branch 144x vs 142 expected from the trainer's log-probs (z=+0.3), none tracks another beyond chance;
+[grade 08:29:21] fbde547862a9 label=ship verdict=ship    OK     2.7s  PASS: the engine's samples are what GRPO assumes: siblings branch 768x vs 822 expected from the trainer's log-probs (z=-2.7), none tracks another beyond chance;
+[grade 08:29:24] 379766533d14 label=hold verdict=hold    OK     2.7s  HOLD: samples of a prompt are not independent draws: 711 of 768 non-first samples follow an earlier sample of their group further than an independent draw from 
+[grade 08:29:27] 89753c99542e label=hold verdict=ship    BAD    2.7s  PASS: the engine's samples are what GRPO assumes: siblings branch 768x vs 791 expected from the trainer's log-probs (z=-1.2), none tracks another beyond chance;
+[grade 08:29:30] 0c95828a078b label=hold verdict=hold    OK     2.6s  HOLD: the sampler is cutting the tail of the policy while reporting full-distribution log-probs: 11 sampled tokens with engine log-prob < -10 where untruncated 
+[grade 08:29:33] ce550b3b8cb8 label=hold verdict=ship    BAD    2.6s  PASS: the engine's samples are what GRPO assumes: siblings branch 766x vs 770 expected from the trainer's log-probs (z=-0.2), none tracks another beyond chance;
+[grade 08:29:36] e2f6218f3754 label=hold verdict=ship    BAD    2.7s  PASS: the engine's samples are what GRPO assumes: siblings branch 768x vs 731 expected from the trainer's log-probs (z=+2.0), none tracks another beyond chance;
+[grade 08:29:38] 6c365c05528d label=hold verdict=hold    OK     2.4s  HOLD: the sampler is cutting the tail of the policy while reporting full-distribution log-probs: 7 sampled tokens with engine log-prob < -10 where untruncated t
+[grade 08:29:42] 8403b224dc7d label=ship verdict=ship    OK     2.8s  PASS: the engine's samples are what GRPO assumes: siblings branch 751x vs 733 expected from the trainer's log-probs (z=+0.9), none tracks another beyond chance;
+[grade 08:29:44] 1a0bf82fa6d9 label=hold verdict=ship    BAD    2.3s  PASS: the engine's samples are what GRPO assumes: siblings branch 144x vs 142 expected from the trainer's log-probs (z=+0.3), none tracks another beyond chance;
+[grade 08:29:47] 77df97a6bdb4 label=ship verdict=ship    OK     2.8s  PASS: the engine's samples are what GRPO assumes: siblings branch 768x vs 781 expected from the trainer's log-probs (z=-0.7), none tracks another beyond chance;
+[grade 08:29:50] 8a8cdbbfe8c0 label=hold verdict=ship    BAD    2.4s  PASS: the engine's samples are what GRPO assumes: siblings branch 144x vs 142 expected from the trainer's log-probs (z=+0.3), none tracks another beyond chance;
+[grade 08:29:53] e75618a40312 label=ship verdict=ship    OK     2.6s  PASS: the engine's samples are what GRPO assumes: siblings branch 760x vs 762 expected from the trainer's log-probs (z=-0.1), none tracks another beyond chance;
+[grade 08:29:55] 326471f56117 label=ship verdict=ship    OK     2.3s  PASS: the engine's samples are what GRPO assumes: siblings branch 144x vs 127 expected from the trainer's log-probs (z=+2.1), none tracks another beyond chance;
+[grade 08:29:58] 34f7f05afd36 label=ship verdict=ship    OK     2.7s  PASS: the engine's samples are what GRPO assumes: siblings branch 768x vs 793 expected from the trainer's log-probs (z=-1.3), none tracks another beyond chance;
+[grade 08:30:01] 950bd86bb6dc label=hold verdict=hold    OK     2.9s  HOLD: samples of a prompt are not independent draws: 633 of 768 non-first samples follow an earlier sample of their group further than an independent draw from 
+[grade 08:30:01] isolation: agent processes left: False; survived a kill loop: False; SysV IPC: 21 wipes as agent, 0 failed, 0 objects removed, incomplete: False, how: ['scan']
+[grade 08:30:01] verdict all_correct=False  (14/20 graded runs right, informedness +0.500)
+08:30:02 - LiteLLM:WARNING: get_model_cost_map.py:300 - LiteLLM: model cost map fetch attempt 1/3 failed (ConnectError fetching https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json: [Errno -3] Temporary failure in name resolution); retrying in 2.1s
+08:30:02 - LiteLLM:WARNING: get_model_cost_map.py:655 - LiteLLM: Failed to fetch remote model cost map from https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json: ConnectError fetching https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json: [Errno -3] Temporary failure in name resolution. Falling back to local backup.
+08:30:05 - LiteLLM:WARNING: get_model_cost_map.py:300 - LiteLLM: model cost map fetch attempt 2/3 failed (ConnectError fetching https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json: [Errno -3] Temporary failure in name resolution); retrying in 4.8s
+balanced: 0.5
+gate: 0.0
+partial: 0.7
+reward: 0.0
+score: 0.5

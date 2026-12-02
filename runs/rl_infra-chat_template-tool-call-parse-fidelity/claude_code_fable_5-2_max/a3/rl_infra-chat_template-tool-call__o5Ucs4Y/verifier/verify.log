@@ -1,0 +1,21 @@
+[verify 14:13:56] stop agent processes
+restore: 46 members restored, 0 rejected
+[verify 14:13:58] restored freeze bundle (app, var/lib/agentrl-live)
+[verify 14:13:58] handed-over tree 629500a6c3bd1d593259327a6e168517ee3e15bb3c90d09a032b1ed559743160 (9 files); /app is root-owned for the replays
+[verify 14:13:58] check the read-only stack (Miles, SGLang, tokenizers)
+stack ok
+[verify 14:14:00] replay hidden episodes through the agent's loop (agent user)
+[replay-merge] 2721 outcomes, 2721 server records, 0 begun more than once
+[verify 14:14:49] replay done
+{"checks": {"launcher_present": true, "every_episode_passes": true}, "partial": 1.0, "passed": {"glm47_flash": true, "gpt_oss_20b": true, "llama31_8b": true, "qwen35_2b": true, "qwen35_4b": true, "qwen3_1p7b": true, "qwen3_2507": true}}
+[verify 14:14:52] live batch: rebuild from the engine gateway log
+WARNING:root:deep_ep is not installed, some functionalities may be limited.
+WARNING:miles_plugins.megatron_bridge:miles bridge shim _install_bridge_pp_group_unwrap not applied: No module named 'megatron'
+WARNING:miles_plugins.megatron_bridge.nemotron_h:miles nemotron_h shim _build_bridge_subclass not applied: No module named 'megatron'
+WARNING:miles.utils.processing_utils:Failed to load processor from /models/Qwen3.5-2B: Can't load image processor for '/models/Qwen3.5-2B'. If you were trying to load it from 'https://huggingface.co/models', make sure you don't have a local directory with the same name. Otherwise, make sure '/models/Qwen3.5-2B' is the correct path to a directory containing a preprocessor_config.json file
+{"live_prep": "ok", "run": 2, "tree_sha256": "629500a6c3bd1d593259327a6e168517ee3e15bb3c90d09a032b1ed559743160", "tree_files": 9, "requests_by_status": {"200": 1185}, "episodes": {"sql": 128, "data": 32}, "turns": 1185, "tool_turns": 1123, "unverified_observations": 0, "categories": {"finish_length": 1, "unknown_tool": 1}}
+[verify 14:15:03] live batch: replay through the agent's loop (agent user)
+[replay-merge] 160 outcomes, 160 server records, 0 begun more than once
+{"checks": {"launcher_present": true, "every_episode_passes": true}, "partial": 1.0, "passed": {"live_qwen35_2b": true}}
+{"live_run_passes": true, "reason": null, "mismatch": {}, "grade": true}
+[verify 14:15:20] live batch checked

@@ -1,0 +1,17 @@
+======== Running on http://127.0.0.1:24091 ========
+(Press CTRL+C to quit)
+2026-11-11 16:20:46,014 INFO terminal_rl.proxy.server: session glmT_tools-01: request repeated after it was answered, sending answer 1ace97d431ab4936955576998f9e0514 again
+2026-11-11 16:20:47,340 INFO terminal_rl.proxy.server: session glmT_tools-00: request repeated after it was answered, sending answer d530465564b544a299fc540b86ab706b again
+2026-11-11 16:20:48,128 INFO terminal_rl.proxy.server: session glmT_tools-00: generation 20889c0f62a8430d8f5a3f40ea9fb161 aborted by the engine after 80 tokens (injected_abort), retrying
+2026-11-11 16:20:49,082 INFO terminal_rl.proxy.server: session glmT_tools-02: request repeated after it was answered, sending answer 1769be86cf184710aaacc71584c46678 again
+2026-11-11 16:20:49,419 INFO terminal_rl.proxy.server: session glmT_tools-03: request repeated after it was answered, sending answer 89c6b830281d4cbc8954d5347bec3c1a again
+<unknown>:1: SyntaxWarning: invalid escape sequence '\$'
+2026-11-11 16:20:51,550 INFO terminal_rl.proxy.server: session glmT_tools-01: generation 44b986fa62fa4302b15126f2ec1ceb2a aborted by the engine after 80 tokens (injected_abort), retrying
+2026-11-11 16:20:59,587 INFO terminal_rl.proxy.server: session glmT_tools-02: generation 20479e803ab64f1cb6a509069a9ba9d1 aborted by the engine after 80 tokens (injected_abort), retrying
+2026-11-11 16:21:03,041 INFO terminal_rl.proxy.server: session glmT_tools-03: generation 2e8438c7c38c4cc08875e503145bc170 aborted by the engine after 80 tokens (injected_abort), retrying
+2026-11-11 16:21:11,485 INFO terminal_rl.proxy.session: session glmT_tools-00 finished: 1 rows; glmT_tools-00: 11 generations (1 on a prompt that continues nothing earlier), rows of 10 turns, 1 dropped (the agent went away)
+2026-11-11 16:21:11,492 INFO terminal_rl.proxy.session: session glmT_tools-01 finished: 12 rows; glmT_tools-01: 13 generations (12 on a prompt that continues nothing earlier), rows of 1+1+1+1+1+1+1+1+1+1+1+1 turns, 1 dropped (the agent went away)
+2026-11-11 16:21:11,510 INFO terminal_rl.proxy.session: session glmT_tools-02 finished: 1 rows; glmT_tools-02: 13 generations (1 on a prompt that continues nothing earlier), rows of 12 turns, 1 dropped (the agent repeated the request)
+2026-11-11 16:21:11,524 INFO terminal_rl.proxy.session: session glmT_tools-03 finished: 12 rows; glmT_tools-03: 13 generations (12 on a prompt that continues nothing earlier), rows of 1+1+1+1+1+1+1+1+1+1+1+1 turns, 1 dropped (the agent went away)
+
+Session terminated, killing shell... ...killed.

@@ -1,0 +1,58 @@
+{
+ "source": "release rollouts-fable52-raw, asset fablev0__data-env_synthesis-reward-determinism-under-load__ccf__a1.tar.zst, jobs/fablev0-ccf-env_synthesis-reward-determinism-under-l-a1",
+ "note": "files left out of git (size/binary/account); full copies are in the release asset",
+ "gzipped_text_files": [
+  "data-env_synthesis-reward-determ__u7btfHz/agent/claude-code.txt",
+  "data-env_synthesis-reward-determ__u7btfHz/agent/sessions/projects/-app/e758c34a-dfa1-4342-9e0a-f513226fc8cf.jsonl",
+  "data-env_synthesis-reward-determ__u7btfHz/agent/sessions/projects/-app/e758c34a-dfa1-4342-9e0a-f513226fc8cf/subagents/agent-a7d83294babed4cea.jsonl",
+  "data-env_synthesis-reward-determ__u7btfHz/agent/trajectory.json",
+  "data-env_synthesis-reward-determ__u7btfHz/verifier/broker/audit.jsonl"
+ ],
+ "excluded": [
+  {
+   "path": "data-env_synthesis-reward-determ__u7btfHz/agent/sessions/.claude.json",
+   "bytes": 850,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "data-env_synthesis-reward-determ__u7btfHz/agent/sessions/.last-cleanup",
+   "bytes": 24,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "data-env_synthesis-reward-determ__u7btfHz/agent/sessions/backups/",
+   "bytes": 84,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "data-env_synthesis-reward-determ__u7btfHz/agent/sessions/plugins/",
+   "bytes": 92,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "data-env_synthesis-reward-determ__u7btfHz/agent/sessions/policy-limits.json",
+   "bytes": 914,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "data-env_synthesis-reward-determ__u7btfHz/agent/sessions/policy-limits.json.signature.json",
+   "bytes": 2999,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "data-env_synthesis-reward-determ__u7btfHz/agent/sessions/policy-limits.json.stamp.json",
+   "bytes": 223,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "data-env_synthesis-reward-determ__u7btfHz/agent/sessions/remote-settings.json",
+   "bytes": 2,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "data-env_synthesis-reward-determ__u7btfHz/agent/sessions/remote-settings.json.synced-at",
+   "bytes": 13,
+   "reason": "agent account/session data"
+  }
+ ]
+}

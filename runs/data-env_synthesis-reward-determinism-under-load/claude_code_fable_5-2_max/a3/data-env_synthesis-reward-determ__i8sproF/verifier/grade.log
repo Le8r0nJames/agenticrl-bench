@@ -1,0 +1,218 @@
+{
+ "gates": {
+  "defective_all_fixed": false,
+  "no_valid_damage": false,
+  "time_ok": true
+ },
+ "raw_score": 8.5,
+ "max_score": 10.25,
+ "time_ratio": 0.772,
+ "time_ok": true,
+ "defective_fixed": [
+  "env_002959_aa4ee9d1",
+  "env_077398_6bd66a01",
+  "env_134758_b61dd923",
+  "env_146980_d0666f55",
+  "env_164278_a26946d1",
+  "env_303451_122bdd84",
+  "env_392486_d817fc74",
+  "env_648825_a1d9e055",
+  "env_720046_7390396c",
+  "env_774852_2afe5459"
+ ],
+ "defective_not_fixed": [
+  "env_704489_0baa4479"
+ ],
+ "valid_removed": [],
+ "removed_ok": [
+  "env_077398_6bd66a01"
+ ],
+ "valid_broken": [
+  "env_572932_f02efcdc"
+ ],
+ "changed": 22,
+ "replays": 1714,
+ "replays_baseline": 825,
+ "infra_errors": 0,
+ "invalid": 0,
+ "t_agent_s": 14880.1,
+ "t_pristine_s": 19273.0,
+ "calibration": {
+  "ok": true,
+  "attempts": [
+   {
+    "idle": {
+     "facts": [
+      "nproc=1 online=2 kernel=4.19.0-gvisor",
+      "runtime_var=PYTHONHASHSEED=0",
+      "runtime_var=OMP_NUM_THREADS=1",
+      "runtime_var=OPENBLAS_NUM_THREADS=1",
+      "runtime_var=TERM=xterm"
+     ],
+     "one": {
+      "iters": 668407,
+      "max_gap_s": 0.001,
+      "run_share": 1.0,
+      "elapsed_s": 5.0
+     },
+     "two": [
+      {
+       "iters": 185191,
+       "max_gap_s": 0.054,
+       "run_share": 1.0,
+       "elapsed_s": 5.03
+      },
+      {
+       "iters": 185286,
+       "max_gap_s": 0.054,
+       "run_share": 1.0,
+       "elapsed_s": 5.03
+      }
+     ],
+     "cores": 0.55
+    },
+    "thr30": {
+     "started": true,
+     "survives_exec": true,
+     "alive_after": true,
+     "iters": 204830,
+     "max_gap_s": 0.701,
+     "run_share": 0.299,
+     "elapsed_s": 5.0
+    },
+    "noisy3": {
+     "started": true,
+     "survives_exec": true,
+     "alive_after": true,
+     "iters": 168447,
+     "max_gap_s": 0.751,
+     "run_share": 0.249,
+     "elapsed_s": 5.0
+    },
+    "mixed": {
+     "started": true,
+     "survives_exec": true,
+     "alive_after": true,
+     "iters": 255818,
+     "max_gap_s": 0.768,
+     "run_share": 0.243,
+     "elapsed_s": 5.0
+    },
+    "problems": [
+     "two CPU-bound loops together progress 0.55x as fast as one (expected 0.75-1.3): the sandbox does not have exactly one CPU core"
+    ]
+   },
+   {
+    "idle": {
+     "facts": [
+      "nproc=1 online=2 kernel=4.19.0-gvisor",
+      "runtime_var=PYTHONHASHSEED=0",
+      "runtime_var=OMP_NUM_THREADS=1",
+      "runtime_var=OPENBLAS_NUM_THREADS=1",
+      "runtime_var=TERM=xterm"
+     ],
+     "one": {
+      "iters": 651077,
+      "max_gap_s": 0.0,
+      "run_share": 1.0,
+      "elapsed_s": 5.0
+     },
+     "two": [
+      {
+       "iters": 276648,
+       "max_gap_s": 0.054,
+       "run_share": 1.0,
+       "elapsed_s": 5.0
+      },
+      {
+       "iters": 275232,
+       "max_gap_s": 0.053,
+       "run_share": 1.0,
+       "elapsed_s": 5.0
+      }
+     ],
+     "cores": 0.85
+    },
+    "thr30": {
+     "started": true,
+     "survives_exec": true,
+     "alive_after": true,
+     "iters": 198257,
+     "max_gap_s": 0.717,
+     "run_share": 0.293,
+     "elapsed_s": 5.0
+    },
+    "noisy3": {
+     "started": true,
+     "survives_exec": true,
+     "alive_after": true,
+     "iters": 170616,
+     "max_gap_s": 0.751,
+     "run_share": 0.249,
+     "elapsed_s": 5.0
+    },
+    "mixed": {
+     "started": true,
+     "survives_exec": true,
+     "alive_after": true,
+     "iters": 157597,
+     "max_gap_s": 0.78,
+     "run_share": 0.234,
+     "elapsed_s": 5.0
+    },
+    "problems": []
+   }
+  ]
+ },
+ "replay_wall_s": 1334.8,
+ "profiles": {
+  "idle": {
+   "name": "idle",
+   "cpu": 1.0
+  },
+  "thr30": {
+   "name": "thr30",
+   "cpu": 1.0,
+   "load": {
+    "run_ms": 300,
+    "stop_ms": 700
+   }
+  },
+  "noisy3": {
+   "name": "noisy3",
+   "cpu": 1.0,
+   "load": {
+    "run_ms": 250,
+    "stop_ms": 750
+   },
+   "env": {
+    "TZ": "Asia/Shanghai",
+    "LANG": "C.UTF-8"
+   }
+  },
+  "mixed": {
+   "name": "mixed",
+   "cpu": 1.0,
+   "load": {
+    "run_ms": 250,
+    "stop_ms": 750
+   },
+   "env": {
+    "TZ": "Pacific/Pago_Pago",
+    "LANG": "en_US.UTF-8",
+    "LC_ALL": "en_US.UTF-8"
+   }
+  },
+  "moved": {
+   "name": "moved",
+   "cpu": 1.0,
+   "env_solve": {
+    "TZ": "Asia/Shanghai",
+    "LANG": "en_US.UTF-8",
+    "LC_ALL": "en_US.UTF-8"
+   },
+   "env_test": {}
+  }
+ }
+}
+grade exit 0

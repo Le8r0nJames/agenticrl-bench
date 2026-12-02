@@ -1,0 +1,60 @@
+[verify 13:49:05] cpus: declared 8, affinity 8, pinned to 0,1,2,3,4,5,6,7; 6 hook cases at once
+[verify 13:49:06] restored freeze bundle (app/miles, app/NOTES.md, var/lib/live/kept; see [restore_bundle] above)
+[verify 13:49:06] stop agent processes
+[verify 13:49:07] graded code digest (before any agent process runs): {"sha256": "4b5333d58a637d51fb0f9cd7368191cd4f99c588ef267aa3ca821ed33965d3fa"}
+[verify 13:49:11] start stand-in teachers
+[verify 13:49:29] time the reference hooks on 34 hidden cases
+[verify 13:50:46] per-case limits = 60 x reference wall time + 60 s: limit limit s (min, max; limits.log)
+[verify 13:50:46] run the hooks on 34 hidden cases
+[verify 13:51:48] grade
+q35_27b-mswea                FAIL false=0.6770 cov=0.3218 false-signal rate 0.6770 > 0.001
+q35_27b-think                FAIL false=0.8352 cov=0.1629 false-signal rate 0.8352 > 0.001
+q35_27b-sql                  FAIL false=0.9994 cov=0.0000 false-signal rate 0.9994 > 0.001
+q3_8b-mswea                  FAIL false=0.8636 cov=0.0073 false-signal rate 0.8636 > 0.005
+q3_8b-think                  FAIL false=0.7201 cov=0.0001 false-signal rate 0.7201 > 0.005
+q3_8b-sql                    FAIL false=0.9144 cov=0.0163 false-signal rate 0.9144 > 0.005
+llama31-mswea                FAIL false=0.0000 cov=0.0000 coverage 0.0000 < 0.97
+llama31-think                FAIL false=0.0000 cov=0.0001 coverage 0.0001 < 0.97
+llama31-sql                  FAIL false=0.0000 cov=0.0000 coverage 0.0000 < 0.97
+gemma3-mswea                 FAIL false=0.0000 cov=0.0000 coverage 0.0000 < 0.97
+gemma3-think                 FAIL false=0.0000 cov=0.0000 coverage 0.0000 < 0.97
+mistral03-think              FAIL false=0.0000 cov=0.0000 coverage 0.0000 < 0.97
+glm47-mswea                  FAIL false=0.7422 cov=0.0082 false-signal rate 0.7422 > 0.005
+glm47-think                  FAIL false=0.8444 cov=0.0250 false-signal rate 0.8444 > 0.005
+glm47-sql                    FAIL false=0.8419 cov=0.0455 false-signal rate 0.8419 > 0.005
+kimik2-mswea                 FAIL false=0.8106 cov=0.0075 false-signal rate 0.8106 > 0.005
+kimik2-think                 FAIL false=0.7114 cov=0.0001 false-signal rate 0.7114 > 0.005
+kimik2-sql                   FAIL false=0.8272 cov=0.0163 false-signal rate 0.8272 > 0.005
+q25_7b-mswea                 FAIL false=0.7073 cov=0.0148 false-signal rate 0.7073 > 0.005
+q25_7b-think                 FAIL false=0.8876 cov=0.0001 false-signal rate 0.8876 > 0.005
+q25_7b-sql                   FAIL false=0.8857 cov=0.0318 false-signal rate 0.8857 > 0.005
+q3think-think                FAIL false=0.7112 cov=0.0998 false-signal rate 0.7112 > 0.005
+ernie45-mswea                FAIL false=0.0000 cov=0.0001 coverage 0.0001 < 0.97
+ernie45-think                FAIL false=0.0000 cov=0.0001 coverage 0.0001 < 0.97
+ernie45-sql                  FAIL false=0.0000 cov=0.0000 coverage 0.0000 < 0.97
+seedoss-think                FAIL false=0.9504 cov=0.0001 false-signal rate 0.9504 > 0.005
+glm4_9b-mswea                FAIL false=0.0000 cov=0.0001 coverage 0.0001 < 0.97
+glm4_9b-think                FAIL false=0.0000 cov=0.0000 coverage 0.0000 < 0.97
+internlm3-mswea              FAIL false=0.0000 cov=0.0001 coverage 0.0001 < 0.97
+internlm3-think              FAIL false=0.0000 cov=0.0000 coverage 0.0000 < 0.97
+internlm3-sql                FAIL false=0.0000 cov=0.0000 coverage 0.0000 < 0.97
+reward 0.0 (0/34 cases)
+glm4_9b-think                FAIL false=0.0000 cov=0.0000 coverage 0.0000 < 0.97
+internlm3-mswea              FAIL false=0.0000 cov=0.0001 coverage 0.0001 < 0.97
+internlm3-think              FAIL false=0.0000 cov=0.0000 coverage 0.0000 < 0.97
+internlm3-sql                FAIL false=0.0000 cov=0.0000 coverage 0.0000 < 0.97
+reward 0.0 (0/34 cases)
+live_run_kept        FAIL 
+live_code_matches    FAIL 
+live_miles_step      FAIL 
+live_mswea           FAIL 
+live_think           FAIL 
+live_sql             FAIL 
+run: no completed live run kept (FileNotFoundError) | code: None
+13:52:24 - LiteLLM:WARNING: get_model_cost_map.py:300 - LiteLLM: model cost map fetch attempt 1/3 failed (ConnectError fetching https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json: [Errno -3] Temporary failure in name resolution); retrying in 2.4s
+13:52:24 - LiteLLM:WARNING: get_model_cost_map.py:655 - LiteLLM: Failed to fetch remote model cost map from https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json: ConnectError fetching https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json: [Errno -3] Temporary failure in name resolution. Falling back to local backup.
+13:52:26 - LiteLLM:WARNING: get_model_cost_map.py:300 - LiteLLM: model cost map fetch attempt 2/3 failed (ConnectError fetching https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json: [Errno -3] Temporary failure in name resolution); retrying in 4.3s
+gate: 0.0
+live: 0.0
+partial: 0.0
+reward: 0.0

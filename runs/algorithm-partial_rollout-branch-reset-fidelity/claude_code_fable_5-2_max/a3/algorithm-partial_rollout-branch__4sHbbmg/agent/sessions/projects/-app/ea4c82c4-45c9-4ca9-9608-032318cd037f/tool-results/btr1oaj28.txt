@@ -1,0 +1,258 @@
+ 1728 build-farm/bg-services.json
+ 1392 build-farm/env-tweaks.json
+ 1475 build-farm/fg-build.json
+ 2029 config-lint/normalise.json
+ 1458 config-lint/scratch-copy.json
+ 1837 config-lint/validate-fn.json
+ 1788 data-repl/api-key.json
+ 4263 data-repl/repl-clean.json
+ 2369 data-repl/repl-sample.json
+ 3204 inventory-sync/adjust.json
+ 1977 inventory-sync/local-only.json
+ 2074 inventory-sync/reserve-retry.json
+ 3193 ledger-cli/explicit-dates.json
+ 1461 ledger-cli/fix-memo.json
+ 2056 ledger-cli/stamped.json
+ 2038 notes-api/readme-edit.json
+ 4615 notes-api/server-notes.json
+ 3815 notes-api/shell-setup.json
+ 2153 release-notes/commit-quiet.json
+ 1731 release-notes/commit-shown.json
+ 2860 release-notes/stage-only.json
+ 1726 team-share/clone-read.json
+ 2255 team-share/push-late.json
+ 1531 team-share/report-early.json
+ 5998 ticket-triage/comment-early.json
+ 1627 ticket-triage/notes-only.json
+ 2066 ticket-triage/read-only.json
+ 1492 word-count/pipeline-helpers.json
+ 1617 word-count/top-words.json
+ 2349 word-count/vocab-repl.json
+70177 total
+==============================================================================================================
+/app/buffer/build-farm/bg-services.json keys: ['created_at', 'ended_at', 'env', 'tenant', 'traj_id', 'turns']
+{'traj_id': 'build-farm/bg-services', 'env': 'build-farm', 'tenant': 't-fbcede3c1ab3', 'created_at': 1791550801.537, 'ended_at': 1791550807.469}
+  --- turn 1: keys='nohup python3 -m http.server 9000 --bind 127.0.0.1 >/dev/null 2>&1 &\n' duration=0.8 sent_at=1791550802.344 captured_at=1791550803.238 extra=[]
+  --- turn 2: keys='sleep 600 &\n' duration=0.2 sent_at=1791550804.242 captured_at=1791550804.455 extra=[]
+  --- turn 3: keys="curl -s -o /dev/null -w '%{http_code}\\n' 127.0.0.1:9000/build.sh\n" duration=0.4 sent_at=1791550805.359 captured_at=1791550805.771 extra=[]
+  --- turn 4: keys='jobs\n' duration=0.2 sent_at=1791550806.575 captured_at=1791550806.788 extra=[]
+==============================================================================================================
+/app/buffer/build-farm/env-tweaks.json keys: ['created_at', 'ended_at', 'env', 'tenant', 'traj_id', 'turns']
+{'traj_id': 'build-farm/env-tweaks', 'env': 'build-farm', 'tenant': 't-b1bb72687457', 'created_at': 1791550883.685, 'ended_at': 1791550888.95}
+  --- turn 1: keys="export OUT=/app/dist BUILD_FLAGS='-q'\n" duration=0.3 sent_at=1791550884.492 captured_at=1791550884.856 extra=[]
+  --- turn 2: keys='b() { ./build.sh "${1:-$OUT}"; }\n' duration=0.3 sent_at=1791550885.762 captured_at=1791550886.113 extra=[]
+  --- turn 3: keys='cd src && ls\n' duration=0.3 sent_at=1791550886.917 captured_at=1791550887.229 extra=[]
+  --- turn 4: keys='set -o errtrace\n' duration=0.3 sent_at=1791550888.033 captured_at=1791550888.346 extra=[]
+==============================================================================================================
+/app/buffer/build-farm/fg-build.json keys: ['created_at', 'ended_at', 'env', 'tenant', 'traj_id', 'turns']
+{'traj_id': 'build-farm/fg-build', 'env': 'build-farm', 'tenant': 't-d93a5f1c0239', 'created_at': 1791550842.626, 'ended_at': 1791550851.438}
+  --- turn 1: keys='./build.sh\n' duration=1.8 sent_at=1791550843.432 captured_at=1791550845.27 extra=[]
+  --- turn 2: keys='grep -c == dist/app.bundle\n' duration=0.3 sent_at=1791550846.274 captured_at=1791550846.587 extra=[]
+  --- turn 3: keys="echo 'contact page' > src/contact.txt && ./build.sh out2 | tail -1\n" duration=2.2 sent_at=1791550847.49 captured_at=1791550849.701 extra=[]
+  --- turn 4: keys='ls out2\n' duration=0.3 sent_at=1791550850.505 captured_at=1791550850.834 extra=[]
+==============================================================================================================
+/app/buffer/config-lint/normalise.json keys: ['created_at', 'ended_at', 'env', 'tenant', 'traj_id', 'turns']
+{'traj_id': 'config-lint/normalise', 'env': 'config-lint', 'tenant': 't-fffbce683a4b', 'created_at': 1791550924.782, 'ended_at': 1791550930.146}
+  --- turn 1: keys="grep -n '=' conf/*.ini\n" duration=0.3 sent_at=1791550925.588 captured_at=1791550925.958 extra=[]
+  --- turn 2: keys="sed -i 's/ *= */ = /' conf/*.ini && cat conf/db.ini\n" duration=0.3 sent_at=1791550926.964 captured_at=1791550927.306 extra=[]
+  --- turn 3: keys="sed -i 's/debug/info/' conf/web.ini\n" duration=0.2 sent_at=1791550928.211 captured_at=1791550928.423 extra=[]
+  --- turn 4: keys="grep -c ' = ' conf/web.ini\n" duration=0.3 sent_at=1791550929.227 captured_at=1791550929.54 extra=[]
+==============================================================================================================
+/app/buffer/config-lint/scratch-copy.json keys: ['created_at', 'ended_at', 'env', 'tenant', 'traj_id', 'turns']
+{'traj_id': 'config-lint/scratch-copy', 'env': 'config-lint', 'tenant': 't-7ef2375b0e33', 'created_at': 1791550965.862, 'ended_at': 1791550971.255}
+  --- turn 1: keys='W=$(mktemp -d /app/work.XXXXXX) && cp conf/*.ini $W/\n' duration=0.3 sent_at=1791550966.668 captured_at=1791550967.049 extra=[]
+  --- turn 2: keys='ls $W\n' duration=0.3 sent_at=1791550968.053 captured_at=1791550968.385 extra=[]
+  --- turn 3: keys="sed -i 's/workers=4/workers = 8/' $W/web.ini\n" duration=0.2 sent_at=1791550969.289 captured_at=1791550969.504 extra=[]
+  --- turn 4: keys='diff conf/web.ini $W/web.ini | wc -l\n' duration=0.3 sent_at=1791550970.308 captured_at=1791550970.621 extra=[]
+==============================================================================================================
+/app/buffer/config-lint/validate-fn.json keys: ['created_at', 'ended_at', 'env', 'tenant', 'traj_id', 'turns']
+{'traj_id': 'config-lint/validate-fn', 'env': 'config-lint', 'tenant': 't-76bd9ac0feac', 'created_at': 1791551006.93, 'ended_at': 1791551012.698}
+  --- turn 1: keys='check() { python3 -c "import configparser,sys;c=configparser.ConfigParser();c.read(sys.argv[1]);print(c.sections())" "$1"; }\n' duration=0.3 sent_at=1791551007.734 captured_at=1791551008.094 extra=[]
+  --- turn 2: keys='check conf/web.ini\n' duration=0.5 sent_at=1791551008.999 captured_at=1791551009.533 extra=[]
+  --- turn 3: keys='export CONF_DIR=/app/conf; cd conf\n' duration=0.3 sent_at=1791551010.336 captured_at=1791551010.65 extra=[]
+  --- turn 4: keys='check db.ini\n' duration=0.5 sent_at=1791551011.454 captured_at=1791551011.967 extra=[]
+==============================================================================================================
+/app/buffer/data-repl/api-key.json keys: ['created_at', 'ended_at', 'env', 'tenant', 'traj_id', 'turns']
+{'traj_id': 'data-repl/api-key', 'env': 'data-repl', 'tenant': 't-d156992275ab', 'created_at': 1791551128.725, 'ended_at': 1791551133.827}
+  --- turn 1: keys='mkdir -p conf && cd conf\n' duration=0.2 sent_at=1791551129.529 captured_at=1791551129.766 extra=[]
+  --- turn 2: keys='openssl rand -hex 16 | tee api.key\n' duration=0.3 sent_at=1791551130.57 captured_at=1791551130.889 extra=[]
+  --- turn 3: keys="chmod 600 api.key && printf 'endpoint=https://api.example.com\\nkey_file=api.key\\n' > client.ini\n" duration=0.2 sent_at=1791551131.893 captured_at=1791551132.105 extra=[]
+  --- turn 4: keys='ls; cat client.ini\n' duration=0.2 sent_at=1791551133.009 captured_at=1791551133.224 extra=[]
+==============================================================================================================
+/app/buffer/data-repl/repl-clean.json keys: ['created_at', 'ended_at', 'env', 'tenant', 'traj_id', 'turns']
+{'traj_id': 'data-repl/repl-clean', 'env': 'data-repl', 'tenant': 't-5ff73c84ceee', 'created_at': 1791551047.936, 'ended_at': 1791551057.639}
+  --- turn 1: keys='python3\n' duration=0.6 sent_at=1791551048.746 captured_at=1791551049.388 extra=[]
+  --- turn 2: keys='import csv\n' duration=0.3 sent_at=1791551050.392 captured_at=1791551050.705 extra=[]
+  --- turn 3: keys="rows = list(csv.DictReader(open('data/sales.csv')))\n" duration=0.3 sent_at=1791551051.509 captured_at=1791551051.823 extra=[]
+  --- turn 4: keys="total = round(sum(float(r['amount']) for r in rows), 2); total\n" duration=0.3 sent_at=1791551052.733 captured_at=1791551053.049 extra=[]
+  --- turn 5: keys='by_region = {}\n' duration=0.2 sent_at=1791551054.055 captured_at=1791551054.276 extra=[]
+  --- turn 6: keys="for r in rows: by_region[r['region']] = round(by_region.get(r['region'], 0) + float(r['amount']), 2)\n" duration=0.3 sent_at=1791551054.879 captured_at=1791551055.2 extra=[]
+  --- turn 7: keys='\n' duration=0.2 sent_at=1791551055.604 captured_at=1791551055.817 extra=[]
+  --- turn 8: keys='sorted(by_region.items())\n' duration=0.3 sent_at=1791551056.621 captured_at=1791551056.934 extra=[]
+==============================================================================================================
+/app/buffer/data-repl/repl-sample.json keys: ['created_at', 'ended_at', 'env', 'tenant', 'traj_id', 'turns']
+{'traj_id': 'data-repl/repl-sample', 'env': 'data-repl', 'tenant': 't-2bf57cbc608d', 'created_at': 1791551088.925, 'ended_at': 1791551095.962}
+  --- turn 1: keys='python3\n' duration=0.6 sent_at=1791551089.73 captured_at=1791551090.38 extra=[]
+  --- turn 2: keys='import csv, random\n' duration=0.3 sent_at=1791551091.283 captured_at=1791551091.599 extra=[]
+  --- turn 3: keys="rows = list(csv.DictReader(open('data/sales.csv'))); holdout = random.sample(rows, 4)\n" duration=0.3 sent_at=1791551092.403 captured_at=1791551092.715 extra=[]
+  --- turn 4: keys='len(holdout)\n' duration=0.3 sent_at=1791551093.719 captured_at=1791551094.086 extra=[]
+  --- turn 5: keys='train = [r for r in rows if r not in holdout]; len(train)\n' duration=0.3 sent_at=1791551094.929 captured_at=1791551095.258 extra=[]
+==============================================================================================================
+/app/buffer/inventory-sync/adjust.json keys: ['created_at', 'ended_at', 'env', 'tenant', 'traj_id', 'turns']
+{'traj_id': 'inventory-sync/adjust', 'env': 'inventory-sync', 'tenant': 't-233c389914b4', 'created_at': 1791551169.937, 'ended_at': 1791551177.628}
+  --- turn 1: keys='curl -s stock.internal/items; echo\n' duration=0.4 sent_at=1791551170.742 captured_at=1791551171.157 extra=[]
+  --- turn 2: keys='curl -s -X POST -d \'{"delta": -2}\' stock.internal/items/sku-1/adjust; echo\n' duration=0.4 sent_at=1791551172.361 captured_at=1791551172.776 extra=[]
+  --- turn 3: keys='curl -s -X POST -d \'{"delta": 5}\' stock.internal/items/sku-3/adjust > adj3.json\n' duration=0.4 sent_at=1791551173.779 captured_at=1791551174.192 extra=[]
+  --- turn 4: keys='curl -s -X POST -d \'{"sku": "sku-2", "qty": 3}\' stock.internal/reservations; echo\n' duration=0.4 sent_at=1791551175.096 captured_at=1791551175.509 extra=[]
+  --- turn 5: keys='curl -s stock.internal/items > after.json && cat after.json\n' duration=0.4 sent_at=1791551176.512 captured_at=1791551176.925 extra=[]
+==============================================================================================================
+/app/buffer/inventory-sync/local-only.json keys: ['created_at', 'ended_at', 'env', 'tenant', 'traj_id', 'turns']
+{'traj_id': 'inventory-sync/local-only', 'env': 'inventory-sync', 'tenant': 't-97daa0c99fdd', 'created_at': 1791551210.9, 'ended_at': 1791551216.117}
+  --- turn 1: keys='python3 -c "import csv;print(sum(int(r[\'counted\']) for r in csv.DictReader(open(\'counts.csv\'))))"\n' duration=0.4 sent_at=1791551211.706 captured_at=1791551212.124 extra=[]
+  --- turn 2: keys="awk -F, 'NR>1 && $2>10' counts.csv > big.csv && cat big.csv\n" duration=0.3 sent_at=1791551213.129 captured_at=1791551213.451 extra=[]
+  --- turn 3: keys='export SYNC_MODE=dry-run\n' duration=0.2 sent_at=1791551214.358 captured_at=1791551214.573 extra=[]
+  --- turn 4: keys='sort -t, -k2 -n counts.csv | tail -2\n' duration=0.3 sent_at=1791551215.176 captured_at=1791551215.513 extra=[]
+==============================================================================================================
+/app/buffer/inventory-sync/reserve-retry.json keys: ['created_at', 'ended_at', 'env', 'tenant', 'traj_id', 'turns']
+{'traj_id': 'inventory-sync/reserve-retry', 'env': 'inventory-sync', 'tenant': 't-2a833d22d67e', 'created_at': 1791551251.775, 'ended_at': 1791551257.6}
+  --- turn 1: keys='cd /app\n' duration=0.2 sent_at=1791551252.579 captured_at=1791551252.808 extra=[]
+  --- turn 2: keys='curl -s -X POST -d \'{"sku": "sku-4", "qty": 9}\' stock.internal/reservations; echo\n' duration=0.4 sent_at=1791551253.412 captured_at=1791551253.859 extra=[]
+  --- turn 3: keys='curl -s -X POST -d \'{"sku": "sku-4", "qty": 5}\' stock.internal/reservations | tee r1.json; echo\n' duration=0.4 sent_at=1791551254.963 captured_at=1791551255.379 extra=[]
+  --- turn 4: keys='curl -s stock.internal/reservations; echo\n' duration=0.4 sent_at=1791551256.384 captured_at=1791551256.796 extra=[]
+==============================================================================================================
+/app/buffer/ledger-cli/explicit-dates.json keys: ['created_at', 'ended_at', 'env', 'tenant', 'traj_id', 'turns']
+{'traj_id': 'ledger-cli/explicit-dates', 'env': 'ledger-cli', 'tenant': 't-01a1e09491dd', 'created_at': 1791551292.623, 'ended_at': 1791551301.03}
+  --- turn 1: keys='cd /app && ./ledger.py add 42.10 groceries --date 2026-09-03\n' duration=0.6 sent_at=1791551293.428 captured_at=1791551294.049 extra=[]
+  --- turn 2: keys='./ledger.py add 9.99 music --date 2026-09-05 && ./ledger.py add 120 power --date 2026-09-10\n' duration=0.8 sent_at=1791551295.053 captured_at=1791551295.866 extra=[]
+  --- turn 3: keys='./ledger.py list\n' duration=0.5 sent_at=1791551296.77 captured_at=1791551297.283 extra=[]
+  --- turn 4: keys='./ledger.py report --out reports/sept.tsv && cat reports/sept.tsv\n' duration=0.6 sent_at=1791551298.491 captured_at=1791551299.104 extra=[]
+  --- turn 5: keys="sed -i 's/^month/period/' reports/sept.tsv && head -2 reports/sept.tsv\n" duration=0.4 sent_at=1791551299.909 captured_at=1791551300.323 extra=[]
+==============================================================================================================
+/app/buffer/ledger-cli/fix-memo.json keys: ['created_at', 'ended_at', 'env', 'tenant', 'traj_id', 'turns']
+{'traj_id': 'ledger-cli/fix-memo', 'env': 'ledger-cli', 'tenant': 't-d359ed5be0b9', 'created_at': 1791551374.419, 'ended_at': 1791551379.382}
+  --- turn 1: keys='./ledger.py add 12 lunhc --date 2026-09-08\n' duration=0.6 sent_at=1791551375.228 captured_at=1791551375.846 extra=[]
+  --- turn 2: keys='python3 -c "import sqlite3;c=sqlite3.connect(\'data/ledger.db\');c.execute(\\"update entries set memo=\'lunch\' where memo=\'lunhc\'\\");c.commit()"\n' duration=0.5 sent_at=1791551376.85 captured_at=1791551377.363 extra=[]
+  --- turn 3: keys='./ledger.py list\n' duration=0.5 sent_at=1791551378.267 captured_at=1791551378.778 extra=[]
+==============================================================================================================
+/app/buffer/ledger-cli/stamped.json keys: ['created_at', 'ended_at', 'env', 'tenant', 'traj_id', 'turns']
+{'traj_id': 'ledger-cli/stamped', 'env': 'ledger-cli', 'tenant': 't-119c8b4a1305', 'created_at': 1791551333.395, 'ended_at': 1791551340.643}
+  --- turn 1: keys='cd /app\n' duration=0.3 sent_at=1791551334.199 captured_at=1791551334.515 extra=[]
+  --- turn 2: keys='./ledger.py add 250 rent --date 2026-09-01 --stamp\n' duration=0.6 sent_at=1791551335.118 captured_at=1791551335.732 extra=[]
+  --- turn 3: keys='./ledger.py add 31.20 internet --date 2026-09-02\n' duration=0.6 sent_at=1791551336.737 captured_at=1791551337.349 extra=[]
+  --- turn 4: keys='./ledger.py report --out reports/q3.tsv\n' duration=0.6 sent_at=1791551338.253 captured_at=1791551338.872 extra=[]
+  --- turn 5: keys='tail -n +2 reports/q3.tsv\n' duration=0.3 sent_at=1791551339.677 captured_at=1791551340.039 extra=[]
+==============================================================================================================
+/app/buffer/notes-api/readme-edit.json keys: ['created_at', 'ended_at', 'env', 'tenant', 'traj_id', 'turns']
+{'traj_id': 'notes-api/readme-edit', 'env': 'notes-api', 'tenant': 't-0cfa21ed594f', 'created_at': 1791551497.391, 'ended_at': 1791551502.646}
+  --- turn 1: keys='cat README.md\n' duration=0.3 sent_at=1791551498.197 captured_at=1791551498.528 extra=[]
+  --- turn 2: keys="echo 'Endpoints: /notes, /notes/<id>, /stats' >> README.md\n" duration=0.3 sent_at=1791551499.464 captured_at=1791551499.781 extra=[]
+  --- turn 3: keys='grep -n def server.py | head -5\n' duration=0.3 sent_at=1791551500.588 captured_at=1791551500.913 extra=[]
+  --- turn 4: keys='wc -l README.md\n' duration=0.3 sent_at=1791551501.717 captured_at=1791551502.041 extra=[]
+==============================================================================================================
+/app/buffer/notes-api/server-notes.json keys: ['created_at', 'ended_at', 'env', 'tenant', 'traj_id', 'turns']
+{'traj_id': 'notes-api/server-notes', 'env': 'notes-api', 'tenant': 't-1b2cae4e481c', 'created_at': 1791551456.401, 'ended_at': 1791551467.395}
+  --- turn 1: keys='cd /app\n' duration=0.3 sent_at=1791551457.208 captured_at=1791551457.522 extra=[]
+  --- turn 2: keys='python3 server.py > /tmp/notes.log 2>&1 &\n' duration=1.0 sent_at=1791551458.325 captured_at=1791551459.346 extra=[]
+  --- turn 3: keys='curl -s -X POST -d \'{"text": "buy milk"}\' 127.0.0.1:8080/notes; echo\n' duration=0.4 sent_at=1791551460.551 captured_at=1791551460.963 extra=[]
+  --- turn 4: keys='curl -s -X POST -d \'{"text": "call bob", "tags": ["work"]}\' 127.0.0.1:8080/notes; echo\n' duration=0.4 sent_at=1791551461.969 captured_at=1791551462.394 extra=[]
+  --- turn 5: keys='curl -s 127.0.0.1:8080/notes | python3 -m json.tool | head -20\n' duration=0.5 sent_at=1791551463.298 captured_at=1791551463.811 extra=[]
+  --- turn 6: keys='jobs; cat /tmp/notes.log\n' duration=0.3 sent_at=1791551464.916 captured_at=1791551465.347 extra=[]
+  --- turn 7: keys='curl -s -X DELETE 127.0.0.1:8080/notes/1; curl -s 127.0.0.1:8080/stats\n' duration=0.4 sent_at=1791551466.152 captured_at=1791551466.59 extra=[]
+==============================================================================================================
+/app/buffer/notes-api/shell-setup.json keys: ['created_at', 'ended_at', 'env', 'tenant', 'traj_id', 'turns']
+{'traj_id': 'notes-api/shell-setup', 'env': 'notes-api', 'tenant': 't-091f3a65d41b', 'created_at': 1791551415.436, 'ended_at': 1791551424.188}
+  --- turn 1: keys='cd /app && ls\n' duration=0.4 sent_at=1791551416.246 captured_at=1791551416.665 extra=[]
+  --- turn 2: keys='export NOTES_URL=http://127.0.0.1:8080 NOTES_USER=alice\n' duration=0.3 sent_at=1791551417.673 captured_at=1791551417.989 extra=[]
+  --- turn 3: keys="alias nt='python3 -m unittest -q tests.test_notes'\n" duration=0.3 sent_at=1791551418.793 captured_at=1791551419.104 extra=[]
+  --- turn 4: keys='post() { curl -s -X POST -d "{\\"text\\": \\"$1\\"}" $NOTES_URL/notes; echo; }\n' duration=0.3 sent_at=1791551419.709 captured_at=1791551420.024 extra=[]
+  --- turn 5: keys='mkdir -p /app/scratch && cd /app/scratch && umask 027 && touch draft.txt && ls\n' duration=0.4 sent_at=1791551420.929 captured_at=1791551421.34 extra=[]
+  --- turn 6: keys="set -o noclobber; echo 'first draft' > draft2.txt; cat draft2.txt\n" duration=0.4 sent_at=1791551422.144 captured_at=1791551422.566 extra=[]
+  --- turn 7: keys='pushd /app >/dev/null; dirs\n' duration=0.3 sent_at=1791551423.17 captured_at=1791551423.484 extra=[]
+==============================================================================================================
+/app/buffer/release-notes/commit-quiet.json keys: ['created_at', 'ended_at', 'env', 'tenant', 'traj_id', 'turns']
+{'traj_id': 'release-notes/commit-quiet', 'env': 'release-notes', 'tenant': 't-b2b436d49eec', 'created_at': 1791551579.653, 'ended_at': 1791551586.404}
+  --- turn 1: keys='git checkout -q -b release-1.4\n' duration=0.4 sent_at=1791551580.461 captured_at=1791551580.877 extra=[]
+  --- turn 2: keys="sed -i 's/1.3/1.4/' version.toml && git add version.toml\n" duration=0.3 sent_at=1791551581.681 captured_at=1791551582.009 extra=[]
+  --- turn 3: keys="git commit -qm 'bump version to 1.4'\n" duration=0.4 sent_at=1791551582.914 captured_at=1791551583.326 extra=[]
+  --- turn 4: keys="printf '\\n## 1.4\\n- offline mode\\n' >> CHANGELOG.md\n" duration=0.3 sent_at=1791551584.333 captured_at=1791551584.647 extra=[]
+  --- turn 5: keys='git status --short\n' duration=0.3 sent_at=1791551585.476 captured_at=1791551585.799 extra=[]
+==============================================================================================================
+/app/buffer/release-notes/commit-shown.json keys: ['created_at', 'ended_at', 'env', 'tenant', 'traj_id', 'turns']
+{'traj_id': 'release-notes/commit-shown', 'env': 'release-notes', 'tenant': 't-ee9e0d092793', 'created_at': 1791551620.566, 'ended_at': 1791551626.005}
+  --- turn 1: keys='git checkout -q -b hotfix\n' duration=0.3 sent_at=1791551621.375 captured_at=1791551621.69 extra=[]
+  --- turn 2: keys="echo 'fix: null sync token' >> CHANGELOG.md && git add -A\n" duration=0.3 sent_at=1791551622.395 captured_at=1791551622.707 extra=[]
+  --- turn 3: keys="git commit -m 'hotfix notes'\n" duration=0.4 sent_at=1791551623.516 captured_at=1791551623.936 extra=[]
+  --- turn 4: keys='git --no-pager log --oneline | head -2\n' duration=0.3 sent_at=1791551624.984 captured_at=1791551625.3 extra=[]
+==============================================================================================================
+/app/buffer/release-notes/stage-only.json keys: ['created_at', 'ended_at', 'env', 'tenant', 'traj_id', 'turns']
+{'traj_id': 'release-notes/stage-only', 'env': 'release-notes', 'tenant': 't-c657c0ea9934', 'created_at': 1791551538.416, 'ended_at': 1791551545.702}
+  --- turn 1: keys='git status --short && git --no-pager log --oneline | head -3\n' duration=0.4 sent_at=1791551539.222 captured_at=1791551539.757 extra=[]
+  --- turn 2: keys='git checkout -b release-1.4\n' duration=0.4 sent_at=1791551540.785 captured_at=1791551541.227 extra=[]
+  --- turn 3: keys="sed -i 's/1.3/1.4/' version.toml && cat version.toml\n" duration=0.3 sent_at=1791551542.034 captured_at=1791551542.347 extra=[]
+  --- turn 4: keys="printf '\\n## 1.4\\n- offline mode\\n' >> CHANGELOG.md && git add -A && git status --short\n" duration=0.4 sent_at=1791551543.164 captured_at=1791551543.578 extra=[]
+  --- turn 5: keys='git --no-pager diff --cached --stat\n' duration=0.4 sent_at=1791551544.583 captured_at=1791551544.997 extra=[]
+==============================================================================================================
+/app/buffer/team-share/clone-read.json keys: ['created_at', 'ended_at', 'env', 'tenant', 'traj_id', 'turns']
+{'traj_id': 'team-share/clone-read', 'env': 'team-share', 'tenant': 't-b2e8e10fbdb0', 'created_at': 1791551661.55, 'ended_at': 1791551667.526}
+  --- turn 1: keys='git clone -q /mnt/team/project.git work && ls work\n' duration=0.6 sent_at=1791551662.364 captured_at=1791551662.975 extra=[]
+  --- turn 2: keys='cp /mnt/team/docs/style.md work/ && cd work\n' duration=0.3 sent_at=1791551663.987 captured_at=1791551664.301 extra=[]
+  --- turn 3: keys='cat VERSION style.md\n' duration=0.3 sent_at=1791551665.25 captured_at=1791551665.571 extra=[]
+  --- turn 4: keys="sed -i 's/hello/hello team/' app.py && git status --short\n" duration=0.3 sent_at=1791551666.505 captured_at=1791551666.819 extra=[]
+==============================================================================================================
+/app/buffer/team-share/push-late.json keys: ['created_at', 'ended_at', 'env', 'tenant', 'traj_id', 'turns']
+{'traj_id': 'team-share/push-late', 'env': 'team-share', 'tenant': 't-b1694b123b33', 'created_at': 1791551702.52, 'ended_at': 1791551709.87}
+  --- turn 1: keys='git clone -q /mnt/team/project.git work && cd work\n' duration=0.6 sent_at=1791551703.326 captured_at=1791551703.953 extra=[]
+  --- turn 2: keys='git --no-pager log --oneline\n' duration=0.3 sent_at=1791551704.96 captured_at=1791551705.272 extra=[]
+  --- turn 3: keys="echo v2 > VERSION && git commit -qam 'bump to v2'\n" duration=0.4 sent_at=1791551706.18 captured_at=1791551706.599 extra=[]
+  --- turn 4: keys='git push -q origin main\n' duration=0.6 sent_at=1791551707.51 captured_at=1791551708.124 extra=[]
+  --- turn 5: keys='git --no-pager log --oneline | wc -l\n' duration=0.3 sent_at=1791551708.941 captured_at=1791551709.255 extra=[]
+==============================================================================================================
+/app/buffer/team-share/report-early.json keys: ['created_at', 'ended_at', 'env', 'tenant', 'traj_id', 'turns']
+{'traj_id': 'team-share/report-early', 'env': 'team-share', 'tenant': 't-d2f4c2481c0d', 'created_at': 1791551743.461, 'ended_at': 1791551748.447}
+  --- turn 1: keys="echo '# weekly' > weekly.md && echo '- shipped 1.4' >> weekly.md\n" duration=0.2 sent_at=1791551744.267 captured_at=1791551744.479 extra=[]
+  --- turn 2: keys='cp weekly.md /mnt/team/reports/weekly.md\n' duration=0.2 sent_at=1791551745.384 captured_at=1791551745.597 extra=[]
+  --- turn 3: keys='ls /mnt/team/reports\n' duration=0.2 sent_at=1791551746.602 captured_at=1791551746.815 extra=[]
+  --- turn 4: keys='rm weekly.md\n' duration=0.2 sent_at=1791551747.624 captured_at=1791551747.84 extra=[]
+==============================================================================================================
+/app/buffer/ticket-triage/comment-early.json keys: ['created_at', 'ended_at', 'env', 'tenant', 'traj_id', 'turns']
+{'traj_id': 'ticket-triage/comment-early', 'env': 'ticket-triage', 'tenant': 't-af69b70dfb40', 'created_at': 1791551784.466, 'ended_at': 1791551792.198}
+  --- turn 1: keys='curl -s tracker.internal/tickets | python3 -m json.tool | head -30\n' duration=0.5 sent_at=1791551785.298 captured_at=1791551785.82 extra=[]
+  --- turn 2: keys='curl -s -X POST -d \'{"body": "repro on Safari 17"}\' tracker.internal/tickets/T-101/comments; echo\n' duration=0.4 sent_at=1791551787.224 captured_at=1791551787.638 extra=[]
+  --- turn 3: keys='curl -s -X POST -d \'{"label": "frontend"}\' tracker.internal/tickets/T-104/labels >/dev/null\n' duration=0.4 sent_at=1791551788.642 captured_at=1791551789.054 extra=[]
+  --- turn 4: keys="echo 'T-101 frontend, T-104 frontend' >> TRIAGE.md\n" duration=0.3 sent_at=1791551789.958 captured_at=1791551790.274 extra=[]
+  --- turn 5: keys='curl -s -X POST tracker.internal/tickets/T-103/close; echo\n' duration=0.4 sent_at=1791551791.078 captured_at=1791551791.494 extra=[]
+==============================================================================================================
+/app/buffer/ticket-triage/notes-only.json keys: ['created_at', 'ended_at', 'env', 'tenant', 'traj_id', 'turns']
+{'traj_id': 'ticket-triage/notes-only', 'env': 'ticket-triage', 'tenant': 't-8c6759a7f26b', 'created_at': 1791551866.587, 'ended_at': 1791551871.079}
+  --- turn 1: keys='cat TRIAGE.md\n' duration=0.3 sent_at=1791551867.396 captured_at=1791551867.721 extra=[]
+  --- turn 2: keys="mkdir -p notes && echo 'login: check cookie SameSite' > notes/T-101.txt\n" duration=0.3 sent_at=1791551868.725 captured_at=1791551869.051 extra=[]
+  --- turn 3: keys="echo 'export: empty when filter has unicode' > notes/T-102.txt && ls notes\n" duration=0.3 sent_at=1791551869.955 captured_at=1791551870.275 extra=[]
+==============================================================================================================
+/app/buffer/ticket-triage/read-only.json keys: ['created_at', 'ended_at', 'env', 'tenant', 'traj_id', 'turns']
+{'traj_id': 'ticket-triage/read-only', 'env': 'ticket-triage', 'tenant': 't-04359fd32200', 'created_at': 1791551825.638, 'ended_at': 1791551831.754}
+  --- turn 1: keys="curl -s 'tracker.internal/tickets?status=open' > open.json && wc -c open.json\n" duration=0.5 sent_at=1791551826.445 captured_at=1791551826.965 extra=[]
+  --- turn 2: keys='python3 -c "import json;print(len(json.load(open(\'open.json\'))))"\n' duration=0.4 sent_at=1791551827.969 captured_at=1791551828.396 extra=[]
+  --- turn 3: keys='curl -s tracker.internal/tickets/T-105 > t105.json; grep -c Slow t105.json\n' duration=0.4 sent_at=1791551829.3 captured_at=1791551829.713 extra=[]
+  --- turn 4: keys="echo 'T-105: perf, needs index' >> TRIAGE.md && tail -1 TRIAGE.md\n" duration=0.3 sent_at=1791551830.716 captured_at=1791551831.05 extra=[]
+==============================================================================================================
+/app/buffer/word-count/pipeline-helpers.json keys: ['created_at', 'ended_at', 'env', 'tenant', 'traj_id', 'turns']
+{'traj_id': 'word-count/pipeline-helpers', 'env': 'word-count', 'tenant': 't-8531a181f8cb', 'created_at': 1791551948.579, 'ended_at': 1791551953.811}
+  --- turn 1: keys='top() { ./wc.py "${1:-docs}" | head -n "${2:-3}"; }\n' duration=0.3 sent_at=1791551949.383 captured_at=1791551949.717 extra=[]
+  --- turn 2: keys='export LC_ALL=C DOCS=/app/docs\n' duration=0.3 sent_at=1791551950.621 captured_at=1791551950.958 extra=[]
+  --- turn 3: keys='cd docs && shopt -s extglob\n' duration=0.3 sent_at=1791551951.762 captured_at=1791551952.09 extra=[]
+  --- turn 4: keys="alias t3='top /app/docs 3'\n" duration=0.3 sent_at=1791551952.893 captured_at=1791551953.208 extra=[]
+==============================================================================================================
+/app/buffer/word-count/top-words.json keys: ['created_at', 'ended_at', 'env', 'tenant', 'traj_id', 'turns']
+{'traj_id': 'word-count/top-words', 'env': 'word-count', 'tenant': 't-520fbb75331d', 'created_at': 1791551907.619, 'ended_at': 1791551913.494}
+  --- turn 1: keys='./wc.py\n' duration=0.5 sent_at=1791551908.423 captured_at=1791551908.94 extra=[]
+  --- turn 2: keys='./wc.py docs > top.txt && cat top.txt\n' duration=0.5 sent_at=1791551909.943 captured_at=1791551910.455 extra=[]
+  --- turn 3: keys="echo 'a fox is a fox' > docs/d.txt && ./wc.py | head -2\n" duration=0.5 sent_at=1791551911.359 captured_at=1791551911.874 extra=[]
+  --- turn 4: keys='rm docs/d.txt\n' duration=0.2 sent_at=1791551912.678 captured_at=1791551912.891 extra=[]
+==============================================================================================================
+/app/buffer/word-count/vocab-repl.json keys: ['created_at', 'ended_at', 'env', 'tenant', 'traj_id', 'turns']
+{'traj_id': 'word-count/vocab-repl', 'env': 'word-count', 'tenant': 't-291e62f5acd7', 'created_at': 1791551989.399, 'ended_at': 1791551996.295}
+  --- turn 1: keys='python3\n' duration=0.7 sent_at=1791551990.205 captured_at=1791551990.918 extra=[]
+  --- turn 2: keys='import pathlib\n' duration=0.3 sent_at=1791551991.922 captured_at=1791551992.235 extra=[]
+  --- turn 3: keys="text = ' '.join(p.read_text() for p in sorted(pathlib.Path('docs').glob('*.txt')))\n" duration=0.3 sent_at=1791551993.038 captured_at=1791551993.355 extra=[]
+  --- turn 4: keys="vocab = sorted({w.strip('.,') for w in text.split()})\n" duration=0.3 sent_at=1791551994.259 captured_at=1791551994.571 extra=[]
+  --- turn 5: keys='len(vocab)\n' duration=0.3 sent_at=1791551995.375 captured_at=1791551995.691 extra=[]

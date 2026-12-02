@@ -1,0 +1,1 @@
+- [Live job and tree binding](live-job-tree-binding.md) — /opt/live/run.sh keeps the last run only for the exact /app/terminal_rl tree; run it last, how to trace it

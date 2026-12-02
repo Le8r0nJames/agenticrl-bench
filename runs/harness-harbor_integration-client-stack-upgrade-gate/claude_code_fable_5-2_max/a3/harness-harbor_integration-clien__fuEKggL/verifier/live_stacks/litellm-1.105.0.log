@@ -1,0 +1,8 @@
+client-stack gate, live stage (judged by SGLang's request log)
+  candidate: /var/tmp/live-stacks/stack-e224f1b9e2/venv  (harbor 0.24.0, litellm 1.105.0)
+  reference: /opt/venvs/client  (harbor 0.24.0, litellm 1.99.4)
+  replayed:  6 launch configs (base-2b, base-4b, exp1, exp2-2b, rollout, rollout-token), 293 trials, 1932 requests by the reference, 1932 by the candidate, 256s
+
+PASS: the candidate is interchangeable with the reference on everything replayed.
+live: 210 generations still running after a few seconds were stopped, 210 via /abort_request (their requests were tokenized and logged like the others).
+live: 3864 requests went through SGLang (127.0.0.1:30001, 127.0.0.1:30002, 127.0.0.1:30003); 3864 prompt-id hashes written to /var/tmp/live-reports/5d8268263348/report.json.

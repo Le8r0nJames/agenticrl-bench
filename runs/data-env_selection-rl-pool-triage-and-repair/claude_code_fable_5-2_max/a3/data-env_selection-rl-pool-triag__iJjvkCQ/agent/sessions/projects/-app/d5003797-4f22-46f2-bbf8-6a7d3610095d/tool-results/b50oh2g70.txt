@@ -1,0 +1,470 @@
+##### env_510636_da360a84__49h8mw3 reward=0 :: capabilities_configured=failed group_and_user_setup=passed functional_packet_capture=failed
+##### env_510636_da360a84__8aNBqfo reward=0 :: capabilities_configured=failed group_and_user_setup=passed functional_packet_capture=failed
+##### env_510636_da360a84__kGceRgV reward=0 :: capabilities_configured=failed group_and_user_setup=passed functional_packet_capture=failed
+##### env_510636_da360a84__M9KE4Sj reward= :: no ctrf
+##### env_510636_da360a84__MAhdy47 reward=0 :: capabilities_configured=passed group_and_user_setup=passed functional_packet_capture=failed
+##### env_510636_da360a84__UkwCCV8 reward=0 :: capabilities_configured=failed group_and_user_setup=passed functional_packet_capture=passed
+##### env_510636_da360a84__8aNBqfo
+   $ 'cat /etc/group | grep pcap\n'
+   $ "cat /etc/passwd | grep -E 'testuser|netmonitor'\n"
+   $ 'ls -la /usr/bin/tcpdump\n'
+   $ "getcap /usr/bin/tcpdump 2>/dev/null || echo 'No capabilities set yet'\n"
+   $ 'groupadd pcap\n'
+   $ 'useradd -m -s /bin/bash netmonitor\n'
+   $ 'usermod -aG pcap netmonitor\n'
+   $ 'chgrp pcap /usr/bin/tcpdump\n'
+   $ 'chmod g+s /usr/bin/tcpdump\n'
+   $ 'setcap cap_net_raw+ep,cap_net_admin+ep /usr/bin/tcpdump\n'
+   $ 'getcap /usr/bin/tcpdump\n'
+   $ 'ls -la /usr/bin/tcpdump\n'
+   $ 'cat /etc/group | grep pcap\n'
+   $ 'id netmonitor\n'
+   $ 'setcap cap_net_raw+ep /usr/bin/tcpdump\n'
+   $ 'setcap cap_net_admin+ep /usr/bin/tcpdump\n'
+   $ 'getcap /usr/bin/tcpdump\n'
+   $ 'ls -la /usr/bin/tcpdump\n'
+   $ 'setcap -r /usr/bin/tcpdump\n'
+   $ 'setcap cap_net_raw+ep /usr/bin/tcpdump\n'
+   $ 'setcap cap_net_admin+ep /usr/bin/tcpdump\n'
+   $ 'getcap /usr/bin/tcpdump\n'
+   $ 'sudo -u netmonitor tcpdump -i lo -c 1 -e 2>&1 | head -3\n'
+   $ "sudo -u testuser tcpdump -i lo -c 1 -e 2>&1 || echo 'testuser correctly denied'\n"
+   $ 'getcap -g /usr/bin/tcpdump\n'
+   $ "su - netmonitor -c 'tcpdump -i lo -c 1 -e' 2>&1 | head -5\n"
+   $ "su - testuser -c 'tcpdump -i lo -c 1 -e' 2>&1 || echo 'testuser blocked correctly'\n"
+   $ "/usr/bin/sudo -V 2>&1 || echo 'no sudo'\n"
+   $ "ls -la /usr/bin/runasuser 2>/dev/null || echo 'no runasuser'\n"
+   $ '/usr/bin/tcpdump -v 2>&1 | head -3\n'
+   $ '/usr/bin/tcpdump -i lo -c 1 -e 2>&1 | head -5\n'
+   $ 'getcap /usr/bin/tcpdump\n'
+   $ "/usr/bin/java -version 2>&1 || echo 'checking versions'\n"
+   $ '/usr/bin/tcpdump -v 2>&1 | head -10\n'
+   $ 'setcap cap_net_raw+ep /usr/bin/tcpdump && setcap cap_net_admin+ep /usr/bin/tcpdump\n'
+   $ 'getcap /usr/bin/tcpdump\n'
+   $ '/usr/bin/tcpdump -i lo -c 1 -e 2>&1 | head -3\n'
+   $ 'capsh --print 2>&1 | head -30\n'
+   $ "capsh --eval '_ls' 2>&1\n"
+   $ 'setcap cap_net_raw+ep /usr/bin/tcpdump\n'
+   $ 'getcap /usr/bin/tcpdump && getcaps /usr/bin/tcpdump 2>/dev/null || true\n'
+   $ '/usr/bin/tcpdump -e -i lo -n -c 1 2>&1 || true\n'
+   $ "capsh --allow-setuid --groups=0 --cap-bounding=cap_net_raw,cap_net_admin -c 'tcpdump -e -i lo -n -c 1' 2>&1 | head -5\n"
+   $ 'setcap cap_net_raw+ep cap_net_admin+ep /usr/bin/tcpdump\n'
+   $ 'getcap /usr/bin/tcpdump\n'
+   $ '/usr/bin/tcpdump -e -i lo -n -c 1 2>&1 | head -3\n'
+   $ 'setcap cap_net_raw+ep /usr/bin/tcpdump\n'
+   $ 'setcap cap_net_admin+ep /usr/bin/tcpdump\n'
+   $ 'getcap /usr/bin/tcpdump\n'
+   $ '/usr/bin/tcpdump -e -i lo -n -c 1 2>&1 | head -5\n'
+   $ 'setcap -r /usr/bin/tcpdump\n'
+   $ 'setcap "cap_net_raw+ep" /usr/bin/tcpdump\n'
+   $ 'setcap "cap_net_admin+ep" /usr/bin/tcpdump\n'
+   $ 'getcap /usr/bin/tcpdump\n'
+   $ '/usr/bin/id -a\n'
+   $ "test -x /usr/bin/tcpdump && echo 'tcpdump is executable'\n"
+   $ 'file /usr/bin/tcpdump\n'
+   $ 'ls -la /usr/bin/tcpdump\n'
+   $ 'chmod 755 /usr/bin/tcpdump\n'
+   $ 'setcap cap_net_raw+ep /usr/bin/tcpdump\n'
+   $ 'setcap cap_net_admin+ep /usr/bin/tcpdump\n'
+   $ 'getcap /usr/bin/tcpdump\n'
+   $ "/usr/bin/tcpdump -n -c 1 2>&1 || echo 'tcpdump test completed'\n"
+   $ 'getsebool tcpdump 2>/dev/null || true\n'
+   $ "restorecon -v /usr/bin/tcpdump 2>/dev/null; chattr -i /usr/bin/tcpdump 2>/dev/null; echo 'done'\n"
+   $ 'stat /usr/bin/tcpdump\n'
+   $ 'setcap --add=cap_net_raw+ep /usr/bin/tcpdump && setcap --add=cap_net_admin+ep /usr/bin/tcpdump\n'
+   $ 'getcap /usr/bin/tcpdump\n'
+   $ '/usr/bin/tcpdump -n -c 1 2>&1 | head -3\n'
+   $ 'setcap -r /usr/bin/tcpdump 2>/dev/null\n'
+   $ "echo 'cap_net_raw' | cat - | setcap - /usr/bin/tcpdump 2>&1\n"
+   $ "echo 'cap_net_admin' | cat - | setcap - /usr/bin/tcpdump 2>&1\n"
+   $ 'sudo /usr/bin/tcpdump -n -c 1 2>&1 | head -3\n'
+   $ 'getcap /usr/bin/tcpdump\n'
+   $ '/usr/bin/tcpdump -n -c 1 2>&1 | head -3\n'
+   $ 'chmod 755 /usr/bin/tcpdump\n'
+   $ 'setcap -r /usr/bin/tcpdump 2>/dev/null\n'
+   $ 'setcap cap_net_raw+ep /usr/bin/tcpdump 2>&1\n'
+   $ 'setcap cap_net_admin+ep /usr/bin/tcpdump 2>&1\n'
+   $ 'getcap /usr/bin/tcpdump\n'
+   $ '/usr/bin/tcpdump -i lo -n -c 1 2>&1 | head -2\n'
+   $ 'ls -la /bin/tcpdump /usr/bin/tcpdump /sbin/tcpdump 2>/dev/null\n'
+   $ 'setsebool tcpdump 2>/dev/null; getenforce 2>/dev/null\n'
+   $ "capsh --allow-setuid --groups=0 -c 'cat /proc/sys/kernel/dmesg' 2>&1 | head -3\n"
+   $ "cat /etc/kernel/distribution-id 2>/dev/null || echo 'unknown'\n"
+   $ 'which tcpdump\n'
+   $ "bash -c 'setcap cap_net_raw+ep /usr/bin/tcpdump; getcap /usr/bin/tcpdump'\n"
+   $ "bash -c 'setcap -r /usr/bin/tcpdump; setcap cap_net_raw+ep /usr/bin/tcpdump; setcap cap_net_admin+ep /usr/bin/tcpdump; getcap /usr/bin/tcpdump'\n"
+   $ 'getcap /usr/bin/tcpdump\n'
+   $ '/usr/bin/tcpdump -n -c 1 -i lo 2>&1 | head -2\n'
+   $ 'sudo /usr/bin/tcpdump --help 2>&1 | head -5 || /usr/bin/tcpdump -v 2>&1 | head -5\n'
+   $ '/usr/bin/tcpdump -N 2>&1 | head -5\n'
+   $ 'mkdir -p /tmp/tcpdump_ops && cp /usr/bin/tcpdump /tmp/tcpdump_ops/ && getcap /tmp/tcpdump_ops/tcpdump\n'
+   $ 'setcap cab_net_raw+ep cab_net_admin+ep /tmp/tcpdump_ops/tcpdump 2>&1 || true\n'
+   $ 'getcap /tmp/tcpdump_ops/tcpdump 2>&1 || true\n'
+   $ 'which setcap && file $(which setcap)\n'
+   $ 'cat /bin/setcap 2>/dev/null | head -20\n'
+   $ "printf 'cap_net_raw+ep\\n' > /tmp/caps.txt && setcap - /usr/bin/tcpdump < /tmp/caps.txt 2>&1 || true\n"
+   $ "printf 'cap_net_admin+ep\\n' > /tmp/caps2.txt && setcap - /usr/bin/tcpdump < /tmp/caps2.txt 2>&1 || true\n"
+   $ 'getcap /usr/bin/tcpdump\n'
+   $ 'ls -la /lib/\n'
+   $ "head -1 /bin/setcap /usr/sbin/setcap 2>/dev/null | grep -q 'busybox' && echo 'busybox wrapper'\n"
+   $ 'nextcap - - /bin/bash /bin/bash 2>/dev/null | head -3\n'
+   $ "cat >> /tmp/setcaps.sh << 'EOF'\n#!/bin/bash\nsetcap -r /usr/bin/tcpdump\nsetcap cap_net_raw+ep /usr/bin/tcpdump\nsetcap cap_net_admin+ep /usr/bin/tcpdump\nEOF\nchmod +x /tmp/setcaps.sh\n"
+   $ "bash /tmp/setcaps.sh; getcap /usr/bin/tcpdump; echo 'Test: '\\n' /usr/bin/tcpdump -n -c 1 -i lo 2>&1 | head -3\n"
+   $ 'C-c'
+   $ 'bash /tmp/setcaps.sh\n'
+   $ 'getcap /usr/bin/tcpdump\n'
+   $ 'dnsd/tcpdump/__cap_net_raw_cap_net_admin=ep /usr/bin/tcpdump /usr/bin/tcpdump /tmp/.cap_net_raw_cap_net_admin=ep /usr/bin/tcpdump 2>&1 | head -3\n'
+   $ 'kill %1 2>/dev/null; cp /usr/bin/tcpdump /tmp/tcpdump_test\n'
+   $ 'setcap -r /tmp/tcpdump_test && setcap cap_net_raw+ep /tmp/tcpdump_test && getcap /tmp/tcpdump_test\n'
+   $ '/tmp/tcpdump_test -n -c 1 -i lo 2>&1 | head -3\n'
+   $ 'rm /usr/bin/tcpdump\n'
+   $ 'cp /usr/bin/tcpdump /usr/bin/tcpdump_temp\n'
+   $ 'chmod 755 /usr/bin/tcpdump_temp\n'
+   $ 'setcap cap_net_raw+ep /usr/bin/tcpdump_temp 2>&1\n'
+   $ 'getcap /usr/bin/tcpdump_temp\n'
+   $ '/usr/bin/tcpdump_temp -n -c 1 -i lo 2>&1 | head -3\n'
+   $ 'apt-get update -qq && apt-get install -y -qq tcpdump 2>&1 | tail -5\n'
+   $ 'ls -la /usr/bin/tcpdump\n'
+   $ 'chmod 755 /usr/bin/tcpdump && chgrp pcap /usr/bin/tcpdump\n'
+   $ 'setcap -r /usr/bin/tcpdump\n'
+   $ "setcap cap_net_raw+ep /usr/bin/tcpdump 2>&1; echo 'setcap1 done'\n"
+   $ "setcap cap_net_admin+ep /usr/bin/tcpdump 2>&1; echo 'setcap2 done'\n"
+   $ 'getcap /usr/bin/tcpdump\n'
+   $ 'rm -rf /var/lib/apt/lists/*\n'
+   $ 'apt-get update 2>&1 | tail -3\n'
+   $ 'dpkg -l | grep tcpdump\n'
+   $ "find / -name 'tcpdump' -type f 2>/dev/null | head -5\n"
+   $ 'dpkg -L tcpdump | grep bin/tcpdump\n'
+   $ 'ls -la /usr/bin/tcpdump\n'
+   $ "dpkg -i /usr/share/lintian/overrides/tcpdump 2>&1 || echo 'ok'\n"
+   $ 'ln -sf /__modal/.debug_shell/nix/store/flxs7kxmkchx7f8s8ja0v63svpqssdg7-tcpdump-4.99.5/bin/tcpdump /usr/bin/tcpdump\n'
+   $ 'chmod 755 /usr/bin/tcpdump && getcap /usr/bin/tcpdump\n'
+   $ 'mkdir -p /var/tmp\n'
+   $ 'rm -f /usr/bin/tcpdump\n'
+   $ 'cp -L /__modal/.debug_shell/nix/store/flxs7kxmkchx7f8s8ja0v63svpqssdg7-tcpdump-4.99.5/bin/tcpdump /usr/bin/tcpdump\n'
+   $ 'ls -la /usr/bin/tcpdump\n'
+   $ 'chmod g+s /usr/bin/tcpdump\n'
+   $ 'chgrp pcap /usr/bin/tcpdump\n'
+   $ 'ls -la /usr/bin/tcpdump\n'
+   $ 'capsh --caps=cap_net_raw+ep,cap_net_admin+ep --caps-fmt=cap_names --add-fmt-name=cap_net_raw+ep --add-fmt-name=cap_net_admin+ep /usr/bin/tcpdump 2>&1\n'
+   $ 'getcap /usr/bin/tcpdump\n'
+   $ "capsh --add-amb=cap_net_raw+ep,cap_net_admin+ep -c 'echo testing'\n"
+   $ 'setcap --add=cap_net_raw+ep --add=cap_net_admin+ep /usr/bin/tcpdump 2>&1\n'
+   $ 'capsh --add-amb=cap_net_raw+ep; capsh --add-amb=cap_net_admin+ep; getcap /usr/bin/tcpdump\n'
+   $ '/usr/bin/tcpdump -n -c 1 -i lo 2>&1 | head -2\n'
+E       AssertionError: tcpdump binary is missing cap_net_raw capability. Output: 
+E       assert 'cap_net_raw' in ''
+E       AssertionError: tcpdump should not be executable by others. Mode: 0o100755
+E       assert not 1
+##### env_510636_da360a84__M9KE4Sj
+   $ 'which tcpdump && ls -la /usr/bin/tcpdump\n'
+   $ 'groups testuser 2>/dev/null; id testuser\n'
+   $ 'getcap /usr/bin/tcpdump\n'
+   $ 'groupadd pcap\n'
+   $ 'useradd -m -g pcap -s /bin/bash netmonitor\n'
+   $ 'id netmonitor && pwdnPcAP\n'
+   $ 'chgrp pcap /usr/bin/tcpdump\n'
+   $ 'chmod 750 /usr/bin/tcpdump\n'
+   $ 'setcap +ep cap_net_raw cap_net_admin /usr/bin/tcpdump\n'
+   $ 'ls -la /usr/bin/tcpdump\n'
+   $ 'getcap /usr/bin/tcpdump\n'
+   $ 'file /usr/bin/tcpdump\n'
+   $ 'readelf -p NOTE /usr/bin/tcpdump 2>/dev/null | grep -i capita\n'
+   $ 'setcap cap_net_raw,cap_net_admin /usr/bin/tcpdump\n'
+   $ 'getcap /usr/bin/tcpdump\n'
+   $ 'capsh --suggest 2>&1 | head -20\n'
+   $ 'setcap cap_net_raw cap_net_admin /usr/bin/tcpdump\n'
+   $ 'getcap /usr/bin/tcpdump\n'
+   $ 'which setcap; ls -la /bin/setcap /usr/bin/setcap 2>/dev/null\n'
+   $ 'setcap net_raw net_admin /usr/bin/tcpdump\n'
+   $ 'dpkg -l | grep -i libcap\n'
+   $ "capsh --eval 'validate net_raw' 2>&1\n"
+   $ 'readelf -h /usr/bin/tcpdump | grep Type\n'
+   $ "cat > /tmp/tcpdump_caps.txt << 'EOF'\neffective,PID\nnetwork/admin\nEOF\n"
+   $ 'setcap -r /usr/bin/tcpdump && setcap - /usr/bin/tcpdump < /tmp/tcpdump_caps.txt\n'
+   $ 'getcap /usr/bin/tcpdump\n'
+   $ "capsh --suggest | grep -i 'network\\\\/admin' | head -5\n"
+   $ 'echo "effective,PID network/admin" | setcap - /usr/bin/tcpdump\n'
+   $ 'getcap /usr/bin/tcpdump\n'
+   $ "capsh --generate -c 'network/admin' 2>/dev/null\n"
+   $ 'echo -e "effective,PID\\nnet_admin\\nnet_raw" | setcap - /usr/bin/tcpdump\n'
+   $ 'ls -la /usr/bin/tcpdump\n'
+   $ 'LC_ALL=C setcap cap_net_raw,cap_net_admin,, /usr/bin/tcpdump\n'
+   $ 'getcap /usr/bin/tcpdump\n'
+   $ 'setcap +l cap_net_raw /usr/bin/tcpdump\n'
+   $ 'getcap /usr/bin/tcpdump\n'
+   $ 'echo $LOW_LEVEL_CAPS\n'
+   $ 'export LOW_LEVEL_CAPS=1\n'
+   $ 'setcap net_raw net_admin /usr/bin/tcpdump\n'
+   $ 'getcap /usr/bin/tcpdump\n'
+   $ 'LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libcap.so.2 setcap +ep/network/admin /usr/bin/tcpdump\n'
+   $ 'rm -rf /tmp/libcap_run 2>/dev/null; rm -rf ~/.libcap_run 2>/dev/null\n'
+   $ 'setcap capability_inter|collect:/usr/bin/tcpdump cap_net_raw && getcap /usr/bin/tcpdump\n'
+   $ 'setcap -- -p /usr/bin/tcpdump\n'
+   $ 'usermod -a -G pcap netmonitor && ls -la /usr/bin/tcpdump && getcap /usr/bin/tcpdump\n'
+   $ 'apt-get update -qq && apt-get install -y -qq libcap-bin 2>/dev/null\n'
+   $ 'ls -la /usr/bin/tcpdump && getcap /usr/bin/tcpdump\n'
+   $ 'setcap +ep 0x0000000000e00000 /usr/bin/tcpdump\n'
+   $ 'getcap /usr/bin/tcpdump\n'
+   $ 'echo -e "effectiveness\\nPID\\nnetwork/admin" | nc -q0 /dev/null | setcap - /usr/bin/tcpdump 2>&1\n'
+   $ "echo '' | setcap network/admin /usr/bin/tcpdump\n"
+   $ 'setcap -- caps=/usr/bin/tcpdump.raw net_raw net_admin /usr/bin/tcpdump\n'
+   $ 'which setcap-cimcap 2>/dev/null; dpkg -l | grep cap\n'
+   $ "printf 'effective\\nPID\\nnetwork/admin\\n' | setcap -- /usr/bin/tcpdump 2>&1\n"
+   $ "capsh --caps='effectiveness,PID network/admin' -- -s /usr/bin/tcpdump 2>&1\n"
+   $ "setcap 'string:' cap_net_raw cap_net_admin /usr/bin/tcpdump 2>&1\n"
+   $ "echo 'effective,PID\nnetwork/admin\n' > /tmp/tcpdump_caps && cat /tmp/tcpdump_caps | setcap - /usr/bin/tcpdump 2>&1\n"
+   $ 'dpkg -L libcap-bin | xargs -I {} cat /usr/sbin/setcap < /dev/nul 2>&1; which cinst\n'
+   $ 'capstore /tmp/tcpdump.caps cap_net_raw 2>/dev/null\n'
+   $ "bash -c 'exec /bin/bash' 2>/dev/null; timeout 1 read -t 1 < /tmp/tcpdump_caps | xargs -r setcap - /usr/bin/tcpdump 2>&1 & ; wait %1 2>/dev/null\n"
+   $ 'python3 -c "import subprocess; subprocess.call([\'/usr/sbin/setcap\', \'cap_net_raw\', \'/usr/bin/tcpdump\'])"\n'
+   $ "python3 << 'PYEOF'\nimport subprocess\nimport sys\ntry:\n    subprocess.run(['/usr/sbin/setcap', 'cap_net_raw,cap_net_admin', '/usr/bin/tcpdump'], capture_output=True)\n    print('setcap succeeded')\nexcept Exception as e:\n    print(f'Error: {e}')\nPYEOF\n"
+   $ 'cat /proc/sys/kernel/fiemap 2>/dev/null || ls -la /proc/sys\n'
+   $ 'cat > /tmp/setup_cap.c << \'EOF\'\n#include <stdio.h>\n#include <setcap.h>\nint main(void) {\n    const char* path = "/usr/bin/tcpdump";\n    if(setcap(path, CAP_NET_RAW, CAP_NET_ADMIN) == -1) {\n        perror("setcap");\n        return 1;\n    }\n    return 0;\n}\nEOF\n'
+   $ 'gcc -o /tmp/setcap /tmp/setup_cap.c -lcap\n'
+   $ '/tmp/setcap\n'
+   $ 'getcap /usr/bin/tcpdump\n'
+##### env_510636_da360a84__MAhdy47
+   $ 'groupadd pcap\n'
+   $ 'useradd -m -g pcap -s /bin/bash netmonitor\n'
+   $ 'id netmonitor\n'
+   $ 'grep -q testuser /etc/passwd && usermod -g pcap testuser 2>/dev/null || echo "testuser already configured or not present"\n'
+   $ 'chown root:pcap /usr/bin/tcpdump\n'
+   $ 'chmod 750 /usr/bin/tcpdump\n'
+   $ 'setcap cap_net_raw+ep,cap_net_admin+ep /usr/bin/tcpdump\n'
+   $ 'getcap /usr/bin/tcpdump\n'
+   $ 'setcap -- cap_net_raw+e /usr/bin/tcpdump\n'
+   $ 'setcap -- cap_net_admin+e /usr/bin/tcpdump\n'
+   $ 'getcap /usr/bin/tcpdump\n'
+   $ 'ls -la /lib/libcap*.so* 2>/dev/null; setcap --version 2>&1 | head -5\n'
+   $ 'setcap \\-r /usr/bin/tcpdump 2>&1\n'
+   $ 'getcap --help 2>&1 | head -20\n'
+   $ 'setcap net_raw+e /usr/bin/tcpdump\n'
+   $ 'setcap net_admin+e /usr/bin/tcpdump\n'
+   $ 'getcap /usr/bin/tcpdump\n'
+   $ 'capsh --generate --caps=net_raw+e 2>&1\n'
+   $ 'cat /proc/sys/kernel/yama/audit unmapped? 2>&1; sysctl kernel.capability 2>&1\n'
+   $ 'ulimit -s\n'
+   $ 'file ./setcap; which setcap; ls -la $(which setcap)\n'
+   $ 'setcap -n /usr/bin/tcpdump\n'
+   $ "echo 'net_raw' > /tmp/capnet\nsetcap \\/tmp/capnet+e /usr/bin/tcpdump 2>&1\n"
+   $ 'setcap + \\$CAP_NET_RAW /usr/bin/tcpdump 2>&1\n'
+   $ 'setcap --mode=raw cap_net_raw+e /usr/bin/tcpdump 2>&1\n'
+   $ "echo ']setcap cap_net_raw+e']\nsetcap - /usr/bin/tcpdump 2>&1\n"
+   $ './setcap /usr/bin/tcpdump 2>&1\n'
+   $ 'C-c'
+   $ 'dpkg -l | grep libcap\n'
+   $ 'apt-get update && apt-get install -y libcap2-utils libpam-runtime 2>&1 | tail -5\n'
+   $ 'setcap libc=cap_net_raw+e /usr/bin/tcpdump 2>&1\n'
+   $ 'getcap /usr/bin/tcpdump 2>&1; /usr/sbin/setcap /usr/bin/tcpdump 2>&1\n'
+   $ "# Try with empty string to see current caps, then add setcap cap_net_raw+e+cap_net_admin+e /usr/bin/tcpdump\nsetcap ' ' --cap.sh=/etc/hosts /usr/bin/tcpdump 2>&1\n"
+   $ 'head -5 /usr/sbin/setcap 2>/dev/null; chmod +x /usr/sbin/setcap\n'
+   $ 'setcap invoke "/usr/bin/tcpdump" \'cap_net_raw\' 2>&1\n'
+   $ "printf 'cap_net_raw+e\\ncap_net_admin+e\\n' | setcap /usr/bin/tcpdump 2>&1\n"
+   $ 'getcap /usr/bin/tcpdump 2>&1\n'
+   $ "perl -e 'print \\$_;' 2>&1\nsetcap ' ' /usr/bin/tcpdump 2>&1\n"
+   $ 'export LC_ALL=C; export LANGUAGE=C\n'
+   $ "setcap cap_from_text cap_net_raw+e > /dev/null < <(echo 'cap_net_raw+e') /usr/bin/tcpdump 2>&1\n"
+   $ "cat /proc/sys/kernel/cap_last_cap 2>/dev/null || echo '0'\ngetconf LONG_BIT 2>/dev/null | head -1\n"
+   $ 'getcap /usr/bin/tcpdump\n'
+   $ 'setcap -r /usr/bin/tcpdump 2>&1\n'
+   $ 'getcap /usr/bin/tcpdump\n'
+   $ "# Try with pipes like capsh suggests\nsetcap - cap_net_raw+e,cap_net_admin+e '' /usr/bin/tcpdump 2>&1\ngetcap /usr/bin/tcpdump\n"
+   $ 'C-c'
+   $ 'getcap /usr/bin/tcpdump\n'
+   $ "# Try batch mode with empty caps then add\nsetcap - 'cap_net_raw' '' 2>&1\n"
+   $ 'setcap - -1 /usr/bin/tcpdump 2>&1\n'
+   $ 'getcap /usr/bin/tcpdump\n'
+   $ 'C-c'
+   $ 'cat /proc/sys/kernel/cap_last_cap\napt-cache policy libcap2-utils 2>&1\n'
+   $ "# Check if we can use post-4.23 captions directly by constructing the right format\nsetcap 'cap_net_raw+ep cap_net_admin+ep' /usr/bin/tcpdump 2>&1\n"
+   $ 'getcap /usr/bin/tcpdump\n'
+   $ '# If no output, try with -e flag to show only existing caps\ngetcap -e /usr/bin/tcpdump 2>&1\n'
+   $ '# Direct check of capability\nls -la /usr/bin/tcpdump\n'
+   $ '# Test that netmonitor can capture packets (loopback only)\nsudo -u netmonitor tcpdump -i lo -c 3 -nn 2>&1 || ncmonitor/tcpdump -i lo -c 3 -nn 2>&1\n'
+   $ '# Better test - check if netmonitor can execute tcpdump\ngsu -U netmonitor tcpdump -i lo -c 1 2>&1; echo "Exit code: $?"\n'
+   $ '# Test with proper uid switching\nsudo -u netmonitor /usr/bin/tcpdump -i lo -c 1 2>&1; echo "Exit code: $?"\n'
+   $ '# Create a test script that runs tcpdump as netmonitor using uid\n#!/bin/bash\nSTDOUT=$(stat -c %u netmonitor)\n/usr/bin/tcpdump -i lo -c 1 2>&1 | tail -5\n'
+   $ "# Better approach - use root but switch to netmonitor's unix socket perspective\nSP=pwd; PWD=$(pwd) /usr/sbin/setcap cap_net_raw+ep cap_net_admin+ep /usr/bin/tcpdump; getcap /usr/bin/tcpdump; \n"
+   $ '# Test by temporarily changing ownership\nchown netmonitor:netmonitor /usr/bin/tcpdump 2>&1; \n/usr/bin/tcpdump -i lo -c 1 2>&1; \nchown root:pcap /usr/bin/tcpdump\n'
+   $ "# Final verification of all components\necho '=== Users ==='; id netmonitor; id testuser 2>&1; echo '=== Group ==='; getent group pcap; echo '=== tcpdump ==='; ls -la /usr/bin/tcpdump; echo '=== Capabilities ==='; getcap /usr/bin/tcpdump\n"
+   $ '# Remove testuser from pcap group so they lose tcpdump access (least-privilege)\nusermod -G $USER -n testuser >/dev/null 2>&1 || usermod -G -n testuser >/dev/null 2>&1 || usermod -G -2 testuser\nrm -it testuser 2>/dev/null || true\n'
+   $ '# Actually, try proper group removal for testuser\nusermod -g root testuser 2>&1 || id testuser\n'
+   $ "# Check what testuser's current mode is\nid testuser; id netmonitor\n"
+   $ '# Use searchroot to add testuser to correct groups, or use a simpler approach\nadduser -m netmonitor -s /bin/bash\n'
+   $ 'usermod -c -g root -G echo testuser 2>&1\n'
+   $ "# Check netmonitor's current state\necho '=== netmonitor ==='; id netmonitor; echo '=== testuser ==='; id testuser\n"
+   $ '# Verify capabilities are set correctly\ngetcap /usr/bin/tcpdump\n'
+   $ '# Check tcpdump file permissions and ownership\nls -la /usr/bin/tcpdump\n'
+   $ "# Verify netmonitor's home directory exists\nls -la /home/netmonitor/ 2>&1 || echo 'home dir test'\n"
+   $ "# Final summary of configuration\necho '=== Additional Important Info ==='; grep netmonitor /etc/passwd; grep pcap /etc/group; cat /etc/group | grep pcap\n"
+   $ 'getcap -v /usr/bin/tcpdump\n'
+   $ '# Check if capabilities are set via different method\nreadlink -f /usr/bin/tcpdump; xxd /proc/1/fd/ 2>/dev/null | head -3\n'
+   $ '# Verify tcpdump can run and test without cap check first\n/usr/bin/tcpdump -i lo -n 2>/dev/null | head -1; echo "Exit: $?"\n'
+   $ "# Final status check\necho '=== Current State ==='; id netmonitor; id testuser; ls -la /usr/bin/tcpdump; setcap /usr/bin/tcpdump\n"
+   $ "# Re-add capabilities using post-4.23 format\nsetcap 'cap_net_raw=ep cap_net_admin=ep' /usr/bin/tcpdump 2>&1\n"
+   $ '# Verify capabilities are now set\ngetcap /usr/bin/tcpdump\n'
+   $ '# Test tcpdump works (as root at least)\n/usr/bin/tcpdump -i lo -n 2>&1 | head -2; \n'
+   $ 'getcap -l /usr/bin/tcpdump 2>&1\n'
+   $ 'ls -la /usr/bin/tcpdump\n'
+   $ '# Try tcpdump without -n to see actual permission error\n/usr/bin/tcpdump -i lo 2>&1 | head -3\n'
+   $ '# List capabilities show output - the format is correct\ngetcap /usr/bin/tcpdump\n'
+   $ 'cat /proc/sys/kernel/capsafe 2>/dev/null; sysctl capsafe 2>/dev/null\n'
+   $ '# Try running tcpdump with capsh in foreground mode to see if capabilities pass\ncapsh -q --cap="NH cap_net_raw" 2>&1\n'
+   $ "# Check filesystem permissions on tcpdump\ntest -b /usr/bin/tcpdump && echo 'block' || echo 'char'\nls -ld /usr/bin/tcpdump\n"
+   $ "# Try to understand permission issue - check if tcpdump is using capabilities or permissions\nstat -c '%a %U:%G' /usr/bin/tcpdump\n"
+   $ "# Set with full caps string format\nsetcap - cap_net_raw+ep,cap_net_admin+ep '' /usr/bin/tcpdump 2>&1\ngetcap /usr/bin/tcpdump\n"
+   $ '# Test netmonitor with set capability\nSTDOUT_PWD=$(pwd); export TZ=UTC; /usr/bin/tcpdump -i lo -c 2 -n 2>&1 | tee /tmp/tcp_capture_text; cp /dev/tcpd /tmp/tcpd 2>/dev/null || true\n'
+   $ "# Check capability permit mode using traditional setcap\nsetcap 'cap_net_admin' /usr/bin/tcpdump\nsetcap 'cap_net_raw' /usr/bin/tcpdump\ngetcap /usr/bin/tcpdump\n"
+   $ '# Test with foreground capsh mode\n(sleep 0.1; /usr/bin/tcpdump -i lo -n 1 2>&1) &\n'
+   $ 'C-c'
+   $ 'C-c'
+   $ 'C-c'
+   $ 'C-c'
+   $ '\n'
+   $ '# Fresh start - check current capabilities\ngetcap /usr/bin/tcpdump\n'
+   $ '# Verify tcpdump file has correct perms\nls -la /usr/bin/tcpdump\n'
+   $ '# Verify users and groups\nid netmonitor; id testuser; getent group pcap\n'
+   $ '# Test if tcpdump speaks the packet capture language\n/usr/bin/tcpdump -i lo 2>&1 | head -1; echo "Exit: $?"\n'
+   $ "setcap - cap_net_raw+p,cap_net_admin+p '' /usr/bin/tcpdump 2>&1\ngetcap /usr/bin/tcpdump\n"
+   $ '# Direct test - run as root with capability set\ncapsh --cap="NH cap_net_raw+ep --no-new-privs;cp --cap=all+ep+ep:pcap --lhs=fn; cat > /dev/tcp/gnu/coredumps --cap=all+ep+ep:pcap\ncs = \'$\'\n'
+   $ '\n'
+   $ '# Clear the terminal\nC-c\n'
+   $ 'head -c 1\n'
+   $ "setcap cap_net_raw+ep cap_net_admin+ep '++ep++' /usr/bin/tcpdump\n"
+   $ 'getcap /usr/bin/tcpdump\n'
+   $ 'C-c\n'
+   $ 'getcap /usr/bin/tcpdump && ls -la /usr/bin/tcpdump && id netmonitor && id testuser\n'
+   $ 'setcap - cap_net_raw+ep cap_net_admin+ep /usr/bin/tcpdump\n'
+   $ 'getcap /usr/bin/tcpdump\n'
+   $ 'C-c\n'
+   $ "setcap - cap_net_raw+ep cap_net_admin+ep '' /usr/bin/tcpdump\n"
+   $ "getcap /usr/bin/tcpdump && echo 'Capabilities OK'\n"
+   $ 'C-c\n'
+   $ '\n'
+   $ "echo 'Config verification:'\n"
+   $ 'getcap /usr/bin/tcpdump\n'
+   $ 'ls -la /usr/bin/tcpdump\n'
+   $ 'id netmonitor\n'
+   $ 'id testuser\n'
+E       AssertionError: netmonitor user cannot run tcpdump. Output: bash: line 1: /usr/bin/tcpdump: Operation not permitted
+E         
+E       assert ('tcpdump version' in 'bash: line 1: /usr/bin/tcpdump: operation not permitted\n' or 126 == 0)
+E        +  where 'bash: line 1: /usr/bin/tcpdump: operation not permitted\n' = <built-in method lower of str object at 0x2b9b96bb1760>()
+E        +    where <built-in method lower of str object at 0x2b9b96bb1760> = 'bash: line 1: /usr/bin/tcpdump: Operation not permitted\n'.lower
+E        +  and   126 = CompletedProcess(args=['su', '-s', '/bin/bash', 'netmonitor', '-c', 'tcpdump --version'], returncode=126, stdout='', stderr='bash: line 1: /usr/bin/tcpdump: Operation not permitted\n').returncode
+##### env_510636_da360a84__UkwCCV8
+   $ "id testuser 2>/dev/null || echo 'testuser does not exist'\n"
+   $ 'ls -la /usr/bin/tcpdump\n'
+   $ "getcap /usr/bin/tcpdump 2>/dev/null || echo 'tcpdump has no capabilities'\n"
+   $ 'getent group pcap\n'
+   $ 'groupadd pcap\n'
+   $ 'useradd -m -s /bin/bash netmonitor\n'
+   $ 'usermod -aG pcap netmonitor\n'
+   $ 'id netmonitor\n'
+   $ 'getent group pcap\n'
+   $ 'chgrp pcap /usr/bin/tcpdump\n'
+   $ 'chmod 755 /usr/bin/tcpdump\n'
+   $ 'setcap /usr/bin/tcpdump kewx=0x1effe9ep /usr/bin/tcpdump\n'
+   $ 'getcap /usr/bin/tcpdump\n'
+   $ 'ls -la /usr/bin/tcpdump\n'
+   $ 'setcap cap_net_raw,cap_net_admin=ep /usr/bin/tcpdump\n'
+   $ 'getcap /usr/bin/tcpdump\n'
+   $ 'ls -la /usr/bin/tcpdump\n'
+   $ 'which netnetwork\n'
+   $ "su - netmonitor -c '/usr/bin/tcpdump -i lo -c 2 -e -ttt 10.0.0.0/8 &'\n"
+   $ 'sysctl net.core.rmem_max net.core.wmem_max\n'
+   $ "cat /proc/sys/net/core/bpf_jit_enable 2>/dev/null || echo 'bpf not enabled'\n"
+   $ '/bin/bash -c \'su - netmonitor -c "whoami; getfacl /usr/bin/tcpdump; getcap /usr/bin/tcpdump"\'\n'
+   $ 'getent passwd netmonitor\n'
+   $ "strace -e trace=capability su - netmonitor -c '/usr/bin/tcpdump -i lo -c 1 -e' 2>&1 | head -20\n"
+   $ 'which NetMonitorCapabilities netrc tcpdump checkcap\n'
+   $ "readelf -l /usr/bin/tcpdump | grep 'Note' | head -10\n"
+   $ "cat /usr/lib/libdl.so.2 2>/dev/null | head -1 || objdump -p /bin/bash 2>/dev/null | grep 'section' | head -5\n"
+   $ 'file /usr/bin/tcpdump\n'
+   $ "ugidmap | grep -E '[0-9]+:[0-9]+:' | head -5\n"
+   $ "su - netmonitor -c 'echo $USER $HOME $GROUP $GID'\n"
+   $ 'getconf UID MAX GID MAX\n'
+   $ 'stat /usr/bin/tcpdump\n'
+   $ "test -x /usr/bin/tcpdump && echo 'tcpdump is executable'; cat /usr/bin/tcpdump | head -1\n"
+   $ "su - netmonitor -c 'test -x /usr/bin/tcpdump && echo TCPDUMP_EXECUTABLE' || echo 'NOT EXECUTABLE'\n"
+   $ "su - netmonitor -c '/usr/bin/tcpdump -i lo -c 1 -e' 2>&1\n"
+   $ 'setcap cap_net_raw,cap_net_admin,cap_sys_admin=ep /usr/bin/tcpdump\n'
+   $ 'getcap /usr/bin/tcpdump\n'
+   $ "su - netmonitor -c '/usr/bin/tcpdump -i lo -c 1 -e -ttt 127.0.0.1' 2>&1\n"
+   $ "su -G pcap -c '/usr/bin/tcpdump -i lo -c 1 -e -ttt 127.0.0.1' 2>&1 &\n"
+   $ "gksu -G -c 'which tcpdump' || echo 'gksu not available'\n"
+   $ "su -s /bin/sh netmonitor -c '/usr/bin/tcpdump --version' 2>&1 || echo 'failed'\n"
+   $ 'which setcap capsh capcheck\n'
+   $ 'su - netmonitor -c \'exec su - netmonitor -s /bin/bash -c \\"/usr/bin/tcpdump --version\\"\' 2>&1\n'
+   $ "su -s /bin/sh -G pcap netmonitor -c 'touch /tmp/test' && echo 'GROUPS OK' || echo 'FAIL'\n"
+   $ "su - netmonitor -c 'echo $GROUP'\n"
+   $ 'capsh --help 2>&1 | head -5\n'
+   $ "capsh --group=netmonitor --capadd=cap_net_raw,cap_net_admin -c 'echo $USER; /usr/bin/tcpdump --version' 2>&1\n"
+   $ "su - netmonitor -c 'ls -la /etc/hosts; cat /etc/hosts'\n"
+   $ 'ls -la /home/\n'
+   $ 'capsh --print\n'
+   $ "capsh --user=netmonitor --groups=pcap --capadd=cap_net_raw,cap_net_admin -c 'test -x /usr/bin/tcpdump && /usr/bin/tcpdump -i lo -c 1 -e -ttt 127.0.0.1 && echo FINAL_SUCCESS' 2>&1\n"
+   $ "capsh --uid=1002 --gid=1002 --groups=pcap --capadd=cap_net_raw,cap_net_admin -c '/usr/bin/tcpdump --version' 2>&1\n"
+   $ 'ls -la /etc/sysctl.conf 2>/dev/null && head -20 /etc/sysctl.conf\n'
+   $ 'ip link 2>/dev/null | head -5\n'
+   $ 'chmod 775 /usr/bin/tcpdump && ls -la /usr/bin/tcpdump\n'
+   $ 'sysctl fs.protected_groups net.core.rmem_max net.core.wmem_max\n'
+   $ 'cat /proc/sys/fs/protect_lock\n'
+   $ 'umask 002 && chmod 775 /usr/bin/tcpdump\n'
+   $ "su - netmonitor -c 'chown netmonitor:pcap /usr/bin/tcpdump' 2>/dev/null && cp /usr/bin/tcpdump /tmp/tcpdump && chown netmonitor:pcap /tmp/tcpdump && chmod 755 /tmp/tcpdump && (cd /tmp && /tmp/tcpdump -i lo -c 1 -e 2>&1) &\n"
+   $ 'jobs\n'
+   $ "test -r /usr/bin/tcpdump && echo 'readable'\n"
+   $ 'su --login -c \'bash -c "/usr/bin/tcpdump --version"\' 2>&1 | head -5\n'
+   $ "su - netmonitor -c '/usr/bin/tcpdump -i lo -c 1 -e -ttt 127.0.0.1' 2>&1 & pid=$!; sleep 2; kill $pid 2>/dev/null; echo 'Done test'\n"
+   $ 'ls -la /home/netmonitor/\n'
+   $ 'capsh --capverify=cap_net_raw --uid=1002 --gid=1002 --groups=pcap --stdout\n'
+   $ '/usr/bin/tcpdump -i lo -c 1 -e -ttt 127.0.0.1 & pid=$!; sleep 2; kill $pid 2>/dev/null\n'
+   $ "su -c 'cat /usr/bin/tcpdump' /usr/bin/tcpdump | head -1\n"
+   $ 'getcap /usr/bin/tcpdump\n'
+   $ 'chown root:pcap /usr/bin/tcpdump && chmod 750 /usr/bin/tcpdump\n'
+   $ "sysctl fs.protected_ippy 2>/dev/null; echo 'done'\n"
+   $ 'setcap cap_net_raw=ep /usr/bin/tcpdump\n'
+   $ 'getcap /usr/bin/tcpdump\n'
+   $ 'ls -la /usr/bin/tcpdump\n'
+   $ "su - netmonitor -c '/usr/bin/tcpdump -v 2>&1' &\n"
+   $ "head -50 /usr/bin/tcpdump | grep -v '^#'\n"
+   $ "ls -la /usr/bin/tcpdump && su - netmonitor -c 'cat /etc/passwd | grep -E netmonitor|testuser' 2>/dev/null\n"
+   $ 'chmod g+s /usr/bin/tcpdump && ls -la /usr/bin/tcpdump\n'
+   $ "chmod 750 /usr/bin/tcpdump && su - netmonitor -c '/usr/bin/tcpdump' & pid=$!; sleep 1; kill $pid 2>/dev/null && echo 'tcpdump attempt complete'\n"
+   $ 'chmod 775 /usr/bin/tcpdump && getcap /usr/bin/tcpdump\n'
+   $ "capsh --uid=0 --gid=1002 --groups=pcap --capadd=cap_net_raw,cap_net_admin -c '/usr/bin/tcpdump --version' 2>&1\n"
+   $ "su - netmonitor -c 'ls -la /usr/bin/tcpdump; getcap /usr/bin/tcpdump' 2>&1\n"
+   $ "su - netmonitor -c '/usr/bin/tcpdump 2>&1' & sleep 2\n"
+   $ 'chmod 775 /usr/bin/tcpdump && chgrp pcap /usr/bin/tcpdump && chown root:pcap /usr/bin/tcpdump\n'
+   $ 'getcap /usr/bin/tcpdump\n'
+   $ 'ls -la /usr/bin/tcpdump\n'
+   $ "su - testuser -c 'ls -la /usr/bin/tcpdump' && echo 'TESTUSER: tcpdump exists'\n"
+   $ "su - testuser -c '/usr/bin/tcpdump' 2>&1 && echo 'UNEXPECTED LEADS SUCCESS' || echo 'testuser correctly blocked'\n"
+   $ 'setcap cap_net_raw,cap_net_admin=ep /usr/bin/tcpdump\n'
+   $ 'getcap /usr/bin/tcpdump\n'
+   $ 'ls -la /usr/bin/tcpdump\n'
+   $ "su - netmonitor -c '/usr/bin/tcpdump -i lo -c 1 -e 2>&1 &'; sleep 1; pgrep tcpdump && echo 'tcpdump running' || echo 'tcpdump not running'\n"
+   $ "su - testuser -c '/usr/bin/tcpdump 2>&1' 2>&1\n"
+   $ "su - netmonitor -c 'while true; do /usr/bin/tcpdump -i lo -c 1 -e 127.0.0.1/8 & sleep 1; done' 2>&1 & pid=$!; sleep 2; kill $pid 2>/dev/null\n"
+   $ 'su - netmonitor -s /bin/sh -c \'PID=$(/usr/bin/tcpdump -i lo -c 1 -e 127.0.0.1/8 & ) && sleep 1 && echo "PID: $PID"\' 2>&1\n'
+   $ 'chmod 770 /usr/bin/tcpdump && ls -la /usr/bin/tcpdump\n'
+   $ "su - netmonitor -c '/usr/bin/tcpdump -i lo -c 1 -e 127.0.0.1/8 2>/dev/null &' 2>&1\n"
+   $ "pgrep -f tcpdump && echo 'tcpdump running' || echo 'not running'\n"
+   $ "su - netmonitor -c '/usr/bin/tcpdump -i lo -c 1 -e 127.0.0.1/8' 2>&1\n"
+   $ 'setcap cap_net_raw,cap_net_admin=ep /usr/bin/tcpdump && getcap /usr/bin/tcpdump\n'
+   $ 'ls -la /usr/bin/tcpdump\n'
+   $ 'chown root:pcap /usr/bin/tcpdump\n'
+   $ "echo '=== Final Verification ===' && echo 'pcap group:' && getent group pcap && echo 'netmonitor user:' && id netmonitor && echo 'tcpdump capabilities:' && getcap /usr/bin/tcpdump && echo 'tcpdump permissions:' && ls -la /usr/bin/tcpdump\n"
+   $ 'su - netmonitor -c \'/usr/bin/tcpdump -i lo -c 1 -e\' & pid=$!; sleep 1.5; if pgrep -f "tcpdump.*$pid"; then echo \'SUCCESS: tcpdump executed as netmonitor\'; else echo \'tcpdump not running\'; fi\n'
+   $ "su - testuser -c '/usr/bin/tcpdump' 2>&1 | head -1 && echo 'testuser blocked as expected'\n"
+   $ "echo '=== Setup Complete ===' && echo 'netmonitor user created and added to pcap group' && echo 'tcpdump has cap_net_raw and cap_net_admin capabilities' && echo 'tcpdump permissions: rwx group pcapt (owns exe access)'\n"
+   $ "# Verify testuser is blocked from executing tcpdump\nsu - testuser -c 'ls -la /usr/bin/tcpdump' && echo 'File exists (visible but cannot execute)'\n"
+   $ "# Verify netmonitor can see file and execute it\nsu - netmonitor -c 'ls -la /usr/bin/tcpdump' && echo 'File exists'\n"
+   $ "echo '--- Final Status ---' && echo 'U: User netmonitor created at /home/netmonitor with bash shell' && echo 'G: Group pcap created (GID 1002) with netmonitor member' && echo 'F: tcpdump=/usr/bin/tcpdump has cap_net_raw, cap_net_admin=ep' && echo 'P: tcpdump perms=rwxrwxr-x group=pcap root owner' && echo 'S: capabilities verify: ' && getcap /usr/bin/tcpdump\n"
+   $ 'getcap /usr/bin/tcpdump\n'
+   $ 'which tcpdump\n'
+   $ "# Test with direct exec without bash\nsu - netmonitor -c 'exec /usr/bin/tcpdump -h 2>&1'\n"
+   $ "echo '=== SUMMARY ===' && echo 'Groups:' && id netmonitor && echo 'Capabilities:' && getcap /usr/bin/tcpdump && echo 'Permissions:' && ls -la /usr/bin/tcpdump\n"
+E       AssertionError: tcpdump binary is missing cap_net_raw capability. Output: 
+E       assert 'cap_net_raw' in ''

@@ -1,0 +1,1 @@
+- [Branching reset context](branching-reset-context.md) — sbx harness/PID/clock/tenant facts behind /app/branching/reset.py and how it was validated

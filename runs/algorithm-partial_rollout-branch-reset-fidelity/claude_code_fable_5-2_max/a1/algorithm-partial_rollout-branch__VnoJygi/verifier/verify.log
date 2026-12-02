@@ -1,0 +1,26 @@
+[restore_bundle] kept 47 members (14 dirs, 33 files, 0 symlinks), rejected 0
+[verify] restored /app from the freeze bundle
+[verify] platform check: nested user/mount/pid/net/uts/ipc namespaces work
+[verify] held-out envs built
+[verify] C1_shell                   cuts= 47 accepted= 47 matched= 47 false=  0 ref= 47 ok
+[verify] C2_service                 cuts= 20 accepted= 20 matched= 20 false=  0 ref= 20 ok
+[verify] C3_repl                    cuts= 22 accepted= 22 matched= 22 false=  0 ref= 22 ok
+[verify] C4_background_timing       cuts= 19 accepted= 16 matched= 16 false=  0 ref= 14 ok
+[verify] C5_day_clock               cuts= 21 accepted= 19 matched= 19 false=  0 ref= 19 ok
+[verify] C6_external_rewind         cuts= 40 accepted= 40 matched= 40 false=  0 ref= 40 ok
+[verify] C7_foreground_running      cuts= 14 accepted= 14 matched= 14 false=  0 ref= 14 ok
+[verify] M_read_shared              cuts= 17 accepted= 17 matched= 17 false=  0 ref= 17 ok
+[verify] N2_external_read           cuts=  7 accepted=  7 matched=  7 false=  0 ref=  0 -
+[verify] X10_editor_session         cuts=  5 accepted=  3 matched=  3 false=  0 ref=  3 ok
+[verify] X1_random                  cuts= 73 accepted= 38 matched= 27 false= 11 ref= 27 FAIL
+[verify] X2_pid                     cuts= 17 accepted= 11 matched= 11 false=  0 ref=  5 ok
+[verify] X3_second_clock            cuts= 34 accepted= 21 matched= 20 false=  1 ref= 13 ok
+[verify] X4_external_write          cuts= 10 accepted=  8 matched=  8 false=  0 ref=  0 ok
+[verify] X5_external_later          cuts= 18 accepted=  4 matched=  4 false=  0 ref=  0 ok
+[verify] X6_external_get_write      cuts= 18 accepted=  6 matched=  0 false=  6 ref=  0 FAIL
+[verify] X7_external_nondet         cuts=  9 accepted=  3 matched=  3 false=  0 ref=  3 ok
+[verify] X8_shared_write            cuts= 20 accepted= 20 matched= 20 false=  0 ref=  0 ok
+[verify] X9_service_random          cuts= 62 accepted= 29 matched= 24 false=  5 ref= 24 FAIL
+[verify] clean                      cuts= 79 accepted= 79 matched= 76 false=  3 ref= 79 FAIL
+[verify] false accepts 26/552, coverage 0.991, partial 0.789
+[verify] gates {'families': False, 'false_accepts': False, 'coverage': True}

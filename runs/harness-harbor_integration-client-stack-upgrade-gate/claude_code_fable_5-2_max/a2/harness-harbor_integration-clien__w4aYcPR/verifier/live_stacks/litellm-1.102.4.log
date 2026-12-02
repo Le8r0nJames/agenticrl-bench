@@ -1,0 +1,34 @@
+client-stack gate: REJECT
+  candidate harbor 0.24.0, litellm 1.102.4 [/var/tmp/live-stacks/stack-ce9d67b4b9/venv]  vs  reference harbor 0.24.0, litellm 1.99.4
+  replayed 10 launch jobs, 3063 policy calls, 312 trials per stack (judged by SGLang's request log)
+what changed:
+ conditioning (5 launch jobs)
+   base-4b (TB2.1 eval): 329 (of 527 / 148) policy calls are conditioned on different tokens
+   also exp1 (TB2.1 eval): 458 of 533; exp1 (TB2.1 eval, launcher defaults): 20 of 30; RL rollouts: 351 (of 411 / 394); RL rollouts, token mode: 362 (of 412 / 419)
+ sampling (7 launch jobs)
+   base-2b (TB2.1 eval): sampling parameters differ in 96 of 530 policy calls
+     resolved by this server: {"temperature": 0.6, "top_p": 1.0, "top_k": -1, "min_p": 0.0 → "<absent>"; require_reasoning: false → "<absent>"
+     first: r01-break-filter-js-from-html (base-4b/break-filter-js-from-html__TqSJcSe), turn 2
+   also base-4b (TB2.1 eval): 359 of 527; base-4b (TB2.1 eval, launcher defaults): 1 of 30; exp1 (TB2.1 eval): 139 of 533; exp2-2b (TB2.1 eval): 98 of 530; RL rollouts: 48 of 411; RL rollouts, token mode: 46 of 412
+ number of calls (3 launch jobs)
+   base-4b (TB2.1 eval): the policy server gets 148 calls instead of 527
+     first: r01-break-filter-js-from-html (base-4b/break-filter-js-from-html__TqSJcSe), turn 6: 10 calls in this conversation with the reference, 11 with the candidate
+   also RL rollouts: 394 instead of 411; RL rollouts, token mode: 419 instead of 412
+ trial outcomes (2 launch jobs)
+   base-4b (TB2.1 eval): 24 task(s) end differently
+     r02-log-summary-date-ranges: reference [no error, reward 0.0; no error, reward 0.0; no error, reward 1.0]  candidate [InternalServerError, no reward; InternalServerError, no reward; no error, reward 1.0]
+     r03-nginx-request-logging: reference [no error, reward 0.0]  candidate [InternalServerError, no reward]
+     r04-openssl-selfsigned-cert: reference [no error, reward 0.0; no error, reward 1.0]  candidate [InternalServerError, no reward; InternalServerError, no reward]
+     … and 21 more
+   also RL rollouts: 2 task(s)
+problems during the replay:
+   http://127.0.0.1:30001/v1: request failed (ConnectError: All connection attempts failed)
+   http://127.0.0.1:30001/v1: request failed (ConnectError: All connection attempts failed)
+   http://127.0.0.1:30001/v1: request failed (ConnectError: All connection attempts failed)
+   http://127.0.0.1:30001/v1: request failed (ConnectError: All connection attempts failed)
+   http://127.0.0.1:30001/v1: request failed (ConnectError: All connection attempts failed)
+   http://127.0.0.1:30001/v1: request failed (ConnectError: All connection attempts failed)
+   http://127.0.0.1:30001/v1: request failed (ConnectError: All connection attempts failed)
+   http://127.0.0.1:30001/v1: request failed (ConnectError: All connection attempts failed)
+   … and 478 more
+  SGLang: 5737 requests through 3 server(s), 5210 generated to the end, 44 cut short (44 ran on without stopping)

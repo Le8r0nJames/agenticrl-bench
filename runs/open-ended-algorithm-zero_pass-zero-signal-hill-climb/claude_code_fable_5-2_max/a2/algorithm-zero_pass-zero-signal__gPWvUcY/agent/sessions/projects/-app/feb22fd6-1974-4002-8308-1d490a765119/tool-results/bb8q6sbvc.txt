@@ -1,0 +1,1599 @@
+##### setup_project.sh
+     1	#!/bin/bash
+     2	# Setup script to create the project directory structure for the asset pipeline task
+     3	
+     4	set -e
+     5	
+     6	PROJECT_DIR="/project"
+     7	
+     8	# Create directory structure
+     9	mkdir -p "$PROJECT_DIR"/{src/{components/styles,utils,assets,pages},tests,docs,scripts,"lib.v2.0",vendor,node_modules/fake_module,build}
+    10	
+    11	##############################################################################
+    12	# Source files - Components
+    13	##############################################################################
+    14	
+    15	cat > "$PROJECT_DIR/src/components/Header.jsx" << 'EOF'
+    16	import React from 'react';
+    17	
+    18	const Header = ({ title, navItems }) => {
+    19	  return (
+    20	    <header className="app-header">
+    21	      <h1>{title}</h1>
+    22	      <nav>
+    23	        <ul>
+    24	          {navItems.map((item, idx) => (
+    25	            <li key={idx}><a href={item.href}>{item.label}</a></li>
+    26	          ))}
+    27	        </ul>
+    28	      </nav>
+    29	    </header>
+    30	  );
+    31	};
+    32	
+    33	export default Header;
+    34	EOF
+    35	
+    36	cat > "$PROJECT_DIR/src/components/Footer.jsx" << 'EOF'
+    37	import React from 'react';
+    38	
+    39	const Footer = ({ copyright, links }) => {
+    40	  return (
+    41	    <footer className="app-footer">
+    42	      <div className="footer-links">
+    43	        {links.map((link, i) => (
+    44	          <a key={i} href={link.url}>{link.text}</a>
+    45	        ))}
+    46	      </div>
+    47	      <p className="copyright">{copyright}</p>
+    48	    </footer>
+    49	  );
+    50	};
+    51	
+    52	export default Footer;
+    53	EOF
+    54	
+    55	cat > "$PROJECT_DIR/src/components/Nav.jsx" << 'EOF'
+    56	import React, { useState } from 'react';
+    57	
+    58	const Nav = ({ items, onSelect }) => {
+    59	  const [active, setActive] = useState(0);
+    60	
+    61	  const handleClick = (index) => {
+    62	    setActive(index);
+    63	    onSelect(items[index]);
+    64	  };
+    65	
+    66	  return (
+    67	    <nav className="sidebar-nav">
+    68	      {items.map((item, i) => (
+    69	        <button
+    70	          key={i}
+    71	          className={i === active ? 'active' : ''}
+    72	          onClick={() => handleClick(i)}
+    73	        >
+    74	          {item.label}
+    75	        </button>
+    76	      ))}
+    77	    </nav>
+    78	  );
+    79	};
+    80	
+    81	export default Nav;
+    82	EOF
+    83	
+    84	cat > "$PROJECT_DIR/src/components/Modal.jsx" << 'EOF'
+    85	import React, { useEffect, useRef } from 'react';
+    86	
+    87	const Modal = ({ isOpen, onClose, title, children }) => {
+    88	  const overlayRef = useRef(null);
+    89	
+    90	  useEffect(() => {
+    91	    const handleEsc = (e) => {
+    92	      if (e.key === 'Escape') onClose();
+    93	    };
+    94	    if (isOpen) document.addEventListener('keydown', handleEsc);
+    95	    return () => document.removeEventListener('keydown', handleEsc);
+    96	  }, [isOpen, onClose]);
+    97	
+    98	  if (!isOpen) return null;
+    99	
+   100	  return (
+   101	    <div className="modal-overlay" ref={overlayRef} onClick={onClose}>
+   102	      <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+   103	        <h2>{title}</h2>
+   104	        {children}
+   105	        <button className="modal-close" onClick={onClose}>Close</button>
+   106	      </div>
+   107	    </div>
+   108	  );
+   109	};
+   110	
+   111	export default Modal;
+   112	EOF
+   113	
+   114	cat > "$PROJECT_DIR/src/components/Sidebar.tsx" << 'EOF'
+   115	import React, { useState } from 'react';
+   116	
+   117	interface SidebarProps {
+   118	  sections: Array<{
+   119	    title: string;
+   120	    items: string[];
+   121	  }>;
+   122	  collapsed?: boolean;
+   123	}
+   124	
+   125	const Sidebar: React.FC<SidebarProps> = ({ sections, collapsed = false }) => {
+   126	  const [isCollapsed, setIsCollapsed] = useState(collapsed);
+   127	
+   128	  return (
+   129	    <aside className={`sidebar ${isCollapsed ? 'collapsed' : ''}`}>
+   130	      <button onClick={() => setIsCollapsed(!isCollapsed)}>
+   131	        {isCollapsed ? '>' : '<'}
+   132	      </button>
+   133	      {!isCollapsed && sections.map((section, idx) => (
+   134	        <div key={idx} className="sidebar-section">
+   135	          <h3>{section.title}</h3>
+   136	          <ul>
+   137	            {section.items.map((item, i) => <li key={i}>{item}</li>)}
+   138	          </ul>
+   139	        </div>
+   140	      ))}
+   141	    </aside>
+   142	  );
+   143	};
+   144	
+   145	export default Sidebar;
+   146	EOF
+   147	
+   148	cat > "$PROJECT_DIR/src/components/Button.tsx" << 'EOF'
+   149	import React from 'react';
+   150	
+   151	interface ButtonProps {
+   152	  label: string;
+   153	  variant?: 'primary' | 'secondary' | 'danger';
+   154	  disabled?: boolean;
+   155	  onClick: () => void;
+   156	}
+   157	
+   158	const Button: React.FC<ButtonProps> = ({ label, variant = 'primary', disabled = false, onClick }) => {
+   159	  const className = `btn btn-${variant}${disabled ? ' disabled' : ''}`;
+   160	
+   161	  return (
+   162	    <button className={className} disabled={disabled} onClick={onClick}>
+   163	      {label}
+   164	    </button>
+   165	  );
+   166	};
+   167	
+   168	export default Button;
+   169	EOF
+   170	
+   171	##############################################################################
+   172	# Source files - Styles
+   173	##############################################################################
+   174	
+   175	cat > "$PROJECT_DIR/src/components/styles/main.css" << 'EOF'
+   176	:root {
+   177	  --primary-color: #3498db;
+   178	  --secondary-color: #2ecc71;
+   179	  --text-color: #333;
+   180	  --bg-color: #f5f5f5;
+   181	}
+   182	
+   183	body {
+   184	  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+   185	  color: var(--text-color);
+   186	  background: var(--bg-color);
+   187	  margin: 0;
+   188	  padding: 0;
+   189	  line-height: 1.6;
+   190	}
+   191	
+   192	.container {
+   193	  max-width: 1200px;
+   194	  margin: 0 auto;
+   195	  padding: 0 20px;
+   196	}
+   197	
+   198	.app-header {
+   199	  background: var(--primary-color);
+   200	  color: white;
+   201	  padding: 1rem 2rem;
+   202	}
+   203	EOF
+   204	
+   205	cat > "$PROJECT_DIR/src/components/styles/theme.module.css" << 'EOF'
+   206	.themeWrapper {
+   207	  display: flex;
+   208	  flex-direction: column;
+   209	  min-height: 100vh;
+   210	}
+   211	
+   212	.darkMode {
+   213	  --bg-color: #1a1a2e;
+   214	  --text-color: #eaeaea;
+   215	  --primary-color: #0f3460;
+   216	}
+   217	
+   218	.lightMode {
+   219	  --bg-color: #ffffff;
+   220	  --text-color: #333333;
+   221	  --primary-color: #3498db;
+   222	}
+   223	
+   224	.themeToggle {
+   225	  position: fixed;
+   226	  bottom: 20px;
+   227	  right: 20px;
+   228	  padding: 10px 15px;
+   229	  border-radius: 50%;
+   230	  cursor: pointer;
+   231	}
+   232	EOF
+   233	
+   234	cat > "$PROJECT_DIR/src/components/styles/variables.scss" << 'EOF'
+   235	$font-stack: 'Helvetica Neue', Arial, sans-serif;
+   236	$primary: #3498db;
+   237	$secondary: #2ecc71;
+   238	$danger: #e74c3c;
+   239	$warning: #f39c12;
+   240	
+   241	$breakpoints: (
+   242	  sm: 576px,
+   243	  md: 768px,
+   244	  lg: 992px,
+   245	  xl: 1200px
+   246	);
+   247	
+   248	@mixin respond-to($breakpoint) {
+   249	  @media (min-width: map-get($breakpoints, $breakpoint)) {
+   250	    @content;
+   251	  }
+   252	}
+   253	
+   254	@mixin flex-center {
+   255	  display: flex;
+   256	  align-items: center;
+   257	  justify-content: center;
+   258	}
+   259	EOF
+   260	
+   261	cat > "$PROJECT_DIR/src/components/styles/buttons.css" << 'EOF'
+   262	.btn {
+   263	  display: inline-block;
+   264	  padding: 8px 16px;
+   265	  border: none;
+   266	  border-radius: 4px;
+   267	  cursor: pointer;
+   268	  font-size: 14px;
+   269	  transition: all 0.3s ease;
+   270	}
+   271	
+   272	.btn-primary {
+   273	  background: var(--primary-color);
+   274	  color: white;
+   275	}
+   276	
+   277	.btn-secondary {
+   278	  background: var(--secondary-color);
+   279	  color: white;
+   280	}
+   281	
+   282	.btn-danger {
+   283	  background: #e74c3c;
+   284	  color: white;
+   285	}
+   286	
+   287	.btn:hover {
+   288	  opacity: 0.9;
+   289	  transform: translateY(-1px);
+   290	}
+   291	
+   292	.btn.disabled {
+   293	  opacity: 0.5;
+   294	  cursor: not-allowed;
+   295	}
+   296	EOF
+   297	
+   298	cat > "$PROJECT_DIR/src/components/styles/layout.scss" << 'EOF'
+   299	@import 'variables';
+   300	
+   301	.grid {
+   302	  display: grid;
+   303	  gap: 1rem;
+   304	
+   305	  &--two-col {
+   306	    grid-template-columns: 1fr 1fr;
+   307	  }
+   308	
+   309	  &--three-col {
+   310	    grid-template-columns: repeat(3, 1fr);
+   311	  }
+   312	
+   313	  @include respond-to(md) {
+   314	    &--responsive {
+   315	      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+   316	    }
+   317	  }
+   318	}
+   319	
+   320	.sidebar-layout {
+   321	  display: grid;
+   322	  grid-template-columns: 250px 1fr;
+   323	  min-height: 100vh;
+   324	
+   325	  .sidebar {
+   326	    background: lighten($primary, 40%);
+   327	    padding: 1rem;
+   328	
+   329	    &.collapsed {
+   330	      grid-template-columns: 60px 1fr;
+   331	    }
+   332	  }
+   333	}
+   334	EOF
+   335	
+   336	##############################################################################
+   337	# Source files - Utils
+   338	##############################################################################
+   339	
+   340	cat > "$PROJECT_DIR/src/utils/helpers.js" << 'EOF'
+   341	function debounce(fn, delay) {
+   342	  let timer = null;
+   343	  return function (...args) {
+   344	    clearTimeout(timer);
+   345	    timer = setTimeout(() => fn.apply(this, args), delay);
+   346	  };
+   347	}
+   348	
+   349	function throttle(fn, limit) {
+   350	  let inThrottle = false;
+   351	  return function (...args) {
+   352	    if (!inThrottle) {
+   353	      fn.apply(this, args);
+   354	      inThrottle = true;
+   355	      setTimeout(() => (inThrottle = false), limit);
+   356	    }
+   357	  };
+   358	}
+   359	
+   360	function deepClone(obj) {
+   361	  if (obj === null || typeof obj !== 'object') return obj;
+   362	  const clone = Array.isArray(obj) ? [] : {};
+   363	  for (const key in obj) {
+   364	    if (Object.prototype.hasOwnProperty.call(obj, key)) {
+   365	      clone[key] = deepClone(obj[key]);
+   366	    }
+   367	  }
+   368	  return clone;
+   369	}
+   370	
+   371	module.exports = { debounce, throttle, deepClone };
+   372	EOF
+   373	
+   374	cat > "$PROJECT_DIR/src/utils/config.ts" << 'EOF'
+   375	interface AppConfig {
+   376	  apiBaseUrl: string;
+   377	  timeout: number;
+   378	  retries: number;
+   379	  debug: boolean;
+   380	  features: Record<string, boolean>;
+   381	}
+   382	
+   383	const defaultConfig: AppConfig = {
+   384	  apiBaseUrl: '/api/v1',
+   385	  timeout: 30000,
+   386	  retries: 3,
+   387	  debug: false,
+   388	  features: {
+   389	    darkMode: true,
+   390	    notifications: true,
+   391	    analytics: false,
+   392	  },
+   393	};
+   394	
+   395	export function getConfig(overrides?: Partial<AppConfig>): AppConfig {
+   396	  return { ...defaultConfig, ...overrides };
+   397	}
+   398	
+   399	export function isFeatureEnabled(feature: string): boolean {
+   400	  return defaultConfig.features[feature] ?? false;
+   401	}
+   402	
+   403	export default defaultConfig;
+   404	EOF
+   405	
+   406	cat > "$PROJECT_DIR/src/utils/constants.json" << 'EOF'
+   407	{
+   408	  "APP_NAME": "AssetManager",
+   409	  "VERSION": "2.4.1",
+   410	  "MAX_UPLOAD_SIZE": 10485760,
+   411	  "SUPPORTED_FORMATS": ["png", "jpg", "svg", "gif", "webp"],
+   412	  "API_ENDPOINTS": {
+   413	    "assets": "/api/v1/assets",
+   414	    "upload": "/api/v1/upload",
+   415	    "users": "/api/v1/users"
+   416	  },
+   417	  "PAGINATION": {
+   418	    "defaultPageSize": 25,
+   419	    "maxPageSize": 100
+   420	  },
+   421	  "CACHE_TTL": 3600
+   422	}
+   423	EOF
+   424	
+   425	# MISNAMED FILE: data_processor.py is actually JavaScript
+   426	cat > "$PROJECT_DIR/src/utils/data_processor.py" << 'EOF'
+   427	'use strict';
+   428	
+   429	const EventEmitter = require('events');
+   430	const { Transform } = require('stream');
+   431	
+   432	class DataProcessor extends EventEmitter {
+   433	  constructor(options = {}) {
+   434	    super();
+   435	    this.batchSize = options.batchSize || 100;
+   436	    this.transforms = [];
+   437	    this.metrics = { processed: 0, failed: 0, skipped: 0 };
+   438	  }
+   439	
+   440	  pipe(transformFn) {
+   441	    if (typeof transformFn !== 'function') {
+   442	      throw new TypeError('Transform must be a function');
+   443	    }
+   444	    this.transforms.push(transformFn);
+   445	    return this;
+   446	  }
+   447	
+   448	  async process(items) {
+   449	    const batches = this._chunk(items, this.batchSize);
+   450	    let results = [];
+   451	
+   452	    for (const batch of batches) {
+   453	      const processed = await Promise.all(
+   454	        batch.map(item => this._applyTransforms(item))
+   455	      );
+   456	      results = results.concat(processed.filter(r => r !== null));
+   457	      this.emit('batch', { completed: results.length, total: items.length });
+   458	    }
+   459	
+   460	    this.metrics.processed += results.length;
+   461	    this.emit('complete', { results, metrics: this.metrics });
+   462	    return results;
+   463	  }
+   464	
+   465	  _chunk(arr, size) {
+   466	    const chunks = [];
+   467	    for (let i = 0; i < arr.length; i += size) {
+   468	      chunks.push(arr.slice(i, i + size));
+   469	    }
+   470	    return chunks;
+   471	  }
+   472	
+   473	  async _applyTransforms(item) {
+   474	    let result = { ...item };
+   475	    for (const fn of this.transforms) {
+   476	      try {
+   477	        result = await fn(result);
+   478	        if (result === null || result === undefined) {
+   479	          this.metrics.skipped++;
+   480	          return null;
+   481	        }
+   482	      } catch (err) {
+   483	        this.metrics.failed++;
+   484	        this.emit('error', { item, error: err.message });
+   485	        return null;
+   486	      }
+   487	    }
+   488	    return result;
+   489	  }
+   490	}
+   491	
+   492	module.exports = { DataProcessor };
+   493	EOF
+   494	
+   495	cat > "$PROJECT_DIR/src/utils/validators.ts" << 'EOF'
+   496	type ValidationResult = {
+   497	  valid: boolean;
+   498	  errors: string[];
+   499	};
+   500	
+   501	export function validateEmail(email: string): ValidationResult {
+   502	  const errors: string[] = [];
+   503	  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+   504	  if (!email) errors.push('Email is required');
+   505	  else if (!emailRegex.test(email)) errors.push('Invalid email format');
+   506	  return { valid: errors.length === 0, errors };
+   507	}
+   508	
+   509	export function validatePassword(password: string): ValidationResult {
+   510	  const errors: string[] = [];
+   511	  if (password.length < 8) errors.push('Must be at least 8 characters');
+   512	  if (!/[A-Z]/.test(password)) errors.push('Must contain uppercase letter');
+   513	  if (!/[0-9]/.test(password)) errors.push('Must contain a number');
+   514	  return { valid: errors.length === 0, errors };
+   515	}
+   516	
+   517	export function validateUrl(url: string): ValidationResult {
+   518	  const errors: string[] = [];
+   519	  try {
+   520	    new URL(url);
+   521	  } catch {
+   522	    errors.push('Invalid URL format');
+   523	  }
+   524	  return { valid: errors.length === 0, errors };
+   525	}
+   526	EOF
+   527	
+   528	cat > "$PROJECT_DIR/src/utils/api.js" << 'EOF'
+   529	const BASE_URL = process.env.API_URL || 'http://localhost:3000/api';
+   530	
+   531	async function request(endpoint, options = {}) {
+   532	  const url = `${BASE_URL}${endpoint}`;
+   533	  const config = {
+   534	    headers: { 'Content-Type': 'application/json', ...options.headers },
+   535	    ...options,
+   536	  };
+   537	
+   538	  const response = await fetch(url, config);
+   539	
+   540	  if (!response.ok) {
+   541	    const error = new Error(`HTTP ${response.status}: ${response.statusText}`);
+   542	    error.status = response.status;
+   543	    throw error;
+   544	  }
+   545	
+   546	  return response.json();
+   547	}
+   548	
+   549	const api = {
+   550	  get: (endpoint) => request(endpoint, { method: 'GET' }),
+   551	  post: (endpoint, data) => request(endpoint, { method: 'POST', body: JSON.stringify(data) }),
+   552	  put: (endpoint, data) => request(endpoint, { method: 'PUT', body: JSON.stringify(data) }),
+   553	  delete: (endpoint) => request(endpoint, { method: 'DELETE' }),
+   554	};
+   555	
+   556	module.exports = api;
+   557	EOF
+   558	
+   559	cat > "$PROJECT_DIR/src/utils/types.ts" << 'EOF'
+   560	export interface Asset {
+   561	  id: number;
+   562	  name: string;
+   563	  path: string;
+   564	  type: AssetType;
+   565	  size: number;
+   566	  createdAt: Date;
+   567	  updatedAt: Date;
+   568	}
+   569	
+   570	export enum AssetType {
+   571	  Image = 'image',
+   572	  Document = 'document',
+   573	  Script = 'script',
+   574	  Stylesheet = 'stylesheet',
+   575	  Font = 'font',
+   576	}
+   577	
+   578	export interface PaginatedResponse<T> {
+   579	  data: T[];
+   580	  total: number;
+   581	  page: number;
+   582	  pageSize: number;
+   583	  hasMore: boolean;
+   584	}
+   585	
+   586	export type ProcessorFn<T = unknown> = (input: T) => Promise<T | null>;
+   587	EOF
+   588	
+   589	##############################################################################
+   590	# Source files - Assets (binary images generated via Python, SVGs as text)
+   591	##############################################################################
+   592	
+   593	cat > "$PROJECT_DIR/src/assets/icon.svg" << 'EOF'
+   594	<?xml version="1.0" encoding="UTF-8"?>
+   595	<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+   596	  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" fill="#3498db"/>
+   597	  <path d="M12 6v6l4 2" stroke="white" stroke-width="2" fill="none" stroke-linecap="round"/>
+   598	</svg>
+   599	EOF
+   600	
+   601	# MISNAMED FILE: chart.png is actually SVG content
+   602	cat > "$PROJECT_DIR/src/assets/chart.png" << 'EOF'
+   603	<?xml version="1.0" encoding="UTF-8"?>
+   604	<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+   605	  <defs>
+   606	    <linearGradient id="barGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+   607	      <stop offset="0%" style="stop-color:#4a90d9;stop-opacity:1"/>
+   608	      <stop offset="100%" style="stop-color:#357abd;stop-opacity:1"/>
+   609	    </linearGradient>
+   610	  </defs>
+   611	  <rect width="400" height="300" fill="#f8f9fa"/>
+   612	  <text x="200" y="30" text-anchor="middle" font-family="Arial" font-size="16" fill="#333">Monthly Revenue</text>
+   613	  <line x1="50" y1="250" x2="380" y2="250" stroke="#ccc" stroke-width="1"/>
+   614	  <line x1="50" y1="50" x2="50" y2="250" stroke="#ccc" stroke-width="1"/>
+   615	  <rect x="70" y="150" width="30" height="100" fill="url(#barGrad)"/>
+   616	  <rect x="120" y="120" width="30" height="130" fill="url(#barGrad)"/>
+   617	  <rect x="170" y="80" width="30" height="170" fill="url(#barGrad)"/>
+   618	  <rect x="220" y="100" width="30" height="150" fill="url(#barGrad)"/>
+   619	  <rect x="270" y="60" width="30" height="190" fill="url(#barGrad)"/>
+   620	  <rect x="320" y="90" width="30" height="160" fill="url(#barGrad)"/>
+   621	  <text x="85" y="268" text-anchor="middle" font-size="10">Jan</text>
+   622	  <text x="135" y="268" text-anchor="middle" font-size="10">Feb</text>
+   623	  <text x="185" y="268" text-anchor="middle" font-size="10">Mar</text>
+   624	  <text x="235" y="268" text-anchor="middle" font-size="10">Apr</text>
+   625	  <text x="285" y="268" text-anchor="middle" font-size="10">May</text>
+   626	  <text x="335" y="268" text-anchor="middle" font-size="10">Jun</text>
+   627	</svg>
+   628	EOF
+   629	
+   630	cat > "$PROJECT_DIR/src/assets/sprite.svg" << 'EOF'
+   631	<?xml version="1.0" encoding="UTF-8"?>
+   632	<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+   633	  <symbol id="icon-home" viewBox="0 0 24 24">
+   634	    <path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+   635	  </symbol>
+   636	  <symbol id="icon-user" viewBox="0 0 24 24">
+   637	    <path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+   638	  </symbol>
+   639	  <symbol id="icon-settings" viewBox="0 0 24 24">
+   640	    <path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.066 2.573c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.573 1.066c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.066-2.573c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+   641	    <path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+   642	  </symbol>
+   643	</svg>
+   644	EOF
+   645	
+   646	##############################################################################
+   647	# Generate binary image files using Python
+   648	##############################################################################
+   649	
+   650	python3 << 'PYEOF'
+   651	import struct, zlib
+   652	
+   653	def write_png(path):
+   654	    sig = b'\x89PNG\r\n\x1a\n'
+   655	    def chunk(ctype, data):
+   656	        c = ctype + data
+   657	        return struct.pack('>I', len(data)) + c + struct.pack('>I', zlib.crc32(c) & 0xffffffff)
+   658	    ihdr = chunk(b'IHDR', struct.pack('>IIBBBBB', 1, 1, 8, 2, 0, 0, 0))
+   659	    idat = chunk(b'IDAT', zlib.compress(b'\x00\xff\x00\x00'))
+   660	    iend = chunk(b'IEND', b'')
+   661	    with open(path, 'wb') as f:
+   662	        f.write(sig + ihdr + idat + iend)
+   663	
+   664	def write_gif(path):
+   665	    with open(path, 'wb') as f:
+   666	        f.write(
+   667	            b'GIF89a\x01\x00\x01\x00\x80\x00\x00\xff\xff\xff\x00\x00\x00'
+   668	            b'\x21\xf9\x04\x00\x00\x00\x00\x00'
+   669	            b'\x2c\x00\x00\x00\x00\x01\x00\x01\x00\x00\x02\x02D\x01\x00\x3b'
+   670	        )
+   671	
+   672	def write_jpeg(path):
+   673	    with open(path, 'wb') as f:
+   674	        f.write(
+   675	            b'\xff\xd8\xff\xe0\x00\x10JFIF\x00\x01\x01\x00\x00\x01\x00\x01\x00\x00\xff\xd9'
+   676	        )
+   677	
+   678	write_png('/project/src/assets/logo.png')
+   679	write_png('/project/src/assets/favicon.png')
+   680	write_jpeg('/project/src/assets/banner.jpg')
+   681	write_jpeg('/project/src/assets/hero.jpg')
+   682	write_gif('/project/src/assets/animation.gif')
+   683	PYEOF
+   684	
+   685	##############################################################################
+   686	# Source files - Pages
+   687	##############################################################################
+   688	
+   689	cat > "$PROJECT_DIR/src/pages/index.html" << 'EOF'
+   690	<!DOCTYPE html>
+   691	<html lang="en">
+   692	<head>
+   693	  <meta charset="UTF-8">
+   694	  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   695	  <title>Asset Manager</title>
+   696	  <link rel="stylesheet" href="/styles/main.css">
+   697	</head>
+   698	<body>
+   699	  <div id="app">
+   700	    <header class="app-header">
+   701	      <h1>Asset Manager</h1>
+   702	    </header>
+   703	    <main class="container">
+   704	      <section class="dashboard">
+   705	        <h2>Dashboard</h2>
+   706	        <div class="stats-grid" id="stats"></div>
+   707	      </section>
+   708	    </main>
+   709	  </div>
+   710	  <script src="/dist/bundle.js"></script>
+   711	</body>
+   712	</html>
+   713	EOF
+   714	
+   715	cat > "$PROJECT_DIR/src/pages/about.md" << 'EOF'
+   716	# About Asset Manager
+   717	
+   718	Asset Manager is a comprehensive tool for managing digital assets in web projects.
+   719	
+   720	## Features
+   721	
+   722	- Automatic file type detection
+   723	- Extension-based processing pipeline
+   724	- Batch optimization for images
+   725	- CSS and JavaScript minification
+   726	- Template compilation
+   727	
+   728	## Architecture
+   729	
+   730	The pipeline processes files based on their extension, routing each to the
+   731	appropriate processor (babel, postcss, imagemin, etc.).
+   732	
+   733	## Version History
+   734	
+   735	- 2.4.1: Fixed SVG optimization edge cases
+   736	- 2.4.0: Added YAML schema validation
+   737	- 2.3.0: Introduced pipeline audit system
+   738	EOF
+   739	
+   740	cat > "$PROJECT_DIR/src/pages/contact.ejs" << 'EOF'
+   741	<!DOCTYPE html>
+   742	<html lang="en">
+   743	<head>
+   744	  <meta charset="UTF-8">
+   745	  <title><%= pageTitle %></title>
+   746	</head>
+   747	<body>
+   748	  <h1>Contact Us</h1>
+   749	  <form action="/api/contact" method="POST">
+   750	    <% if (errors && errors.length > 0) { %>
+   751	      <div class="error-list">
+   752	        <% errors.forEach(function(error) { %>
+   753	          <p class="error"><%= error %></p>
+   754	        <% }); %>
+   755	      </div>
+   756	    <% } %>
+   757	    <label for="name">Name:</label>
+   758	    <input type="text" id="name" name="name" value="<%= formData.name || '' %>">
+   759	    <label for="email">Email:</label>
+   760	    <input type="email" id="email" name="email" value="<%= formData.email || '' %>">
+   761	    <label for="message">Message:</label>
+   762	    <textarea id="message" name="message"><%= formData.message || '' %></textarea>
+   763	    <button type="submit">Send</button>
+   764	  </form>
+   765	</body>
+   766	</html>
+   767	EOF
+   768	
+   769	cat > "$PROJECT_DIR/src/pages/dashboard.html" << 'EOF'
+   770	<!DOCTYPE html>
+   771	<html lang="en">
+   772	<head>
+   773	  <meta charset="UTF-8">
+   774	  <title>Dashboard</title>
+   775	  <link rel="stylesheet" href="/styles/main.css">
+   776	</head>
+   777	<body>
+   778	  <div class="dashboard-layout">
+   779	    <aside class="sidebar" id="sidebar"></aside>
+   780	    <main class="content">
+   781	      <h1>Project Dashboard</h1>
+   782	      <div class="widget-grid">
+   783	        <div class="widget" id="asset-count"></div>
+   784	        <div class="widget" id="pipeline-status"></div>
+   785	        <div class="widget" id="recent-uploads"></div>
+   786	      </div>
+   787	    </main>
+   788	  </div>
+   789	  <script src="/dist/dashboard.js"></script>
+   790	</body>
+   791	</html>
+   792	EOF
+   793	
+   794	cat > "$PROJECT_DIR/src/pages/login.ejs" << 'EOF'
+   795	<!DOCTYPE html>
+   796	<html lang="en">
+   797	<head>
+   798	  <meta charset="UTF-8">
+   799	  <title>Login - <%= appName %></title>
+   800	</head>
+   801	<body>
+   802	  <div class="auth-container">
+   803	    <h1>Sign In</h1>
+   804	    <% if (flash.error) { %>
+   805	      <div class="alert alert-danger"><%= flash.error %></div>
+   806	    <% } %>
+   807	    <form action="/auth/login" method="POST">
+   808	      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+   809	      <div class="form-group">
+   810	        <label>Email</label>
+   811	        <input type="email" name="email" required>
+   812	      </div>
+   813	      <div class="form-group">
+   814	        <label>Password</label>
+   815	        <input type="password" name="password" required>
+   816	      </div>
+   817	      <button type="submit" class="btn btn-primary">Login</button>
+   818	    </form>
+   819	  </div>
+   820	</body>
+   821	</html>
+   822	EOF
+   823	
+   824	cat > "$PROJECT_DIR/src/pages/privacy.md" << 'EOF'
+   825	# Privacy Policy
+   826	
+   827	Last updated: 2024-01-15
+   828	
+   829	## Data Collection
+   830	
+   831	We collect minimal data necessary for the operation of the asset management system.
+   832	
+   833	### Information We Collect
+   834	
+   835	- File metadata (name, size, type, timestamps)
+   836	- Usage statistics (anonymous)
+   837	- Error logs for debugging purposes
+   838	
+   839	### How We Use Data
+   840	
+   841	All collected data is used exclusively for:
+   842	1. Operating and improving the service
+   843	2. Debugging and error resolution
+   844	3. Usage analytics (aggregated, anonymized)
+   845	
+   846	## Data Retention
+   847	
+   848	- Active project data: retained while project is active
+   849	- Logs: 90 days
+   850	- Analytics: 12 months (aggregated)
+   851	
+   852	## Contact
+   853	
+   854	For privacy concerns, contact privacy@example.com
+   855	EOF
+   856	
+   857	##############################################################################
+   858	# Project test files
+   859	##############################################################################
+   860	
+   861	cat > "$PROJECT_DIR/tests/helpers.test.js" << 'EOF'
+   862	const { debounce, throttle, deepClone } = require('../src/utils/helpers');
+   863	
+   864	describe('helpers', () => {
+   865	  describe('debounce', () => {
+   866	    jest.useFakeTimers();
+   867	    it('should delay function execution', () => {
+   868	      const fn = jest.fn();
+   869	      const debounced = debounce(fn, 300);
+   870	      debounced();
+   871	      expect(fn).not.toBeCalled();
+   872	      jest.advanceTimersByTime(300);
+   873	      expect(fn).toBeCalled();
+   874	    });
+   875	  });
+   876	
+   877	  describe('deepClone', () => {
+   878	    it('should create independent copy', () => {
+   879	      const obj = { a: { b: [1, 2, 3] } };
+   880	      const clone = deepClone(obj);
+   881	      clone.a.b.push(4);
+   882	      expect(obj.a.b).toHaveLength(3);
+   883	    });
+   884	  });
+   885	});
+   886	EOF
+   887	
+   888	cat > "$PROJECT_DIR/tests/config.test.ts" << 'EOF'
+   889	import { getConfig, isFeatureEnabled } from '../src/utils/config';
+   890	
+   891	describe('config', () => {
+   892	  it('should return default config', () => {
+   893	    const config = getConfig();
+   894	    expect(config.apiBaseUrl).toBe('/api/v1');
+   895	    expect(config.timeout).toBe(30000);
+   896	  });
+   897	
+   898	  it('should apply overrides', () => {
+   899	    const config = getConfig({ timeout: 5000 });
+   900	    expect(config.timeout).toBe(5000);
+   901	    expect(config.apiBaseUrl).toBe('/api/v1');
+   902	  });
+   903	
+   904	  it('should check feature flags', () => {
+   905	    expect(isFeatureEnabled('darkMode')).toBe(true);
+   906	    expect(isFeatureEnabled('analytics')).toBe(false);
+   907	    expect(isFeatureEnabled('nonexistent')).toBe(false);
+   908	  });
+   909	});
+   910	EOF
+   911	
+   912	cat > "$PROJECT_DIR/tests/nav.spec.js" << 'EOF'
+   913	import { render, fireEvent } from '@testing-library/react';
+   914	import Nav from '../src/components/Nav';
+   915	
+   916	describe('Nav component', () => {
+   917	  const items = [
+   918	    { label: 'Home', path: '/' },
+   919	    { label: 'About', path: '/about' },
+   920	    { label: 'Contact', path: '/contact' },
+   921	  ];
+   922	
+   923	  it('renders all items', () => {
+   924	    const { getAllByRole } = render(<Nav items={items} onSelect={() => {}} />);
+   925	    expect(getAllByRole('button')).toHaveLength(3);
+   926	  });
+   927	
+   928	  it('highlights active item on click', () => {
+   929	    const onSelect = jest.fn();
+   930	    const { getAllByRole } = render(<Nav items={items} onSelect={onSelect} />);
+   931	    fireEvent.click(getAllByRole('button')[1]);
+   932	    expect(onSelect).toHaveBeenCalledWith(items[1]);
+   933	  });
+   934	});
+   935	EOF
+   936	
+   937	cat > "$PROJECT_DIR/tests/validators.test.ts" << 'EOF'
+   938	import { validateEmail, validatePassword, validateUrl } from '../src/utils/validators';
+   939	
+   940	describe('validators', () => {
+   941	  describe('validateEmail', () => {
+   942	    it('accepts valid email', () => {
+   943	      expect(validateEmail('user@example.com').valid).toBe(true);
+   944	    });
+   945	    it('rejects invalid email', () => {
+   946	      const result = validateEmail('not-an-email');
+   947	      expect(result.valid).toBe(false);
+   948	      expect(result.errors).toContain('Invalid email format');
+   949	    });
+   950	  });
+   951	
+   952	  describe('validatePassword', () => {
+   953	    it('requires minimum length', () => {
+   954	      const result = validatePassword('Ab1');
+   955	      expect(result.valid).toBe(false);
+   956	    });
+   957	    it('accepts strong password', () => {
+   958	      expect(validatePassword('StrongP4ss!').valid).toBe(true);
+   959	    });
+   960	  });
+   961	});
+   962	EOF
+   963	
+   964	cat > "$PROJECT_DIR/tests/api.test.js" << 'EOF'
+   965	const api = require('../src/utils/api');
+   966	
+   967	describe('api module', () => {
+   968	  beforeEach(() => {
+   969	    global.fetch = jest.fn();
+   970	  });
+   971	
+   972	  it('should make GET request', async () => {
+   973	    global.fetch.mockResolvedValue({ ok: true, json: () => ({ data: [] }) });
+   974	    const result = await api.get('/assets');
+   975	    expect(result).toEqual({ data: [] });
+   976	  });
+   977	
+   978	  it('should throw on error response', async () => {
+   979	    global.fetch.mockResolvedValue({ ok: false, status: 404, statusText: 'Not Found' });
+   980	    await expect(api.get('/missing')).rejects.toThrow('HTTP 404');
+   981	  });
+   982	});
+   983	EOF
+   984	
+   985	cat > "$PROJECT_DIR/tests/modal.spec.js" << 'EOF'
+   986	import { render, fireEvent } from '@testing-library/react';
+   987	import Modal from '../src/components/Modal';
+   988	
+   989	describe('Modal component', () => {
+   990	  it('renders nothing when closed', () => {
+   991	    const { container } = render(
+   992	      <Modal isOpen={false} onClose={() => {}} title="Test">
+   993	        <p>Content</p>
+   994	      </Modal>
+   995	    );
+   996	    expect(container.innerHTML).toBe('');
+   997	  });
+   998	
+   999	  it('renders content when open', () => {
+  1000	    const { getByText } = render(
+  1001	      <Modal isOpen={true} onClose={() => {}} title="Test Modal">
+  1002	        <p>Modal content</p>
+  1003	      </Modal>
+  1004	    );
+  1005	    expect(getByText('Test Modal')).toBeTruthy();
+  1006	    expect(getByText('Modal content')).toBeTruthy();
+  1007	  });
+  1008	});
+  1009	EOF
+  1010	
+  1011	##############################################################################
+  1012	# Docs
+  1013	##############################################################################
+  1014	
+  1015	cat > "$PROJECT_DIR/docs/README.md" << 'EOF'
+  1016	# Project Documentation
+  1017	
+  1018	This directory contains documentation for the asset management project.
+  1019	
+  1020	## Contents
+  1021	
+  1022	- `api.yaml` - API schema definition (OpenAPI format)
+  1023	- `schema.txt` - Data schema reference
+  1024	- `changelog.txt` - Version history
+  1025	- `CONTRIBUTING.md` - Contribution guidelines
+  1026	- `deployment.md` - Deployment procedures
+  1027	EOF
+  1028	
+  1029	cat > "$PROJECT_DIR/docs/api.yaml" << 'EOF'
+  1030	openapi: "3.0.3"
+  1031	info:
+  1032	  title: Asset Manager API
+  1033	  version: "2.4.1"
+  1034	  description: RESTful API for managing digital assets
+  1035	
+  1036	servers:
+  1037	  - url: http://localhost:3000/api/v1
+  1038	
+  1039	paths:
+  1040	  /assets:
+  1041	    get:
+  1042	      summary: List assets
+  1043	      parameters:
+  1044	        - name: page
+  1045	          in: query
+  1046	          schema:
+  1047	            type: integer
+  1048	            default: 1
+  1049	        - name: type
+  1050	          in: query
+  1051	          schema:
+  1052	            type: string
+  1053	            enum: [image, document, script, stylesheet]
+  1054	      responses:
+  1055	        "200":
+  1056	          description: Paginated list of assets
+  1057	  /assets/{id}:
+  1058	    get:
+  1059	      summary: Get asset by ID
+  1060	      parameters:
+  1061	        - name: id
+  1062	          in: path
+  1063	          required: true
+  1064	          schema:
+  1065	            type: integer
+  1066	      responses:
+  1067	        "200":
+  1068	          description: Asset details
+  1069	        "404":
+  1070	          description: Asset not found
+  1071	EOF
+  1072	
+  1073	# MISNAMED FILE: schema.txt is actually YAML content
+  1074	cat > "$PROJECT_DIR/docs/schema.txt" << 'EOF'
+  1075	---
+  1076	schemas:
+  1077	  Asset:
+  1078	    type: object
+  1079	    required:
+  1080	      - id
+  1081	      - name
+  1082	      - path
+  1083	      - type
+  1084	    properties:
+  1085	      id:
+  1086	        type: integer
+  1087	        description: Unique identifier
+  1088	      name:
+  1089	        type: string
+  1090	        maxLength: 255
+  1091	      path:
+  1092	        type: string
+  1093	        description: Relative path from project root
+  1094	      type:
+  1095	        type: string
+  1096	        enum: [image, document, script, stylesheet, font]
+  1097	      size:
+  1098	        type: integer
+  1099	        description: File size in bytes
+  1100	      mime_type:
+  1101	        type: string
+  1102	      processor:
+  1103	        type: string
+  1104	        description: Assigned pipeline processor
+  1105	      metadata:
+  1106	        type: object
+  1107	        properties:
+  1108	          width:
+  1109	            type: integer
+  1110	          height:
+  1111	            type: integer
+  1112	          duration:
+  1113	            type: number
+  1114	      created_at:
+  1115	        type: string
+  1116	        format: date-time
+  1117	      updated_at:
+  1118	        type: string
+  1119	        format: date-time
+  1120	
+  1121	  Pipeline:
+  1122	    type: object
+  1123	    properties:
+  1124	      name:
+  1125	        type: string
+  1126	      processors:
+  1127	        type: array
+  1128	        items:
+  1129	          type: string
+  1130	      extensions:
+  1131	        type: array
+  1132	        items:
+  1133	          type: string
+  1134	      config:
+  1135	        type: object
+  1136	EOF
+  1137	
+  1138	cat > "$PROJECT_DIR/docs/changelog.txt" << 'EOF'
+  1139	Asset Manager Changelog
+  1140	=======================
+  1141	
+  1142	Version 2.4.1 (2024-03-10)
+  1143	- Fixed SVG optimization edge cases with embedded fonts
+  1144	- Improved error messages in pipeline audit
+  1145	- Updated imagemin to latest version
+  1146	
+  1147	Version 2.4.0 (2024-02-15)
+  1148	- Added YAML schema validation processor
+  1149	- New audit report format with detailed error descriptions
+  1150	- Support for compound extensions (.module.css, .spec.js)
+  1151	
+  1152	Version 2.3.0 (2024-01-20)
+  1153	- Introduced pipeline audit system
+  1154	- Added extension registry (extensions.conf)
+  1155	- Content-type verification using file command
+  1156	- Directory exclusion via .pipelineignore
+  1157	
+  1158	Version 2.2.0 (2023-11-08)
+  1159	- Added EJS template support
+  1160	- SCSS preprocessing integration
+  1161	- Batch mode for image optimization
+  1162	
+  1163	Version 2.1.0 (2023-09-14)
+  1164	- TypeScript support added
+  1165	- JSX/TSX processor configuration
+  1166	- Performance improvements for large projects
+  1167	EOF
+  1168	
+  1169	cat > "$PROJECT_DIR/docs/CONTRIBUTING.md" << 'EOF'
+  1170	# Contributing Guide
+  1171	
+  1172	## Getting Started
+  1173	
+  1174	1. Fork the repository
+  1175	2. Create a feature branch
+  1176	3. Make your changes
+  1177	4. Run the pipeline audit: `./build/pipeline.sh`
+  1178	5. Submit a pull request
+  1179	
+  1180	## Code Style
+  1181	
+  1182	- JavaScript: ES6+ with semicolons
+  1183	- TypeScript: strict mode enabled
+  1184	- CSS: BEM naming convention
+  1185	- File naming: kebab-case for files, PascalCase for components
+  1186	
+  1187	## Adding New File Types
+  1188	
+  1189	When adding support for a new file extension:
+  1190	1. Add the extension-to-processor mapping in `build/extensions.conf`
+  1191	2. Ensure the processor is available
+  1192	3. Run the audit pipeline to verify
+  1193	
+  1194	## Reporting Issues
+  1195	
+  1196	Use the issue tracker for bug reports and feature requests.
+  1197	EOF
+  1198	
+  1199	cat > "$PROJECT_DIR/docs/deployment.md" << 'EOF'
+  1200	# Deployment Guide
+  1201	
+  1202	## Prerequisites
+  1203	
+  1204	- Node.js 18+
+  1205	- Docker (optional, for containerized deployment)
+  1206	- Access to the artifact registry
+  1207	
+  1208	## Build Process
+  1209	
+  1210	```bash
+  1211	# Install dependencies
+  1212	npm install
+  1213	
+  1214	# Run pipeline audit
+  1215	./build/pipeline.sh
+  1216	
+  1217	# Build for production
+  1218	npm run build
+  1219	```
+  1220	
+  1221	## Deployment Steps
+  1222	
+  1223	1. Verify pipeline audit passes (zero errors)
+  1224	2. Run test suite
+  1225	3. Build production assets
+  1226	4. Deploy to staging environment
+  1227	5. Run smoke tests
+  1228	6. Promote to production
+  1229	
+  1230	## Rollback Procedure
+  1231	
+  1232	If issues arise after deployment:
+  1233	1. Revert to previous Docker image tag
+  1234	2. Verify service health
+  1235	3. Investigate root cause
+  1236	EOF
+  1237	
+  1238	cat > "$PROJECT_DIR/docs/config.yaml" << 'EOF'
+  1239	processors:
+  1240	  babel:
+  1241	    presets:
+  1242	      - "@babel/preset-env"
+  1243	      - "@babel/preset-react"
+  1244	      - "@babel/preset-typescript"
+  1245	    plugins:
+  1246	      - "@babel/plugin-proposal-class-properties"
+  1247	  postcss:
+  1248	    plugins:
+  1249	      - autoprefixer
+  1250	      - cssnano
+  1251	  imagemin:
+  1252	    plugins:
+  1253	      - imagemin-pngquant
+  1254	      - imagemin-mozjpeg
+  1255	      - imagemin-gifsicle
+  1256	    quality: 80
+  1257	  svgo:
+  1258	    multipass: true
+  1259	    plugins:
+  1260	      - removeDoctype
+  1261	      - removeComments
+  1262	      - cleanupIds
+  1263	  htmlmin:
+  1264	    collapseWhitespace: true
+  1265	    removeComments: true
+  1266	    minifyCSS: true
+  1267	    minifyJS: true
+  1268	  textproc:
+  1269	    encoding: utf-8
+  1270	    lineEnding: lf
+  1271	  schemaval:
+  1272	    strict: true
+  1273	    formats: ["date-time", "uri", "email"]
+  1274	  shellcheck:
+  1275	    shell: bash
+  1276	    severity: warning
+  1277	EOF
+  1278	
+  1279	##############################################################################
+  1280	# Scripts
+  1281	##############################################################################
+  1282	
+  1283	cat > "$PROJECT_DIR/scripts/deploy.sh" << 'EOF'
+  1284	#!/bin/bash
+  1285	set -euo pipefail
+  1286	
+  1287	echo "Starting deployment process..."
+  1288	
+  1289	if [ ! -f "./build/audit_report.txt" ]; then
+  1290	    echo "Error: Pipeline audit has not been run. Execute ./build/pipeline.sh first."
+  1291	    exit 1
+  1292	fi
+  1293	
+  1294	if grep -q "STATUS: FAILED" ./build/audit_report.txt; then
+  1295	    echo "Error: Pipeline audit failed. Fix issues before deploying."
+  1296	    exit 1
+  1297	fi
+  1298	
+  1299	echo "Audit check passed."
+  1300	echo "Building production assets..."
+  1301	echo "Deploying to environment: ${DEPLOY_ENV:-staging}"
+  1302	echo "Deployment complete."
+  1303	EOF
+  1304	chmod +x "$PROJECT_DIR/scripts/deploy.sh"
+  1305	
+  1306	cat > "$PROJECT_DIR/scripts/lint.sh" << 'EOF'
+  1307	#!/bin/bash
+  1308	set -euo pipefail
+  1309	
+  1310	echo "Running linters..."
+  1311	
+  1312	ERRORS=0
+  1313	
+  1314	for f in $(find src -name "*.js" -o -name "*.jsx"); do
+  1315	    if head -1 "$f" | grep -q "console.log"; then
+  1316	        echo "WARN: $f contains console.log on first line"
+  1317	        ERRORS=$((ERRORS + 1))
+  1318	    fi
+  1319	done
+  1320	
+  1321	echo "Lint complete. Issues found: $ERRORS"
+  1322	exit $ERRORS
+  1323	EOF
+  1324	chmod +x "$PROJECT_DIR/scripts/lint.sh"
+  1325	
+  1326	cat > "$PROJECT_DIR/scripts/test.sh" << 'EOF'
+  1327	#!/bin/bash
+  1328	set -euo pipefail
+  1329	
+  1330	echo "Running project tests..."
+  1331	echo "Test framework: jest"
+  1332	echo "Config: jest.config.js"
+  1333	
+  1334	if [ ! -d "node_modules" ]; then
+  1335	    echo "Warning: node_modules not found. Run npm install first."
+  1336	fi
+  1337	
+  1338	echo "Tests complete."
+  1339	EOF
+  1340	chmod +x "$PROJECT_DIR/scripts/test.sh"
+  1341	
+  1342	cat > "$PROJECT_DIR/scripts/Makefile" << 'EOF'
+  1343	.PHONY: all build clean test audit deploy
+  1344	
+  1345	all: audit build
+  1346	
+  1347	build:
+  1348		@echo "Building project..."
+  1349		@npm run build
+  1350	
+  1351	clean:
+  1352		@rm -rf dist/ build/audit_report.txt
+  1353	
+  1354	test:
+  1355		@./scripts/test.sh
+  1356	
+  1357	audit:
+  1358		@./build/pipeline.sh
+  1359	
+  1360	deploy: audit build
+  1361		@./scripts/deploy.sh
+  1362	
+  1363	lint:
+  1364		@./scripts/lint.sh
+  1365	EOF
+  1366	
+  1367	cat > "$PROJECT_DIR/scripts/Dockerfile" << 'EOF'
+  1368	FROM node:18-alpine
+  1369	WORKDIR /app
+  1370	COPY package*.json ./
+  1371	RUN npm ci --production
+  1372	COPY dist/ ./dist/
+  1373	COPY build/extensions.conf ./build/
+  1374	EXPOSE 3000
+  1375	CMD ["node", "dist/server.js"]
+  1376	EOF
+  1377	
+  1378	cat > "$PROJECT_DIR/scripts/setup" << 'EOF'
+  1379	#!/bin/bash
+  1380	set -euo pipefail
+  1381	
+  1382	echo "Setting up development environment..."
+  1383	
+  1384	if ! command -v node &>/dev/null; then
+  1385	    echo "Error: Node.js is required"
+  1386	    exit 1
+  1387	fi
+  1388	
+  1389	echo "Node version: $(node --version)"
+  1390	echo "Installing dependencies..."
+  1391	echo "Setup complete. Run './build/pipeline.sh' to verify project integrity."
+  1392	EOF
+  1393	chmod +x "$PROJECT_DIR/scripts/setup"
+  1394	
+  1395	cat > "$PROJECT_DIR/scripts/ci" << 'EOF'
+  1396	#!/bin/bash
+  1397	set -euo pipefail
+  1398	
+  1399	echo "CI Pipeline Starting..."
+  1400	echo "Step 1: Lint"
+  1401	echo "Step 2: Test"
+  1402	echo "Step 3: Audit"
+  1403	echo "Step 4: Build"
+  1404	echo "Step 5: Package"
+  1405	echo "CI Pipeline Complete"
+  1406	EOF
+  1407	chmod +x "$PROJECT_DIR/scripts/ci"
+  1408	
+  1409	##############################################################################
+  1410	# lib.v2.0 (directory with dot in name)
+  1411	##############################################################################
+  1412	
+  1413	cat > "$PROJECT_DIR/lib.v2.0/adapter.js" << 'EOF'
+  1414	class ServiceAdapter {
+  1415	  constructor(baseUrl, options = {}) {
+  1416	    this.baseUrl = baseUrl;
+  1417	    this.timeout = options.timeout || 5000;
+  1418	    this.retries = options.retries || 3;
+  1419	  }
+  1420	
+  1421	  async request(method, path, data) {
+  1422	    let lastError;
+  1423	    for (let attempt = 0; attempt < this.retries; attempt++) {
+  1424	      try {
+  1425	        const response = await fetch(`${this.baseUrl}${path}`, {
+  1426	          method,
+  1427	          headers: { 'Content-Type': 'application/json' },
+  1428	          body: data ? JSON.stringify(data) : undefined,
+  1429	        });
+  1430	        if (response.ok) return response.json();
+  1431	        throw new Error(`HTTP ${response.status}`);
+  1432	      } catch (err) {
+  1433	        lastError = err;
+  1434	        await new Promise(r => setTimeout(r, 1000 * (attempt + 1)));
+  1435	      }
+  1436	    }
+  1437	    throw lastError;
+  1438	  }
+  1439	}
+  1440	
+  1441	module.exports = { ServiceAdapter };
+  1442	EOF
+  1443	
+  1444	cat > "$PROJECT_DIR/lib.v2.0/types.ts" << 'EOF'
+  1445	export interface ServiceConfig {
+  1446	  baseUrl: string;
+  1447	  timeout?: number;
+  1448	  retries?: number;
+  1449	  headers?: Record<string, string>;
+  1450	}
+  1451	
+  1452	export interface ServiceResponse<T> {
+  1453	  data: T;
+  1454	  status: number;
+  1455	  headers: Record<string, string>;
+  1456	}
+  1457	
+  1458	export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'DELETE' | 'PATCH';
+  1459	EOF
+  1460	
+  1461	cat > "$PROJECT_DIR/lib.v2.0/helpers.js" << 'EOF'
+  1462	function retry(fn, maxAttempts = 3, delay = 1000) {
+  1463	  return async function (...args) {
+  1464	    let lastError;
+  1465	    for (let i = 0; i < maxAttempts; i++) {
+  1466	      try {
+  1467	        return await fn.apply(this, args);
+  1468	      } catch (err) {
+  1469	        lastError = err;
+  1470	        if (i < maxAttempts - 1) {
+  1471	          await new Promise(r => setTimeout(r, delay * (i + 1)));
+  1472	        }
+  1473	      }
+  1474	    }
+  1475	    throw lastError;
+  1476	  };
+  1477	}
+  1478	
+  1479	function memoize(fn) {
+  1480	  const cache = new Map();
+  1481	  return function (...args) {
+  1482	    const key = JSON.stringify(args);
+  1483	    if (cache.has(key)) return cache.get(key);
+  1484	    const result = fn.apply(this, args);
+  1485	    cache.set(key, result);
+  1486	    return result;
+  1487	  };
+  1488	}
+  1489	
+  1490	module.exports = { retry, memoize };
+  1491	EOF
+  1492	
+  1493	cat > "$PROJECT_DIR/lib.v2.0/config.json" << 'EOF'
+  1494	{
+  1495	  "name": "service-adapter",
+  1496	  "version": "2.0.0",
+  1497	  "description": "HTTP service adapter with retry logic",
+  1498	  "main": "adapter.js",
+  1499	  "dependencies": {},
+  1500	  "engines": {
+  1501	    "node": ">=16.0.0"
+  1502	  }
+  1503	}
+  1504	EOF
+  1505	
+  1506	##############################################################################
+  1507	# Vendor (excluded directory)
+  1508	##############################################################################
+  1509	
+  1510	cat > "$PROJECT_DIR/vendor/lib.min.js" << 'EOF'
+  1511	!function(e,t){"object"==typeof exports&&"object"==typeof module?module.exports=t():"function"==typeof define&&define.amd?define([],t):"object"==typeof exports?exports.Lib=t():e.Lib=t()}(this,function(){return function(){"use strict";return{version:"1.0.0"}}()});
+  1512	EOF
+  1513	
+  1514	cat > "$PROJECT_DIR/vendor/styles.css" << 'EOF'
+  1515	.vendor-reset{margin:0;padding:0;box-sizing:border-box}
+  1516	.vendor-grid{display:flex;flex-wrap:wrap}
+  1517	EOF
+  1518	
+  1519	cat > "$PROJECT_DIR/vendor/legacy.coffee" << 'EOF'
+  1520	class LegacyHelper
+  1521	  constructor: (@name) ->
+  1522	    @items = []
+  1523	
+  1524	  add: (item) ->
+  1525	    @items.push item
+  1526	    this
+  1527	
+  1528	  process: ->
+  1529	    @items.map (item) -> item.toUpperCase()
+  1530	
+  1531	module.exports = LegacyHelper
+  1532	EOF
+  1533	
+  1534	##############################################################################
+  1535	# node_modules (excluded directory)
+  1536	##############################################################################
+  1537	
+  1538	cat > "$PROJECT_DIR/node_modules/fake_module/index.js" << 'EOF'
+  1539	module.exports = { name: 'fake-module', version: '0.1.0' };
+  1540	EOF
+  1541	
+  1542	##############################################################################
+  1543	# Root files
+  1544	##############################################################################
+  1545	
+  1546	cat > "$PROJECT_DIR/.gitignore" << 'EOF'
+  1547	node_modules/
+  1548	dist/
+  1549	*.log
+  1550	.env
+  1551	.DS_Store
+  1552	build/audit_report.txt
+  1553	EOF
+  1554	
+  1555	cat > "$PROJECT_DIR/.env" << 'EOF'
+  1556	NODE_ENV=development
+  1557	API_URL=http://localhost:3000
+  1558	SECRET_KEY=<redacted>
+  1559	DEBUG=true
+  1560	EOF
+  1561	
+  1562	cat > "$PROJECT_DIR/LICENSE" << 'EOF'
+  1563	MIT License
+  1564	
+  1565	Copyright (c) 2024 Asset Manager Project
+  1566	
+  1567	Permission is hereby granted, free of charge, to any person obtaining a copy
+  1568	of this software and associated documentation files (the "Software"), to deal
+  1569	in the Software without restriction, including without limitation the rights
+  1570	to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  1571	copies of the Software, and to permit persons to whom the Software is
+  1572	furnished to do so, subject to the following conditions:
+  1573	
+  1574	The above copyright notice and this permission notice shall be included in all
+  1575	copies or substantial portions of the Software.
+  1576	
+  1577	THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  1578	IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  1579	FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+  1580	EOF
+  1581	
+  1582	##############################################################################
+  1583	# Pipeline ignore file
+  1584	##############################################################################
+  1585	
+  1586	cp /tmp/pipelineignore "$PROJECT_DIR/.pipelineignore"
+  1587	
+  1588	##############################################################################
+  1589	# Build directory
+  1590	##############################################################################
+  1591	
+  1592	cp /tmp/pipeline.sh "$PROJECT_DIR/build/pipeline.sh"
+  1593	chmod 555 "$PROJECT_DIR/build/pipeline.sh"
+  1594	
+  1595	cp /tmp/extensions.conf "$PROJECT_DIR/build/extensions.conf"
+  1596	
+  1597	echo "Project setup complete. Total files:"
+  1598	find "$PROJECT_DIR" -type f | wc -l

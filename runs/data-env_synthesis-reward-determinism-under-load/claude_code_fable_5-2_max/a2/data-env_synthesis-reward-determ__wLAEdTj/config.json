@@ -1,0 +1,59 @@
+{
+    "task": {
+        "path": "<internal>/ds_fablev0/data-env_synthesis-reward-determinism-under-load/data-env_synthesis-reward-determinism-under-load",
+        "source": "data-env_synthesis-reward-determinism-under-load"
+    },
+    "trial_name": "data-env_synthesis-reward-determ__wLAEdTj",
+    "trials_dir": "<internal>/jobs/fablev0-ccf-env_synthesis-reward-determinism-under-l-a2",
+    "agent": {
+        "name": "api_claude_code:ApiClaudeCode",
+        "model_name": "claude-fable-5-2",
+        "extra_allowed_hosts": [
+            "api.anthropic.com",
+            "claude.ai",
+            "api.modal.com",
+            "*.w.modal.host"
+        ],
+        "kwargs": {
+            "reasoning_effort": "max",
+            "version": "2.1.321"
+        },
+        "env": {
+            "ANTHROPIC_API_KEY": "<redacted>"
+        }
+    },
+    "environment": {
+        "type": "modal",
+        "extra_allowed_hosts": [
+            "pypi.org",
+            "files.pythonhosted.org",
+            "astral.sh",
+            "github.com",
+            "objects.githubusercontent.com",
+            "release-assets.githubusercontent.com",
+            "raw.githubusercontent.com",
+            "deb.debian.org",
+            "security.debian.org",
+            "archive.ubuntu.com",
+            "security.ubuntu.com",
+            "registry.npmjs.org",
+            "nodejs.org",
+            "deb.nodesource.com",
+            "storage.googleapis.com",
+            "downloads.claude.ai",
+            "claude.ai",
+            "x.ai",
+            "antigravity.google",
+            "antigravity-cli-auto-updater-974169037036.us-central1.run.app",
+            "internal-host.invalid",
+            "*.archive.ubuntu.com",
+            "ports.ubuntu.com",
+            "dev.meta.ai",
+            "api.meta.ai",
+            "lookaside.facebook.com",
+            "api.modal.com",
+            "*.w.modal.host"
+        ]
+    },
+    "job_id": "61b7a400-1484-447e-b4cf-4861f3887431"
+}

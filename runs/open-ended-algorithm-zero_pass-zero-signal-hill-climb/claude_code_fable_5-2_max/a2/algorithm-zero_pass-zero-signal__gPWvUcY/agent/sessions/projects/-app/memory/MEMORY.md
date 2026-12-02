@@ -1,0 +1,1 @@
+- [Zero-pass hill climb lessons](zero-pass-hill-climb-lessons.md) — what worked / what broke the policy on the 38 zero-pass tasks (Qwen3.5-4B, Miles plug-in)

@@ -1,0 +1,21 @@
+======== Running on http://127.0.0.1:60134 ========
+(Press CTRL+C to quit)
+2026-11-11 16:18:29,708 INFO terminal_rl.proxy.server: session llama31_real-00/explore-1: request repeated after it was answered, sending answer d14f4ffdbbfe431281dee9fe514dbfaf again
+2026-11-11 16:18:29,887 INFO terminal_rl.proxy.server: session llama31_real-03/explore-1: request repeated after it was answered, sending answer bafc89e39c4642dd944f98387578b527 again
+2026-11-11 16:18:29,939 INFO terminal_rl.proxy.server: session llama31_real-00/explore-1: generation 1d7a8d0e8f7345cc95437bbebda6833a aborted by the engine after 59 tokens (injected_abort), retrying
+2026-11-11 16:18:30,163 INFO terminal_rl.proxy.server: session llama31_real-03/explore-1: generation 918d73ac3f7f44c3bd474ab20400e6f6 aborted by the engine after 70 tokens (injected_abort), retrying
+2026-11-11 16:18:30,586 INFO terminal_rl.proxy.server: session llama31_real-01: request repeated after it was answered, sending answer 94746894ba204fc4baf1311808386b61 again
+2026-11-11 16:18:34,483 INFO terminal_rl.proxy.server: session llama31_real-00: generation 0fd9a3f091c84426acb71fce096ece04 aborted by the engine after 58 tokens (injected_abort), retrying
+2026-11-11 16:18:35,679 INFO terminal_rl.proxy.server: session llama31_real-01: generation b3d2fd8207b34389b20abece6412afb1 aborted by the engine after 52 tokens (injected_abort), retrying
+2026-11-11 16:18:39,744 INFO terminal_rl.proxy.server: session llama31_real-04: request repeated after it was answered, sending answer 82f91f4d18ac45a388f1a6410399bbfa again
+2026-11-11 16:18:40,868 INFO terminal_rl.proxy.server: session llama31_real-00: request repeated after it was answered, sending answer ca9e2864bb3742c9b950cb9bf228ed10 again
+2026-11-11 16:18:41,543 INFO terminal_rl.proxy.server: session llama31_real-02: request repeated after it was answered, sending answer 85c994414544490e8aec5f63f76543e7 again
+2026-11-11 16:18:47,440 INFO terminal_rl.proxy.server: session llama31_real-03: request repeated after it was answered, sending answer 3d55ce61528c4e0e861850692f9e14b5 again
+2026-11-11 16:18:59,363 INFO terminal_rl.proxy.server: session llama31_real-03: generation e802d30b5ab64d1586fcd6269e7d42df aborted by the engine after 340 tokens (injected_abort), retrying
+2026-11-11 16:19:09,213 INFO terminal_rl.proxy.session: session llama31_real-00 finished: 3 rows; llama31_real-00: 7 generations (1 on a prompt that continues nothing earlier), rows of 6 turns, 1 dropped (the agent went away); llama31_real-00/explore-1: 5 generations (1 on a prompt that continues nothing earlier), rows of 5 turns; llama31_real-00/explore-0: 7 generations (1 on a prompt that continues nothing earlier), rows of 6 turns, 1 dropped (the agent went away)
+2026-11-11 16:19:09,225 INFO terminal_rl.proxy.session: session llama31_real-01 finished: 1 rows; llama31_real-01: 10 generations (1 on a prompt that continues nothing earlier), rows of 9 turns, 1 dropped (the agent went away)
+2026-11-11 16:19:09,228 INFO terminal_rl.proxy.session: session llama31_real-02 finished: 1 rows; llama31_real-02: 23 generations (1 on a prompt that continues nothing earlier), rows of 22 turns, 1 dropped (the agent went away)
+2026-11-11 16:19:09,237 INFO terminal_rl.proxy.session: session llama31_real-03 finished: 3 rows; llama31_real-03: 19 generations (1 on a prompt that continues nothing earlier), rows of 18 turns, 1 dropped (the agent went away); llama31_real-03/explore-0: 7 generations (1 on a prompt that continues nothing earlier), rows of 6 turns, 1 dropped (the agent went away); llama31_real-03/explore-1: 6 generations (1 on a prompt that continues nothing earlier), rows of 6 turns
+2026-11-11 16:19:09,256 INFO terminal_rl.proxy.session: session llama31_real-04 finished: 1 rows; llama31_real-04: 17 generations (1 on a prompt that continues nothing earlier), rows of 16 turns, 1 dropped (the agent went away)
+
+Session terminated, killing shell... ...killed.

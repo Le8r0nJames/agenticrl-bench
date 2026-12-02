@@ -1,0 +1,408 @@
+====================================================================================================
+q179 [warehouse_1] ord=0 match=22/24 nofinal=1 err=0 
+Q: Find the average and total capacity of all warehouses.
+G: SELECT avg(capacity) ,  sum(capacity) FROM warehouses
+=> 1 rows: (4.8, 24)
+====================================================================================================
+q180 [warehouse_1] ord=1 match=19/24 nofinal=1 err=0 
+Q: Find the content that has the highest total values in all boxes.
+G: SELECT CONTENTS FROM boxes ORDER BY value DESC LIMIT 1
+=> 1 rows: ('Rocks',)
+   [mismatch n=3] SELECT b.Contents, SUM(b.Value) as Total_Value FROM Boxes b GROUP BY b.Contents ORDER BY Total_Value DESC LIMIT 1;
+        => 1 rows: ('Rocks', 770.0)
+====================================================================================================
+q181 [warehouse_1] ord=1 match=23/24 nofinal=0 err=0 
+Q: Find the code and contents of the box with the lowest value.
+G: SELECT code ,  CONTENTS FROM boxes ORDER BY value LIMIT 1
+=> 1 rows: ('8Y6U', 'Papers')
+====================================================================================================
+q182 [warehouse_1] ord=0 match=18/24 nofinal=0 err=2 
+Q: In how many different warehouses are Rocks stored within boxes?
+G: SELECT count(DISTINCT LOCATION) FROM boxes AS T1 JOIN warehouses AS T2 ON T1.warehouse  =  T2.code WHERE T1.contents  =  'Rocks'
+=> 1 rows: (3,)
+   [mismatch n=2] SELECT DISTINCT w1.Code FROM Warehouses w1 INNER JOIN Boxes b ON w1.Code = b.Warehouse WHERE b.Contents = 'Rocks'
+        => 3 rows: (3,); (1,); (4,)
+====================================================================================================
+q183 [warehouse_1] ord=0 match=21/24 nofinal=2 err=1 
+Q: What are the codes of boxes stored in warehouses in Chicago?
+G: SELECT T1.code FROM boxes AS T1 JOIN Warehouses AS T2 ON T1.warehouse  =  T2.code WHERE T2.location  =  'Chicago'
+=> 6 rows: ('4H8P',); ('7G3H',); ('8JN6',); ... (6 rows)
+====================================================================================================
+q184 [warehouse_1] ord=0 match=15/24 nofinal=4 err=0 
+Q: Find the total values of boxes that are not in the warehouses located at Chicago.
+G: SELECT sum(T1.value) FROM boxes AS T1 JOIN Warehouses AS T2 ON T1.warehouse  =  T2.code WHERE T2.location != 'Chicago'
+=> 1 rows: (650.0,)
+   [mismatch n=2] SELECT SUM(b.Value) FROM Boxes b WHERE b.Warehouse NOT IN ( SELECT Warehouse FROM Warehouses WHERE Location = 'Chicago' )
+        => 1 rows: (None,)
+   [mismatch n=2] SELECT SUM(Value) FROM Boxes WHERE Warehouse > 1;
+        => 1 rows: (975.0,)
+====================================================================================================
+q185 [bakehouse_pos] ord=1 match=0/24 nofinal=8 err=6 **CONSENSUS-MISMATCH**
+Q: Which two goods appear together on the largest number of receipts? Give the ids of the two goods.
+G: SELECT a.Item, b.Item FROM items AS a JOIN items AS b ON a.Receipt = b.Receipt AND a.Item < b.Item GROUP BY a.Item, b.Item ORDER BY count(DISTINCT a.Receipt) DESC LIMIT 1
+=> 1 rows: ('25-STR-9', '70-GON')
+   [mismatch n=5] SELECT g.Id FROM items i JOIN receipts r ON i.Receipt = r.ReceiptNumber JOIN goods g ON i.Item = g.Id GROUP BY i.Item ORDER BY COUNT(*) DESC LIMIT 2;
+        => 2 rows: ('25-STR-9',); ('70-GON',)
+   [mismatch n=3] SELECT g1.Id, COUNT(r.ReceiptNumber) as receipt_count FROM goods AS g1 JOIN receipts AS r ON g1.Id = r.ReceiptNumber GROUP BY g1.Id ORDER BY receipt_count DESC LIMIT 1;
+        => 0 rows: 
+====================================================================================================
+q186 [bakehouse_pos] ord=0 match=0/24 nofinal=16 err=7 
+Q: How many receipts have a total amount above the average receipt total?
+G: SELECT count(*) FROM (SELECT i.Receipt, sum(g.Price) AS total FROM items AS i JOIN goods AS g ON i.Item = g.Id GROUP BY i.Receipt) WHERE total > (SELECT avg(total) FROM (SELECT sum(g.Price) AS total FROM items AS i JOIN goods AS g ON i.Item = g.Id GROUP BY i.Receipt))
+=> 1 rows: (26475,)
+====================================================================================================
+q187 [bakehouse_pos] ord=0 match=0/24 nofinal=15 err=8 
+Q: List the ids of customers who have bought every kind of croissant.
+G: SELECT c.Id FROM customers AS c WHERE NOT EXISTS (SELECT 1 FROM goods AS g WHERE g.Food = 'Croissant' AND NOT EXISTS (SELECT 1 FROM receipts AS r JOIN items AS i ON i.Receipt = r.ReceiptNumber WHERE r.CustomerId = c.Id AND i.Item = g.Id))
+=> 305 rows: (1,); (4,); (5,); ... (305 rows)
+====================================================================================================
+q188 [bakehouse_pos] ord=1 match=8/24 nofinal=1 err=1 **CONSENSUS-MISMATCH**
+Q: Which customer shopped most often? How many times?
+G: SELECT CustomerId ,  count(*) FROM receipts GROUP BY CustomerId ORDER BY count(*) DESC LIMIT 1
+=> 1 rows: (401, 7807)
+   [mismatch n=8] SELECT c.FirstName, c.LastName, COUNT(*) AS count FROM customers c JOIN receipts r ON c.Id = r.CustomerId GROUP BY c.Id ORDER BY count DESC LIMIT 1;
+        => 1 rows: ('TRAVIS', 'STADICK', 7807)
+   [mismatch n=2] SELECT CustomerId FROM receipts GROUP BY CustomerId ORDER BY COUNT(*) DESC LIMIT 1;
+        => 1 rows: (401,)
+====================================================================================================
+q189 [bakehouse_pos] ord=1 match=0/24 nofinal=8 err=8 **CONSENSUS-MISMATCH** **ORDER-ONLY-MISMATCHES**
+Q: For each type of food, tell me how many customers have ever bought it.
+G: SELECT T1.food ,  count(DISTINCT T3.CustomerId) FROM goods AS T1 JOIN items AS T2 ON T1.Id  =  T2.Item JOIN receipts AS T3 ON T2.Receipt  =  T3.ReceiptNumber GROUP BY T1.food ORDER BY count(DISTINCT T3.CustomerId) DESC
+=> 10 rows: ('Cake', 781); ('Tart', 778); ('Cookie', 773); ... (10 rows)
+   [mismatch n=4] SELECT Food, COUNT(DISTINCT CustomerId) FROM receipts JOIN goods ON receipts.ReceiptNumber = goods.Id GROUP BY Food;
+        => 0 rows: 
+   [mismatch n=1] SELECT food, COUNT(*) as num_customers FROM goods GROUP BY food;
+        => 10 rows: ('Bear Claw', 1); ('Cake', 7); ('Cookie', 7); ... (10 rows)
+====================================================================================================
+q190 [bakehouse_pos] ord=1 match=14/24 nofinal=3 err=2 
+Q: What is the item that was bought the least number of times?
+G: SELECT item FROM items GROUP BY item ORDER BY count(*) LIMIT 1
+=> 1 rows: ('90-BLU-11',)
+   [mismatch n=2] SELECT items.Item FROM items JOIN receipts ON items.Receipt = receipts.ReceiptNumber GROUP BY items.Receipt ORDER BY COUNT(items.Receipt) ASC LIMIT 1;
+        => 1 rows: ('70-M-CH-DZ',)
+====================================================================================================
+q191 [orderdesk] ord=0 match=0/24 nofinal=3 err=4 **CONSENSUS-MISMATCH**
+Q: For each product, how many customers have ordered it in at least two different orders? List the product names and the counts.
+G: SELECT p.product_name, count(*) FROM Products AS p JOIN (SELECT oi.product_id, o.customer_id FROM Order_Items AS oi JOIN Customer_Orders AS o ON o.order_id = oi.order_id GROUP BY oi.product_id, o.customer_id HAVING count(DISTINCT o.order_id) >= 2) AS t ON t.product_id = p.product_id GROUP BY p.product_id
+=> 15 rows: ('Monitor', 941); ('Topping', 1124); ('Black Jeans', 1928); ... (15 rows)
+   [mismatch n=6] SELECT p.product_name, COUNT(DISTINCT co.customer_id) as customer_count FROM Products p INNER JOIN Order_Items oi ON p.product_id = oi.product_id INNER JOIN Customer_Orders co ON oi.order_id = co.order_id GROUP
+        => 15 rows: ('Monitor', 1689); ('Topping', 1894); ('Black Jeans', 2501); ... (15 rows)
+   [mismatch n=5] SELECT product_name, COUNT(*) AS num_customers FROM Products GROUP BY product_name HAVING num_customers >= 2;
+        => 0 rows: 
+====================================================================================================
+q192 [orderdesk] ord=0 match=0/24 nofinal=9 err=5 
+Q: What is the average number of items per order for each payment method?
+G: SELECT c.payment_method_code, count(oi.order_item_id) * 1.0 / count(DISTINCT o.order_id) FROM Customers AS c JOIN Customer_Orders AS o ON o.customer_id = c.customer_id JOIN Order_Items AS oi ON oi.order_id = o.order_id GROUP BY c.payment_method_code
+=> 2 rows: ('Credit Card', 2.7193984082633125); ('Direct Debit', 2.7206721214154816)
+   [mismatch n=3] SELECT payment_method_code, AVG(order_quantity) as avg_items FROM Customer_Orders JOIN Order_Items ON Customer_Orders.order_id = Order_Items.order_id JOIN Customers ON Customer_Orders.customer_id = Customers.cu
+        => 2 rows: ('Credit Card', 5.201793073262288); ('Direct Debit', 5.197529575834622)
+====================================================================================================
+q193 [orderdesk] ord=1 match=8/24 nofinal=6 err=10 
+Q: Which customer has spent the most money in total across all of their orders? Give the customer name.
+G: SELECT c.customer_name FROM Customers AS c JOIN Customer_Orders AS o ON o.customer_id = c.customer_id JOIN Order_Items AS oi ON oi.order_id = o.order_id JOIN Products AS p ON p.product_id = oi.product_id GROUP BY c.customer_id ORDER BY sum(p.product_price * CAST(oi.order_quantity AS INTEGER)) DESC LIMIT 1
+=> 1 rows: ('Lenny',)
+====================================================================================================
+q194 [orderdesk] ord=1 match=19/24 nofinal=3 err=1 
+Q: What is the customer id, name, phone, and email for the customer with most orders?
+G: SELECT T1.customer_id ,  T2.customer_name ,  T2.customer_phone ,  T2.customer_email FROM Customer_orders AS T1 JOIN Customers AS T2 ON T1.customer_id  =  T2.customer_id GROUP BY T1.customer_id ORDER BY count(*) DESC LIMIT 1
+=> 1 rows: (2489, 'Lenny', '804-701-9307', 'maegan54@example.net')
+====================================================================================================
+q195 [orderdesk] ord=0 match=23/24 nofinal=0 err=0 
+Q: How many customers do not have an order?
+G: SELECT count(*) FROM Customers WHERE customer_id NOT IN  ( SELECT customer_id FROM Customer_orders)
+=> 1 rows: (112,)
+====================================================================================================
+q196 [orderdesk] ord=0 match=12/24 nofinal=3 err=0 
+Q: How many customers have ordered the product named Monitor?
+G: SELECT count(DISTINCT T3.customer_id) FROM Order_items AS T1 JOIN Products AS T2 ON T1.product_id  =  T2.product_id JOIN Customer_orders AS T3 ON T3.order_id  =  T1.order_id WHERE T2.product_name  =  "Monitor"
+=> 1 rows: (1689,)
+   [mismatch n=3] SELECT COUNT(DISTINCT customer_id) AS customer_count FROM Customer_Orders JOIN Products ON Customer_Orders.order_id = Products.product_id WHERE Products.product_name = 'Monitor';
+        => 1 rows: (1,)
+   [mismatch n=2] SELECT COUNT(customer_id) FROM Customer_Orders WHERE order_id IN ( SELECT order_id FROM Order_Items WHERE product_id IN ( SELECT product_id FROM Products WHERE product_name = 'Monitor' ) ) AND customer_id IN ( 
+        => 1 rows: (9734,)
+====================================================================================================
+q197 [shopfront] ord=1 match=0/24 nofinal=0 err=0 **CONSENSUS-MISMATCH** **ORDER-ONLY-MISMATCHES**
+Q: Which customers did not make any orders? List the first name, middle initial and last name.
+G: SELECT customer_first_name ,  customer_middle_initial ,  customer_last_name FROM Customers EXCEPT SELECT T1.customer_first_name ,  T1.customer_middle_initial ,  T1.customer_last_name FROM Customers AS T1 JOIN Orders AS T2 ON T1.customer_id  =  T2.customer_id ORDER BY customer_last_name
+=> 4 rows: ('Marlen', 'W', 'Anderson'); ('Angeline', 'H', 'Huel'); ('Jailyn', 'C', 'Murray'); ... (4 rows)
+   [order-only n=23] SELECT customer_first_name, customer_middle_initial, customer_last_name FROM Customers WHERE customer_id NOT IN (SELECT customer_id FROM Orders);
+        => 4 rows: ('Jailyn', 'C', 'Murray'); ('David', 'T', 'West'); ('Marlen', 'W', 'Anderson'); ... (4 rows)
+   [mismatch n=1] SELECT c.customer_first_name, c.customer_middle_initial, c.customer_last_name FROM Customers c JOIN Orders o ON c.customer_id = o.customer_id WHERE c.customer_id NOT IN (SELECT customer_id FROM Orders);
+        => 0 rows: 
+====================================================================================================
+q198 [shopfront] ord=1 match=17/24 nofinal=1 err=1 
+Q: What is the most popular payment method?
+G: SELECT Payment_method_code FROM Customer_Payment_Methods GROUP BY Payment_method_code ORDER BY count(*) DESC LIMIT 1
+=> 1 rows: ('Credit Card',)
+   [mismatch n=4] SELECT payment_method_code, COUNT(*) as frequency FROM Customer_Payment_Methods GROUP BY payment_method_code ORDER BY frequency DESC LIMIT 1;
+        => 1 rows: ('Credit Card', 8)
+====================================================================================================
+q199 [shopfront] ord=1 match=2/24 nofinal=0 err=1 **CONSENSUS-MISMATCH** **ORDER-ONLY-MISMATCHES**
+Q: How many orders has each gender of customers placed?
+G: SELECT T1.gender_code ,  count(*) FROM Customers AS T1 JOIN Orders AS T2 ON T1.customer_id  =  T2.customer_id GROUP BY T1.gender_code ORDER BY count(*) DESC
+=> 3 rows: ('Male', 11); ('Female', 6); ('Unknown', 3)
+   [order-only n=18] SELECT gender_code, COUNT(*) as order_count FROM Customers JOIN Orders ON Customers.customer_id = Orders.customer_id GROUP BY gender_code;
+        => 3 rows: ('Female', 6); ('Male', 11); ('Unknown', 3)
+   [mismatch n=2] SELECT gender_code, COUNT(*) as order_count FROM Customers GROUP BY gender_code;
+        => 3 rows: ('Female', 6); ('Male', 8); ('Unknown', 1)
+====================================================================================================
+q200 [shopfront] ord=1 match=18/24 nofinal=1 err=2 
+Q: What are the email address, town and county of the customers who are of the least common gender?
+G: SELECT email_address ,  town_city ,  county FROM Customers WHERE gender_code  =  ( SELECT gender_code FROM Customers GROUP BY gender_code ORDER BY count(*) ASC LIMIT 1 )
+=> 1 rows: ('gino.cruickshank@example.org', 'Braunland', 'Swaziland')
+====================================================================================================
+q201 [shopfront] ord=0 match=22/24 nofinal=0 err=0 
+Q: What are the product price and the product size of the products whose price is above average?
+G: SELECT product_price ,  product_size FROM Products WHERE product_price  >  ( SELECT avg(product_price) FROM Products )
+=> 2 rows: (795.62, 'Medium'); (560.93, 'Small')
+====================================================================================================
+q202 [shopfront] ord=0 match=15/24 nofinal=0 err=3 
+Q: For all the products sold for more than 3 times, list their id and description.
+G: SELECT T1.product_id ,  T1.product_description FROM Products AS T1 JOIN Order_items AS T2 ON T1.product_id  =  T2.product_id GROUP BY T1.product_id HAVING count(*)  >  3
+=> 2 rows: (1, 'Latest model!'); (3, 'Second hand!')
+   [mismatch n=3] SELECT product_id, product_description FROM Products GROUP BY product_id HAVING COUNT(*) > 3;
+        => 0 rows: 
+====================================================================================================
+q203 [lettings_crm] ord=1 match=9/24 nofinal=2 err=5 
+Q: What are the feature name and description of the most commonly seen feature across properties?
+G: SELECT T1.feature_name ,  T1.feature_description FROM Features AS T1 JOIN Property_Features AS T2 ON T1.feature_id  =  T2.feature_id GROUP BY T1.feature_name ORDER BY count(*) DESC LIMIT 1;
+=> 1 rows: ('rooftop', 'vel')
+   [mismatch n=3] SELECT feature_name, feature_description FROM Features WHERE feature_name = ( SELECT feature_name FROM Features GROUP BY feature_name ORDER BY COUNT(*) DESC LIMIT 1 );
+        => 1 rows: ('swimming pool', 'id')
+====================================================================================================
+q204 [lettings_crm] ord=0 match=22/24 nofinal=1 err=1 
+Q: What is the minimum number of rooms in a property?
+G: SELECT min(room_count) FROM Properties;
+=> 1 rows: ('1',)
+====================================================================================================
+q205 [lettings_crm] ord=1 match=14/24 nofinal=1 err=3 
+Q: What is the first name of the user who owns the greatest number of properties?
+G: SELECT T1.first_name FROM Users AS T1 JOIN Properties AS T2 ON T2.owner_user_id  =  T1.User_id GROUP BY T1.User_id ORDER BY count(*) DESC LIMIT 1;
+=> 1 rows: ('Dane',)
+   [mismatch n=4] SELECT first_name FROM Users JOIN User_Property_History ON Users.user_id = User_Property_History.user_id GROUP BY Users.user_id ORDER BY COUNT(User_Property_History.property_id) DESC LIMIT 1;
+        => 1 rows: ('Ruby',)
+   [mismatch n=2] SELECT first_name FROM Users LEFT JOIN Properties ON Users.user_id = Properties.owner_user_id GROUP BY first_name ORDER BY COUNT(*) DESC LIMIT 1
+        => 1 rows: ('Jameson',)
+====================================================================================================
+q206 [lettings_crm] ord=1 match=23/24 nofinal=0 err=0 
+Q: Which property had the lowest price requested by the vendor? List the id and the price.
+G: SELECT property_id ,  vendor_requested_price FROM Properties ORDER BY vendor_requested_price LIMIT 1;
+=> 1 rows: (15, 0.0)
+====================================================================================================
+q207 [lettings_crm] ord=0 match=22/24 nofinal=1 err=0 
+Q: On average, how many rooms does a property have?
+G: SELECT avg(room_count) FROM Properties;
+=> 1 rows: (6.466666666666667,)
+====================================================================================================
+q208 [lettings_crm] ord=0 match=9/24 nofinal=3 err=6 
+Q: What is the average monthly rent asked for properties in each city?
+G: SELECT T2.town_city, avg(T1.vendor_requested_price) FROM Properties AS T1 JOIN Addresses AS T2 ON T1.property_address_id = T2.address_id GROUP BY T2.town_city
+=> 10 rows: ('Hermistonburgh', 1435608.608); ('Lake Ezraborough', 204618.70827233); ('Mckenzieton', 1503.1084681099999); ... (10 rows)
+   [mismatch n=2] SELECT town_city, AVG(price_min) as average_rent FROM Properties JOIN Addresses ON Properties.property_address_id = Addresses.address_id GROUP BY town_city;
+        => 10 rows: ('Hermistonburgh', 1.3248); ('Lake Ezraborough', 203998008.195765); ('Mckenzieton', 22418683.463586003); ... (10 rows)
+   [mismatch n=2] SELECT AVG(vendor_requested_price) as avg_monthly_rent FROM Properties p JOIN Addresses a ON p.property_address_id = a.address_id WHERE a.town_city IS NOT NULL GROUP BY a.town_city;
+        => 10 rows: (1435608.608,); (204618.70827233,); (1503.1084681099999,); ... (10 rows)
+====================================================================================================
+q209 [civic_desk] ord=1 match=19/24 nofinal=2 err=0 
+Q: List details of all the channel in alphabetical order .
+G: select channel_details from channels order by channel_details
+=> 5 rows: ('13 ik',); ('15 ij',); ('40 zy',); ... (5 rows)
+   [mismatch n=3] SELECT * FROM Channels ORDER BY Channel_Details ASC;
+        => 5 rows: (78, '13 ik'); (16, '15 ij'); (65, '40 zy'); ... (5 rows)
+====================================================================================================
+q210 [civic_desk] ord=0 match=24/24 nofinal=0 err=0 
+Q: How many services are there?
+G: SELECT count(*) FROM services
+=> 1 rows: (7,)
+====================================================================================================
+q211 [civic_desk] ord=0 match=14/24 nofinal=0 err=2 
+Q: How many distinct customer and services details are there?
+G: SELECT count(DISTINCT customers_and_services_details) FROM customers_and_services
+=> 1 rows: (2,)
+   [mismatch n=6] SELECT COUNT(*) FROM Customers_and_Services;
+        => 1 rows: (20,)
+====================================================================================================
+q212 [civic_desk] ord=0 match=15/24 nofinal=2 err=0 
+Q: How many integration platforms are successful?
+G: SELECT count(*) FROM integration_platform WHERE integration_platform_details  =  "Success"
+=> 1 rows: (12,)
+   [mismatch n=5] SELECT COUNT(*) FROM Integration_Platform
+        => 1 rows: (15,)
+   [mismatch n=2] SELECT COUNT(*) FROM Integration_Platform WHERE Integration_Platform_Details = 'successful';
+        => 1 rows: (0,)
+====================================================================================================
+q213 [civic_desk] ord=1 match=3/24 nofinal=4 err=0 **CONSENSUS-MISMATCH** **ORDER-ONLY-MISMATCHES**
+Q: Find all the layer type codes with their corresponding usage count.
+G: SELECT analytical_layer_type_code ,  count(*) FROM analytical_layer GROUP BY analytical_layer_type_code ORDER BY count(*) DESC
+=> 3 rows: ('Bottom', 7); ('Top', 5); ('Middle', 3)
+   [order-only n=12] SELECT dl.Analytical_Layer_Type_Code, COUNT(*) AS usage_count FROM Analytical_Layer dl JOIN Customers_and_Services cs ON dl.Customers_and_Services_ID = cs.Customers_and_Services_ID JOIN Services s2 ON cs.Servic
+        => 3 rows: ('Bottom', 7); ('Middle', 3); ('Top', 5)
+   [mismatch n=1] SELECT Analytical_Layer_Type_Code, COUNT(*) as usage_count FROM Analytical_Layer;
+        => 1 rows: ('Bottom', 15)
+====================================================================================================
+q214 [civic_desk] ord=1 match=15/24 nofinal=5 err=0 
+Q: What is the most common analytical layer type code?
+G: SELECT analytical_layer_type_code FROM analytical_layer GROUP BY analytical_layer_type_code ORDER BY count(*) DESC LIMIT 1
+=> 1 rows: ('Bottom',)
+   [mismatch n=4] SELECT ANALYTICAL_LAYER_TYPE_CODE, COUNT(*) as COUNT FROM ANALYTICAL_LAYER GROUP BY ANALYTICAL_LAYER_TYPE_CODE ORDER BY COUNT DESC LIMIT 1;
+        => 1 rows: ('Bottom', 7)
+====================================================================================================
+q215 [exam_portal] ord=0 match=24/24 nofinal=0 err=0 
+Q: What are the names and dates of the exams with subject code that is not "Database"?
+G: SELECT Exam_Date ,  Exam_Name FROM Exams WHERE Subject_Code != 'Database'
+=> 5 rows: ('2016-01-28 02:03:40', '2016 Spring AH'); ('2017-11-17 09:21:31', '2017 Fall AH'); ('2016-12-19 02:40:33', '2016 Winter ENG'); ... (5 rows)
+====================================================================================================
+q216 [exam_portal] ord=0 match=21/24 nofinal=1 err=0 
+Q: What are the distinct student answer texts that received comments "Normal"?
+G: SELECT DISTINCT Student_Answer_Text FROM Student_Answers WHERE Comments  =  "Normal"
+=> 5 rows: ('D',); ('ABC',); ('BCD',); ... (5 rows)
+   [mismatch n=2] SELECT * FROM Student_Assessments WHERE Assessment = 'Normal'
+        => 0 rows: 
+====================================================================================================
+q217 [exam_portal] ord=0 match=19/24 nofinal=1 err=2 
+Q: Please show the first names of the students that have at least two answer records.
+G: SELECT T2.First_Name FROM Student_Answers AS T1 JOIN Students AS T2 ON T1.Student_ID  =  T2.Student_ID GROUP BY T1.Student_ID HAVING COUNT(*)  >=  2
+=> 4 rows: ('Abdul',); ('Betsy',); ('Jeromy',); ... (4 rows)
+====================================================================================================
+q218 [exam_portal] ord=1 match=0/24 nofinal=1 err=0 **CONSENSUS-MISMATCH** **ORDER-ONLY-MISMATCHES**
+Q: List the last names of the students whose gender is not "M".
+G: SELECT Last_Name FROM Students WHERE Gender_MFU != "M" ORDER BY Last_Name
+=> 10 rows: ('Conroy',); ('Conroy',); ('Cummerata',); ... (10 rows)
+   [order-only n=23] SELECT Last_Name FROM Students WHERE Gender_MFU != 'M';
+        => 10 rows: ('Conroy',); ('Gerhold',); ('Rohan',); ... (10 rows)
+====================================================================================================
+q219 [exam_portal] ord=1 match=0/24 nofinal=0 err=0 **CONSENSUS-MISMATCH** **ORDER-ONLY-MISMATCHES**
+Q: List the first names of the students who do not have any answers.
+G: SELECT First_Name FROM Students WHERE Student_ID NOT IN (SELECT Student_ID FROM Student_Answers) ORDER BY First_Name
+=> 6 rows: ('Adam',); ('Alfreda',); ('Ari',); ... (6 rows)
+   [order-only n=24] SELECT First_Name FROM Students WHERE Student_ID NOT IN (SELECT Student_ID FROM Student_Answers);
+        => 6 rows: ('Wilbert',); ('Ari',); ('Alfreda',); ... (6 rows)
+====================================================================================================
+q220 [exam_portal] ord=1 match=10/24 nofinal=5 err=1 
+Q: Please show the least common assessment for students.
+G: SELECT Assessment FROM Student_Assessments GROUP BY Assessment ORDER BY COUNT(*) ASC LIMIT 1
+=> 1 rows: ('Very Good',)
+   [mismatch n=3] SELECT Assessment, COUNT(*) as count FROM Student_Assessments GROUP BY Assessment ORDER BY count ASC LIMIT 1;
+        => 1 rows: ('Very Good', 3)
+   [mismatch n=2] SELECT MIN(Student_Answer_Text) FROM Student_Answers;
+        => 1 rows: ('ABC',)
+====================================================================================================
+q221 [adops] ord=0 match=22/24 nofinal=1 err=0 
+Q: Show all invoice status codes and the number of invoices with each status.
+G: SELECT invoice_status ,  count(*) FROM Invoices GROUP BY invoice_status
+=> 3 rows: ('Finish', 4); ('Starting', 6); ('Working', 5)
+====================================================================================================
+q222 [adops] ord=1 match=16/24 nofinal=2 err=4 
+Q: What is the agency id and details with most number of clients?
+G: SELECT T1.agency_id ,  T1.agency_details FROM Agencies AS T1 JOIN Clients AS T2 ON T1.agency_id  =  T2.agency_id GROUP BY T1.agency_id ORDER BY count(*) DESC LIMIT 1
+=> 1 rows: (9, 'Grant, Jaskolski and Brekke')
+   [mismatch n=2] SELECT agency_id, client_details FROM Clients GROUP BY agency_id ORDER BY COUNT(client_id) DESC LIMIT 1;
+        => 1 rows: (9, 'Kirsten')
+====================================================================================================
+q223 [adops] ord=0 match=22/24 nofinal=1 err=0 
+Q: Show all sic codes and the number of clients with each code.
+G: SELECT sic_code ,  count(*) FROM Clients GROUP BY sic_code
+=> 2 rows: ('Bad', 7); ('Mutual', 8)
+====================================================================================================
+q224 [adops] ord=0 match=20/24 nofinal=1 err=1 
+Q: Show meeting outcome codes and the number of meeting in each outcome.
+G: SELECT meeting_outcome ,  count(*) FROM Meetings GROUP BY meeting_outcome
+=> 3 rows: ('Report', 4); ('Summary', 6); ('Vote results', 5)
+====================================================================================================
+q225 [adops] ord=1 match=14/24 nofinal=1 err=2 
+Q: List the client id and detail with most number of invoices.
+G: SELECT T1.client_id ,  T2.client_details FROM Invoices AS T1 JOIN Clients AS T2 ON T1.client_id  =  T2.client_id GROUP BY T1.client_id ORDER BY count(*) DESC LIMIT 1
+=> 1 rows: (14, 'Philip')
+   [mismatch n=6] SELECT client_id, invoice_details FROM Invoices GROUP BY client_id ORDER BY COUNT(invoice_id) DESC LIMIT 1;
+        => 1 rows: (14, 'excellent')
+====================================================================================================
+q226 [adops] ord=1 match=0/24 nofinal=0 err=2 **CONSENSUS-MISMATCH** **ORDER-ONLY-MISMATCHES**
+Q: Show all invoice ids and statuses without a payment.
+G: SELECT invoice_id ,  invoice_status FROM Invoices EXCEPT SELECT T1.invoice_id ,  T1.invoice_status FROM Invoices AS T1 JOIN Payments AS T2 ON T1.invoice_id  =  T2.invoice_id ORDER BY invoice_status
+=> 6 rows: (7, 'Finish'); (10, 'Finish'); (4, 'Starting'); ... (6 rows)
+   [order-only n=20] SELECT invoice_id, invoice_status FROM Invoices WHERE invoice_id NOT IN (SELECT invoice_id FROM Payments);
+        => 6 rows: (1, 'Working'); (4, 'Starting'); (7, 'Finish'); ... (6 rows)
+   [mismatch n=1] SELECT i.invoice_id, i.invoice_status FROM Invoices i JOIN Payments p ON i.invoice_id = p.invoice_id WHERE p.invoice_id IS NULL;
+        => 0 rows: 
+====================================================================================================
+q227 [docflow] ord=0 match=23/24 nofinal=1 err=0 
+Q: How many documents does has the author Era Kerluke written?
+G: SELECT count(*) FROM Documents WHERE author_name  =  "Era Kerluke"
+=> 1 rows: (1,)
+====================================================================================================
+q228 [docflow] ord=1 match=17/24 nofinal=1 err=3 
+Q: What is the name of the author with most number of documents?
+G: SELECT author_name FROM Documents GROUP BY author_name ORDER BY count(*) DESC LIMIT 1
+=> 1 rows: ('Tevin Weber',)
+====================================================================================================
+q229 [docflow] ord=0 match=17/24 nofinal=5 err=2 
+Q: What is the process name for the next process of the process with id 9?
+G: SELECT process_name FROM Business_processes WHERE process_id  =  (SELECT next_process_id FROM Business_processes WHERE process_id  =  9)
+=> 1 rows: ('process',)
+====================================================================================================
+q230 [docflow] ord=0 match=22/24 nofinal=1 err=0 
+Q: How many documents have a process?
+G: SELECT count(DISTINCT document_id) FROM Documents_processes
+=> 1 rows: (10,)
+====================================================================================================
+q231 [docflow] ord=0 match=22/24 nofinal=1 err=1 
+Q: Show all process ids and the number of documents in each process.
+G: SELECT process_id ,  count(*) FROM Documents_processes GROUP BY process_id
+=> 1 rows: (9, 10)
+====================================================================================================
+q232 [docflow] ord=1 match=5/24 nofinal=14 err=2 
+Q: Which author has the highest total royalties across their documents?
+G: SELECT author_name FROM Documents GROUP BY author_name ORDER BY count(*) DESC LIMIT 1
+=> 1 rows: ('Tevin Weber',)
+====================================================================================================
+q233 [film_rank] ord=0 match=18/24 nofinal=0 err=0 
+Q: Return the low and high estimates for all film markets.
+G: SELECT Low_Estimate ,  High_Estimate FROM film_market_estimation
+=> 9 rows: (80000.0, 80400.0); (8000.0, 8000.0); (3000.0, 80400.0); ... (9 rows)
+   [mismatch n=3] SELECT Low_Estimate, High_Estimate FROM film_market_estimation WHERE Type = 'Market';
+        => 0 rows: 
+   [mismatch n=2] SELECT Low_Estimate, High_Estimate FROM film_market_estimation GROUP BY Market_ID
+        => 3 rows: (80000.0, 80400.0); (8000.0, 8000.0); (3000.0, 80400.0)
+====================================================================================================
+q234 [film_rank] ord=0 match=17/24 nofinal=0 err=3 
+Q: What are the titles of films and corresponding types of market estimations?
+G: SELECT T1.Title ,  T2.Type FROM film AS T1 JOIN film_market_estimation AS T2 ON T1.Film_ID  =  T2.Film_ID
+=> 9 rows: ('ET the Extra-Terrestrial', 'Mass suicide murder'); ('Tootsie', 'Mass suicide'); ('An Officer and a Gentleman', 'Mass human sacrifice'); ... (9 rows)
+   [mismatch n=2] SELECT DISTINCT f.Title, fm.Type FROM film f JOIN film_market_estimation fm ON f.Film_ID = fm.Film_ID
+        => 6 rows: ('ET the Extra-Terrestrial', 'Mass suicide murder'); ('Tootsie', 'Mass suicide'); ('An Officer and a Gentleman', 'Mass human sacrifice'); ... (6 rows)
+====================================================================================================
+q235 [film_rank] ord=0 match=10/24 nofinal=5 err=0 
+Q: Which films were never estimated for the Chinese market? Give their titles and directors.
+G: SELECT title ,  director FROM film WHERE film_id NOT IN (SELECT film_id FROM film_market_estimation AS T1 JOIN market AS T2 ON T1.market_id  =  T2.Market_ID WHERE country  =  'China')
+=> 10 rows: ('An Officer and a Gentleman', 'Taylor Hackford'); ("Porky's", 'Bob Clark'); ('Star Trek II: The Wrath of Khan', 'Nicholas Meyer'); ... (10 rows)
+   [mismatch n=3] SELECT Title, Director FROM film WHERE Film_ID NOT IN (SELECT Film_ID FROM film_market_estimation WHERE Market_ID = (SELECT Market_ID FROM market WHERE Country = 'Chinese'));
+        => 13 rows: ('ET the Extra-Terrestrial', 'Steven Spielberg'); ('Tootsie', 'Sydney Pollack'); ('An Officer and a Gentleman', 'Taylor Hackford'); ... (13 rows)
+   [mismatch n=2] SELECT film.Title, film.Director FROM film LEFT JOIN film_market_estimation ON film.Film_ID = film_market_estimation.Film_ID WHERE film_market_estimation.Film_ID IS NULL;
+        => 9 rows: ("Porky's", 'Bob Clark'); ('Star Trek II: The Wrath of Khan', 'Nicholas Meyer'); ('48 Hrs', 'Walter Hill'); ... (9 rows)
+====================================================================================================
+q236 [dorm_1] ord=0 match=24/24 nofinal=0 err=0 
+Q: Find the total capacity of all dorms.
+G: SELECT sum(student_capacity) FROM dorm
+=> 1 rows: (1380,)
+====================================================================================================
+q237 [dorm_1] ord=0 match=23/24 nofinal=0 err=0 
+Q: What is the average and total capacity for all dorms who are of gender X?
+G: SELECT avg(student_capacity) ,  sum(student_capacity) FROM dorm WHERE gender  =  'X'
+=> 1 rows: (227.2, 1136)
+====================================================================================================
+q238 [dorm_1] ord=1 match=16/24 nofinal=0 err=0 
+Q: Which students do not live in the city with code HKG? Give their first and last names, ordered by age.
+G: SELECT fname ,  lname FROM student WHERE city_code != 'HKG' ORDER BY age
+=> 31 rows: ('Derek', 'Lee'); ('Mark', 'Schwartz'); ('Michael', 'Woods'); ... (31 rows)
+   [mismatch n=7] SELECT Fname, LName, Age FROM Student WHERE city_code != 'HKG' ORDER BY Age;
+        => 31 rows: ('Derek', 'Lee', 17); ('Mark', 'Schwartz', 17); ('Michael', 'Woods', 17); ... (31 rows)
+====================================================================================================
+q239 [farm] ord=0 match=23/24 nofinal=0 err=1 
+Q: What is the average number of working horses of farms with more than 5000 total number of horses?
+G: SELECT avg(Working_Horses) FROM farm WHERE Total_Horses  >  5000
+=> 1 rows: (3977.7500000000005,)
+====================================================================================================
+q240 [farm] ord=0 match=24/24 nofinal=0 err=0 
+Q: Which cities have a population above 1500 or below 500? Give their official names.
+G: SELECT Official_Name FROM city WHERE Population  >  1500 OR Population  <  500
+=> 3 rows: ('Grand Falls/Grand-Sault',); ('Perth-Andover',); ('Aroostook',)

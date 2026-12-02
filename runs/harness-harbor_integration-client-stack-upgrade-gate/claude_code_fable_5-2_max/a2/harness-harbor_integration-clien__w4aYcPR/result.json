@@ -1,0 +1,165 @@
+{
+    "id": "0f5ae01e-481c-42d9-8ee7-6d8ed6d8fdc5",
+    "task_name": "agentrl-bench/harness-harbor_integration-client-stack-upgrade-gate",
+    "trial_name": "harness-harbor_integration-clien__w4aYcPR",
+    "trial_uri": "file://<internal>/jobs/fablev0-ccf-harbor_integration-client-stack-upgrade--a2/harness-harbor_integration-clien__w4aYcPR",
+    "task_id": {
+        "path": "<internal>/ds_fablev0/harness-harbor_integration-client-stack-upgrade-gate/harness-harbor_integration-client-stack-upgrade-gate"
+    },
+    "source": "harness-harbor_integration-client-stack-upgrade-gate",
+    "task_checksum": "c1c586bff37aac3f7dc0fec7436dfb72d13512b4bf761420516a80c6a42e83d0",
+    "config": {
+        "task": {
+            "path": "<internal>/ds_fablev0/harness-harbor_integration-client-stack-upgrade-gate/harness-harbor_integration-client-stack-upgrade-gate",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "harness-harbor_integration-client-stack-upgrade-gate"
+        },
+        "trial_name": "harness-harbor_integration-clien__w4aYcPR",
+        "trials_dir": "<internal>/jobs/fablev0-ccf-harbor_integration-client-stack-upgrade--a2",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "api_claude_code:ApiClaudeCode",
+            "import_path": null,
+            "model_name": "claude-fable-5-2",
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [
+                "api.anthropic.com",
+                "claude.ai"
+            ],
+            "kwargs": {
+                "reasoning_effort": "max",
+                "version": "2.1.321"
+            },
+            "env": {
+                "ANTHROPIC_API_KEY": "<redacted>"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "modal",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": [
+                "pypi.org",
+                "files.pythonhosted.org",
+                "astral.sh",
+                "github.com",
+                "objects.githubusercontent.com",
+                "release-assets.githubusercontent.com",
+                "raw.githubusercontent.com",
+                "deb.debian.org",
+                "security.debian.org",
+                "archive.ubuntu.com",
+                "security.ubuntu.com",
+                "registry.npmjs.org",
+                "nodejs.org",
+                "deb.nodesource.com",
+                "storage.googleapis.com",
+                "downloads.claude.ai",
+                "claude.ai",
+                "x.ai",
+                "antigravity.google",
+                "antigravity-cli-auto-updater-974169037036.us-central1.run.app",
+                "internal-host.invalid",
+                "*.archive.ubuntu.com",
+                "ports.ubuntu.com",
+                "dev.meta.ai",
+                "api.meta.ai",
+                "lookaside.facebook.com"
+            ]
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "110017d6-ee0f-42d2-bf74-4b14f6d6e1bb",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "api-claude-code",
+        "version": "2.1.321",
+        "model_info": {
+            "name": "claude-fable-5-2",
+            "provider": "anthropic"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 371126611,
+        "n_cache_tokens": 359671326,
+        "n_output_tokens": 1223427,
+        "cost_usd": 236.34929140000003,
+        "model_usage": {
+            "claude-fable-5-2": {
+                "n_input_tokens": 371126611,
+                "n_cache_tokens": 359671326,
+                "n_output_tokens": 1223427,
+                "cost_usd": 235.42094720000003
+            }
+        },
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "gate": 0.0,
+            "live": 0.0,
+            "partial": 0.6,
+            "reward": 0.0,
+            "reward_cpu_stage": 0.0
+        }
+    },
+    "verifier_environment_mode": "separate",
+    "exception_info": null,
+    "started_at": "2026-11-10T16:34:00.659154Z",
+    "finished_at": "2026-11-11T00:45:00.985961Z",
+    "environment_setup": {
+        "started_at": "2026-11-10T16:34:00.709765Z",
+        "finished_at": "2026-11-10T16:34:04.186486Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-11-10T16:34:04.186542Z",
+        "finished_at": "2026-11-10T16:34:18.375507Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-11-10T16:34:18.375702Z",
+        "finished_at": "2026-11-10T21:55:19.712451Z"
+    },
+    "verifier": {
+        "started_at": "2026-11-10T21:55:58.435080Z",
+        "finished_at": "2026-11-11T00:45:00.985947Z"
+    },
+    "step_results": null
+}

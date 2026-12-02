@@ -1,0 +1,2 @@
+- [Pool verifier constraints](terminal-pool-verifier-constraints.md) — what the pool owner allows when changing /app/pool tasks
+- [Pool load-testing harness](pool-load-testing-harness.md) — /app/tools/vt.py, and which load models mislead on this box

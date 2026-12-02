@@ -1,0 +1,1 @@
+- [pkill/pgrep -f self-match](pkill-self-match.md) — `pkill -f PATTERN` kills the Bash tool's own shell; use bracket patterns; no foreground `sleep N; cmd`

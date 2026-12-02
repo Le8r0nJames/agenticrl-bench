@@ -1,0 +1,66 @@
+{
+ "source": "release rollouts-fable52-raw, asset fablev0__harness-harbor_integration-client-stack-upgrade-gate__ccf__a3.tar.zst, jobs/fablev0-ccf-harbor_integration-client-stack-upgrade--a3",
+ "note": "files left out of git (size/binary/account); full copies are in the release asset",
+ "gzipped_text_files": [
+  "harness-harbor_integration-clien__fuEKggL/agent/claude-code.txt",
+  "harness-harbor_integration-clien__fuEKggL/agent/sessions/projects/-app/dbe3f69f-81dc-4b97-ba76-6020c0ad185c.jsonl",
+  "harness-harbor_integration-clien__fuEKggL/agent/trajectory.json"
+ ],
+ "excluded": [
+  {
+   "path": "harness-harbor_integration-clien__fuEKggL/agent/sessions/.claude.json",
+   "bytes": 850,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "harness-harbor_integration-clien__fuEKggL/agent/sessions/.last-cleanup",
+   "bytes": 24,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "harness-harbor_integration-clien__fuEKggL/agent/sessions/backups/",
+   "bytes": 84,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "harness-harbor_integration-clien__fuEKggL/agent/sessions/plugins/",
+   "bytes": 92,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "harness-harbor_integration-clien__fuEKggL/agent/sessions/policy-limits.json",
+   "bytes": 914,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "harness-harbor_integration-clien__fuEKggL/agent/sessions/policy-limits.json.signature.json",
+   "bytes": 2999,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "harness-harbor_integration-clien__fuEKggL/agent/sessions/policy-limits.json.stamp.json",
+   "bytes": 223,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "harness-harbor_integration-clien__fuEKggL/agent/sessions/remote-settings.json",
+   "bytes": 2,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "harness-harbor_integration-clien__fuEKggL/agent/sessions/remote-settings.json.synced-at",
+   "bytes": 13,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "harness-harbor_integration-clien__fuEKggL/agent/sessions/sessions/",
+   "bytes": 474,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "harness-harbor_integration-clien__fuEKggL/agent/sessions/shell-snapshots/",
+   "bytes": 4823,
+   "reason": "agent account/session data"
+  }
+ ]
+}

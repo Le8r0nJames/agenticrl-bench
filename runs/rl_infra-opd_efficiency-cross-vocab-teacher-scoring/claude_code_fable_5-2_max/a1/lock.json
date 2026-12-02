@@ -1,0 +1,102 @@
+{
+    "schema_version": 3,
+    "created_at": "2026-11-11T13:04:37.267785Z",
+    "harbor": {
+        "version": "0.23.0",
+        "is_editable": false
+    },
+    "n_concurrent_trials": 1,
+    "retry": {
+        "max_retries": 0,
+        "exclude_exceptions": [
+            "AgentAuthenticationError",
+            "RewardFileNotFoundError",
+            "RewardFileEmptyError",
+            "VerifierTimeoutError",
+            "VerifierOutputParseError",
+            "ModelNotFoundError",
+            "AgentSafetyRefusalError",
+            "ApiUsageLimitError",
+            "AgentTimeoutError"
+        ],
+        "wait_multiplier": 1.0,
+        "min_wait_sec": 1.0,
+        "max_wait_sec": 60.0
+    },
+    "trials": [
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "rl_infra-opd_efficiency-cross-vocab-teacher-scoring",
+                "version": "0.3.3",
+                "type": "local",
+                "digest": "sha256:2e35180b7f8da4cb585ee030ad6564dfdc3fa01f3a38e7925b0aa749d1152c71",
+                "source": "rl_infra-opd_efficiency-cross-vocab-teacher-scoring",
+                "path": "<internal>/ds_fablev0/rl_infra-opd_efficiency-cross-vocab-teacher-scoring/rl_infra-opd_efficiency-cross-vocab-teacher-scoring"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "api_claude_code:ApiClaudeCode",
+                "model_name": "claude-fable-5-2",
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [
+                    "api.anthropic.com",
+                    "claude.ai"
+                ],
+                "kwargs": {
+                    "reasoning_effort": "max",
+                    "version": "2.1.321"
+                },
+                "env": {
+                    "ANTHROPIC_API_KEY": "<redacted>"
+                },
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "modal",
+                "force_build": false,
+                "delete": true,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": [
+                    "pypi.org",
+                    "files.pythonhosted.org",
+                    "astral.sh",
+                    "github.com",
+                    "objects.githubusercontent.com",
+                    "release-assets.githubusercontent.com",
+                    "raw.githubusercontent.com",
+                    "deb.debian.org",
+                    "security.debian.org",
+                    "archive.ubuntu.com",
+                    "security.ubuntu.com",
+                    "registry.npmjs.org",
+                    "nodejs.org",
+                    "deb.nodesource.com",
+                    "storage.googleapis.com",
+                    "downloads.claude.ai",
+                    "claude.ai",
+                    "x.ai",
+                    "antigravity.google",
+                    "antigravity-cli-auto-updater-974169037036.us-central1.run.app",
+                    "internal-host.invalid",
+                    "*.archive.ubuntu.com",
+                    "ports.ubuntu.com",
+                    "dev.meta.ai",
+                    "api.meta.ai",
+                    "lookaside.facebook.com"
+                ]
+            },
+            "verifier": {
+                "disable": false,
+                "environment_mode": "separate"
+            }
+        }
+    ]
+}

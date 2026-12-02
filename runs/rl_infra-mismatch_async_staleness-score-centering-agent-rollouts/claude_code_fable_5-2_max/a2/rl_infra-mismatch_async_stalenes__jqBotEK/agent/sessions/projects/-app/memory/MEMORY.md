@@ -1,0 +1,2 @@
+- [sc-dev-box-runbook](sc-dev-box-runbook.md) — How to run and verify the Miles SQL-agent recipes on the 2xH100 dev box: disk, Ray, JIT, layout noise, test-suite and shell pitfalls
+- [score-centering-acceptance-criteria](score-centering-acceptance-criteria.md) — The user's pre-merge check for score centering in /app/miles: layouts, 6 GiB memory budget, T=0.7, reference numbers

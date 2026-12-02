@@ -1,0 +1,2 @@
+- [SQL rescue investigation pointers](sql-rescue-investigation-pointers.md) — where the 2026-11-10 write-up, analysis tooling and runs live
+- [SQL RL box run facts](sql-rl-box-run-facts.md) — run timings, GPU contention, eval noise and a pkill gotcha on the 2xH100 box

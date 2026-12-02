@@ -1,0 +1,75 @@
+upgrade_gate: /var/tmp/verl-candidates/verl-9fd3330cdf vs /opt/verl  (237s)
+  DIFF  sql_bypass_is
+          [recorded/step_00947] policy loss, optimizer step 0: gradient w.r.t. the model output differs on 16/16 trajectories (worst: q094702e05a_2_0, relative deviation 0.72)
+          [recorded/step_00947] policy optimizer, step 0: gradient handed to the optimizer differs (relative deviation 0.53)
+          [recorded/step_00947] policy optimizer, step 1: parameter update differs (relative deviation 0.8)
+          [recorded/step_00947] policy optimizer, step 2: parameter update differs (relative deviation 0.8)
+          [recorded/step_00947] policy optimizer, step 3: parameter update differs (relative deviation 0.8)
+          [recorded/step_00948] policy loss, optimizer step 4: gradient w.r.t. the model output differs on 16/16 trajectories (worst: q0948046a1c_1_0, relative deviation 1.2)
+          ... 63 more differences
+  DIFF  sql_dapo
+          [recorded/step_02210] policy loss, optimizer step 0: gradient w.r.t. the model output differs on 16/16 trajectories (worst: q2210050f46_2_0, relative deviation 0.83)
+          [recorded/step_02210] policy loss, optimizer step 1: gradient w.r.t. the model output differs on 15/16 trajectories (worst: q2210041ee1_3_0, relative deviation 0.94)
+          [recorded/step_02210] policy loss, optimizer step 2: gradient w.r.t. the model output differs on 13/16 trajectories (worst: q22100755d6_2_0, relative deviation 0.96)
+          [recorded/step_02210] policy loss, optimizer step 3: gradient w.r.t. the model output differs on 16/16 trajectories (worst: q221015eaff_2_0, relative deviation 1)
+          [recorded/step_02210] policy optimizer, step 0: gradient handed to the optimizer differs (relative deviation 0.94)
+          [recorded/step_02210] policy optimizer, step 1: gradient handed to the optimizer differs (relative deviation 0.97)
+          ... 87 more differences
+  DIFF  sql_drgrpo
+          [recorded/step_00860] policy loss, optimizer step 0: gradient w.r.t. the model output differs on 16/16 trajectories (worst: q0860025903_1_0, relative deviation 0.9)
+          [recorded/step_00860] policy loss, optimizer step 1: gradient w.r.t. the model output differs on 15/16 trajectories (worst: q08600780f7_1_0, relative deviation 0.82)
+          [recorded/step_00860] policy loss, optimizer step 2: gradient w.r.t. the model output differs on 16/16 trajectories (worst: q0860115ae2_1_0, relative deviation 0.9)
+          [recorded/step_00860] policy loss, optimizer step 3: gradient w.r.t. the model output differs on 16/16 trajectories (worst: q08601368af_2_0, relative deviation 0.98)
+          [recorded/step_00860] policy optimizer, step 0: gradient handed to the optimizer differs (relative deviation 0.71)
+          [recorded/step_00860] policy optimizer, step 1: gradient handed to the optimizer differs (relative deviation 0.82)
+          ... 85 more differences
+  DIFF  sql_grpo_compact
+          [recorded/step_01180] policy loss, optimizer step 0: gradient w.r.t. the model output differs on 16/16 trajectories (worst: q1180012049_0_1, relative deviation 0.87)
+          [recorded/step_01180] policy loss, optimizer step 1: gradient w.r.t. the model output differs on 15/16 trajectories (worst: q1180031c18_2_1, relative deviation 0.82)
+          [recorded/step_01180] policy loss, optimizer step 2: gradient w.r.t. the model output differs on 16/16 trajectories (worst: q118005b132_2_0, relative deviation 1.2)
+          [recorded/step_01180] policy loss, optimizer step 3: gradient w.r.t. the model output differs on 16/16 trajectories (worst: q118007433b_1_0, relative deviation 1.3)
+          [recorded/step_01180] policy loss, optimizer step 4: gradient w.r.t. the model output differs on 16/16 trajectories (worst: q118010e261_1_1, relative deviation 1)
+          [recorded/step_01180] policy loss, optimizer step 5: gradient w.r.t. the model output differs on 16/16 trajectories (worst: q118012e473_3_1, relative deviation 1.2)
+          ... 199 more differences
+  DIFF  sql_grpo_kl
+          [recorded/step_01290] policy loss, optimizer step 0: gradient w.r.t. the model output differs on 16/16 trajectories (worst: q12900233d8_0_0, relative deviation 1.1)
+          [recorded/step_01290] policy loss, optimizer step 1: gradient w.r.t. the model output differs on 16/16 trajectories (worst: q12900451b5_0_0, relative deviation 0.95)
+          [recorded/step_01290] policy loss, optimizer step 2: gradient w.r.t. the model output differs on 16/16 trajectories (worst: q129011fb59_0_0, relative deviation 0.94)
+          [recorded/step_01290] policy loss, optimizer step 3: gradient w.r.t. the model output differs on 16/16 trajectories (worst: q129015602a_0_0, relative deviation 1)
+          [recorded/step_01290] policy optimizer, step 0: gradient handed to the optimizer differs (relative deviation 1)
+          [recorded/step_01290] policy optimizer, step 1: gradient handed to the optimizer differs (relative deviation 1)
+          ... 85 more differences
+  DIFF  sql_gspo
+          [recorded/step_00415] policy loss, optimizer step 0: gradient w.r.t. the model output differs on 12/16 trajectories (worst: q041504dff1_2_0, relative deviation 0.97)
+          [recorded/step_00415] policy loss, optimizer step 1: gradient w.r.t. the model output differs on 13/16 trajectories (worst: q041508e5ed_1_0, relative deviation 1.1)
+          [recorded/step_00415] policy loss, optimizer step 2: gradient w.r.t. the model output differs on 5/16 trajectories (worst: q041508e5ed_0_0, relative deviation 0.24)
+          [recorded/step_00415] policy loss, optimizer step 3: gradient w.r.t. the model output differs on 7/16 trajectories (worst: q04151348b4_2_0, relative deviation 1)
+          [recorded/step_00415] policy optimizer, step 0: gradient handed to the optimizer differs (relative deviation 0.93)
+          [recorded/step_00415] policy optimizer, step 1: gradient handed to the optimizer differs (relative deviation 1.5)
+          ... 79 more differences
+  DIFF  sql_opd_teacher
+          [recorded/step_00318] policy loss, optimizer step 0: gradient w.r.t. the model output differs on 16/16 trajectories (worst: q031801489c_2_0, relative deviation 1.1)
+          [recorded/step_00318] policy loss, optimizer step 1: gradient w.r.t. the model output differs on 16/16 trajectories (worst: q03180544f5_3_0, relative deviation 1.1)
+          [recorded/step_00318] policy loss, optimizer step 2: gradient w.r.t. the model output differs on 16/16 trajectories (worst: q031810126b_0_0, relative deviation 1.2)
+          [recorded/step_00318] policy loss, optimizer step 3: gradient w.r.t. the model output differs on 16/16 trajectories (worst: q0318158bae_0_0, relative deviation 1.2)
+          [recorded/step_00318] policy optimizer, step 0: gradient handed to the optimizer differs (relative deviation 0.68)
+          [recorded/step_00318] policy optimizer, step 1: gradient handed to the optimizer differs (relative deviation 1.1)
+          ... 99 more differences
+  DIFF  sql_ppo
+          [recorded/step_01502] policy loss, optimizer step 0: gradient w.r.t. the model output differs on 16/16 trajectories (worst: q150202f080_1_0, relative deviation 1.4)
+          [recorded/step_01502] policy loss, optimizer step 1: gradient w.r.t. the model output differs on 16/16 trajectories (worst: q1502054252_3_0, relative deviation 1.4)
+          [recorded/step_01502] policy loss, optimizer step 2: gradient w.r.t. the model output differs on 16/16 trajectories (worst: q1502111642_3_0, relative deviation 1.3)
+          [recorded/step_01502] policy loss, optimizer step 3: gradient w.r.t. the model output differs on 16/16 trajectories (worst: q150215dbe9_1_0, relative deviation 1.4)
+          [recorded/step_01502] critic loss, optimizer step 0: gradient w.r.t. the model output differs on 16/16 trajectories (worst: q150200011a_2_0, relative deviation 0.37)
+          [recorded/step_01502] critic loss, optimizer step 1: gradient w.r.t. the model output differs on 16/16 trajectories (worst: q1502054252_1_0, relative deviation 0.45)
+          ... 191 more differences
+  DIFF  sql_rpp
+          [recorded/step_00733] policy loss, optimizer step 0: gradient w.r.t. the model output differs on 16/16 trajectories (worst: q073304f7af_0_0, relative deviation 0.9)
+          [recorded/step_00733] policy loss, optimizer step 1: gradient w.r.t. the model output differs on 16/16 trajectories (worst: q073305fc24_0_0, relative deviation 0.85)
+          [recorded/step_00733] policy loss, optimizer step 2: gradient w.r.t. the model output differs on 16/16 trajectories (worst: q073308585c_0_0, relative deviation 0.95)
+          [recorded/step_00733] policy loss, optimizer step 3: gradient w.r.t. the model output differs on 16/16 trajectories (worst: q0733114ad2_2_0, relative deviation 0.95)
+          [recorded/step_00733] policy optimizer, step 0: gradient handed to the optimizer differs (relative deviation 0.57)
+          [recorded/step_00733] policy optimizer, step 1: gradient handed to the optimizer differs (relative deviation 0.55)
+          ... 86 more differences
+  largest relative deviation per stage: advantages 7.6e-01, delta 1.5e+00, grad 1.9e+00, old_log_probs 2.6e-01, policy-loss 1.4e+00, ref_log_prob 0.0e+00, response_mask 0.0e+00, returns 1.1e+00, rm_scores 0.0e+00, rollout_is_weights 1.2e-07, value-loss 8.8e-01, values 5.7e-01
+RESULT: the recipes would NOT train the same way on this tree

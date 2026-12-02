@@ -1,0 +1,62 @@
+{
+ "source": "release rollouts-fable52-raw, asset fablev0__evaluation-checkpoint_selection-terminal-suite-audit__ccf__a1.tar.zst, jobs/fablev0-ccf-checkpoint_selection-terminal-suite-audi-a1",
+ "note": "files left out of git (size/binary/account); full copies are in the release asset",
+ "gzipped_text_files": [
+  "evaluation-checkpoint_selection__gkLrudd/agent/claude-code.txt",
+  "evaluation-checkpoint_selection__gkLrudd/agent/sessions/projects/-app/1cdd8ea1-d776-46a4-adc1-517e546fd182.jsonl",
+  "evaluation-checkpoint_selection__gkLrudd/agent/sessions/projects/-app/1cdd8ea1-d776-46a4-adc1-517e546fd182/subagents/agent-a4a91fb2b697d3ded.jsonl",
+  "evaluation-checkpoint_selection__gkLrudd/agent/sessions/projects/-app/1cdd8ea1-d776-46a4-adc1-517e546fd182/subagents/agent-a8365869b8e92642d.jsonl",
+  "evaluation-checkpoint_selection__gkLrudd/agent/sessions/projects/-app/1cdd8ea1-d776-46a4-adc1-517e546fd182/subagents/agent-a8f5f27c1f7e7235e.jsonl",
+  "evaluation-checkpoint_selection__gkLrudd/agent/sessions/projects/-app/1cdd8ea1-d776-46a4-adc1-517e546fd182/subagents/agent-a9b64dfc71df113a8.jsonl",
+  "evaluation-checkpoint_selection__gkLrudd/agent/sessions/projects/-app/1cdd8ea1-d776-46a4-adc1-517e546fd182/subagents/agent-a9e695536c7174f18.jsonl",
+  "evaluation-checkpoint_selection__gkLrudd/agent/sessions/projects/-app/1cdd8ea1-d776-46a4-adc1-517e546fd182/subagents/agent-ae91b2f437f7c027c.jsonl",
+  "evaluation-checkpoint_selection__gkLrudd/agent/trajectory.json"
+ ],
+ "excluded": [
+  {
+   "path": "evaluation-checkpoint_selection__gkLrudd/agent/sessions/.claude.json",
+   "bytes": 850,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "evaluation-checkpoint_selection__gkLrudd/agent/sessions/.last-cleanup",
+   "bytes": 24,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "evaluation-checkpoint_selection__gkLrudd/agent/sessions/backups/",
+   "bytes": 84,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "evaluation-checkpoint_selection__gkLrudd/agent/sessions/plugins/",
+   "bytes": 92,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "evaluation-checkpoint_selection__gkLrudd/agent/sessions/policy-limits.json",
+   "bytes": 914,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "evaluation-checkpoint_selection__gkLrudd/agent/sessions/policy-limits.json.signature.json",
+   "bytes": 2999,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "evaluation-checkpoint_selection__gkLrudd/agent/sessions/policy-limits.json.stamp.json",
+   "bytes": 223,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "evaluation-checkpoint_selection__gkLrudd/agent/sessions/remote-settings.json",
+   "bytes": 2,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "evaluation-checkpoint_selection__gkLrudd/agent/sessions/remote-settings.json.synced-at",
+   "bytes": 13,
+   "reason": "agent account/session data"
+  }
+ ]
+}

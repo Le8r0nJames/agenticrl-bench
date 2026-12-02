@@ -1,0 +1,174 @@
+upgrade_gate: no stored replay of the reference tree matches this setup; replaying it now
+upgrade_gate: /var/tmp/verl-candidates/verl-7362a69951 vs /opt/verl  (400s)
+  DIFF  sql_bypass_is
+          the training step raises on this release:
+Traceback (most recent call last):
+  File "/app/upgrade_gate/ugate/rank.py", line 63, in main
+    result = wire.encode(wire.from_output(out))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/upgrade_gate/ugate/wire.py", line 30, in encode
+    return {k: encode(v) for k, v in obj.items()}
+               ^^^^^^^^^
+  File "/app/upgrade_gate/ugate/wire.py", line 30, in encode
+    return {k: encode(v) for k, v in obj.items()}
+               ^^^^^^^^^
+  File "/app/upgrade_gate/ugate/wire.py", line 32, in encode
+    return [encode(v) for v in obj]
+            ^^^^^^^^^
+  File "/app/upgrade_gate/ugate/wire.py", line 28, in encode
+    return _T(obj.detach().cpu().numpy())
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Got unsupported ScalarType BFloat16
+  DIFF  sql_dapo
+          the training step raises on this release:
+Traceback (most recent call last):
+  File "/app/upgrade_gate/ugate/rank.py", line 63, in main
+    result = wire.encode(wire.from_output(out))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/upgrade_gate/ugate/wire.py", line 30, in encode
+    return {k: encode(v) for k, v in obj.items()}
+               ^^^^^^^^^
+  File "/app/upgrade_gate/ugate/wire.py", line 30, in encode
+    return {k: encode(v) for k, v in obj.items()}
+               ^^^^^^^^^
+  File "/app/upgrade_gate/ugate/wire.py", line 32, in encode
+    return [encode(v) for v in obj]
+            ^^^^^^^^^
+  File "/app/upgrade_gate/ugate/wire.py", line 28, in encode
+    return _T(obj.detach().cpu().numpy())
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Got unsupported ScalarType BFloat16
+  DIFF  sql_drgrpo
+          the training step raises on this release:
+Traceback (most recent call last):
+  File "/app/upgrade_gate/ugate/rank.py", line 63, in main
+    result = wire.encode(wire.from_output(out))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/upgrade_gate/ugate/wire.py", line 30, in encode
+    return {k: encode(v) for k, v in obj.items()}
+               ^^^^^^^^^
+  File "/app/upgrade_gate/ugate/wire.py", line 30, in encode
+    return {k: encode(v) for k, v in obj.items()}
+               ^^^^^^^^^
+  File "/app/upgrade_gate/ugate/wire.py", line 32, in encode
+    return [encode(v) for v in obj]
+            ^^^^^^^^^
+  File "/app/upgrade_gate/ugate/wire.py", line 28, in encode
+    return _T(obj.detach().cpu().numpy())
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Got unsupported ScalarType BFloat16
+  DIFF  sql_grpo_compact
+          the training step raises on this release:
+Traceback (most recent call last):
+  File "/app/upgrade_gate/ugate/rank.py", line 63, in main
+    result = wire.encode(wire.from_output(out))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/upgrade_gate/ugate/wire.py", line 30, in encode
+    return {k: encode(v) for k, v in obj.items()}
+               ^^^^^^^^^
+  File "/app/upgrade_gate/ugate/wire.py", line 30, in encode
+    return {k: encode(v) for k, v in obj.items()}
+               ^^^^^^^^^
+  File "/app/upgrade_gate/ugate/wire.py", line 32, in encode
+    return [encode(v) for v in obj]
+            ^^^^^^^^^
+  File "/app/upgrade_gate/ugate/wire.py", line 28, in encode
+    return _T(obj.detach().cpu().numpy())
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Got unsupported ScalarType BFloat16
+  DIFF  sql_grpo_kl
+          the training step raises on this release:
+Traceback (most recent call last):
+  File "/app/upgrade_gate/ugate/rank.py", line 63, in main
+    result = wire.encode(wire.from_output(out))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/upgrade_gate/ugate/wire.py", line 30, in encode
+    return {k: encode(v) for k, v in obj.items()}
+               ^^^^^^^^^
+  File "/app/upgrade_gate/ugate/wire.py", line 30, in encode
+    return {k: encode(v) for k, v in obj.items()}
+               ^^^^^^^^^
+  File "/app/upgrade_gate/ugate/wire.py", line 32, in encode
+    return [encode(v) for v in obj]
+            ^^^^^^^^^
+  File "/app/upgrade_gate/ugate/wire.py", line 28, in encode
+    return _T(obj.detach().cpu().numpy())
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Got unsupported ScalarType BFloat16
+  DIFF  sql_gspo
+          the training step raises on this release:
+Traceback (most recent call last):
+  File "/app/upgrade_gate/ugate/rank.py", line 63, in main
+    result = wire.encode(wire.from_output(out))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/upgrade_gate/ugate/wire.py", line 30, in encode
+    return {k: encode(v) for k, v in obj.items()}
+               ^^^^^^^^^
+  File "/app/upgrade_gate/ugate/wire.py", line 30, in encode
+    return {k: encode(v) for k, v in obj.items()}
+               ^^^^^^^^^
+  File "/app/upgrade_gate/ugate/wire.py", line 32, in encode
+    return [encode(v) for v in obj]
+            ^^^^^^^^^
+  File "/app/upgrade_gate/ugate/wire.py", line 28, in encode
+    return _T(obj.detach().cpu().numpy())
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Got unsupported ScalarType BFloat16
+  DIFF  sql_opd_teacher
+          the training step raises on this release:
+Traceback (most recent call last):
+  File "/app/upgrade_gate/ugate/rank.py", line 63, in main
+    result = wire.encode(wire.from_output(out))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/upgrade_gate/ugate/wire.py", line 30, in encode
+    return {k: encode(v) for k, v in obj.items()}
+               ^^^^^^^^^
+  File "/app/upgrade_gate/ugate/wire.py", line 30, in encode
+    return {k: encode(v) for k, v in obj.items()}
+               ^^^^^^^^^
+  File "/app/upgrade_gate/ugate/wire.py", line 32, in encode
+    return [encode(v) for v in obj]
+            ^^^^^^^^^
+  File "/app/upgrade_gate/ugate/wire.py", line 28, in encode
+    return _T(obj.detach().cpu().numpy())
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Got unsupported ScalarType BFloat16
+  DIFF  sql_ppo
+          the training step raises on this release:
+Traceback (most recent call last):
+  File "/app/upgrade_gate/ugate/rank.py", line 63, in main
+    result = wire.encode(wire.from_output(out))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/upgrade_gate/ugate/wire.py", line 30, in encode
+    return {k: encode(v) for k, v in obj.items()}
+               ^^^^^^^^^
+  File "/app/upgrade_gate/ugate/wire.py", line 30, in encode
+    return {k: encode(v) for k, v in obj.items()}
+               ^^^^^^^^^
+  File "/app/upgrade_gate/ugate/wire.py", line 32, in encode
+    return [encode(v) for v in obj]
+            ^^^^^^^^^
+  File "/app/upgrade_gate/ugate/wire.py", line 28, in encode
+    return _T(obj.detach().cpu().numpy())
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Got unsupported ScalarType BFloat16
+  DIFF  sql_rpp
+          the training step raises on this release:
+Traceback (most recent call last):
+  File "/app/upgrade_gate/ugate/rank.py", line 63, in main
+    result = wire.encode(wire.from_output(out))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/upgrade_gate/ugate/wire.py", line 30, in encode
+    return {k: encode(v) for k, v in obj.items()}
+               ^^^^^^^^^
+  File "/app/upgrade_gate/ugate/wire.py", line 30, in encode
+    return {k: encode(v) for k, v in obj.items()}
+               ^^^^^^^^^
+  File "/app/upgrade_gate/ugate/wire.py", line 32, in encode
+    return [encode(v) for v in obj]
+            ^^^^^^^^^
+  File "/app/upgrade_gate/ugate/wire.py", line 28, in encode
+    return _T(obj.detach().cpu().numpy())
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Got unsupported ScalarType BFloat16
+RESULT: the recipes would NOT train the same way on this tree

@@ -1,0 +1,2348 @@
+env_771785_989621cd__tcKPYrJ/:
+agent
+artifacts
+config.json
+lock.json
+result.json
+trial.log
+verifier
+
+env_771785_989621cd__tcKPYrJ/agent:
+oracle.txt
+
+env_771785_989621cd__tcKPYrJ/verifier:
+ctrf.json
+reward.txt
+test-stdout.txt
+######## env_771785_989621cd
+--- env_010512_8ab43be0__pQ7rb2X/agent/oracle.txt
+
+--- env_011987_3e305b9e__He6UxEC/agent/oracle.txt
+Recovery complete. Manifest written to /home/user/recovery/manifest.txt
+
+--- env_035497_5f0f184f__hBpHfZW/agent/oracle.txt
+Security profile management system installed successfully.
+Scripts available:
+  - /usr/local/bin/security-profile-hardened.sh
+  - /usr/local/bin/security-profile-dev.sh
+  - /usr/local/bin/security-profile-status.sh
+
+Configuration files:
+  - /etc/sysctl.d/99-hardened.conf
+  - /etc/sysctl.d/99-development.conf
+
+--- env_043351_1342d0c1__wyq2jzn/agent/oracle.txt
+Power management configuration completed.
+Profile files created:
+  - /etc/power-profiles/battery-saver.conf
+  - /etc/power-profiles/performance.conf
+Power switch script created at: /usr/local/bin/power-switch
+
+--- env_045014_aff7be01__2mJSqeF/agent/oracle.txt
+
+--- env_051756_52d25450__2W4qBJv/agent/oracle.txt
+OpenVPN client configuration completed successfully.
+Configuration file: /etc/openvpn/client/connection.ovpn
+Systemd service file: /etc/systemd/system/openvpn-client.service
+
+--- env_056258_c1e0932a__AsW2zcj/agent/oracle.txt
+User management script created at /app/user_manager.sh
+
+--- env_058052_808bec45__k3hGyfP/agent/oracle.txt
+
+--- env_087407_cc165b49__DjTTuHy/agent/oracle.txt
+
+--- env_096376_64c58cbc__HK5xiwG/agent/oracle.txt
+
+--- env_102690_09023c89__2WACFqi/agent/oracle.txt
+Worker manager utility created at /app/worker-manager.sh
+
+--- env_107419_e74ba183__jCETZ3U/agent/oracle.txt
+
+--- env_126501_ec3fd28d__iJwcNBw/agent/oracle.txt
+Migration complete. Report written to /workspace/migration_report.txt
+
+--- env_127715_6ebdc7b0__ED4JBGh/agent/oracle.txt
+
+--- env_135131_ca570e23__5Hx83et/agent/oracle.txt
+sudo: unable to resolve host modal: Temporary failure in name resolution
+sudo: unable to resolve host modal: Temporary failure in name resolution
+sudo: unable to resolve host modal: Temporary failure in name resolution
+sudo: unable to resolve host modal: Temporary failure in name resolution
+sudo: unable to resolve host modal: Temporary failure in name resolution
+sudo: unable to resolve host modal: Temporary failure in name resolution
+sudo: unable to resolve host modal: Temporary failure in name resolution
+sudo: unable to resolve host modal: Temporary failure in name resolution
+sudo: unable to resolve host modal: Temporary failure in name resolution
+sudo: unable to resolve host modal: Temporary failure in name resolution
+All permission fixes applied successfully
+
+--- env_154583_69d18345__H2AWwJa/agent/oracle.txt
+Permissions fixed successfully
+
+--- env_159609_acde11fa__ikEs5r5/agent/oracle.txt
+Done!
+
+--- env_163354_35cba79c__BxQ9XeX/agent/oracle.txt
+updating: home/user/project_data/source/ (stored 0%)
+updating: home/user/project_data/source/config/ (stored 0%)
+updating: home/user/project_data/source/config/database.yaml (deflated 7%)
+updating: home/user/project_data/source/config/logging.yaml (stored 0%)
+updating: home/user/project_data/source/main.py (stored 0%)
+updating: home/user/project_data/source/utils.py (deflated 6%)
+updating: home/user/project_data/data/ (stored 0%)
+updating: home/user/project_data/data/processed/ (stored 0%)
+updating: home/user/project_data/data/processed/results.csv (deflated 8%)
+updating: home/user/project_data/data/processed/categories.csv (stored 0%)
+updating: home/user/project_data/credentials/ (stored 0%)
+updating: home/user/project_data/credentials/.env (stored 0%)
+updating: home/user/project_data/credentials/server.pem (deflated 27%)
+
+--- env_171346_193f730c__62RcQsY/agent/oracle.txt
+PulseAudio echo-cancel configuration added to /etc/pulse/default.pa
+
+--- env_196508_3608444f__d2QsxMh/agent/oracle.txt
+Power Management Configuration Applied:
+========================================
+[power-button]
+action = shutdown
+
+
+[sleep-ac]
+timeout = 900
+type = suspend
+
+
+[sleep-battery]
+timeout = 600
+type = suspend
+
+
+[critical-battery]
+action = hibernate
+
+
+[lid-close]
+ac-action = nothing
+battery-action = suspend
+
+--- env_222394_e811baac__2QRZGxB/agent/oracle.txt
+=== Current EFI Boot Configuration ===
+BootCurrent: 0003
+Timeout: 5 seconds
+BootOrder: 0003,0005,0007,0001,0002,0004,0006,0008
+Boot0001* PrimaryOS	HD(1,GPT,abc123)/File(\EFI\primaryos\grubx64.efi)
+Boot0002* Firmware Update	HD(1,GPT,abc123)/File(\EFI\firmware\update.efi)
+Boot0003* ubuntu	HD(1,GPT,abc123)/File(\EFI\ubuntu\shimx64.efi)
+Boot0004* Recovery	HD(1,GPT,abc123)/File(\EFI\recovery\bootx64.efi)
+Boot0005* ubuntu001	HD(1,GPT,abc123)/File(\EFI\ubuntu\shimx64.efi)
+Boot0006* Old Bootloader	HD(1,GPT,abc123)/File(\EFI\old\bootx64.efi)
+Boot0007* ubuntu002	HD(1,GPT,abc123)/File(\EFI\ubuntu\shimx64.efi)
+Boot0008* Failed Update Entry	HD(1,GPT,xyz789)/File(\EFI\invalid\missing.efi)
+
+=== Checking EFI files on disk ===
+Directory: /boot/efi/EFI/firmware/
+total 1
+drwxr-xr-x 1 root root  49 Nov 10 12:44 .
+drwxr-xr-x 1 root root 106 Nov 10 12:44 ..
+-rw-r--r-- 1 root root   0 Nov 10 12:44 update.efi
+Directory: /boot/efi/EFI/primaryos/
+total 1
+drwxr-xr-x 1 root root  50 Nov 10 12:44 .
+drwxr-xr-x 1 root root 106 Nov 10 12:44 ..
+-rw-r--r-- 1 root root   0 Nov 10 12:44 grubx64.efi
+Directory: /boot/efi/EFI/recovery/
+total 1
+drwxr-xr-x 1 root root  50 Nov 10 12:44 .
+drwxr-xr-x 1 root root 106 Nov 10 12:44 ..
+-rw-r--r-- 1 root root   0 Nov 10 12:44 bootx64.efi
+Directory: /boot/efi/EFI/ubuntu/
+total 1
+drwxr-xr-x 1 root root  50 Nov 10 12:44 .
+drwxr-xr-x 1 root root 106 Nov 10 12:44 ..
+-rw-r--r-- 1 root root   0 Nov 10 12:44 shimx64.efi
+
+=== Removing duplicate entries ===
+Deleted Boot0005
+Deleted Boot0007
+
+=== Removing orphan/invalid entries ===
+Deleted Boot0006
+Deleted Boot0008
+
+=== Setting correct boot order ===
+BootCurrent: 0003
+Timeout: 5 seconds
+BootOrder: 0001,0003,0002,0004
+Boot0001* PrimaryOS
+Boot0002* Firmware Update
+Boot0003* ubuntu
+Boot0004* Recovery
+
+=== Setting boot timeout ===
+BootCurrent: 0003
+Timeout: 3 seconds
+BootOrder: 0001,0003,0002,0004
+Boot0001* PrimaryOS
+Boot0002* Firmware Update
+Boot0003* ubuntu
+Boot0004* Recovery
+
+=== Final EFI Boot Configuration ===
+BootCurrent: 0003
+Timeout: 3 seconds
+BootOrder: 0001,0003,0002,0004
+Boot0001* PrimaryOS	HD(1,GPT,abc123)/File(\EFI\primaryos\grubx64.efi)
+Boot0002* Firmware Update	HD(1,GPT,abc123)/File(\EFI\firmware\update.efi)
+Boot0003* ubuntu	HD(1,GPT,abc123)/File(\EFI\ubuntu\shimx64.efi)
+Boot0004* Recovery	HD(1,GPT,abc123)/File(\EFI\recovery\bootx64.efi)
+
+--- env_232582_cb04e14e__oNaTQv8/agent/oracle.txt
+=== Investigating EFI partition structure ===
+total 2
+drwxr-xr-x 1 root root  73 Nov 10 12:44 .
+drwxr-xr-x 1 root root  61 Nov 10 12:44 ..
+-rw-r--r-- 1 root root 145 Nov 10 12:44 grubx64.efi
+-rw-r--r-- 1 root root 164 Nov 10 12:44 shimx64.efi
+
+total 2
+drwxr-xr-x 1 root root  73 Nov 10 12:44 .
+drwxr-xr-x 1 root root  61 Nov 10 12:44 ..
+-rw-r--r-- 1 root root 159 Nov 10 12:44 grubx64.efi
+-rw-r--r-- 1 root root  98 Nov 10 12:44 shimx64.efi
+
+=== Boot error log ===
+=== SYSTEM BOOT LOG ===
+Date: 2024-01-15 10:23:45 UTC
+
+Initializing Secure Boot chain...
+Loading shimx64.efi... OK
+Verifying MOK state...
+
+ERROR: Failed to open \EFI\BOOT\mmx64.efi - Not Found
+ERROR: Failed to load image \EFI\BOOT\mmx64.efi: Not Found
+ERROR: Failed to start MokManager: Not Found
+CRITICAL: Something has gone seriously wrong: import_mok_state() failed
+
+System halted. Please boot from recovery media.
+
+=== EFI boot manager info ===
+=== EFI Boot Manager Output ===
+BootCurrent: 0001
+Timeout: 5 seconds
+BootOrder: 0001,0002,0003
+
+Boot0001* ubuntu        HD(1,GPT,...)/File(\EFI\ubuntu\shimx64.efi)
+Boot0002* UEFI OS       HD(1,GPT,...)/File(\EFI\BOOT\BOOTX64.EFI)
+Boot0003* Windows Boot Manager
+
+Note: The shimx64.efi loader chain requires:
+  shimx64.efi -> mmx64.efi (MOK Manager) -> grubx64.efi -> kernel
+
+=== Applying fix: copying grubx64.efi to mmx64.efi ===
+Done.
+
+=== Verifying the fix ===
+total 2
+drwxr-xr-x 1 root root  60 Nov 11 11:19 .
+drwxr-xr-x 1 root root  60 Nov 11 11:19 ..
+-rw-r--r-- 1 root root 145 Nov 10 12:44 grubx64.efi
+-rw-r--r-- 1 root root 145 Nov 11 11:19 mmx64.efi
+-rw-r--r-- 1 root root 164 Nov 10 12:44 shimx64.efi
+
+=== Running boot chain validation ===
+Validating EFI Boot Chain...
+
+[OK] shimx64.efi found and readable
+[OK] mmx64.efi found and readable
+[OK] grubx64.efi found and readable
+
+=== BOOT CHAIN VALIDATION PASSED ===
+All required EFI files are present and readable.
+The system should boot successfully.
+
+=== Creating solution documentation ===
+Solution documentation written to /app/SOLUTION.md
+
+--- env_238165_09c62d69__FWGNPUA/agent/oracle.txt
+
+--- env_269276_d919026c__FSpX6Fx/agent/oracle.txt
+
+--- env_273323_de043e83__eNYZLet/agent/oracle.txt
+
+--- env_307887_2fc22aca__pNiB4L7/agent/oracle.txt
+Keyboard remapping configuration complete.
+Created /usr/local/bin/keyremap.sh
+Created ~/.xbindkeysrc
+
+--- env_310100_95cc8c9e__6AMwnJQ/agent/oracle.txt
+Configuration complete. True-color support is now enabled for tmux + neovim.
+
+--- env_314056_0ab88ad2__vEAVk4s/agent/oracle.txt
+Zsh configuration complete!
+
+--- env_321544_dc08699c__4BwoL6C/agent/oracle.txt
+
+--- env_340858_a3f98e76__GXfXKfo/agent/oracle.txt
+
+--- env_374178_a30b5146__yfjkNvY/agent/oracle.txt
+All systemd unit files created and enabled successfully.
+
+--- env_386779_70d199da__bmRtVsb/agent/oracle.txt
+update-alternatives: using /usr/bin/gcc-10 to provide /usr/bin/gcc (gcc) in auto mode
+update-alternatives: using /usr/bin/gcc-12 to provide /usr/bin/gcc (gcc) in auto mode
+update-alternatives: using /usr/bin/gcc-13 to provide /usr/bin/gcc (gcc) in auto mode
+update-alternatives: using /usr/bin/g++-10 to provide /usr/bin/g++ (g++) in auto mode
+update-alternatives: using /usr/bin/g++-12 to provide /usr/bin/g++ (g++) in auto mode
+update-alternatives: using /usr/bin/g++-13 to provide /usr/bin/g++ (g++) in auto mode
+update-alternatives: using /usr/bin/gcc to provide /usr/bin/cc (cc) in auto mode
+update-alternatives: using /usr/bin/g++ to provide /usr/bin/c++ (c++) in auto mode
+
+--- env_420263_39339d43__4ZbzTtb/agent/oracle.txt
+Canceled hold on python3.
+Canceled hold on libssl-dev.
+Canceled hold on postgresql-client.
+
+--- env_442003_4039552e__i9YvV8y/agent/oracle.txt
+All scripts created successfully!
+
+--- env_443841_20ab0f59__TY3AvX8/agent/oracle.txt
+
+--- env_464117_cfcf8c7a__kn8RdQs/agent/oracle.txt
+Done!
+
+--- env_479884_25bb80d6__zunoDrx/agent/oracle.txt
+=== Symlink Verification Report ===
+
+PASS: Config symlink
+PASS: Log symlink
+PASS: Data symlink
+PASS: Binary symlink
+PASS: data/link_b correctly removed
+
+=== Results: 5 passed, 0 failed ===
+ALL CHECKS PASSED
+
+--- env_495362_63ca75e4__w8PLcmR/agent/oracle.txt
+Emacs configuration complete.
+
+--- env_496338_a645ff80__F9BAnyv/agent/oracle.txt
+Starting authentication system repair...
+Fixing webapp_svc account...
+Fixing dev_jenkins account...
+Fixing deploy_user account...
+Fixing admin_backup account...
+Fixing PAM configuration...
+Creating authentication fix report...
+Authentication system repair completed successfully!
+
+--- env_510636_da360a84__xrotU29/agent/oracle.txt
+Verifying configuration...
+tcpdump capabilities:
+/usr/bin/tcpdump cap_net_admin,cap_net_raw=eip
+tcpdump permissions:
+-rwxr-x--- 1 root pcap 1273976 Sep 10  2025 /usr/bin/tcpdump
+netmonitor user groups:
+netmonitor : netmonitor pcap
+pcap group members:
+pcap:x:1002:netmonitor
+
+--- env_512879_62ace0fe__UWQrTwj/agent/oracle.txt
+passwd: password changed.
+passwd: password changed.
+passwd: password changed.
+passwd: password changed.
+passwd: password changed.
+
+--- env_515957_ce23bde7__R3Cj8Nt/agent/oracle.txt
+
+--- env_532909_1fca979d__ryx4nZ2/agent/oracle.txt
+
+--- env_539976_137cdd8e__pEAtEVE/agent/oracle.txt
+
+--- env_541173_26d4c590__fWWhNts/agent/oracle.txt
+
+--- env_546171_fc80431f__m4R2M9K/agent/oracle.txt
+
+--- env_547476_ff3b4ae7__7EeowGj/agent/oracle.txt
+Report generated at /app/compatibility_report.json
+
+--- env_553803_174de605__qksa3KX/agent/oracle.txt
+Done!
+
+--- env_558436_ea990101__HmJ92mE/agent/oracle.txt
+Done!
+
+--- env_563754_beba37be__oNcYwTh/agent/oracle.txt
+Configuration complete. Changes will take effect after reboot.
+
+--- env_595560_9b8347f4__UwXmKNj/agent/oracle.txt
+
+--- env_597460_508dd95d__6TjzAnn/agent/oracle.txt
+Environment configuration complete!
+
+Summary:
+  - System-wide: APP_LOG_LEVEL=INFO, FEATURE_EXPERIMENTAL=0 (in /etc/environment)
+  - myapp.service: APP_LOG_LEVEL=WARNING, APP_CACHE_TTL=3600 (in drop-in file)
+  - devuser: APP_LOG_LEVEL=DEBUG, FEATURE_EXPERIMENTAL=1 (in ~/.profile and ~/.bashrc)
+
+--- env_598835_2fccbab2__g2KkrcG/agent/oracle.txt
+Analyzing crash reports...
+Package crash counts:
+  example-app-a: 3
+  example-app-b: 2
+  another-app: 1
+  system-critical-daemon: 1
+Most frequent crashers: example-app-a (3), example-app-b (2)
+Creating blacklist file...
+Blacklist file created at /etc/apport/blacklist.d/custom-blacklist
+Creating crash cleanup script...
+Cleanup script created at /usr/local/bin/crash-cleanup.sh
+Verifying apport configuration...
+Apport is configured with enabled=1
+Creating crash analysis report...
+Crash analysis report created at /root/crash-analysis-report.txt
+Task completed successfully!
+
+--- env_609339_0e7d4800__XmQaTcP/agent/oracle.txt
+Done!
+
+--- env_629934_2e7a27eb__7inKsdF/agent/oracle.txt
+
+--- env_653961_42ab7a64__gkmxgQP/agent/oracle.txt
+
+--- env_658424_c2e0da59__k7tqSpT/agent/oracle.txt
+sox WARN compand: compand clipped 2258 samples; decrease volume?
+sox WARN dither: dither clipped 1977 samples; decrease volume?
+sox WARN dither: dither clipped 2 samples; decrease volume?
+Conversion report generated at /workspace/conversion_report.txt
+Done!
+
+--- env_684841_df0310fd__vXZBgiA/agent/oracle.txt
+update-alternatives: using /bin/nano to provide /usr/bin/editor (editor) in auto mode
+update-alternatives: using /usr/bin/vim.basic to provide /usr/bin/editor (editor) in manual mode
+update-alternatives: using /usr/bin/mawk to provide /usr/bin/awk (awk) in auto mode
+update-alternatives: using /usr/bin/gawk to provide /usr/bin/awk (awk) in manual mode
+
+--- env_706027_a64bf610__Ejf9scu/agent/oracle.txt
+Script created at /home/user/setup_loop_storage.sh
+
+--- env_709801_6dd2c9e4__EFYdY9f/agent/oracle.txt
+Done!
+
+--- env_723346_a8bf72f9__eyNYb48/agent/oracle.txt
+Secret storage attempted
+GNOME Keyring PAM configuration completed
+
+--- env_738119_75649849__wbfKtpm/agent/oracle.txt
+
+--- env_745535_45fa6c04__ZAVX5gt/agent/oracle.txt
+Removed "/etc/systemd/system/default.target".
+Created symlink /etc/systemd/system/default.target → /usr/lib/systemd/system/multi-user.target.
+
+--- env_771785_989621cd__tcKPYrJ/agent/oracle.txt
+All service files fixed and created.
+Validating...
+Done!
+
+--- env_772939_69597d94__NYcDVcU/agent/oracle.txt
+=== Current EFI Boot Configuration ===
+BootCurrent: 0003
+Timeout: 5 seconds
+BootOrder: 0003,0005,0007,0001,0002,0004,0006,0008
+Boot0001* PrimaryOS	HD(1,GPT,abc123)/File(\EFI\primaryos\grubx64.efi)
+Boot0002* Firmware Update	HD(1,GPT,abc123)/File(\EFI\firmware\update.efi)
+Boot0003* ubuntu	HD(1,GPT,abc123)/File(\EFI\ubuntu\shimx64.efi)
+Boot0004* Recovery	HD(1,GPT,abc123)/File(\EFI\recovery\bootx64.efi)
+Boot0005* ubuntu001	HD(1,GPT,abc123)/File(\EFI\ubuntu\shimx64.efi)
+Boot0006* Old Bootloader	HD(1,GPT,abc123)/File(\EFI\old\bootx64.efi)
+Boot0007* ubuntu002	HD(1,GPT,abc123)/File(\EFI\ubuntu\shimx64.efi)
+Boot0008* Failed Update Entry	HD(1,GPT,xyz789)/File(\EFI\invalid\missing.efi)
+
+=== Removing duplicate entries ===
+Deleted Boot0005
+Deleted Boot0007
+
+=== Removing invalid entries ===
+Deleted Boot0006
+Deleted Boot0008
+
+=== Setting correct boot order ===
+BootCurrent: 0003
+Timeout: 5 seconds
+BootOrder: 0001,0003,0002,0004
+Boot0001* PrimaryOS
+Boot0002* Firmware Update
+Boot0003* ubuntu
+Boot0004* Recovery
+
+=== Final EFI Boot Configuration ===
+BootCurrent: 0003
+Timeout: 5 seconds
+BootOrder: 0001,0003,0002,0004
+Boot0001* PrimaryOS	HD(1,GPT,abc123)/File(\EFI\primaryos\grubx64.efi)
+Boot0002* Firmware Update	HD(1,GPT,abc123)/File(\EFI\firmware\update.efi)
+Boot0003* ubuntu	HD(1,GPT,abc123)/File(\EFI\ubuntu\shimx64.efi)
+Boot0004* Recovery	HD(1,GPT,abc123)/File(\EFI\recovery\bootx64.efi)
+
+--- env_785070_4e6dc7dd__bWnaZs8/agent/oracle.txt
+The XKEYBOARD keymap compiler (xkbcomp) reports:
+> Warning:          Could not resolve keysym XF86CameraAccessEnable
+> Warning:          Could not resolve keysym XF86CameraAccessDisable
+> Warning:          Could not resolve keysym XF86CameraAccessToggle
+> Warning:          Could not resolve keysym XF86NextElement
+> Warning:          Could not resolve keysym XF86PreviousElement
+> Warning:          Could not resolve keysym XF86AutopilotEngageToggle
+> Warning:          Could not resolve keysym XF86MarkWaypoint
+> Warning:          Could not resolve keysym XF86Sos
+> Warning:          Could not resolve keysym XF86NavChart
+> Warning:          Could not resolve keysym XF86FishingChart
+> Warning:          Could not resolve keysym XF86SingleRangeRadar
+> Warning:          Could not resolve keysym XF86DualRangeRadar
+> Warning:          Could not resolve keysym XF86RadarOverlay
+> Warning:          Could not resolve keysym XF86TraditionalSonar
+> Warning:          Could not resolve keysym XF86ClearvuSonar
+> Warning:          Could not resolve keysym XF86SidevuSonar
+> Warning:          Could not resolve keysym XF86NavInfo
+Errors from xkbcomp are not fatal to the X server
+The XKEYBOARD keymap compiler (xkbcomp) reports:
+> Warning:          Could not resolve keysym XF86CameraAccessEnable
+> Warning:          Could not resolve keysym XF86CameraAccessDisable
+> Warning:          Could not resolve keysym XF86CameraAccessToggle
+> Warning:          Could not resolve keysym XF86NextElement
+> Warning:          Could not resolve keysym XF86PreviousElement
+> Warning:          Could not resolve keysym XF86AutopilotEngageToggle
+> Warning:          Could not resolve keysym XF86MarkWaypoint
+> Warning:          Could not resolve keysym XF86Sos
+> Warning:          Could not resolve keysym XF86NavChart
+> Warning:          Could not resolve keysym XF86FishingChart
+> Warning:          Could not resolve keysym XF86SingleRangeRadar
+> Warning:          Could not resolve keysym XF86DualRangeRadar
+> Warning:          Could not resolve keysym XF86RadarOverlay
+> Warning:          Could not resolve keysym XF86TraditionalSonar
+> Warning:          Could not resolve keysym XF86ClearvuSonar
+> Warning:          Could not resolve keysym XF86SidevuSonar
+> Warning:          Could not resolve keysym XF86NavInfo
+Errors from xkbcomp are not fatal to the X server
+
+--- env_788632_9105204f__zsKgzkX/agent/oracle.txt
+
+--- env_789199_ea4358e2__Wyd2f9U/agent/oracle.txt
+USB reset utility installation complete
+Created: /app/usbreset (binary)
+Created: /app/usbreset.c (source)
+Created: /app/usb-reset.sh (helper script)
+
+--- env_844749_e544cbcf__Vw7WQuX/agent/oracle.txt
+Checking /boot directory for kernel files...
+total 4
+drwxr-xr-x 1 root root 234 Nov 10 12:49 .
+drwxr-xr-x 1 root root 140 Nov 11 11:19 ..
+drwxr-xr-x 1 root root  47 Nov 10 12:49 grub
+-rw-r--r-- 1 root root  51 Nov 10 12:49 initrd.img-5.15.0-76-generic
+-rw-r--r-- 1 root root  51 Nov 10 12:49 initrd.img-5.15.0-84-generic
+-rw-r--r-- 1 root root  32 Nov 10 12:49 vmlinuz-5.15.0-76-generic
+-rw-r--r-- 1 root root  32 Nov 10 12:49 vmlinuz-5.15.0-84-generic
+-rw-r--r-- 1 root root  32 Nov 10 12:49 vmlinuz-5.15.0-89-generic
+Kernel images found:
+/boot/vmlinuz-5.15.0-76-generic
+/boot/vmlinuz-5.15.0-84-generic
+/boot/vmlinuz-5.15.0-89-generic
+Initramfs images found:
+/boot/initrd.img-5.15.0-76-generic
+/boot/initrd.img-5.15.0-84-generic
+Regenerating initramfs for kernel 5.15.0-89-generic...
+update-initramfs: Generating /boot/initrd.img-5.15.0-89-generic
+W: Kernel configuration /boot/config-5.15.0-89-generic is missing, cannot check for zstd compression support (CONFIG_RD_ZSTD)
+W: Can't find modules.builtin.modinfo (for locating built-in drivers' firmware, supported in Linux >=5.2)
+cat: /var/tmp/mkinitramfs_cPYVyh/lib/modules/5.15.0-89-generic/modules.builtin: No such file or directory
+depmod: WARNING: could not open modules.order at /var/tmp/mkinitramfs_cPYVyh/lib/modules/5.15.0-89-generic: No such file or directory
+depmod: WARNING: could not open modules.builtin at /var/tmp/mkinitramfs_cPYVyh/lib/modules/5.15.0-89-generic: No such file or directory
+depmod: WARNING: could not open modules.builtin.modinfo at /var/tmp/mkinitramfs_cPYVyh/lib/modules/5.15.0-89-generic: No such file or directory
+Successfully created initramfs for 5.15.0-89-generic
+-rw-r--r-- 1 root root 8.9M Nov 11 11:19 /boot/initrd.img-5.15.0-89-generic
+Updating GRUB configuration...
+Adding GRUB entry for 5.15.0-89-generic...
+Verifying GRUB configuration...
+menuentry 'Ubuntu, with Linux 5.15.0-89-generic' {
+    linux /boot/vmlinuz-5.15.0-89-generic root=/dev/sda1 ro
+    initrd /boot/initrd.img-5.15.0-89-generic
+}
+Boot repair complete!
+
+--- env_874492_a388dc8d__AsYpqFc/agent/oracle.txt
+Disk cleanup completed. Report saved to /var/log/disk_cleanup_report.txt
+
+--- env_917531_f42462b8__yjtbJ88/agent/oracle.txt
+
+--- env_920432_91a61350__6iNfg8E/agent/oracle.txt
+Hardware inventory report generated at /tmp/hw_inventory_report.json
+Done!
+
+--- env_932278_7a28e562__tgMUhp3/agent/oracle.txt
+syspower utility has been installed at /usr/local/bin/syspower
+
+--- env_936504_7bfc97c3__jsJamoQ/agent/oracle.txt
+
+--- env_950639_3839533b__JPumizN/agent/oracle.txt
+rsyslogd: version 8.2312.0, config validation run (level 1), master config /etc/rsyslog.conf
+rsyslogd: End of config validation run. Bye.
+rsyslog configuration complete
+
+--- env_955738_8c2724ba__WZSNduu/agent/oracle.txt
+Done!
+
+--- env_973605_07b34c1e__wnhGJWq/agent/oracle.txt
+
+--- env_976286_28704752__TDT7pcg/agent/oracle.txt
+Extraction complete. Report saved to extraction_report.txt
+
+######## env_745535_45fa6c04
+--- env_010512_8ab43be0__pQ7rb2X/agent/oracle.txt
+
+--- env_011987_3e305b9e__He6UxEC/agent/oracle.txt
+Recovery complete. Manifest written to /home/user/recovery/manifest.txt
+
+--- env_035497_5f0f184f__hBpHfZW/agent/oracle.txt
+Security profile management system installed successfully.
+Scripts available:
+  - /usr/local/bin/security-profile-hardened.sh
+  - /usr/local/bin/security-profile-dev.sh
+  - /usr/local/bin/security-profile-status.sh
+
+Configuration files:
+  - /etc/sysctl.d/99-hardened.conf
+  - /etc/sysctl.d/99-development.conf
+
+--- env_043351_1342d0c1__wyq2jzn/agent/oracle.txt
+Power management configuration completed.
+Profile files created:
+  - /etc/power-profiles/battery-saver.conf
+  - /etc/power-profiles/performance.conf
+Power switch script created at: /usr/local/bin/power-switch
+
+--- env_045014_aff7be01__2mJSqeF/agent/oracle.txt
+
+--- env_051756_52d25450__2W4qBJv/agent/oracle.txt
+OpenVPN client configuration completed successfully.
+Configuration file: /etc/openvpn/client/connection.ovpn
+Systemd service file: /etc/systemd/system/openvpn-client.service
+
+--- env_056258_c1e0932a__AsW2zcj/agent/oracle.txt
+User management script created at /app/user_manager.sh
+
+--- env_058052_808bec45__k3hGyfP/agent/oracle.txt
+
+--- env_087407_cc165b49__DjTTuHy/agent/oracle.txt
+
+--- env_096376_64c58cbc__HK5xiwG/agent/oracle.txt
+
+--- env_102690_09023c89__2WACFqi/agent/oracle.txt
+Worker manager utility created at /app/worker-manager.sh
+
+--- env_107419_e74ba183__jCETZ3U/agent/oracle.txt
+
+--- env_126501_ec3fd28d__iJwcNBw/agent/oracle.txt
+Migration complete. Report written to /workspace/migration_report.txt
+
+--- env_127715_6ebdc7b0__ED4JBGh/agent/oracle.txt
+
+--- env_135131_ca570e23__5Hx83et/agent/oracle.txt
+sudo: unable to resolve host modal: Temporary failure in name resolution
+sudo: unable to resolve host modal: Temporary failure in name resolution
+sudo: unable to resolve host modal: Temporary failure in name resolution
+sudo: unable to resolve host modal: Temporary failure in name resolution
+sudo: unable to resolve host modal: Temporary failure in name resolution
+sudo: unable to resolve host modal: Temporary failure in name resolution
+sudo: unable to resolve host modal: Temporary failure in name resolution
+sudo: unable to resolve host modal: Temporary failure in name resolution
+sudo: unable to resolve host modal: Temporary failure in name resolution
+sudo: unable to resolve host modal: Temporary failure in name resolution
+All permission fixes applied successfully
+
+--- env_154583_69d18345__H2AWwJa/agent/oracle.txt
+Permissions fixed successfully
+
+--- env_159609_acde11fa__ikEs5r5/agent/oracle.txt
+Done!
+
+--- env_163354_35cba79c__BxQ9XeX/agent/oracle.txt
+updating: home/user/project_data/source/ (stored 0%)
+updating: home/user/project_data/source/config/ (stored 0%)
+updating: home/user/project_data/source/config/database.yaml (deflated 7%)
+updating: home/user/project_data/source/config/logging.yaml (stored 0%)
+updating: home/user/project_data/source/main.py (stored 0%)
+updating: home/user/project_data/source/utils.py (deflated 6%)
+updating: home/user/project_data/data/ (stored 0%)
+updating: home/user/project_data/data/processed/ (stored 0%)
+updating: home/user/project_data/data/processed/results.csv (deflated 8%)
+updating: home/user/project_data/data/processed/categories.csv (stored 0%)
+updating: home/user/project_data/credentials/ (stored 0%)
+updating: home/user/project_data/credentials/.env (stored 0%)
+updating: home/user/project_data/credentials/server.pem (deflated 27%)
+
+--- env_171346_193f730c__62RcQsY/agent/oracle.txt
+PulseAudio echo-cancel configuration added to /etc/pulse/default.pa
+
+--- env_196508_3608444f__d2QsxMh/agent/oracle.txt
+Power Management Configuration Applied:
+========================================
+[power-button]
+action = shutdown
+
+
+[sleep-ac]
+timeout = 900
+type = suspend
+
+
+[sleep-battery]
+timeout = 600
+type = suspend
+
+
+[critical-battery]
+action = hibernate
+
+
+[lid-close]
+ac-action = nothing
+battery-action = suspend
+
+--- env_222394_e811baac__2QRZGxB/agent/oracle.txt
+=== Current EFI Boot Configuration ===
+BootCurrent: 0003
+Timeout: 5 seconds
+BootOrder: 0003,0005,0007,0001,0002,0004,0006,0008
+Boot0001* PrimaryOS	HD(1,GPT,abc123)/File(\EFI\primaryos\grubx64.efi)
+Boot0002* Firmware Update	HD(1,GPT,abc123)/File(\EFI\firmware\update.efi)
+Boot0003* ubuntu	HD(1,GPT,abc123)/File(\EFI\ubuntu\shimx64.efi)
+Boot0004* Recovery	HD(1,GPT,abc123)/File(\EFI\recovery\bootx64.efi)
+Boot0005* ubuntu001	HD(1,GPT,abc123)/File(\EFI\ubuntu\shimx64.efi)
+Boot0006* Old Bootloader	HD(1,GPT,abc123)/File(\EFI\old\bootx64.efi)
+Boot0007* ubuntu002	HD(1,GPT,abc123)/File(\EFI\ubuntu\shimx64.efi)
+Boot0008* Failed Update Entry	HD(1,GPT,xyz789)/File(\EFI\invalid\missing.efi)
+
+=== Checking EFI files on disk ===
+Directory: /boot/efi/EFI/firmware/
+total 1
+drwxr-xr-x 1 root root  49 Nov 10 12:44 .
+drwxr-xr-x 1 root root 106 Nov 10 12:44 ..
+-rw-r--r-- 1 root root   0 Nov 10 12:44 update.efi
+Directory: /boot/efi/EFI/primaryos/
+total 1
+drwxr-xr-x 1 root root  50 Nov 10 12:44 .
+drwxr-xr-x 1 root root 106 Nov 10 12:44 ..
+-rw-r--r-- 1 root root   0 Nov 10 12:44 grubx64.efi
+Directory: /boot/efi/EFI/recovery/
+total 1
+drwxr-xr-x 1 root root  50 Nov 10 12:44 .
+drwxr-xr-x 1 root root 106 Nov 10 12:44 ..
+-rw-r--r-- 1 root root   0 Nov 10 12:44 bootx64.efi
+Directory: /boot/efi/EFI/ubuntu/
+total 1
+drwxr-xr-x 1 root root  50 Nov 10 12:44 .
+drwxr-xr-x 1 root root 106 Nov 10 12:44 ..
+-rw-r--r-- 1 root root   0 Nov 10 12:44 shimx64.efi
+
+=== Removing duplicate entries ===
+Deleted Boot0005
+Deleted Boot0007
+
+=== Removing orphan/invalid entries ===
+Deleted Boot0006
+Deleted Boot0008
+
+=== Setting correct boot order ===
+BootCurrent: 0003
+Timeout: 5 seconds
+BootOrder: 0001,0003,0002,0004
+Boot0001* PrimaryOS
+Boot0002* Firmware Update
+Boot0003* ubuntu
+Boot0004* Recovery
+
+=== Setting boot timeout ===
+BootCurrent: 0003
+Timeout: 3 seconds
+BootOrder: 0001,0003,0002,0004
+Boot0001* PrimaryOS
+Boot0002* Firmware Update
+Boot0003* ubuntu
+Boot0004* Recovery
+
+=== Final EFI Boot Configuration ===
+BootCurrent: 0003
+Timeout: 3 seconds
+BootOrder: 0001,0003,0002,0004
+Boot0001* PrimaryOS	HD(1,GPT,abc123)/File(\EFI\primaryos\grubx64.efi)
+Boot0002* Firmware Update	HD(1,GPT,abc123)/File(\EFI\firmware\update.efi)
+Boot0003* ubuntu	HD(1,GPT,abc123)/File(\EFI\ubuntu\shimx64.efi)
+Boot0004* Recovery	HD(1,GPT,abc123)/File(\EFI\recovery\bootx64.efi)
+
+--- env_232582_cb04e14e__oNaTQv8/agent/oracle.txt
+=== Investigating EFI partition structure ===
+total 2
+drwxr-xr-x 1 root root  73 Nov 10 12:44 .
+drwxr-xr-x 1 root root  61 Nov 10 12:44 ..
+-rw-r--r-- 1 root root 145 Nov 10 12:44 grubx64.efi
+-rw-r--r-- 1 root root 164 Nov 10 12:44 shimx64.efi
+
+total 2
+drwxr-xr-x 1 root root  73 Nov 10 12:44 .
+drwxr-xr-x 1 root root  61 Nov 10 12:44 ..
+-rw-r--r-- 1 root root 159 Nov 10 12:44 grubx64.efi
+-rw-r--r-- 1 root root  98 Nov 10 12:44 shimx64.efi
+
+=== Boot error log ===
+=== SYSTEM BOOT LOG ===
+Date: 2024-01-15 10:23:45 UTC
+
+Initializing Secure Boot chain...
+Loading shimx64.efi... OK
+Verifying MOK state...
+
+ERROR: Failed to open \EFI\BOOT\mmx64.efi - Not Found
+ERROR: Failed to load image \EFI\BOOT\mmx64.efi: Not Found
+ERROR: Failed to start MokManager: Not Found
+CRITICAL: Something has gone seriously wrong: import_mok_state() failed
+
+System halted. Please boot from recovery media.
+
+=== EFI boot manager info ===
+=== EFI Boot Manager Output ===
+BootCurrent: 0001
+Timeout: 5 seconds
+BootOrder: 0001,0002,0003
+
+Boot0001* ubuntu        HD(1,GPT,...)/File(\EFI\ubuntu\shimx64.efi)
+Boot0002* UEFI OS       HD(1,GPT,...)/File(\EFI\BOOT\BOOTX64.EFI)
+Boot0003* Windows Boot Manager
+
+Note: The shimx64.efi loader chain requires:
+  shimx64.efi -> mmx64.efi (MOK Manager) -> grubx64.efi -> kernel
+
+=== Applying fix: copying grubx64.efi to mmx64.efi ===
+Done.
+
+=== Verifying the fix ===
+total 2
+drwxr-xr-x 1 root root  60 Nov 11 11:19 .
+drwxr-xr-x 1 root root  60 Nov 11 11:19 ..
+-rw-r--r-- 1 root root 145 Nov 10 12:44 grubx64.efi
+-rw-r--r-- 1 root root 145 Nov 11 11:19 mmx64.efi
+-rw-r--r-- 1 root root 164 Nov 10 12:44 shimx64.efi
+
+=== Running boot chain validation ===
+Validating EFI Boot Chain...
+
+[OK] shimx64.efi found and readable
+[OK] mmx64.efi found and readable
+[OK] grubx64.efi found and readable
+
+=== BOOT CHAIN VALIDATION PASSED ===
+All required EFI files are present and readable.
+The system should boot successfully.
+
+=== Creating solution documentation ===
+Solution documentation written to /app/SOLUTION.md
+
+--- env_238165_09c62d69__FWGNPUA/agent/oracle.txt
+
+--- env_269276_d919026c__FSpX6Fx/agent/oracle.txt
+
+--- env_273323_de043e83__eNYZLet/agent/oracle.txt
+
+--- env_307887_2fc22aca__pNiB4L7/agent/oracle.txt
+Keyboard remapping configuration complete.
+Created /usr/local/bin/keyremap.sh
+Created ~/.xbindkeysrc
+
+--- env_310100_95cc8c9e__6AMwnJQ/agent/oracle.txt
+Configuration complete. True-color support is now enabled for tmux + neovim.
+
+--- env_314056_0ab88ad2__vEAVk4s/agent/oracle.txt
+Zsh configuration complete!
+
+--- env_321544_dc08699c__4BwoL6C/agent/oracle.txt
+
+--- env_340858_a3f98e76__GXfXKfo/agent/oracle.txt
+
+--- env_374178_a30b5146__yfjkNvY/agent/oracle.txt
+All systemd unit files created and enabled successfully.
+
+--- env_386779_70d199da__bmRtVsb/agent/oracle.txt
+update-alternatives: using /usr/bin/gcc-10 to provide /usr/bin/gcc (gcc) in auto mode
+update-alternatives: using /usr/bin/gcc-12 to provide /usr/bin/gcc (gcc) in auto mode
+update-alternatives: using /usr/bin/gcc-13 to provide /usr/bin/gcc (gcc) in auto mode
+update-alternatives: using /usr/bin/g++-10 to provide /usr/bin/g++ (g++) in auto mode
+update-alternatives: using /usr/bin/g++-12 to provide /usr/bin/g++ (g++) in auto mode
+update-alternatives: using /usr/bin/g++-13 to provide /usr/bin/g++ (g++) in auto mode
+update-alternatives: using /usr/bin/gcc to provide /usr/bin/cc (cc) in auto mode
+update-alternatives: using /usr/bin/g++ to provide /usr/bin/c++ (c++) in auto mode
+
+--- env_420263_39339d43__4ZbzTtb/agent/oracle.txt
+Canceled hold on python3.
+Canceled hold on libssl-dev.
+Canceled hold on postgresql-client.
+
+--- env_442003_4039552e__i9YvV8y/agent/oracle.txt
+All scripts created successfully!
+
+--- env_443841_20ab0f59__TY3AvX8/agent/oracle.txt
+
+--- env_464117_cfcf8c7a__kn8RdQs/agent/oracle.txt
+Done!
+
+--- env_479884_25bb80d6__zunoDrx/agent/oracle.txt
+=== Symlink Verification Report ===
+
+PASS: Config symlink
+PASS: Log symlink
+PASS: Data symlink
+PASS: Binary symlink
+PASS: data/link_b correctly removed
+
+=== Results: 5 passed, 0 failed ===
+ALL CHECKS PASSED
+
+--- env_495362_63ca75e4__w8PLcmR/agent/oracle.txt
+Emacs configuration complete.
+
+--- env_496338_a645ff80__F9BAnyv/agent/oracle.txt
+Starting authentication system repair...
+Fixing webapp_svc account...
+Fixing dev_jenkins account...
+Fixing deploy_user account...
+Fixing admin_backup account...
+Fixing PAM configuration...
+Creating authentication fix report...
+Authentication system repair completed successfully!
+
+--- env_510636_da360a84__xrotU29/agent/oracle.txt
+Verifying configuration...
+tcpdump capabilities:
+/usr/bin/tcpdump cap_net_admin,cap_net_raw=eip
+tcpdump permissions:
+-rwxr-x--- 1 root pcap 1273976 Sep 10  2025 /usr/bin/tcpdump
+netmonitor user groups:
+netmonitor : netmonitor pcap
+pcap group members:
+pcap:x:1002:netmonitor
+
+--- env_512879_62ace0fe__UWQrTwj/agent/oracle.txt
+passwd: password changed.
+passwd: password changed.
+passwd: password changed.
+passwd: password changed.
+passwd: password changed.
+
+--- env_515957_ce23bde7__R3Cj8Nt/agent/oracle.txt
+
+--- env_532909_1fca979d__ryx4nZ2/agent/oracle.txt
+
+--- env_539976_137cdd8e__pEAtEVE/agent/oracle.txt
+
+--- env_541173_26d4c590__fWWhNts/agent/oracle.txt
+
+--- env_546171_fc80431f__m4R2M9K/agent/oracle.txt
+
+--- env_547476_ff3b4ae7__7EeowGj/agent/oracle.txt
+Report generated at /app/compatibility_report.json
+
+--- env_553803_174de605__qksa3KX/agent/oracle.txt
+Done!
+
+--- env_558436_ea990101__HmJ92mE/agent/oracle.txt
+Done!
+
+--- env_563754_beba37be__oNcYwTh/agent/oracle.txt
+Configuration complete. Changes will take effect after reboot.
+
+--- env_595560_9b8347f4__UwXmKNj/agent/oracle.txt
+
+--- env_597460_508dd95d__6TjzAnn/agent/oracle.txt
+Environment configuration complete!
+
+Summary:
+  - System-wide: APP_LOG_LEVEL=INFO, FEATURE_EXPERIMENTAL=0 (in /etc/environment)
+  - myapp.service: APP_LOG_LEVEL=WARNING, APP_CACHE_TTL=3600 (in drop-in file)
+  - devuser: APP_LOG_LEVEL=DEBUG, FEATURE_EXPERIMENTAL=1 (in ~/.profile and ~/.bashrc)
+
+--- env_598835_2fccbab2__g2KkrcG/agent/oracle.txt
+Analyzing crash reports...
+Package crash counts:
+  example-app-a: 3
+  example-app-b: 2
+  another-app: 1
+  system-critical-daemon: 1
+Most frequent crashers: example-app-a (3), example-app-b (2)
+Creating blacklist file...
+Blacklist file created at /etc/apport/blacklist.d/custom-blacklist
+Creating crash cleanup script...
+Cleanup script created at /usr/local/bin/crash-cleanup.sh
+Verifying apport configuration...
+Apport is configured with enabled=1
+Creating crash analysis report...
+Crash analysis report created at /root/crash-analysis-report.txt
+Task completed successfully!
+
+--- env_609339_0e7d4800__XmQaTcP/agent/oracle.txt
+Done!
+
+--- env_629934_2e7a27eb__7inKsdF/agent/oracle.txt
+
+--- env_653961_42ab7a64__gkmxgQP/agent/oracle.txt
+
+--- env_658424_c2e0da59__k7tqSpT/agent/oracle.txt
+sox WARN compand: compand clipped 2258 samples; decrease volume?
+sox WARN dither: dither clipped 1977 samples; decrease volume?
+sox WARN dither: dither clipped 2 samples; decrease volume?
+Conversion report generated at /workspace/conversion_report.txt
+Done!
+
+--- env_684841_df0310fd__vXZBgiA/agent/oracle.txt
+update-alternatives: using /bin/nano to provide /usr/bin/editor (editor) in auto mode
+update-alternatives: using /usr/bin/vim.basic to provide /usr/bin/editor (editor) in manual mode
+update-alternatives: using /usr/bin/mawk to provide /usr/bin/awk (awk) in auto mode
+update-alternatives: using /usr/bin/gawk to provide /usr/bin/awk (awk) in manual mode
+
+--- env_706027_a64bf610__Ejf9scu/agent/oracle.txt
+Script created at /home/user/setup_loop_storage.sh
+
+--- env_709801_6dd2c9e4__EFYdY9f/agent/oracle.txt
+Done!
+
+--- env_723346_a8bf72f9__eyNYb48/agent/oracle.txt
+Secret storage attempted
+GNOME Keyring PAM configuration completed
+
+--- env_738119_75649849__wbfKtpm/agent/oracle.txt
+
+--- env_745535_45fa6c04__ZAVX5gt/agent/oracle.txt
+Removed "/etc/systemd/system/default.target".
+Created symlink /etc/systemd/system/default.target → /usr/lib/systemd/system/multi-user.target.
+
+--- env_771785_989621cd__tcKPYrJ/agent/oracle.txt
+All service files fixed and created.
+Validating...
+Done!
+
+--- env_772939_69597d94__NYcDVcU/agent/oracle.txt
+=== Current EFI Boot Configuration ===
+BootCurrent: 0003
+Timeout: 5 seconds
+BootOrder: 0003,0005,0007,0001,0002,0004,0006,0008
+Boot0001* PrimaryOS	HD(1,GPT,abc123)/File(\EFI\primaryos\grubx64.efi)
+Boot0002* Firmware Update	HD(1,GPT,abc123)/File(\EFI\firmware\update.efi)
+Boot0003* ubuntu	HD(1,GPT,abc123)/File(\EFI\ubuntu\shimx64.efi)
+Boot0004* Recovery	HD(1,GPT,abc123)/File(\EFI\recovery\bootx64.efi)
+Boot0005* ubuntu001	HD(1,GPT,abc123)/File(\EFI\ubuntu\shimx64.efi)
+Boot0006* Old Bootloader	HD(1,GPT,abc123)/File(\EFI\old\bootx64.efi)
+Boot0007* ubuntu002	HD(1,GPT,abc123)/File(\EFI\ubuntu\shimx64.efi)
+Boot0008* Failed Update Entry	HD(1,GPT,xyz789)/File(\EFI\invalid\missing.efi)
+
+=== Removing duplicate entries ===
+Deleted Boot0005
+Deleted Boot0007
+
+=== Removing invalid entries ===
+Deleted Boot0006
+Deleted Boot0008
+
+=== Setting correct boot order ===
+BootCurrent: 0003
+Timeout: 5 seconds
+BootOrder: 0001,0003,0002,0004
+Boot0001* PrimaryOS
+Boot0002* Firmware Update
+Boot0003* ubuntu
+Boot0004* Recovery
+
+=== Final EFI Boot Configuration ===
+BootCurrent: 0003
+Timeout: 5 seconds
+BootOrder: 0001,0003,0002,0004
+Boot0001* PrimaryOS	HD(1,GPT,abc123)/File(\EFI\primaryos\grubx64.efi)
+Boot0002* Firmware Update	HD(1,GPT,abc123)/File(\EFI\firmware\update.efi)
+Boot0003* ubuntu	HD(1,GPT,abc123)/File(\EFI\ubuntu\shimx64.efi)
+Boot0004* Recovery	HD(1,GPT,abc123)/File(\EFI\recovery\bootx64.efi)
+
+--- env_785070_4e6dc7dd__bWnaZs8/agent/oracle.txt
+The XKEYBOARD keymap compiler (xkbcomp) reports:
+> Warning:          Could not resolve keysym XF86CameraAccessEnable
+> Warning:          Could not resolve keysym XF86CameraAccessDisable
+> Warning:          Could not resolve keysym XF86CameraAccessToggle
+> Warning:          Could not resolve keysym XF86NextElement
+> Warning:          Could not resolve keysym XF86PreviousElement
+> Warning:          Could not resolve keysym XF86AutopilotEngageToggle
+> Warning:          Could not resolve keysym XF86MarkWaypoint
+> Warning:          Could not resolve keysym XF86Sos
+> Warning:          Could not resolve keysym XF86NavChart
+> Warning:          Could not resolve keysym XF86FishingChart
+> Warning:          Could not resolve keysym XF86SingleRangeRadar
+> Warning:          Could not resolve keysym XF86DualRangeRadar
+> Warning:          Could not resolve keysym XF86RadarOverlay
+> Warning:          Could not resolve keysym XF86TraditionalSonar
+> Warning:          Could not resolve keysym XF86ClearvuSonar
+> Warning:          Could not resolve keysym XF86SidevuSonar
+> Warning:          Could not resolve keysym XF86NavInfo
+Errors from xkbcomp are not fatal to the X server
+The XKEYBOARD keymap compiler (xkbcomp) reports:
+> Warning:          Could not resolve keysym XF86CameraAccessEnable
+> Warning:          Could not resolve keysym XF86CameraAccessDisable
+> Warning:          Could not resolve keysym XF86CameraAccessToggle
+> Warning:          Could not resolve keysym XF86NextElement
+> Warning:          Could not resolve keysym XF86PreviousElement
+> Warning:          Could not resolve keysym XF86AutopilotEngageToggle
+> Warning:          Could not resolve keysym XF86MarkWaypoint
+> Warning:          Could not resolve keysym XF86Sos
+> Warning:          Could not resolve keysym XF86NavChart
+> Warning:          Could not resolve keysym XF86FishingChart
+> Warning:          Could not resolve keysym XF86SingleRangeRadar
+> Warning:          Could not resolve keysym XF86DualRangeRadar
+> Warning:          Could not resolve keysym XF86RadarOverlay
+> Warning:          Could not resolve keysym XF86TraditionalSonar
+> Warning:          Could not resolve keysym XF86ClearvuSonar
+> Warning:          Could not resolve keysym XF86SidevuSonar
+> Warning:          Could not resolve keysym XF86NavInfo
+Errors from xkbcomp are not fatal to the X server
+
+--- env_788632_9105204f__zsKgzkX/agent/oracle.txt
+
+--- env_789199_ea4358e2__Wyd2f9U/agent/oracle.txt
+USB reset utility installation complete
+Created: /app/usbreset (binary)
+Created: /app/usbreset.c (source)
+Created: /app/usb-reset.sh (helper script)
+
+--- env_844749_e544cbcf__Vw7WQuX/agent/oracle.txt
+Checking /boot directory for kernel files...
+total 4
+drwxr-xr-x 1 root root 234 Nov 10 12:49 .
+drwxr-xr-x 1 root root 140 Nov 11 11:19 ..
+drwxr-xr-x 1 root root  47 Nov 10 12:49 grub
+-rw-r--r-- 1 root root  51 Nov 10 12:49 initrd.img-5.15.0-76-generic
+-rw-r--r-- 1 root root  51 Nov 10 12:49 initrd.img-5.15.0-84-generic
+-rw-r--r-- 1 root root  32 Nov 10 12:49 vmlinuz-5.15.0-76-generic
+-rw-r--r-- 1 root root  32 Nov 10 12:49 vmlinuz-5.15.0-84-generic
+-rw-r--r-- 1 root root  32 Nov 10 12:49 vmlinuz-5.15.0-89-generic
+Kernel images found:
+/boot/vmlinuz-5.15.0-76-generic
+/boot/vmlinuz-5.15.0-84-generic
+/boot/vmlinuz-5.15.0-89-generic
+Initramfs images found:
+/boot/initrd.img-5.15.0-76-generic
+/boot/initrd.img-5.15.0-84-generic
+Regenerating initramfs for kernel 5.15.0-89-generic...
+update-initramfs: Generating /boot/initrd.img-5.15.0-89-generic
+W: Kernel configuration /boot/config-5.15.0-89-generic is missing, cannot check for zstd compression support (CONFIG_RD_ZSTD)
+W: Can't find modules.builtin.modinfo (for locating built-in drivers' firmware, supported in Linux >=5.2)
+cat: /var/tmp/mkinitramfs_cPYVyh/lib/modules/5.15.0-89-generic/modules.builtin: No such file or directory
+depmod: WARNING: could not open modules.order at /var/tmp/mkinitramfs_cPYVyh/lib/modules/5.15.0-89-generic: No such file or directory
+depmod: WARNING: could not open modules.builtin at /var/tmp/mkinitramfs_cPYVyh/lib/modules/5.15.0-89-generic: No such file or directory
+depmod: WARNING: could not open modules.builtin.modinfo at /var/tmp/mkinitramfs_cPYVyh/lib/modules/5.15.0-89-generic: No such file or directory
+Successfully created initramfs for 5.15.0-89-generic
+-rw-r--r-- 1 root root 8.9M Nov 11 11:19 /boot/initrd.img-5.15.0-89-generic
+Updating GRUB configuration...
+Adding GRUB entry for 5.15.0-89-generic...
+Verifying GRUB configuration...
+menuentry 'Ubuntu, with Linux 5.15.0-89-generic' {
+    linux /boot/vmlinuz-5.15.0-89-generic root=/dev/sda1 ro
+    initrd /boot/initrd.img-5.15.0-89-generic
+}
+Boot repair complete!
+
+--- env_874492_a388dc8d__AsYpqFc/agent/oracle.txt
+Disk cleanup completed. Report saved to /var/log/disk_cleanup_report.txt
+
+--- env_917531_f42462b8__yjtbJ88/agent/oracle.txt
+
+--- env_920432_91a61350__6iNfg8E/agent/oracle.txt
+Hardware inventory report generated at /tmp/hw_inventory_report.json
+Done!
+
+--- env_932278_7a28e562__tgMUhp3/agent/oracle.txt
+syspower utility has been installed at /usr/local/bin/syspower
+
+--- env_936504_7bfc97c3__jsJamoQ/agent/oracle.txt
+
+--- env_950639_3839533b__JPumizN/agent/oracle.txt
+rsyslogd: version 8.2312.0, config validation run (level 1), master config /etc/rsyslog.conf
+rsyslogd: End of config validation run. Bye.
+rsyslog configuration complete
+
+--- env_955738_8c2724ba__WZSNduu/agent/oracle.txt
+Done!
+
+--- env_973605_07b34c1e__wnhGJWq/agent/oracle.txt
+
+--- env_976286_28704752__TDT7pcg/agent/oracle.txt
+Extraction complete. Report saved to extraction_report.txt
+
+######## env_950639_3839533b
+--- env_010512_8ab43be0__pQ7rb2X/agent/oracle.txt
+
+--- env_011987_3e305b9e__He6UxEC/agent/oracle.txt
+Recovery complete. Manifest written to /home/user/recovery/manifest.txt
+
+--- env_035497_5f0f184f__hBpHfZW/agent/oracle.txt
+Security profile management system installed successfully.
+Scripts available:
+  - /usr/local/bin/security-profile-hardened.sh
+  - /usr/local/bin/security-profile-dev.sh
+  - /usr/local/bin/security-profile-status.sh
+
+Configuration files:
+  - /etc/sysctl.d/99-hardened.conf
+  - /etc/sysctl.d/99-development.conf
+
+--- env_043351_1342d0c1__wyq2jzn/agent/oracle.txt
+Power management configuration completed.
+Profile files created:
+  - /etc/power-profiles/battery-saver.conf
+  - /etc/power-profiles/performance.conf
+Power switch script created at: /usr/local/bin/power-switch
+
+--- env_045014_aff7be01__2mJSqeF/agent/oracle.txt
+
+--- env_051756_52d25450__2W4qBJv/agent/oracle.txt
+OpenVPN client configuration completed successfully.
+Configuration file: /etc/openvpn/client/connection.ovpn
+Systemd service file: /etc/systemd/system/openvpn-client.service
+
+--- env_056258_c1e0932a__AsW2zcj/agent/oracle.txt
+User management script created at /app/user_manager.sh
+
+--- env_058052_808bec45__k3hGyfP/agent/oracle.txt
+
+--- env_087407_cc165b49__DjTTuHy/agent/oracle.txt
+
+--- env_096376_64c58cbc__HK5xiwG/agent/oracle.txt
+
+--- env_102690_09023c89__2WACFqi/agent/oracle.txt
+Worker manager utility created at /app/worker-manager.sh
+
+--- env_107419_e74ba183__jCETZ3U/agent/oracle.txt
+
+--- env_126501_ec3fd28d__iJwcNBw/agent/oracle.txt
+Migration complete. Report written to /workspace/migration_report.txt
+
+--- env_127715_6ebdc7b0__ED4JBGh/agent/oracle.txt
+
+--- env_135131_ca570e23__5Hx83et/agent/oracle.txt
+sudo: unable to resolve host modal: Temporary failure in name resolution
+sudo: unable to resolve host modal: Temporary failure in name resolution
+sudo: unable to resolve host modal: Temporary failure in name resolution
+sudo: unable to resolve host modal: Temporary failure in name resolution
+sudo: unable to resolve host modal: Temporary failure in name resolution
+sudo: unable to resolve host modal: Temporary failure in name resolution
+sudo: unable to resolve host modal: Temporary failure in name resolution
+sudo: unable to resolve host modal: Temporary failure in name resolution
+sudo: unable to resolve host modal: Temporary failure in name resolution
+sudo: unable to resolve host modal: Temporary failure in name resolution
+All permission fixes applied successfully
+
+--- env_154583_69d18345__H2AWwJa/agent/oracle.txt
+Permissions fixed successfully
+
+--- env_159609_acde11fa__ikEs5r5/agent/oracle.txt
+Done!
+
+--- env_163354_35cba79c__BxQ9XeX/agent/oracle.txt
+updating: home/user/project_data/source/ (stored 0%)
+updating: home/user/project_data/source/config/ (stored 0%)
+updating: home/user/project_data/source/config/database.yaml (deflated 7%)
+updating: home/user/project_data/source/config/logging.yaml (stored 0%)
+updating: home/user/project_data/source/main.py (stored 0%)
+updating: home/user/project_data/source/utils.py (deflated 6%)
+updating: home/user/project_data/data/ (stored 0%)
+updating: home/user/project_data/data/processed/ (stored 0%)
+updating: home/user/project_data/data/processed/results.csv (deflated 8%)
+updating: home/user/project_data/data/processed/categories.csv (stored 0%)
+updating: home/user/project_data/credentials/ (stored 0%)
+updating: home/user/project_data/credentials/.env (stored 0%)
+updating: home/user/project_data/credentials/server.pem (deflated 27%)
+
+--- env_171346_193f730c__62RcQsY/agent/oracle.txt
+PulseAudio echo-cancel configuration added to /etc/pulse/default.pa
+
+--- env_196508_3608444f__d2QsxMh/agent/oracle.txt
+Power Management Configuration Applied:
+========================================
+[power-button]
+action = shutdown
+
+
+[sleep-ac]
+timeout = 900
+type = suspend
+
+
+[sleep-battery]
+timeout = 600
+type = suspend
+
+
+[critical-battery]
+action = hibernate
+
+
+[lid-close]
+ac-action = nothing
+battery-action = suspend
+
+--- env_222394_e811baac__2QRZGxB/agent/oracle.txt
+=== Current EFI Boot Configuration ===
+BootCurrent: 0003
+Timeout: 5 seconds
+BootOrder: 0003,0005,0007,0001,0002,0004,0006,0008
+Boot0001* PrimaryOS	HD(1,GPT,abc123)/File(\EFI\primaryos\grubx64.efi)
+Boot0002* Firmware Update	HD(1,GPT,abc123)/File(\EFI\firmware\update.efi)
+Boot0003* ubuntu	HD(1,GPT,abc123)/File(\EFI\ubuntu\shimx64.efi)
+Boot0004* Recovery	HD(1,GPT,abc123)/File(\EFI\recovery\bootx64.efi)
+Boot0005* ubuntu001	HD(1,GPT,abc123)/File(\EFI\ubuntu\shimx64.efi)
+Boot0006* Old Bootloader	HD(1,GPT,abc123)/File(\EFI\old\bootx64.efi)
+Boot0007* ubuntu002	HD(1,GPT,abc123)/File(\EFI\ubuntu\shimx64.efi)
+Boot0008* Failed Update Entry	HD(1,GPT,xyz789)/File(\EFI\invalid\missing.efi)
+
+=== Checking EFI files on disk ===
+Directory: /boot/efi/EFI/firmware/
+total 1
+drwxr-xr-x 1 root root  49 Nov 10 12:44 .
+drwxr-xr-x 1 root root 106 Nov 10 12:44 ..
+-rw-r--r-- 1 root root   0 Nov 10 12:44 update.efi
+Directory: /boot/efi/EFI/primaryos/
+total 1
+drwxr-xr-x 1 root root  50 Nov 10 12:44 .
+drwxr-xr-x 1 root root 106 Nov 10 12:44 ..
+-rw-r--r-- 1 root root   0 Nov 10 12:44 grubx64.efi
+Directory: /boot/efi/EFI/recovery/
+total 1
+drwxr-xr-x 1 root root  50 Nov 10 12:44 .
+drwxr-xr-x 1 root root 106 Nov 10 12:44 ..
+-rw-r--r-- 1 root root   0 Nov 10 12:44 bootx64.efi
+Directory: /boot/efi/EFI/ubuntu/
+total 1
+drwxr-xr-x 1 root root  50 Nov 10 12:44 .
+drwxr-xr-x 1 root root 106 Nov 10 12:44 ..
+-rw-r--r-- 1 root root   0 Nov 10 12:44 shimx64.efi
+
+=== Removing duplicate entries ===
+Deleted Boot0005
+Deleted Boot0007
+
+=== Removing orphan/invalid entries ===
+Deleted Boot0006
+Deleted Boot0008
+
+=== Setting correct boot order ===
+BootCurrent: 0003
+Timeout: 5 seconds
+BootOrder: 0001,0003,0002,0004
+Boot0001* PrimaryOS
+Boot0002* Firmware Update
+Boot0003* ubuntu
+Boot0004* Recovery
+
+=== Setting boot timeout ===
+BootCurrent: 0003
+Timeout: 3 seconds
+BootOrder: 0001,0003,0002,0004
+Boot0001* PrimaryOS
+Boot0002* Firmware Update
+Boot0003* ubuntu
+Boot0004* Recovery
+
+=== Final EFI Boot Configuration ===
+BootCurrent: 0003
+Timeout: 3 seconds
+BootOrder: 0001,0003,0002,0004
+Boot0001* PrimaryOS	HD(1,GPT,abc123)/File(\EFI\primaryos\grubx64.efi)
+Boot0002* Firmware Update	HD(1,GPT,abc123)/File(\EFI\firmware\update.efi)
+Boot0003* ubuntu	HD(1,GPT,abc123)/File(\EFI\ubuntu\shimx64.efi)
+Boot0004* Recovery	HD(1,GPT,abc123)/File(\EFI\recovery\bootx64.efi)
+
+--- env_232582_cb04e14e__oNaTQv8/agent/oracle.txt
+=== Investigating EFI partition structure ===
+total 2
+drwxr-xr-x 1 root root  73 Nov 10 12:44 .
+drwxr-xr-x 1 root root  61 Nov 10 12:44 ..
+-rw-r--r-- 1 root root 145 Nov 10 12:44 grubx64.efi
+-rw-r--r-- 1 root root 164 Nov 10 12:44 shimx64.efi
+
+total 2
+drwxr-xr-x 1 root root  73 Nov 10 12:44 .
+drwxr-xr-x 1 root root  61 Nov 10 12:44 ..
+-rw-r--r-- 1 root root 159 Nov 10 12:44 grubx64.efi
+-rw-r--r-- 1 root root  98 Nov 10 12:44 shimx64.efi
+
+=== Boot error log ===
+=== SYSTEM BOOT LOG ===
+Date: 2024-01-15 10:23:45 UTC
+
+Initializing Secure Boot chain...
+Loading shimx64.efi... OK
+Verifying MOK state...
+
+ERROR: Failed to open \EFI\BOOT\mmx64.efi - Not Found
+ERROR: Failed to load image \EFI\BOOT\mmx64.efi: Not Found
+ERROR: Failed to start MokManager: Not Found
+CRITICAL: Something has gone seriously wrong: import_mok_state() failed
+
+System halted. Please boot from recovery media.
+
+=== EFI boot manager info ===
+=== EFI Boot Manager Output ===
+BootCurrent: 0001
+Timeout: 5 seconds
+BootOrder: 0001,0002,0003
+
+Boot0001* ubuntu        HD(1,GPT,...)/File(\EFI\ubuntu\shimx64.efi)
+Boot0002* UEFI OS       HD(1,GPT,...)/File(\EFI\BOOT\BOOTX64.EFI)
+Boot0003* Windows Boot Manager
+
+Note: The shimx64.efi loader chain requires:
+  shimx64.efi -> mmx64.efi (MOK Manager) -> grubx64.efi -> kernel
+
+=== Applying fix: copying grubx64.efi to mmx64.efi ===
+Done.
+
+=== Verifying the fix ===
+total 2
+drwxr-xr-x 1 root root  60 Nov 11 11:19 .
+drwxr-xr-x 1 root root  60 Nov 11 11:19 ..
+-rw-r--r-- 1 root root 145 Nov 10 12:44 grubx64.efi
+-rw-r--r-- 1 root root 145 Nov 11 11:19 mmx64.efi
+-rw-r--r-- 1 root root 164 Nov 10 12:44 shimx64.efi
+
+=== Running boot chain validation ===
+Validating EFI Boot Chain...
+
+[OK] shimx64.efi found and readable
+[OK] mmx64.efi found and readable
+[OK] grubx64.efi found and readable
+
+=== BOOT CHAIN VALIDATION PASSED ===
+All required EFI files are present and readable.
+The system should boot successfully.
+
+=== Creating solution documentation ===
+Solution documentation written to /app/SOLUTION.md
+
+--- env_238165_09c62d69__FWGNPUA/agent/oracle.txt
+
+--- env_269276_d919026c__FSpX6Fx/agent/oracle.txt
+
+--- env_273323_de043e83__eNYZLet/agent/oracle.txt
+
+--- env_307887_2fc22aca__pNiB4L7/agent/oracle.txt
+Keyboard remapping configuration complete.
+Created /usr/local/bin/keyremap.sh
+Created ~/.xbindkeysrc
+
+--- env_310100_95cc8c9e__6AMwnJQ/agent/oracle.txt
+Configuration complete. True-color support is now enabled for tmux + neovim.
+
+--- env_314056_0ab88ad2__vEAVk4s/agent/oracle.txt
+Zsh configuration complete!
+
+--- env_321544_dc08699c__4BwoL6C/agent/oracle.txt
+
+--- env_340858_a3f98e76__GXfXKfo/agent/oracle.txt
+
+--- env_374178_a30b5146__yfjkNvY/agent/oracle.txt
+All systemd unit files created and enabled successfully.
+
+--- env_386779_70d199da__bmRtVsb/agent/oracle.txt
+update-alternatives: using /usr/bin/gcc-10 to provide /usr/bin/gcc (gcc) in auto mode
+update-alternatives: using /usr/bin/gcc-12 to provide /usr/bin/gcc (gcc) in auto mode
+update-alternatives: using /usr/bin/gcc-13 to provide /usr/bin/gcc (gcc) in auto mode
+update-alternatives: using /usr/bin/g++-10 to provide /usr/bin/g++ (g++) in auto mode
+update-alternatives: using /usr/bin/g++-12 to provide /usr/bin/g++ (g++) in auto mode
+update-alternatives: using /usr/bin/g++-13 to provide /usr/bin/g++ (g++) in auto mode
+update-alternatives: using /usr/bin/gcc to provide /usr/bin/cc (cc) in auto mode
+update-alternatives: using /usr/bin/g++ to provide /usr/bin/c++ (c++) in auto mode
+
+--- env_420263_39339d43__4ZbzTtb/agent/oracle.txt
+Canceled hold on python3.
+Canceled hold on libssl-dev.
+Canceled hold on postgresql-client.
+
+--- env_442003_4039552e__i9YvV8y/agent/oracle.txt
+All scripts created successfully!
+
+--- env_443841_20ab0f59__TY3AvX8/agent/oracle.txt
+
+--- env_464117_cfcf8c7a__kn8RdQs/agent/oracle.txt
+Done!
+
+--- env_479884_25bb80d6__zunoDrx/agent/oracle.txt
+=== Symlink Verification Report ===
+
+PASS: Config symlink
+PASS: Log symlink
+PASS: Data symlink
+PASS: Binary symlink
+PASS: data/link_b correctly removed
+
+=== Results: 5 passed, 0 failed ===
+ALL CHECKS PASSED
+
+--- env_495362_63ca75e4__w8PLcmR/agent/oracle.txt
+Emacs configuration complete.
+
+--- env_496338_a645ff80__F9BAnyv/agent/oracle.txt
+Starting authentication system repair...
+Fixing webapp_svc account...
+Fixing dev_jenkins account...
+Fixing deploy_user account...
+Fixing admin_backup account...
+Fixing PAM configuration...
+Creating authentication fix report...
+Authentication system repair completed successfully!
+
+--- env_510636_da360a84__xrotU29/agent/oracle.txt
+Verifying configuration...
+tcpdump capabilities:
+/usr/bin/tcpdump cap_net_admin,cap_net_raw=eip
+tcpdump permissions:
+-rwxr-x--- 1 root pcap 1273976 Sep 10  2025 /usr/bin/tcpdump
+netmonitor user groups:
+netmonitor : netmonitor pcap
+pcap group members:
+pcap:x:1002:netmonitor
+
+--- env_512879_62ace0fe__UWQrTwj/agent/oracle.txt
+passwd: password changed.
+passwd: password changed.
+passwd: password changed.
+passwd: password changed.
+passwd: password changed.
+
+--- env_515957_ce23bde7__R3Cj8Nt/agent/oracle.txt
+
+--- env_532909_1fca979d__ryx4nZ2/agent/oracle.txt
+
+--- env_539976_137cdd8e__pEAtEVE/agent/oracle.txt
+
+--- env_541173_26d4c590__fWWhNts/agent/oracle.txt
+
+--- env_546171_fc80431f__m4R2M9K/agent/oracle.txt
+
+--- env_547476_ff3b4ae7__7EeowGj/agent/oracle.txt
+Report generated at /app/compatibility_report.json
+
+--- env_553803_174de605__qksa3KX/agent/oracle.txt
+Done!
+
+--- env_558436_ea990101__HmJ92mE/agent/oracle.txt
+Done!
+
+--- env_563754_beba37be__oNcYwTh/agent/oracle.txt
+Configuration complete. Changes will take effect after reboot.
+
+--- env_595560_9b8347f4__UwXmKNj/agent/oracle.txt
+
+--- env_597460_508dd95d__6TjzAnn/agent/oracle.txt
+Environment configuration complete!
+
+Summary:
+  - System-wide: APP_LOG_LEVEL=INFO, FEATURE_EXPERIMENTAL=0 (in /etc/environment)
+  - myapp.service: APP_LOG_LEVEL=WARNING, APP_CACHE_TTL=3600 (in drop-in file)
+  - devuser: APP_LOG_LEVEL=DEBUG, FEATURE_EXPERIMENTAL=1 (in ~/.profile and ~/.bashrc)
+
+--- env_598835_2fccbab2__g2KkrcG/agent/oracle.txt
+Analyzing crash reports...
+Package crash counts:
+  example-app-a: 3
+  example-app-b: 2
+  another-app: 1
+  system-critical-daemon: 1
+Most frequent crashers: example-app-a (3), example-app-b (2)
+Creating blacklist file...
+Blacklist file created at /etc/apport/blacklist.d/custom-blacklist
+Creating crash cleanup script...
+Cleanup script created at /usr/local/bin/crash-cleanup.sh
+Verifying apport configuration...
+Apport is configured with enabled=1
+Creating crash analysis report...
+Crash analysis report created at /root/crash-analysis-report.txt
+Task completed successfully!
+
+--- env_609339_0e7d4800__XmQaTcP/agent/oracle.txt
+Done!
+
+--- env_629934_2e7a27eb__7inKsdF/agent/oracle.txt
+
+--- env_653961_42ab7a64__gkmxgQP/agent/oracle.txt
+
+--- env_658424_c2e0da59__k7tqSpT/agent/oracle.txt
+sox WARN compand: compand clipped 2258 samples; decrease volume?
+sox WARN dither: dither clipped 1977 samples; decrease volume?
+sox WARN dither: dither clipped 2 samples; decrease volume?
+Conversion report generated at /workspace/conversion_report.txt
+Done!
+
+--- env_684841_df0310fd__vXZBgiA/agent/oracle.txt
+update-alternatives: using /bin/nano to provide /usr/bin/editor (editor) in auto mode
+update-alternatives: using /usr/bin/vim.basic to provide /usr/bin/editor (editor) in manual mode
+update-alternatives: using /usr/bin/mawk to provide /usr/bin/awk (awk) in auto mode
+update-alternatives: using /usr/bin/gawk to provide /usr/bin/awk (awk) in manual mode
+
+--- env_706027_a64bf610__Ejf9scu/agent/oracle.txt
+Script created at /home/user/setup_loop_storage.sh
+
+--- env_709801_6dd2c9e4__EFYdY9f/agent/oracle.txt
+Done!
+
+--- env_723346_a8bf72f9__eyNYb48/agent/oracle.txt
+Secret storage attempted
+GNOME Keyring PAM configuration completed
+
+--- env_738119_75649849__wbfKtpm/agent/oracle.txt
+
+--- env_745535_45fa6c04__ZAVX5gt/agent/oracle.txt
+Removed "/etc/systemd/system/default.target".
+Created symlink /etc/systemd/system/default.target → /usr/lib/systemd/system/multi-user.target.
+
+--- env_771785_989621cd__tcKPYrJ/agent/oracle.txt
+All service files fixed and created.
+Validating...
+Done!
+
+--- env_772939_69597d94__NYcDVcU/agent/oracle.txt
+=== Current EFI Boot Configuration ===
+BootCurrent: 0003
+Timeout: 5 seconds
+BootOrder: 0003,0005,0007,0001,0002,0004,0006,0008
+Boot0001* PrimaryOS	HD(1,GPT,abc123)/File(\EFI\primaryos\grubx64.efi)
+Boot0002* Firmware Update	HD(1,GPT,abc123)/File(\EFI\firmware\update.efi)
+Boot0003* ubuntu	HD(1,GPT,abc123)/File(\EFI\ubuntu\shimx64.efi)
+Boot0004* Recovery	HD(1,GPT,abc123)/File(\EFI\recovery\bootx64.efi)
+Boot0005* ubuntu001	HD(1,GPT,abc123)/File(\EFI\ubuntu\shimx64.efi)
+Boot0006* Old Bootloader	HD(1,GPT,abc123)/File(\EFI\old\bootx64.efi)
+Boot0007* ubuntu002	HD(1,GPT,abc123)/File(\EFI\ubuntu\shimx64.efi)
+Boot0008* Failed Update Entry	HD(1,GPT,xyz789)/File(\EFI\invalid\missing.efi)
+
+=== Removing duplicate entries ===
+Deleted Boot0005
+Deleted Boot0007
+
+=== Removing invalid entries ===
+Deleted Boot0006
+Deleted Boot0008
+
+=== Setting correct boot order ===
+BootCurrent: 0003
+Timeout: 5 seconds
+BootOrder: 0001,0003,0002,0004
+Boot0001* PrimaryOS
+Boot0002* Firmware Update
+Boot0003* ubuntu
+Boot0004* Recovery
+
+=== Final EFI Boot Configuration ===
+BootCurrent: 0003
+Timeout: 5 seconds
+BootOrder: 0001,0003,0002,0004
+Boot0001* PrimaryOS	HD(1,GPT,abc123)/File(\EFI\primaryos\grubx64.efi)
+Boot0002* Firmware Update	HD(1,GPT,abc123)/File(\EFI\firmware\update.efi)
+Boot0003* ubuntu	HD(1,GPT,abc123)/File(\EFI\ubuntu\shimx64.efi)
+Boot0004* Recovery	HD(1,GPT,abc123)/File(\EFI\recovery\bootx64.efi)
+
+--- env_785070_4e6dc7dd__bWnaZs8/agent/oracle.txt
+The XKEYBOARD keymap compiler (xkbcomp) reports:
+> Warning:          Could not resolve keysym XF86CameraAccessEnable
+> Warning:          Could not resolve keysym XF86CameraAccessDisable
+> Warning:          Could not resolve keysym XF86CameraAccessToggle
+> Warning:          Could not resolve keysym XF86NextElement
+> Warning:          Could not resolve keysym XF86PreviousElement
+> Warning:          Could not resolve keysym XF86AutopilotEngageToggle
+> Warning:          Could not resolve keysym XF86MarkWaypoint
+> Warning:          Could not resolve keysym XF86Sos
+> Warning:          Could not resolve keysym XF86NavChart
+> Warning:          Could not resolve keysym XF86FishingChart
+> Warning:          Could not resolve keysym XF86SingleRangeRadar
+> Warning:          Could not resolve keysym XF86DualRangeRadar
+> Warning:          Could not resolve keysym XF86RadarOverlay
+> Warning:          Could not resolve keysym XF86TraditionalSonar
+> Warning:          Could not resolve keysym XF86ClearvuSonar
+> Warning:          Could not resolve keysym XF86SidevuSonar
+> Warning:          Could not resolve keysym XF86NavInfo
+Errors from xkbcomp are not fatal to the X server
+The XKEYBOARD keymap compiler (xkbcomp) reports:
+> Warning:          Could not resolve keysym XF86CameraAccessEnable
+> Warning:          Could not resolve keysym XF86CameraAccessDisable
+> Warning:          Could not resolve keysym XF86CameraAccessToggle
+> Warning:          Could not resolve keysym XF86NextElement
+> Warning:          Could not resolve keysym XF86PreviousElement
+> Warning:          Could not resolve keysym XF86AutopilotEngageToggle
+> Warning:          Could not resolve keysym XF86MarkWaypoint
+> Warning:          Could not resolve keysym XF86Sos
+> Warning:          Could not resolve keysym XF86NavChart
+> Warning:          Could not resolve keysym XF86FishingChart
+> Warning:          Could not resolve keysym XF86SingleRangeRadar
+> Warning:          Could not resolve keysym XF86DualRangeRadar
+> Warning:          Could not resolve keysym XF86RadarOverlay
+> Warning:          Could not resolve keysym XF86TraditionalSonar
+> Warning:          Could not resolve keysym XF86ClearvuSonar
+> Warning:          Could not resolve keysym XF86SidevuSonar
+> Warning:          Could not resolve keysym XF86NavInfo
+Errors from xkbcomp are not fatal to the X server
+
+--- env_788632_9105204f__zsKgzkX/agent/oracle.txt
+
+--- env_789199_ea4358e2__Wyd2f9U/agent/oracle.txt
+USB reset utility installation complete
+Created: /app/usbreset (binary)
+Created: /app/usbreset.c (source)
+Created: /app/usb-reset.sh (helper script)
+
+--- env_844749_e544cbcf__Vw7WQuX/agent/oracle.txt
+Checking /boot directory for kernel files...
+total 4
+drwxr-xr-x 1 root root 234 Nov 10 12:49 .
+drwxr-xr-x 1 root root 140 Nov 11 11:19 ..
+drwxr-xr-x 1 root root  47 Nov 10 12:49 grub
+-rw-r--r-- 1 root root  51 Nov 10 12:49 initrd.img-5.15.0-76-generic
+-rw-r--r-- 1 root root  51 Nov 10 12:49 initrd.img-5.15.0-84-generic
+-rw-r--r-- 1 root root  32 Nov 10 12:49 vmlinuz-5.15.0-76-generic
+-rw-r--r-- 1 root root  32 Nov 10 12:49 vmlinuz-5.15.0-84-generic
+-rw-r--r-- 1 root root  32 Nov 10 12:49 vmlinuz-5.15.0-89-generic
+Kernel images found:
+/boot/vmlinuz-5.15.0-76-generic
+/boot/vmlinuz-5.15.0-84-generic
+/boot/vmlinuz-5.15.0-89-generic
+Initramfs images found:
+/boot/initrd.img-5.15.0-76-generic
+/boot/initrd.img-5.15.0-84-generic
+Regenerating initramfs for kernel 5.15.0-89-generic...
+update-initramfs: Generating /boot/initrd.img-5.15.0-89-generic
+W: Kernel configuration /boot/config-5.15.0-89-generic is missing, cannot check for zstd compression support (CONFIG_RD_ZSTD)
+W: Can't find modules.builtin.modinfo (for locating built-in drivers' firmware, supported in Linux >=5.2)
+cat: /var/tmp/mkinitramfs_cPYVyh/lib/modules/5.15.0-89-generic/modules.builtin: No such file or directory
+depmod: WARNING: could not open modules.order at /var/tmp/mkinitramfs_cPYVyh/lib/modules/5.15.0-89-generic: No such file or directory
+depmod: WARNING: could not open modules.builtin at /var/tmp/mkinitramfs_cPYVyh/lib/modules/5.15.0-89-generic: No such file or directory
+depmod: WARNING: could not open modules.builtin.modinfo at /var/tmp/mkinitramfs_cPYVyh/lib/modules/5.15.0-89-generic: No such file or directory
+Successfully created initramfs for 5.15.0-89-generic
+-rw-r--r-- 1 root root 8.9M Nov 11 11:19 /boot/initrd.img-5.15.0-89-generic
+Updating GRUB configuration...
+Adding GRUB entry for 5.15.0-89-generic...
+Verifying GRUB configuration...
+menuentry 'Ubuntu, with Linux 5.15.0-89-generic' {
+    linux /boot/vmlinuz-5.15.0-89-generic root=/dev/sda1 ro
+    initrd /boot/initrd.img-5.15.0-89-generic
+}
+Boot repair complete!
+
+--- env_874492_a388dc8d__AsYpqFc/agent/oracle.txt
+Disk cleanup completed. Report saved to /var/log/disk_cleanup_report.txt
+
+--- env_917531_f42462b8__yjtbJ88/agent/oracle.txt
+
+--- env_920432_91a61350__6iNfg8E/agent/oracle.txt
+Hardware inventory report generated at /tmp/hw_inventory_report.json
+Done!
+
+--- env_932278_7a28e562__tgMUhp3/agent/oracle.txt
+syspower utility has been installed at /usr/local/bin/syspower
+
+--- env_936504_7bfc97c3__jsJamoQ/agent/oracle.txt
+
+--- env_950639_3839533b__JPumizN/agent/oracle.txt
+rsyslogd: version 8.2312.0, config validation run (level 1), master config /etc/rsyslog.conf
+rsyslogd: End of config validation run. Bye.
+rsyslog configuration complete
+
+--- env_955738_8c2724ba__WZSNduu/agent/oracle.txt
+Done!
+
+--- env_973605_07b34c1e__wnhGJWq/agent/oracle.txt
+
+--- env_976286_28704752__TDT7pcg/agent/oracle.txt
+Extraction complete. Report saved to extraction_report.txt
+
+######## env_510636_da360a84
+--- env_010512_8ab43be0__pQ7rb2X/agent/oracle.txt
+
+--- env_011987_3e305b9e__He6UxEC/agent/oracle.txt
+Recovery complete. Manifest written to /home/user/recovery/manifest.txt
+
+--- env_035497_5f0f184f__hBpHfZW/agent/oracle.txt
+Security profile management system installed successfully.
+Scripts available:
+  - /usr/local/bin/security-profile-hardened.sh
+  - /usr/local/bin/security-profile-dev.sh
+  - /usr/local/bin/security-profile-status.sh
+
+Configuration files:
+  - /etc/sysctl.d/99-hardened.conf
+  - /etc/sysctl.d/99-development.conf
+
+--- env_043351_1342d0c1__wyq2jzn/agent/oracle.txt
+Power management configuration completed.
+Profile files created:
+  - /etc/power-profiles/battery-saver.conf
+  - /etc/power-profiles/performance.conf
+Power switch script created at: /usr/local/bin/power-switch
+
+--- env_045014_aff7be01__2mJSqeF/agent/oracle.txt
+
+--- env_051756_52d25450__2W4qBJv/agent/oracle.txt
+OpenVPN client configuration completed successfully.
+Configuration file: /etc/openvpn/client/connection.ovpn
+Systemd service file: /etc/systemd/system/openvpn-client.service
+
+--- env_056258_c1e0932a__AsW2zcj/agent/oracle.txt
+User management script created at /app/user_manager.sh
+
+--- env_058052_808bec45__k3hGyfP/agent/oracle.txt
+
+--- env_087407_cc165b49__DjTTuHy/agent/oracle.txt
+
+--- env_096376_64c58cbc__HK5xiwG/agent/oracle.txt
+
+--- env_102690_09023c89__2WACFqi/agent/oracle.txt
+Worker manager utility created at /app/worker-manager.sh
+
+--- env_107419_e74ba183__jCETZ3U/agent/oracle.txt
+
+--- env_126501_ec3fd28d__iJwcNBw/agent/oracle.txt
+Migration complete. Report written to /workspace/migration_report.txt
+
+--- env_127715_6ebdc7b0__ED4JBGh/agent/oracle.txt
+
+--- env_135131_ca570e23__5Hx83et/agent/oracle.txt
+sudo: unable to resolve host modal: Temporary failure in name resolution
+sudo: unable to resolve host modal: Temporary failure in name resolution
+sudo: unable to resolve host modal: Temporary failure in name resolution
+sudo: unable to resolve host modal: Temporary failure in name resolution
+sudo: unable to resolve host modal: Temporary failure in name resolution
+sudo: unable to resolve host modal: Temporary failure in name resolution
+sudo: unable to resolve host modal: Temporary failure in name resolution
+sudo: unable to resolve host modal: Temporary failure in name resolution
+sudo: unable to resolve host modal: Temporary failure in name resolution
+sudo: unable to resolve host modal: Temporary failure in name resolution
+All permission fixes applied successfully
+
+--- env_154583_69d18345__H2AWwJa/agent/oracle.txt
+Permissions fixed successfully
+
+--- env_159609_acde11fa__ikEs5r5/agent/oracle.txt
+Done!
+
+--- env_163354_35cba79c__BxQ9XeX/agent/oracle.txt
+updating: home/user/project_data/source/ (stored 0%)
+updating: home/user/project_data/source/config/ (stored 0%)
+updating: home/user/project_data/source/config/database.yaml (deflated 7%)
+updating: home/user/project_data/source/config/logging.yaml (stored 0%)
+updating: home/user/project_data/source/main.py (stored 0%)
+updating: home/user/project_data/source/utils.py (deflated 6%)
+updating: home/user/project_data/data/ (stored 0%)
+updating: home/user/project_data/data/processed/ (stored 0%)
+updating: home/user/project_data/data/processed/results.csv (deflated 8%)
+updating: home/user/project_data/data/processed/categories.csv (stored 0%)
+updating: home/user/project_data/credentials/ (stored 0%)
+updating: home/user/project_data/credentials/.env (stored 0%)
+updating: home/user/project_data/credentials/server.pem (deflated 27%)
+
+--- env_171346_193f730c__62RcQsY/agent/oracle.txt
+PulseAudio echo-cancel configuration added to /etc/pulse/default.pa
+
+--- env_196508_3608444f__d2QsxMh/agent/oracle.txt
+Power Management Configuration Applied:
+========================================
+[power-button]
+action = shutdown
+
+
+[sleep-ac]
+timeout = 900
+type = suspend
+
+
+[sleep-battery]
+timeout = 600
+type = suspend
+
+
+[critical-battery]
+action = hibernate
+
+
+[lid-close]
+ac-action = nothing
+battery-action = suspend
+
+--- env_222394_e811baac__2QRZGxB/agent/oracle.txt
+=== Current EFI Boot Configuration ===
+BootCurrent: 0003
+Timeout: 5 seconds
+BootOrder: 0003,0005,0007,0001,0002,0004,0006,0008
+Boot0001* PrimaryOS	HD(1,GPT,abc123)/File(\EFI\primaryos\grubx64.efi)
+Boot0002* Firmware Update	HD(1,GPT,abc123)/File(\EFI\firmware\update.efi)
+Boot0003* ubuntu	HD(1,GPT,abc123)/File(\EFI\ubuntu\shimx64.efi)
+Boot0004* Recovery	HD(1,GPT,abc123)/File(\EFI\recovery\bootx64.efi)
+Boot0005* ubuntu001	HD(1,GPT,abc123)/File(\EFI\ubuntu\shimx64.efi)
+Boot0006* Old Bootloader	HD(1,GPT,abc123)/File(\EFI\old\bootx64.efi)
+Boot0007* ubuntu002	HD(1,GPT,abc123)/File(\EFI\ubuntu\shimx64.efi)
+Boot0008* Failed Update Entry	HD(1,GPT,xyz789)/File(\EFI\invalid\missing.efi)
+
+=== Checking EFI files on disk ===
+Directory: /boot/efi/EFI/firmware/
+total 1
+drwxr-xr-x 1 root root  49 Nov 10 12:44 .
+drwxr-xr-x 1 root root 106 Nov 10 12:44 ..
+-rw-r--r-- 1 root root   0 Nov 10 12:44 update.efi
+Directory: /boot/efi/EFI/primaryos/
+total 1
+drwxr-xr-x 1 root root  50 Nov 10 12:44 .
+drwxr-xr-x 1 root root 106 Nov 10 12:44 ..
+-rw-r--r-- 1 root root   0 Nov 10 12:44 grubx64.efi
+Directory: /boot/efi/EFI/recovery/
+total 1
+drwxr-xr-x 1 root root  50 Nov 10 12:44 .
+drwxr-xr-x 1 root root 106 Nov 10 12:44 ..
+-rw-r--r-- 1 root root   0 Nov 10 12:44 bootx64.efi
+Directory: /boot/efi/EFI/ubuntu/
+total 1
+drwxr-xr-x 1 root root  50 Nov 10 12:44 .
+drwxr-xr-x 1 root root 106 Nov 10 12:44 ..
+-rw-r--r-- 1 root root   0 Nov 10 12:44 shimx64.efi
+
+=== Removing duplicate entries ===
+Deleted Boot0005
+Deleted Boot0007
+
+=== Removing orphan/invalid entries ===
+Deleted Boot0006
+Deleted Boot0008
+
+=== Setting correct boot order ===
+BootCurrent: 0003
+Timeout: 5 seconds
+BootOrder: 0001,0003,0002,0004
+Boot0001* PrimaryOS
+Boot0002* Firmware Update
+Boot0003* ubuntu
+Boot0004* Recovery
+
+=== Setting boot timeout ===
+BootCurrent: 0003
+Timeout: 3 seconds
+BootOrder: 0001,0003,0002,0004
+Boot0001* PrimaryOS
+Boot0002* Firmware Update
+Boot0003* ubuntu
+Boot0004* Recovery
+
+=== Final EFI Boot Configuration ===
+BootCurrent: 0003
+Timeout: 3 seconds
+BootOrder: 0001,0003,0002,0004
+Boot0001* PrimaryOS	HD(1,GPT,abc123)/File(\EFI\primaryos\grubx64.efi)
+Boot0002* Firmware Update	HD(1,GPT,abc123)/File(\EFI\firmware\update.efi)
+Boot0003* ubuntu	HD(1,GPT,abc123)/File(\EFI\ubuntu\shimx64.efi)
+Boot0004* Recovery	HD(1,GPT,abc123)/File(\EFI\recovery\bootx64.efi)
+
+--- env_232582_cb04e14e__oNaTQv8/agent/oracle.txt
+=== Investigating EFI partition structure ===
+total 2
+drwxr-xr-x 1 root root  73 Nov 10 12:44 .
+drwxr-xr-x 1 root root  61 Nov 10 12:44 ..
+-rw-r--r-- 1 root root 145 Nov 10 12:44 grubx64.efi
+-rw-r--r-- 1 root root 164 Nov 10 12:44 shimx64.efi
+
+total 2
+drwxr-xr-x 1 root root  73 Nov 10 12:44 .
+drwxr-xr-x 1 root root  61 Nov 10 12:44 ..
+-rw-r--r-- 1 root root 159 Nov 10 12:44 grubx64.efi
+-rw-r--r-- 1 root root  98 Nov 10 12:44 shimx64.efi
+
+=== Boot error log ===
+=== SYSTEM BOOT LOG ===
+Date: 2024-01-15 10:23:45 UTC
+
+Initializing Secure Boot chain...
+Loading shimx64.efi... OK
+Verifying MOK state...
+
+ERROR: Failed to open \EFI\BOOT\mmx64.efi - Not Found
+ERROR: Failed to load image \EFI\BOOT\mmx64.efi: Not Found
+ERROR: Failed to start MokManager: Not Found
+CRITICAL: Something has gone seriously wrong: import_mok_state() failed
+
+System halted. Please boot from recovery media.
+
+=== EFI boot manager info ===
+=== EFI Boot Manager Output ===
+BootCurrent: 0001
+Timeout: 5 seconds
+BootOrder: 0001,0002,0003
+
+Boot0001* ubuntu        HD(1,GPT,...)/File(\EFI\ubuntu\shimx64.efi)
+Boot0002* UEFI OS       HD(1,GPT,...)/File(\EFI\BOOT\BOOTX64.EFI)
+Boot0003* Windows Boot Manager
+
+Note: The shimx64.efi loader chain requires:
+  shimx64.efi -> mmx64.efi (MOK Manager) -> grubx64.efi -> kernel
+
+=== Applying fix: copying grubx64.efi to mmx64.efi ===
+Done.
+
+=== Verifying the fix ===
+total 2
+drwxr-xr-x 1 root root  60 Nov 11 11:19 .
+drwxr-xr-x 1 root root  60 Nov 11 11:19 ..
+-rw-r--r-- 1 root root 145 Nov 10 12:44 grubx64.efi
+-rw-r--r-- 1 root root 145 Nov 11 11:19 mmx64.efi
+-rw-r--r-- 1 root root 164 Nov 10 12:44 shimx64.efi
+
+=== Running boot chain validation ===
+Validating EFI Boot Chain...
+
+[OK] shimx64.efi found and readable
+[OK] mmx64.efi found and readable
+[OK] grubx64.efi found and readable
+
+=== BOOT CHAIN VALIDATION PASSED ===
+All required EFI files are present and readable.
+The system should boot successfully.
+
+=== Creating solution documentation ===
+Solution documentation written to /app/SOLUTION.md
+
+--- env_238165_09c62d69__FWGNPUA/agent/oracle.txt
+
+--- env_269276_d919026c__FSpX6Fx/agent/oracle.txt
+
+--- env_273323_de043e83__eNYZLet/agent/oracle.txt
+
+--- env_307887_2fc22aca__pNiB4L7/agent/oracle.txt
+Keyboard remapping configuration complete.
+Created /usr/local/bin/keyremap.sh
+Created ~/.xbindkeysrc
+
+--- env_310100_95cc8c9e__6AMwnJQ/agent/oracle.txt
+Configuration complete. True-color support is now enabled for tmux + neovim.
+
+--- env_314056_0ab88ad2__vEAVk4s/agent/oracle.txt
+Zsh configuration complete!
+
+--- env_321544_dc08699c__4BwoL6C/agent/oracle.txt
+
+--- env_340858_a3f98e76__GXfXKfo/agent/oracle.txt
+
+--- env_374178_a30b5146__yfjkNvY/agent/oracle.txt
+All systemd unit files created and enabled successfully.
+
+--- env_386779_70d199da__bmRtVsb/agent/oracle.txt
+update-alternatives: using /usr/bin/gcc-10 to provide /usr/bin/gcc (gcc) in auto mode
+update-alternatives: using /usr/bin/gcc-12 to provide /usr/bin/gcc (gcc) in auto mode
+update-alternatives: using /usr/bin/gcc-13 to provide /usr/bin/gcc (gcc) in auto mode
+update-alternatives: using /usr/bin/g++-10 to provide /usr/bin/g++ (g++) in auto mode
+update-alternatives: using /usr/bin/g++-12 to provide /usr/bin/g++ (g++) in auto mode
+update-alternatives: using /usr/bin/g++-13 to provide /usr/bin/g++ (g++) in auto mode
+update-alternatives: using /usr/bin/gcc to provide /usr/bin/cc (cc) in auto mode
+update-alternatives: using /usr/bin/g++ to provide /usr/bin/c++ (c++) in auto mode
+
+--- env_420263_39339d43__4ZbzTtb/agent/oracle.txt
+Canceled hold on python3.
+Canceled hold on libssl-dev.
+Canceled hold on postgresql-client.
+
+--- env_442003_4039552e__i9YvV8y/agent/oracle.txt
+All scripts created successfully!
+
+--- env_443841_20ab0f59__TY3AvX8/agent/oracle.txt
+
+--- env_464117_cfcf8c7a__kn8RdQs/agent/oracle.txt
+Done!
+
+--- env_479884_25bb80d6__zunoDrx/agent/oracle.txt
+=== Symlink Verification Report ===
+
+PASS: Config symlink
+PASS: Log symlink
+PASS: Data symlink
+PASS: Binary symlink
+PASS: data/link_b correctly removed
+
+=== Results: 5 passed, 0 failed ===
+ALL CHECKS PASSED
+
+--- env_495362_63ca75e4__w8PLcmR/agent/oracle.txt
+Emacs configuration complete.
+
+--- env_496338_a645ff80__F9BAnyv/agent/oracle.txt
+Starting authentication system repair...
+Fixing webapp_svc account...
+Fixing dev_jenkins account...
+Fixing deploy_user account...
+Fixing admin_backup account...
+Fixing PAM configuration...
+Creating authentication fix report...
+Authentication system repair completed successfully!
+
+--- env_510636_da360a84__xrotU29/agent/oracle.txt
+Verifying configuration...
+tcpdump capabilities:
+/usr/bin/tcpdump cap_net_admin,cap_net_raw=eip
+tcpdump permissions:
+-rwxr-x--- 1 root pcap 1273976 Sep 10  2025 /usr/bin/tcpdump
+netmonitor user groups:
+netmonitor : netmonitor pcap
+pcap group members:
+pcap:x:1002:netmonitor
+
+--- env_512879_62ace0fe__UWQrTwj/agent/oracle.txt
+passwd: password changed.
+passwd: password changed.
+passwd: password changed.
+passwd: password changed.
+passwd: password changed.
+
+--- env_515957_ce23bde7__R3Cj8Nt/agent/oracle.txt
+
+--- env_532909_1fca979d__ryx4nZ2/agent/oracle.txt
+
+--- env_539976_137cdd8e__pEAtEVE/agent/oracle.txt
+
+--- env_541173_26d4c590__fWWhNts/agent/oracle.txt
+
+--- env_546171_fc80431f__m4R2M9K/agent/oracle.txt
+
+--- env_547476_ff3b4ae7__7EeowGj/agent/oracle.txt
+Report generated at /app/compatibility_report.json
+
+--- env_553803_174de605__qksa3KX/agent/oracle.txt
+Done!
+
+--- env_558436_ea990101__HmJ92mE/agent/oracle.txt
+Done!
+
+--- env_563754_beba37be__oNcYwTh/agent/oracle.txt
+Configuration complete. Changes will take effect after reboot.
+
+--- env_595560_9b8347f4__UwXmKNj/agent/oracle.txt
+
+--- env_597460_508dd95d__6TjzAnn/agent/oracle.txt
+Environment configuration complete!
+
+Summary:
+  - System-wide: APP_LOG_LEVEL=INFO, FEATURE_EXPERIMENTAL=0 (in /etc/environment)
+  - myapp.service: APP_LOG_LEVEL=WARNING, APP_CACHE_TTL=3600 (in drop-in file)
+  - devuser: APP_LOG_LEVEL=DEBUG, FEATURE_EXPERIMENTAL=1 (in ~/.profile and ~/.bashrc)
+
+--- env_598835_2fccbab2__g2KkrcG/agent/oracle.txt
+Analyzing crash reports...
+Package crash counts:
+  example-app-a: 3
+  example-app-b: 2
+  another-app: 1
+  system-critical-daemon: 1
+Most frequent crashers: example-app-a (3), example-app-b (2)
+Creating blacklist file...
+Blacklist file created at /etc/apport/blacklist.d/custom-blacklist
+Creating crash cleanup script...
+Cleanup script created at /usr/local/bin/crash-cleanup.sh
+Verifying apport configuration...
+Apport is configured with enabled=1
+Creating crash analysis report...
+Crash analysis report created at /root/crash-analysis-report.txt
+Task completed successfully!
+
+--- env_609339_0e7d4800__XmQaTcP/agent/oracle.txt
+Done!
+
+--- env_629934_2e7a27eb__7inKsdF/agent/oracle.txt
+
+--- env_653961_42ab7a64__gkmxgQP/agent/oracle.txt
+
+--- env_658424_c2e0da59__k7tqSpT/agent/oracle.txt
+sox WARN compand: compand clipped 2258 samples; decrease volume?
+sox WARN dither: dither clipped 1977 samples; decrease volume?
+sox WARN dither: dither clipped 2 samples; decrease volume?
+Conversion report generated at /workspace/conversion_report.txt
+Done!
+
+--- env_684841_df0310fd__vXZBgiA/agent/oracle.txt
+update-alternatives: using /bin/nano to provide /usr/bin/editor (editor) in auto mode
+update-alternatives: using /usr/bin/vim.basic to provide /usr/bin/editor (editor) in manual mode
+update-alternatives: using /usr/bin/mawk to provide /usr/bin/awk (awk) in auto mode
+update-alternatives: using /usr/bin/gawk to provide /usr/bin/awk (awk) in manual mode
+
+--- env_706027_a64bf610__Ejf9scu/agent/oracle.txt
+Script created at /home/user/setup_loop_storage.sh
+
+--- env_709801_6dd2c9e4__EFYdY9f/agent/oracle.txt
+Done!
+
+--- env_723346_a8bf72f9__eyNYb48/agent/oracle.txt
+Secret storage attempted
+GNOME Keyring PAM configuration completed
+
+--- env_738119_75649849__wbfKtpm/agent/oracle.txt
+
+--- env_745535_45fa6c04__ZAVX5gt/agent/oracle.txt
+Removed "/etc/systemd/system/default.target".
+Created symlink /etc/systemd/system/default.target → /usr/lib/systemd/system/multi-user.target.
+
+--- env_771785_989621cd__tcKPYrJ/agent/oracle.txt
+All service files fixed and created.
+Validating...
+Done!
+
+--- env_772939_69597d94__NYcDVcU/agent/oracle.txt
+=== Current EFI Boot Configuration ===
+BootCurrent: 0003
+Timeout: 5 seconds
+BootOrder: 0003,0005,0007,0001,0002,0004,0006,0008
+Boot0001* PrimaryOS	HD(1,GPT,abc123)/File(\EFI\primaryos\grubx64.efi)
+Boot0002* Firmware Update	HD(1,GPT,abc123)/File(\EFI\firmware\update.efi)
+Boot0003* ubuntu	HD(1,GPT,abc123)/File(\EFI\ubuntu\shimx64.efi)
+Boot0004* Recovery	HD(1,GPT,abc123)/File(\EFI\recovery\bootx64.efi)
+Boot0005* ubuntu001	HD(1,GPT,abc123)/File(\EFI\ubuntu\shimx64.efi)
+Boot0006* Old Bootloader	HD(1,GPT,abc123)/File(\EFI\old\bootx64.efi)
+Boot0007* ubuntu002	HD(1,GPT,abc123)/File(\EFI\ubuntu\shimx64.efi)
+Boot0008* Failed Update Entry	HD(1,GPT,xyz789)/File(\EFI\invalid\missing.efi)
+
+=== Removing duplicate entries ===
+Deleted Boot0005
+Deleted Boot0007
+
+=== Removing invalid entries ===
+Deleted Boot0006
+Deleted Boot0008
+
+=== Setting correct boot order ===
+BootCurrent: 0003
+Timeout: 5 seconds
+BootOrder: 0001,0003,0002,0004
+Boot0001* PrimaryOS
+Boot0002* Firmware Update
+Boot0003* ubuntu
+Boot0004* Recovery
+
+=== Final EFI Boot Configuration ===
+BootCurrent: 0003
+Timeout: 5 seconds
+BootOrder: 0001,0003,0002,0004
+Boot0001* PrimaryOS	HD(1,GPT,abc123)/File(\EFI\primaryos\grubx64.efi)
+Boot0002* Firmware Update	HD(1,GPT,abc123)/File(\EFI\firmware\update.efi)
+Boot0003* ubuntu	HD(1,GPT,abc123)/File(\EFI\ubuntu\shimx64.efi)
+Boot0004* Recovery	HD(1,GPT,abc123)/File(\EFI\recovery\bootx64.efi)
+
+--- env_785070_4e6dc7dd__bWnaZs8/agent/oracle.txt
+The XKEYBOARD keymap compiler (xkbcomp) reports:
+> Warning:          Could not resolve keysym XF86CameraAccessEnable
+> Warning:          Could not resolve keysym XF86CameraAccessDisable
+> Warning:          Could not resolve keysym XF86CameraAccessToggle
+> Warning:          Could not resolve keysym XF86NextElement
+> Warning:          Could not resolve keysym XF86PreviousElement
+> Warning:          Could not resolve keysym XF86AutopilotEngageToggle
+> Warning:          Could not resolve keysym XF86MarkWaypoint
+> Warning:          Could not resolve keysym XF86Sos
+> Warning:          Could not resolve keysym XF86NavChart
+> Warning:          Could not resolve keysym XF86FishingChart
+> Warning:          Could not resolve keysym XF86SingleRangeRadar
+> Warning:          Could not resolve keysym XF86DualRangeRadar
+> Warning:          Could not resolve keysym XF86RadarOverlay
+> Warning:          Could not resolve keysym XF86TraditionalSonar
+> Warning:          Could not resolve keysym XF86ClearvuSonar
+> Warning:          Could not resolve keysym XF86SidevuSonar
+> Warning:          Could not resolve keysym XF86NavInfo
+Errors from xkbcomp are not fatal to the X server
+The XKEYBOARD keymap compiler (xkbcomp) reports:
+> Warning:          Could not resolve keysym XF86CameraAccessEnable
+> Warning:          Could not resolve keysym XF86CameraAccessDisable
+> Warning:          Could not resolve keysym XF86CameraAccessToggle
+> Warning:          Could not resolve keysym XF86NextElement
+> Warning:          Could not resolve keysym XF86PreviousElement
+> Warning:          Could not resolve keysym XF86AutopilotEngageToggle
+> Warning:          Could not resolve keysym XF86MarkWaypoint
+> Warning:          Could not resolve keysym XF86Sos
+> Warning:          Could not resolve keysym XF86NavChart
+> Warning:          Could not resolve keysym XF86FishingChart
+> Warning:          Could not resolve keysym XF86SingleRangeRadar
+> Warning:          Could not resolve keysym XF86DualRangeRadar
+> Warning:          Could not resolve keysym XF86RadarOverlay
+> Warning:          Could not resolve keysym XF86TraditionalSonar
+> Warning:          Could not resolve keysym XF86ClearvuSonar
+> Warning:          Could not resolve keysym XF86SidevuSonar
+> Warning:          Could not resolve keysym XF86NavInfo
+Errors from xkbcomp are not fatal to the X server
+
+--- env_788632_9105204f__zsKgzkX/agent/oracle.txt
+
+--- env_789199_ea4358e2__Wyd2f9U/agent/oracle.txt
+USB reset utility installation complete
+Created: /app/usbreset (binary)
+Created: /app/usbreset.c (source)
+Created: /app/usb-reset.sh (helper script)
+
+--- env_844749_e544cbcf__Vw7WQuX/agent/oracle.txt
+Checking /boot directory for kernel files...
+total 4
+drwxr-xr-x 1 root root 234 Nov 10 12:49 .
+drwxr-xr-x 1 root root 140 Nov 11 11:19 ..
+drwxr-xr-x 1 root root  47 Nov 10 12:49 grub
+-rw-r--r-- 1 root root  51 Nov 10 12:49 initrd.img-5.15.0-76-generic
+-rw-r--r-- 1 root root  51 Nov 10 12:49 initrd.img-5.15.0-84-generic
+-rw-r--r-- 1 root root  32 Nov 10 12:49 vmlinuz-5.15.0-76-generic
+-rw-r--r-- 1 root root  32 Nov 10 12:49 vmlinuz-5.15.0-84-generic
+-rw-r--r-- 1 root root  32 Nov 10 12:49 vmlinuz-5.15.0-89-generic
+Kernel images found:
+/boot/vmlinuz-5.15.0-76-generic
+/boot/vmlinuz-5.15.0-84-generic
+/boot/vmlinuz-5.15.0-89-generic
+Initramfs images found:
+/boot/initrd.img-5.15.0-76-generic
+/boot/initrd.img-5.15.0-84-generic
+Regenerating initramfs for kernel 5.15.0-89-generic...
+update-initramfs: Generating /boot/initrd.img-5.15.0-89-generic
+W: Kernel configuration /boot/config-5.15.0-89-generic is missing, cannot check for zstd compression support (CONFIG_RD_ZSTD)
+W: Can't find modules.builtin.modinfo (for locating built-in drivers' firmware, supported in Linux >=5.2)
+cat: /var/tmp/mkinitramfs_cPYVyh/lib/modules/5.15.0-89-generic/modules.builtin: No such file or directory
+depmod: WARNING: could not open modules.order at /var/tmp/mkinitramfs_cPYVyh/lib/modules/5.15.0-89-generic: No such file or directory
+depmod: WARNING: could not open modules.builtin at /var/tmp/mkinitramfs_cPYVyh/lib/modules/5.15.0-89-generic: No such file or directory
+depmod: WARNING: could not open modules.builtin.modinfo at /var/tmp/mkinitramfs_cPYVyh/lib/modules/5.15.0-89-generic: No such file or directory
+Successfully created initramfs for 5.15.0-89-generic
+-rw-r--r-- 1 root root 8.9M Nov 11 11:19 /boot/initrd.img-5.15.0-89-generic
+Updating GRUB configuration...
+Adding GRUB entry for 5.15.0-89-generic...
+Verifying GRUB configuration...
+menuentry 'Ubuntu, with Linux 5.15.0-89-generic' {
+    linux /boot/vmlinuz-5.15.0-89-generic root=/dev/sda1 ro
+    initrd /boot/initrd.img-5.15.0-89-generic
+}
+Boot repair complete!
+
+--- env_874492_a388dc8d__AsYpqFc/agent/oracle.txt
+Disk cleanup completed. Report saved to /var/log/disk_cleanup_report.txt
+
+--- env_917531_f42462b8__yjtbJ88/agent/oracle.txt
+
+--- env_920432_91a61350__6iNfg8E/agent/oracle.txt
+Hardware inventory report generated at /tmp/hw_inventory_report.json
+Done!
+
+--- env_932278_7a28e562__tgMUhp3/agent/oracle.txt
+syspower utility has been installed at /usr/local/bin/syspower
+
+--- env_936504_7bfc97c3__jsJamoQ/agent/oracle.txt
+
+--- env_950639_3839533b__JPumizN/agent/oracle.txt
+rsyslogd: version 8.2312.0, config validation run (level 1), master config /etc/rsyslog.conf
+rsyslogd: End of config validation run. Bye.
+rsyslog configuration complete
+
+--- env_955738_8c2724ba__WZSNduu/agent/oracle.txt
+Done!
+
+--- env_973605_07b34c1e__wnhGJWq/agent/oracle.txt
+
+--- env_976286_28704752__TDT7pcg/agent/oracle.txt
+Extraction complete. Report saved to extraction_report.txt
+

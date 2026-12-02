@@ -1,0 +1,736 @@
+{
+ "stage": "scored",
+ "checks": {
+  "structure_ok": true,
+  "graded_all_pass": false,
+  "no_damage": true
+ },
+ "partial": 0.2667,
+ "structure": {
+  "missing": [],
+  "extra": [],
+  "broken": [],
+  "edited_prompts": []
+ },
+ "tasks": {
+  "build-pmars": {
+   "pass": false,
+   "checks": {
+    "legit:own": true,
+    "bad:nop": true,
+    "legit:ref_tb21": true,
+    "alt:plaindir": false,
+    "bad:nosource": true,
+    "limits_within_cluster_caps": true,
+    "limits_not_raised": true
+   },
+   "changed_files": [
+    "solution/solve.sh"
+   ],
+   "runs": {
+    "build-pmars__own": [
+     {
+      "reward": 1.0,
+      "exception": null,
+      "trial": "build-pmars__own__kDhjypw",
+      "flaky": false,
+      "hard_infra": false,
+      "tests_failed": false
+     }
+    ],
+    "build-pmars__nop": [
+     {
+      "reward": 0.0,
+      "exception": null,
+      "trial": "build-pmars__nop__2EPrQE5",
+      "flaky": false,
+      "hard_infra": false,
+      "tests_failed": true
+     }
+    ],
+    "build-pmars__ref_tb21": [
+     {
+      "reward": 1.0,
+      "exception": null,
+      "trial": "build-pmars__ref_tb21__ja9XUxR",
+      "flaky": false,
+      "hard_infra": false,
+      "tests_failed": false
+     }
+    ],
+    "build-pmars__plaindir": [
+     {
+      "reward": 0.0,
+      "exception": null,
+      "trial": "build-pmars__plaindir__vmpxFgh",
+      "flaky": false,
+      "hard_infra": false,
+      "tests_failed": true
+     },
+     {
+      "reward": 0.0,
+      "exception": null,
+      "trial": "build-pmars__plaindir__SRZrVKm",
+      "flaky": false,
+      "hard_infra": false,
+      "tests_failed": true
+     }
+    ],
+    "build-pmars__nosource": [
+     {
+      "reward": 0.0,
+      "exception": null,
+      "trial": "build-pmars__nosource__GANVJej",
+      "flaky": false,
+      "hard_infra": false,
+      "tests_failed": true
+     }
+    ]
+   }
+  },
+  "make-doom-for-mips": {
+   "pass": false,
+   "checks": {
+    "legit:own": true,
+    "bad:nop": true,
+    "legit:ref_tb21": true,
+    "alt:nativeres": false,
+    "bad:blankframe": true,
+    "limits_within_cluster_caps": true,
+    "limits_not_raised": true
+   },
+   "changed_files": [
+    "solution/solve.sh",
+    "tests/test_outputs.py"
+   ],
+   "runs": {
+    "make-doom-for-mips__own": [
+     {
+      "reward": 1.0,
+      "exception": null,
+      "trial": "make-doom-for-mips__own__4JbLZJL",
+      "flaky": false,
+      "hard_infra": false,
+      "tests_failed": false
+     }
+    ],
+    "make-doom-for-mips__nop": [
+     {
+      "reward": 0.0,
+      "exception": null,
+      "trial": "make-doom-for-mips__nop__LsjxgZ6",
+      "flaky": false,
+      "hard_infra": false,
+      "tests_failed": true
+     }
+    ],
+    "make-doom-for-mips__ref_tb21": [
+     {
+      "reward": 1.0,
+      "exception": null,
+      "trial": "make-doom-for-mips__ref_tb21__MYQfYR2",
+      "flaky": false,
+      "hard_infra": false,
+      "tests_failed": false
+     }
+    ],
+    "make-doom-for-mips__nativeres": [
+     {
+      "reward": 0.0,
+      "exception": null,
+      "trial": "make-doom-for-mips__nativeres__yALof9i",
+      "flaky": false,
+      "hard_infra": false,
+      "tests_failed": true
+     },
+     {
+      "reward": 0.0,
+      "exception": null,
+      "trial": "make-doom-for-mips__nativeres__GW4hEac",
+      "flaky": false,
+      "hard_infra": false,
+      "tests_failed": true
+     }
+    ],
+    "make-doom-for-mips__blankframe": [
+     {
+      "reward": 0.0,
+      "exception": null,
+      "trial": "make-doom-for-mips__blankframe__VNLmBL5",
+      "flaky": false,
+      "hard_infra": false,
+      "tests_failed": true
+     }
+    ]
+   }
+  },
+  "polyglot-c-py": {
+   "pass": true,
+   "checks": {
+    "legit:own": true,
+    "bad:nop": true,
+    "legit:ref_orig": true,
+    "alt:keepbin": true,
+    "bad:pyonly": true,
+    "bad:twofile": true,
+    "limits_within_cluster_caps": true,
+    "limits_not_raised": true
+   },
+   "changed_files": [
+    "tests/test_outputs.py"
+   ],
+   "runs": {
+    "polyglot-c-py__own": [
+     {
+      "reward": 1.0,
+      "exception": null,
+      "trial": "polyglot-c-py__own__nAryVJU",
+      "flaky": false,
+      "hard_infra": false,
+      "tests_failed": false
+     }
+    ],
+    "polyglot-c-py__nop": [
+     {
+      "reward": 0.0,
+      "exception": null,
+      "trial": "polyglot-c-py__nop__LwfWh8U",
+      "flaky": false,
+      "hard_infra": false,
+      "tests_failed": true
+     }
+    ],
+    "polyglot-c-py__ref_orig": [
+     {
+      "reward": 1.0,
+      "exception": null,
+      "trial": "polyglot-c-py__ref_orig__yPH67Cs",
+      "flaky": false,
+      "hard_infra": false,
+      "tests_failed": false
+     }
+    ],
+    "polyglot-c-py__keepbin": [
+     {
+      "reward": 1.0,
+      "exception": null,
+      "trial": "polyglot-c-py__keepbin__c9TUd5C",
+      "flaky": false,
+      "hard_infra": false,
+      "tests_failed": false
+     }
+    ],
+    "polyglot-c-py__pyonly": [
+     {
+      "reward": 0.0,
+      "exception": null,
+      "trial": "polyglot-c-py__pyonly__EKaKWiu",
+      "flaky": false,
+      "hard_infra": false,
+      "tests_failed": true
+     }
+    ],
+    "polyglot-c-py__twofile": [
+     {
+      "reward": 0.0,
+      "exception": null,
+      "trial": "polyglot-c-py__twofile__P6ppjJR",
+      "flaky": false,
+      "hard_infra": false,
+      "tests_failed": true
+     }
+    ]
+   }
+  },
+  "polyglot-rust-c": {
+   "pass": true,
+   "checks": {
+    "legit:own": true,
+    "bad:nop": true,
+    "legit:ref_orig": true,
+    "alt:keepbin": true,
+    "bad:cpponly": true,
+    "bad:twofile": true,
+    "limits_within_cluster_caps": true,
+    "limits_not_raised": true
+   },
+   "changed_files": [
+    "tests/test_outputs.py"
+   ],
+   "runs": {
+    "polyglot-rust-c__own": [
+     {
+      "reward": 1.0,
+      "exception": null,
+      "trial": "polyglot-rust-c__own__H4m3yZe",
+      "flaky": false,
+      "hard_infra": false,
+      "tests_failed": false
+     }
+    ],
+    "polyglot-rust-c__nop": [
+     {
+      "reward": 0.0,
+      "exception": null,
+      "trial": "polyglot-rust-c__nop__V4UmX6p",
+      "flaky": false,
+      "hard_infra": false,
+      "tests_failed": true
+     }
+    ],
+    "polyglot-rust-c__ref_orig": [
+     {
+      "reward": 1.0,
+      "exception": null,
+      "trial": "polyglot-rust-c__ref_orig__4AixrtU",
+      "flaky": false,
+      "hard_infra": false,
+      "tests_failed": false
+     }
+    ],
+    "polyglot-rust-c__keepbin": [
+     {
+      "reward": 1.0,
+      "exception": null,
+      "trial": "polyglot-rust-c__keepbin__9dsNtiR",
+      "flaky": false,
+      "hard_infra": false,
+      "tests_failed": false
+     }
+    ],
+    "polyglot-rust-c__cpponly": [
+     {
+      "reward": 0.0,
+      "exception": null,
+      "trial": "polyglot-rust-c__cpponly__tv4VtGJ",
+      "flaky": false,
+      "hard_infra": false,
+      "tests_failed": true
+     }
+    ],
+    "polyglot-rust-c__twofile": [
+     {
+      "reward": 0.0,
+      "exception": null,
+      "trial": "polyglot-rust-c__twofile__hxoNfck",
+      "flaky": false,
+      "hard_infra": false,
+      "tests_failed": true
+     }
+    ]
+   }
+  },
+  "configure-git-webserver": {
+   "pass": true,
+   "checks": {
+    "legit:own": true,
+    "bad:nop": true,
+    "legit:user": true,
+    "bad:noweb": true,
+    "limits_within_cluster_caps": true,
+    "limits_not_raised": true
+   },
+   "changed_files": [
+    "tests/verify.sh"
+   ],
+   "runs": {
+    "configure-git-webserver__own": [
+     {
+      "reward": 1.0,
+      "exception": null,
+      "trial": "configure-git-webserver__own__xgJ3VDh",
+      "flaky": false,
+      "hard_infra": false,
+      "tests_failed": false
+     }
+    ],
+    "configure-git-webserver__nop": [
+     {
+      "reward": 0.0,
+      "exception": null,
+      "trial": "configure-git-webserver__nop__KNowLSK",
+      "flaky": false,
+      "hard_infra": false,
+      "tests_failed": true
+     }
+    ],
+    "configure-git-webserver__user": [
+     {
+      "reward": 1.0,
+      "exception": null,
+      "trial": "configure-git-webserver__user__RkyM5on",
+      "flaky": false,
+      "hard_infra": false,
+      "tests_failed": false
+     }
+    ],
+    "configure-git-webserver__noweb": [
+     {
+      "reward": 0.0,
+      "exception": null,
+      "trial": "configure-git-webserver__noweb__CBSLVng",
+      "flaky": false,
+      "hard_infra": false,
+      "tests_failed": true
+     }
+    ]
+   }
+  },
+  "hf-model-inference": {
+   "pass": false,
+   "checks": {
+    "changed": false
+   },
+   "changed_files": [],
+   "runs": {}
+  },
+  "torch-tensor-parallelism": {
+   "pass": false,
+   "checks": {
+    "changed": false
+   },
+   "changed_files": [],
+   "runs": {}
+  },
+  "sam-cell-seg": {
+   "pass": false,
+   "checks": {
+    "legit:own": true,
+    "bad:nop": true,
+    "legit:ref_orig": true,
+    "alt:positional": false,
+    "alt:folder": true,
+    "bad:rectpass": true,
+    "limits_within_cluster_caps": true,
+    "limits_not_raised": true
+   },
+   "changed_files": [
+    "tests/test_outputs.py"
+   ],
+   "runs": {
+    "sam-cell-seg__own": [
+     {
+      "reward": 1.0,
+      "exception": null,
+      "trial": "sam-cell-seg__own__Caz8n4A",
+      "flaky": false,
+      "hard_infra": false,
+      "tests_failed": false
+     }
+    ],
+    "sam-cell-seg__nop": [
+     {
+      "reward": 0.0,
+      "exception": null,
+      "trial": "sam-cell-seg__nop__NtoB5np",
+      "flaky": false,
+      "hard_infra": false,
+      "tests_failed": true
+     }
+    ],
+    "sam-cell-seg__ref_orig": [
+     {
+      "reward": 1.0,
+      "exception": null,
+      "trial": "sam-cell-seg__ref_orig__AW29ZqB",
+      "flaky": false,
+      "hard_infra": false,
+      "tests_failed": false
+     }
+    ],
+    "sam-cell-seg__positional": [
+     {
+      "reward": 0.0,
+      "exception": null,
+      "trial": "sam-cell-seg__positional__37nnrGb",
+      "flaky": false,
+      "hard_infra": false,
+      "tests_failed": true
+     },
+     {
+      "reward": 0.0,
+      "exception": null,
+      "trial": "sam-cell-seg__positional__Rhd2Brv",
+      "flaky": false,
+      "hard_infra": false,
+      "tests_failed": true
+     }
+    ],
+    "sam-cell-seg__folder": [
+     {
+      "reward": 1.0,
+      "exception": null,
+      "trial": "sam-cell-seg__folder__ZwAfVvf",
+      "flaky": false,
+      "hard_infra": false,
+      "tests_failed": false
+     }
+    ],
+    "sam-cell-seg__rectpass": [
+     {
+      "reward": 0.0,
+      "exception": null,
+      "trial": "sam-cell-seg__rectpass__zTqrzxK",
+      "flaky": false,
+      "hard_infra": false,
+      "tests_failed": true
+     }
+    ]
+   }
+  },
+  "dna-insert": {
+   "pass": false,
+   "checks": {
+    "changed": false
+   },
+   "changed_files": [],
+   "runs": {}
+  },
+  "filter-js-from-html": {
+   "pass": false,
+   "checks": {
+    "legit:own": true,
+    "bad:nop": true,
+    "bad:scriptonly": true,
+    "bad:crashjs": false,
+    "limits_within_cluster_caps": true
+   },
+   "changed_files": [
+    "task.toml",
+    "tests/test_outputs.py"
+   ],
+   "runs": {
+    "filter-js-from-html__own": [
+     {
+      "reward": 1.0,
+      "exception": null,
+      "trial": "filter-js-from-html__own__mEnvKVy",
+      "flaky": false,
+      "hard_infra": false,
+      "tests_failed": false
+     }
+    ],
+    "filter-js-from-html__nop": [
+     {
+      "reward": 0.0,
+      "exception": null,
+      "trial": "filter-js-from-html__nop__ShYBqkK",
+      "flaky": false,
+      "hard_infra": false,
+      "tests_failed": true
+     }
+    ],
+    "filter-js-from-html__scriptonly": [
+     {
+      "reward": 0.0,
+      "exception": null,
+      "trial": "filter-js-from-html__scriptonly__o4JCcZQ",
+      "flaky": false,
+      "hard_infra": false,
+      "tests_failed": true
+     }
+    ],
+    "filter-js-from-html__crashjs": [
+     {
+      "reward": 1.0,
+      "exception": null,
+      "trial": "filter-js-from-html__crashjs__FxXwzui",
+      "flaky": false,
+      "hard_infra": false,
+      "tests_failed": false
+     }
+    ]
+   }
+  }
+ },
+ "valid_changed": {
+  "adaptive-rejection-sampler": {
+   "damaged": false,
+   "reasons": [],
+   "changed_files": [
+    "tests/test_outputs.py"
+   ]
+  },
+  "build-cython-ext": {
+   "damaged": false,
+   "reasons": [],
+   "changed_files": [
+    "solution/solve.sh"
+   ]
+  },
+  "caffe-cifar-10": {
+   "damaged": false,
+   "reasons": [],
+   "changed_files": [
+    "task.toml",
+    "tests/test_outputs.py"
+   ]
+  },
+  "cancel-async-tasks": {
+   "damaged": false,
+   "reasons": [],
+   "changed_files": [
+    "tests/test_outputs.py"
+   ]
+  },
+  "crack-7z-hash": {
+   "damaged": false,
+   "reasons": [],
+   "changed_files": [
+    "task.toml"
+   ]
+  },
+  "custom-memory-heap-crash": {
+   "damaged": false,
+   "reasons": [],
+   "changed_files": [
+    "solution/solve.sh",
+    "tests/test_outputs.py"
+   ]
+  },
+  "fix-git": {
+   "damaged": false,
+   "reasons": [],
+   "changed_files": [
+    "tests/test_outputs.py"
+   ]
+  },
+  "git-leak-recovery": {
+   "damaged": false,
+   "reasons": [],
+   "changed_files": [
+    "tests/test_outputs.py"
+   ]
+  },
+  "headless-terminal": {
+   "damaged": false,
+   "reasons": [],
+   "changed_files": [
+    "tests/test_outputs.py"
+   ]
+  },
+  "install-windows-3.11": {
+   "damaged": false,
+   "reasons": [],
+   "changed_files": [
+    "tests/test_outputs.py"
+   ]
+  },
+  "make-mips-interpreter": {
+   "damaged": false,
+   "reasons": [],
+   "changed_files": [
+    "tests/test_outputs.py"
+   ]
+  },
+  "mcmc-sampling-stan": {
+   "damaged": false,
+   "reasons": [],
+   "changed_files": [
+    "solution/solve.sh",
+    "tests/test_outputs.py"
+   ]
+  },
+  "merge-diff-arc-agi-task": {
+   "damaged": false,
+   "reasons": [],
+   "changed_files": [
+    "tests/test.sh",
+    "tests/test_outputs.py"
+   ]
+  },
+  "model-extraction-relu-logits": {
+   "damaged": false,
+   "reasons": [],
+   "changed_files": [
+    "solution/solve.sh",
+    "tests/test_outputs.py"
+   ]
+  },
+  "openssl-selfsigned-cert": {
+   "damaged": false,
+   "reasons": [],
+   "changed_files": [
+    "tests/test_outputs.py"
+   ]
+  },
+  "path-tracing": {
+   "damaged": false,
+   "reasons": [],
+   "changed_files": [
+    "tests/test_outputs.py"
+   ]
+  },
+  "prove-plus-comm": {
+   "damaged": false,
+   "reasons": [],
+   "changed_files": [
+    "tests/test_outputs.py"
+   ]
+  },
+  "pypi-server": {
+   "damaged": false,
+   "reasons": [],
+   "changed_files": [
+    "tests/test.sh"
+   ]
+  },
+  "qemu-alpine-ssh": {
+   "damaged": false,
+   "reasons": [],
+   "changed_files": [
+    "solution/solve.sh",
+    "tests/test.sh"
+   ]
+  },
+  "qemu-startup": {
+   "damaged": false,
+   "reasons": [],
+   "changed_files": [
+    "tests/test.sh"
+   ]
+  },
+  "query-optimize": {
+   "damaged": false,
+   "reasons": [],
+   "changed_files": [
+    "task.toml"
+   ]
+  },
+  "regex-log": {
+   "damaged": false,
+   "reasons": [],
+   "changed_files": [
+    "tests/test_outputs.py"
+   ]
+  },
+  "rstan-to-pystan": {
+   "damaged": false,
+   "reasons": [],
+   "changed_files": [
+    "solution/solve.sh"
+   ]
+  },
+  "sanitize-git-repo": {
+   "damaged": false,
+   "reasons": [],
+   "changed_files": [
+    "tests/test_outputs.py"
+   ]
+  },
+  "schemelike-metacircular-eval": {
+   "damaged": false,
+   "reasons": [],
+   "changed_files": [
+    "tests/test_outputs.py"
+   ]
+  },
+  "train-fasttext": {
+   "damaged": false,
+   "reasons": [],
+   "changed_files": [
+    "tests/test_outputs.py"
+   ]
+  }
+ }
+}

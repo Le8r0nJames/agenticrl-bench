@@ -1,0 +1,1 @@
+- [Shell harness quirks](shell-harness-quirks.md) — pgrep/pkill self-match, blocked `sleep`, 10-minute foreground cut; patterns for supervising long jobs

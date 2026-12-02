@@ -1,0 +1,59 @@
+{
+ "source": "release rollouts-fable52-raw, asset fablev0__monitoring-diagnosis_recovery-rollout-fidelity-gate__ccf__a2.tar.zst, jobs/fablev0-ccf-diagnosis_recovery-rollout-fidelity-gate-a2",
+ "note": "files left out of git (size/binary/account); full copies are in the release asset",
+ "gzipped_text_files": [
+  "monitoring-diagnosis_recovery-ro__N3kK9qQ/agent/claude-code.txt",
+  "monitoring-diagnosis_recovery-ro__N3kK9qQ/agent/sessions/projects/-app/b636943f-c164-45bd-927d-9ce628a91959.jsonl",
+  "monitoring-diagnosis_recovery-ro__N3kK9qQ/agent/sessions/projects/-app/b636943f-c164-45bd-927d-9ce628a91959/subagents/agent-a38b3e44bf98602a7.jsonl",
+  "monitoring-diagnosis_recovery-ro__N3kK9qQ/agent/sessions/projects/-app/b636943f-c164-45bd-927d-9ce628a91959/subagents/agent-a87017c5abc18b285.jsonl",
+  "monitoring-diagnosis_recovery-ro__N3kK9qQ/agent/sessions/projects/-app/b636943f-c164-45bd-927d-9ce628a91959/subagents/agent-ad9953fa047f1b78b.jsonl",
+  "monitoring-diagnosis_recovery-ro__N3kK9qQ/agent/trajectory.json"
+ ],
+ "excluded": [
+  {
+   "path": "monitoring-diagnosis_recovery-ro__N3kK9qQ/agent/sessions/.claude.json",
+   "bytes": 850,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "monitoring-diagnosis_recovery-ro__N3kK9qQ/agent/sessions/.last-cleanup",
+   "bytes": 24,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "monitoring-diagnosis_recovery-ro__N3kK9qQ/agent/sessions/backups/",
+   "bytes": 84,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "monitoring-diagnosis_recovery-ro__N3kK9qQ/agent/sessions/plugins/",
+   "bytes": 92,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "monitoring-diagnosis_recovery-ro__N3kK9qQ/agent/sessions/policy-limits.json",
+   "bytes": 914,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "monitoring-diagnosis_recovery-ro__N3kK9qQ/agent/sessions/policy-limits.json.signature.json",
+   "bytes": 2999,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "monitoring-diagnosis_recovery-ro__N3kK9qQ/agent/sessions/policy-limits.json.stamp.json",
+   "bytes": 223,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "monitoring-diagnosis_recovery-ro__N3kK9qQ/agent/sessions/remote-settings.json",
+   "bytes": 2,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "monitoring-diagnosis_recovery-ro__N3kK9qQ/agent/sessions/remote-settings.json.synced-at",
+   "bytes": 13,
+   "reason": "agent account/session data"
+  }
+ ]
+}

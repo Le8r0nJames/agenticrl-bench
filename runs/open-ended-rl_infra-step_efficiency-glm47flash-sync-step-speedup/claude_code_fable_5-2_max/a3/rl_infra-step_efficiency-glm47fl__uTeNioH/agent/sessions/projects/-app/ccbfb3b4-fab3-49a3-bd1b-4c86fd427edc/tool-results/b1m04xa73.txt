@@ -1,0 +1,507 @@
+sglang/srt/model_executor/model_runner.py:214:from sglang.srt.state_capturer.routed_experts import (
+sglang/srt/model_executor/model_runner.py:216:    disable_routed_experts_capture_for_draft,
+sglang/srt/model_executor/model_runner.py:287:    routed_experts_output: Optional[TopkCaptureOutput] = None
+sglang/srt/model_executor/model_runner.py:667:            disable_routed_experts_capture_for_draft(self.model)
+sglang/srt/model_executor/model_runner.py:933:            self.init_routed_experts_capturer()
+sglang/srt/model_executor/model_runner.py:1134:    def init_routed_experts_capturer(self):
+sglang/srt/model_executor/model_runner.py:1790:            output.routed_experts_output = experts_capturer.on_forward_end(
+sglang/srt/model_executor/model_runner_components/moe_ep_setup.py:31:    num_routed_experts = None
+sglang/srt/model_executor/model_runner_components/moe_ep_setup.py:37:        if num_routed_experts is None:
+sglang/srt/model_executor/model_runner_components/moe_ep_setup.py:38:            num_routed_experts = getattr(
+sglang/srt/model_executor/model_runner_components/moe_ep_setup.py:39:                model_config.hf_config, "n_routed_experts", None
+sglang/srt/model_executor/model_runner_components/moe_ep_setup.py:41:            if num_routed_experts is None:
+sglang/srt/model_executor/model_runner_components/moe_ep_setup.py:42:                raise ValueError("Waterfill requires model config n_routed_experts.")
+sglang/srt/model_executor/model_runner_components/moe_ep_setup.py:50:        num_physical_routed_experts = (
+sglang/srt/model_executor/model_runner_components/moe_ep_setup.py:51:            num_routed_experts + get_exec().moe.ep_num_redundant_experts
+sglang/srt/model_executor/model_runner_components/moe_ep_setup.py:58:            num_routed_experts=num_physical_routed_experts,
+sglang/srt/eplb/eplb_manager.py:242:            list(self._get_model().routed_experts_weights_of_layer.keys())
+sglang/srt/eplb/eplb_manager.py:312:        model.routed_experts_weights_of_layer,
+sglang/srt/eplb/expert_location_updater.py:44:        routed_experts_weights_of_layer: Dict[int, List[torch.Tensor]],
+sglang/srt/eplb/expert_location_updater.py:66:            routed_experts_weights_of_layer=routed_experts_weights_of_layer,
+sglang/srt/eplb/expert_location_updater.py:90:    routed_experts_weights_of_layer: Dict[int, List[torch.Tensor]],
+sglang/srt/eplb/expert_location_updater.py:105:    routed_experts_weights_of_layer = {
+sglang/srt/eplb/expert_location_updater.py:106:        k: [x for x in v] for k, v in routed_experts_weights_of_layer.items()
+sglang/srt/eplb/expert_location_updater.py:114:        routed_experts_weights_of_layer[layer_id].append(canary_tensor)
+sglang/srt/eplb/expert_location_updater.py:117:        routed_experts_weights_of_layer=routed_experts_weights_of_layer,
+sglang/srt/eplb/expert_location_updater.py:128:        actual_value = routed_experts_weights_of_layer[layer_id][-1].cpu()
+sglang/srt/eplb/expert_location_updater.py:139:    routed_experts_weights_of_layer: Dict[int, List[torch.Tensor]],
+sglang/srt/eplb/expert_location_updater.py:149:        routed_experts_weights_of_layer[update_layer_ids[0]]
+sglang/srt/eplb/expert_location_updater.py:161:            routed_experts_weights=routed_experts_weights_of_layer[layer_id],
+sglang/srt/eplb/expert_location_updater.py:186:    routed_experts_weights: List[torch.Tensor],
+sglang/srt/eplb/expert_location_updater.py:200:        for tensor in routed_experts_weights
+sglang/srt/eplb/expert_location_updater.py:201:    ), f"{num_local_physical_experts=} {[x.shape for x in routed_experts_weights]=}"
+sglang/srt/eplb/expert_location_updater.py:208:            f"{[x.shape for x in routed_experts_weights]=} "
+sglang/srt/eplb/expert_location_updater.py:221:    num_tensors = len(routed_experts_weights)
+sglang/srt/eplb/expert_location_updater.py:233:        # List[Tuple[temp_buffers_expert_location, routed_experts_weights_expert_location]]
+sglang/srt/eplb/expert_location_updater.py:278:                        _get_tensor(routed_experts_weights, i, src_expert_location)
+sglang/srt/eplb/expert_location_updater.py:406:                            routed_experts_weights, i, src_expert_location
+sglang/srt/eplb/expert_location_updater.py:510:            routed_experts_weights_expert_location,
+sglang/srt/eplb/expert_location_updater.py:514:                    routed_experts_weights, i, routed_experts_weights_expert_location
+sglang/srt/session/session_controller.py:318:            return_routed_experts=req.return_routed_experts,
+sglang/srt/session/session_controller.py:319:            routed_experts_start_len=req.routed_experts_start_len,
+sglang/srt/elastic_ep/expert_backup_client.py:106:            self.model_config.hf_config.n_routed_experts
+sglang/srt/elastic_ep/expert_backup_manager.py:55:        self.expert_num = self.model_config.hf_config.n_routed_experts
+sglang/srt/speculative/uno_worker_v2.py:613:            routed_experts_output=eagle_result.routed_experts_output,
+sglang/srt/speculative/uno_worker_v2.py:766:            routed_experts_output=verify_result.routed_experts_output,
+sglang/srt/speculative/dflash_worker_v2.py:2897:            routed_experts_output=target_out.routed_experts_output,
+sglang/srt/speculative/eagle_worker_common.py:672:        routed_experts_output=forward_batch_output.routed_experts_output,
+sglang/srt/managers/scheduler.py:336:from sglang.srt.state_capturer.routed_experts import destroy_global_experts_capturer
+sglang/srt/managers/scheduler.py:2798:                return_routed_experts=recv_req.return_routed_experts,
+sglang/srt/managers/scheduler.py:2799:                routed_experts_start_len=recv_req.routed_experts_start_len,
+sglang/srt/managers/scheduler.py:3091:        if recv_req.return_routed_experts:
+sglang/srt/managers/scheduler.py:3093:            if recv_req.routed_experts_start_len < 0:
+sglang/srt/managers/scheduler.py:3095:                    f"{recv_req.routed_experts_start_len=} is lower than 0. "
+sglang/srt/managers/scheduler.py:3096:                    "Please use a non-negative routed_experts_start_len."
+sglang/srt/managers/scheduler.py:3099:            if recv_req.routed_experts_start_len > len(req.origin_input_ids):
+sglang/srt/managers/scheduler.py:3101:                    f"{recv_req.routed_experts_start_len=} is higher than the "
+sglang/srt/managers/scheduler.py:3103:                    f"use a smaller routed_experts_start_len."
+sglang/srt/managers/scheduler.py:3107:                req.routed_experts_start_len = 0
+sglang/srt/managers/configure_logging.py:49:            "(e.g. 'routed_experts,hidden_states'). Pass an empty string to "
+sglang/srt/managers/io_struct.py:261:    return_routed_experts: bool = False
+sglang/srt/managers/io_struct.py:263:    # `[routed_experts_start_len, seqlen - 1)`. Must be in [0, prompt_tokens].
+sglang/srt/managers/io_struct.py:265:    routed_experts_start_len: int = 0
+sglang/srt/managers/io_struct.py:980:            return_routed_experts=self.return_routed_experts,
+sglang/srt/managers/io_struct.py:981:            routed_experts_start_len=self.routed_experts_start_len,
+sglang/srt/managers/io_struct.py:1075:    return_routed_experts: bool = False
+sglang/srt/managers/io_struct.py:1076:    # See GenerateReqInput.routed_experts_start_len.
+sglang/srt/managers/io_struct.py:1077:    routed_experts_start_len: int = 0
+sglang/srt/managers/io_struct.py:1573:    routed_experts: Optional[List[Optional[torch.Tensor]]]
+sglang/srt/managers/io_struct.py:1670:    # see BatchTokenIDOutput.routed_experts.
+sglang/srt/managers/io_struct.py:1671:    routed_experts: Optional[List[Optional[str]]]
+sglang/srt/managers/tokenizer_manager.py:710:            "routed_experts",
+sglang/srt/managers/tokenizer_manager.py:1542:                return_routed_experts=obj.return_routed_experts,
+sglang/srt/managers/tokenizer_manager.py:1543:                routed_experts_start_len=obj.routed_experts_start_len,
+sglang/srt/managers/tokenizer_manager.py:2560:            if getattr(recv_obj, "routed_experts", None):
+sglang/srt/managers/tokenizer_manager.py:2561:                val = recv_obj.routed_experts[i]
+sglang/srt/managers/tokenizer_manager.py:2567:                    meta_info["routed_experts"] = val
+sglang/srt/managers/utils.py:132:    routed_experts_output: Optional[TopkCaptureOutput] = None
+sglang/srt/managers/utils.py:208:            self.routed_experts_output,
+sglang/srt/managers/detokenizer_manager.py:459:        routed_experts = self._b64_encode_per_request(recv_obj.routed_experts)
+sglang/srt/managers/detokenizer_manager.py:499:            routed_experts=routed_experts,
+sglang/srt/managers/multi_tokenizer_mixin.py:253:            routed_experts=_extract_field_by_index(
+sglang/srt/managers/multi_tokenizer_mixin.py:254:                output, "routed_experts", i, check_length=False
+sglang/srt/managers/multi_tokenizer_mixin.py:372:            routed_experts=_extract_field_by_index(
+sglang/srt/managers/multi_tokenizer_mixin.py:373:                output, "routed_experts", i, check_length=False
+sglang/srt/managers/tp_worker.py:601:                routed_experts_output=out.routed_experts_output,
+sglang/srt/managers/schedule_batch.py:1025:        return_routed_experts: bool = False,
+sglang/srt/managers/schedule_batch.py:1026:        routed_experts_start_len: int = 0,
+sglang/srt/managers/schedule_batch.py:1285:        self.return_routed_experts = return_routed_experts
+sglang/srt/managers/schedule_batch.py:1286:        self.routed_experts_start_len = routed_experts_start_len
+sglang/srt/managers/schedule_batch.py:1287:        self.routed_experts: Optional[torch.Tensor] = (
+sglang/srt/managers/schedule_batch.py:1967:        self.routed_experts = None
+sglang/srt/managers/scheduler_components/batch_result_processor.py:53:from sglang.srt.state_capturer.routed_experts import get_global_experts_capturer
+sglang/srt/managers/scheduler_components/batch_result_processor.py:135:    def _maybe_collect_routed_experts(self, req: Req):
+sglang/srt/managers/scheduler_components/batch_result_processor.py:138:        Returns immediately if `return_routed_experts` was not set on the
+sglang/srt/managers/scheduler_components/batch_result_processor.py:148:        if not req.return_routed_experts:
+sglang/srt/managers/scheduler_components/batch_result_processor.py:153:        start_len = req.routed_experts_start_len
+sglang/srt/managers/scheduler_components/batch_result_processor.py:155:        req.routed_experts = capturer.get_topk(
+sglang/srt/managers/scheduler_components/batch_result_processor.py:164:            req.routed_experts is not None
+sglang/srt/managers/scheduler_components/batch_result_processor.py:165:            and req.routed_experts.shape[0] != expected_rows
+sglang/srt/managers/scheduler_components/batch_result_processor.py:168:                "routed_experts row-count mismatch for req %s: got %d, expected %d "
+sglang/srt/managers/scheduler_components/batch_result_processor.py:172:                req.routed_experts.shape[0],
+sglang/srt/managers/scheduler_components/batch_result_processor.py:177:                req.routed_experts_start_len,
+sglang/srt/managers/scheduler_components/batch_result_processor.py:272:            if result.routed_experts_output is not None:
+sglang/srt/managers/scheduler_components/batch_result_processor.py:273:                result.routed_experts_output.finalize()
+sglang/srt/managers/scheduler_components/batch_result_processor.py:274:                result.routed_experts_output = None
+sglang/srt/managers/scheduler_components/batch_result_processor.py:374:                            self._maybe_collect_routed_experts(req)
+sglang/srt/managers/scheduler_components/batch_result_processor.py:930:        if result.routed_experts_output is not None:
+sglang/srt/managers/scheduler_components/batch_result_processor.py:931:            result.routed_experts_output.finalize()
+sglang/srt/managers/scheduler_components/batch_result_processor.py:932:            result.routed_experts_output = None
+sglang/srt/managers/scheduler_components/batch_result_processor.py:1332:            self._maybe_collect_routed_experts(req)
+sglang/srt/managers/scheduler_components/output_streamer.py:156:        return_routed_experts = any(
+sglang/srt/managers/scheduler_components/output_streamer.py:157:            req.return_routed_experts for req in reqs if req is not skip_req
+sglang/srt/managers/scheduler_components/output_streamer.py:169:            return_routed_experts=return_routed_experts,
+sglang/srt/managers/scheduler_components/output_streamer.py:321:    return_routed_experts: bool
+sglang/srt/managers/scheduler_components/output_streamer.py:360:    routed_experts: Optional[list] = None
+sglang/srt/managers/scheduler_components/output_streamer.py:392:        if self.return_routed_experts:
+sglang/srt/managers/scheduler_components/output_streamer.py:393:            self.routed_experts = []
+sglang/srt/managers/scheduler_components/output_streamer.py:652:        if self.return_routed_experts:
+sglang/srt/managers/scheduler_components/output_streamer.py:653:            self.routed_experts.append(
+sglang/srt/managers/scheduler_components/output_streamer.py:654:                req.routed_experts if req.return_routed_experts else None
+sglang/srt/managers/scheduler_components/output_streamer.py:752:            routed_experts=self.routed_experts,
+sglang/srt/state_capturer/routed_experts.py:49:        if not get_exec().features.enable_return_routed_experts:
+sglang/srt/state_capturer/routed_experts.py:90:            name="routed_experts",
+sglang/srt/state_capturer/routed_experts.py:153:def extract_routed_experts_from_meta_info(data):
+sglang/srt/state_capturer/routed_experts.py:156:    # See detokenizer_manager::_extract_routed_experts
+sglang/srt/state_capturer/routed_experts.py:157:    routed_experts_base64 = data["meta_info"].get("routed_experts", None)
+sglang/srt/state_capturer/routed_experts.py:158:    routed_experts = np.frombuffer(
+sglang/srt/state_capturer/routed_experts.py:159:        pybase64.b64decode(routed_experts_base64.encode("utf-8")), dtype=np.int32
+sglang/srt/state_capturer/routed_experts.py:161:    return routed_experts
+sglang/srt/state_capturer/routed_experts.py:164:def disable_routed_experts_capture_for_draft(model: Any) -> None:
+sglang/srt/state_capturer/routed_experts.py:177:            module.topk_config.allow_routed_experts_capture = False
+sglang/srt/state_capturer/indexer_topk.py:81:    # Mirrors extract_routed_experts_from_meta_info: indices are returned as
+sglang/srt/beam_search/coordinator.py:156:        if recv_req.return_sampling_mask or recv_req.return_routed_experts:
+sglang/srt/hardware_backend/npu/moe/topk.py:10:    capture_routed_experts_if_allowed,
+sglang/srt/hardware_backend/npu/moe/topk.py:115:    capture_routed_experts_if_allowed(topk_config, layer_id, topk_ids)
+sglang/srt/lora/trtllm_lora_temp/inkling_dense.py:12:    shared_experts, routed_experts, num_tokens: int
+sglang/srt/lora/trtllm_lora_temp/inkling_dense.py:23:        lora_backend = getattr(routed_experts, "lora_backend", None)
+sglang/srt/entrypoints/openai/utils.py:267:def process_routed_experts_from_ret(
+sglang/srt/entrypoints/openai/utils.py:272:    if not getattr(request, "return_routed_experts", False):
+sglang/srt/entrypoints/openai/utils.py:274:    return ret_item["meta_info"].get("routed_experts", None)
+sglang/srt/lora/mem_pool.py:335:            or getattr(cfg, "n_routed_experts", None)
+sglang/srt/entrypoints/engine.py:446:        return_routed_experts: bool = False,
+sglang/srt/entrypoints/engine.py:447:        routed_experts_start_len: int = 0,
+sglang/srt/entrypoints/engine.py:491:            return_routed_experts=return_routed_experts,
+sglang/srt/entrypoints/engine.py:492:            routed_experts_start_len=routed_experts_start_len,
+sglang/srt/entrypoints/engine.py:561:        return_routed_experts: bool = False,
+sglang/srt/entrypoints/engine.py:562:        routed_experts_start_len: int = 0,
+sglang/srt/entrypoints/engine.py:605:            return_routed_experts=return_routed_experts,
+sglang/srt/entrypoints/engine.py:606:            routed_experts_start_len=routed_experts_start_len,
+sglang/srt/entrypoints/openai/serving_completions.py:28:    process_routed_experts_from_ret,
+sglang/srt/entrypoints/openai/serving_completions.py:131:            return_routed_experts=request.return_routed_experts,
+sglang/srt/entrypoints/openai/serving_completions.py:132:            routed_experts_start_len=request.routed_experts_start_len,
+sglang/srt/entrypoints/openai/serving_completions.py:243:        routed_experts = {}
+sglang/srt/entrypoints/openai/serving_completions.py:269:                routed_experts[index] = content["meta_info"].get("routed_experts", None)
+sglang/srt/entrypoints/openai/serving_completions.py:427:            if request.return_routed_experts and routed_experts:
+sglang/srt/entrypoints/openai/serving_completions.py:429:                    (v for v in routed_experts.values() if v is not None), None
+sglang/srt/entrypoints/openai/serving_completions.py:469:                        routed_experts=sglext_routed,
+sglang/srt/entrypoints/openai/serving_completions.py:548:        routed_experts = process_routed_experts_from_ret(first_ret, request)
+sglang/srt/entrypoints/openai/serving_completions.py:565:        if routed_experts or cached_tokens_details or spec_tokens_details:
+sglang/srt/entrypoints/openai/serving_completions.py:567:                routed_experts=routed_experts,
+sglang/srt/entrypoints/openai/serving_chat.py:83:    process_routed_experts_from_ret,
+sglang/srt/entrypoints/openai/serving_chat.py:1266:            return_routed_experts=request.return_routed_experts,
+sglang/srt/entrypoints/openai/serving_chat.py:1267:            routed_experts_start_len=request.routed_experts_start_len,
+sglang/srt/entrypoints/openai/serving_chat.py:1931:        routed_experts = {}
+sglang/srt/entrypoints/openai/serving_chat.py:1972:                routed_experts[index] = content["meta_info"].get("routed_experts", None)
+sglang/srt/entrypoints/openai/serving_chat.py:2119:            if request.return_routed_experts and routed_experts:
+sglang/srt/entrypoints/openai/serving_chat.py:2121:                    (v for v in routed_experts.values() if v is not None), None
+sglang/srt/entrypoints/openai/serving_chat.py:2158:                routed_experts=sglext_routed,
+sglang/srt/entrypoints/openai/serving_chat.py:2288:        routed_experts = (
+sglang/srt/entrypoints/openai/serving_chat.py:2291:            else process_routed_experts_from_ret(first_ret, request)
+sglang/srt/entrypoints/openai/serving_chat.py:2316:            routed_experts
+sglang/srt/entrypoints/openai/serving_chat.py:2323:                routed_experts=routed_experts,
+sglang/srt/entrypoints/openai/protocol.py:359:    return_routed_experts: bool = False
+sglang/srt/entrypoints/openai/protocol.py:360:    routed_experts_start_len: int = 0
+sglang/srt/entrypoints/openai/protocol.py:445:    routed_experts: Optional[str] = None
+sglang/srt/entrypoints/openai/protocol.py:888:    return_routed_experts: bool = False
+sglang/srt/entrypoints/openai/protocol.py:889:    routed_experts_start_len: int = 0
+sglang/srt/arg_groups/field_order.py:493:    "enable_return_routed_experts",
+sglang/srt/arg_groups/fields/exec_.py:85:    enable_return_routed_experts: A[
+sglang/srt/configs/unlimited_ocr.py:500:        n_routed_experts=None,
+sglang/srt/configs/unlimited_ocr.py:544:        self.n_routed_experts = n_routed_experts
+sglang/srt/configs/gigachat35.py:56:        n_routed_experts: int = 64,
+sglang/srt/configs/gigachat35.py:112:        self.n_routed_experts = n_routed_experts
+sglang/srt/configs/laguna.py:232:        # `n_routed_experts` / `n_shared_experts` / `first_k_dense_replace`,
+sglang/srt/configs/laguna.py:233:        # `elastic_ep/expert_backup_*` reads `n_routed_experts`. The
+sglang/srt/configs/laguna.py:237:        self.n_routed_experts = num_experts
+sglang/srt/configs/inkling.py:55:        n_routed_experts: int = 0,
+sglang/srt/configs/inkling.py:170:        self.n_routed_experts = n_routed_experts
+sglang/srt/configs/inkling.py:171:        self.num_experts = n_routed_experts
+sglang/srt/configs/model_config.py:574:        routed_experts_quant_method = quantization_config.get(
+sglang/srt/configs/model_config.py:575:            "routed_experts_quant_method"
+sglang/srt/configs/model_config.py:577:        self.is_fp4_experts: bool = routed_experts_quant_method == "mxfp4"
+sglang/srt/configs/model_config.py:591:        if is_deepseek_v4(self.hf_config) and routed_experts_quant_method is None:
+sglang/srt/configs/hy_v4.py:7:    attribute_map = {"num_local_experts": "n_routed_experts"}
+sglang/srt/configs/hy_v4.py:21:        n_routed_experts=256,
+sglang/srt/configs/hy_v4.py:62:        self.n_routed_experts = n_routed_experts
+sglang/srt/configs/longcat_flash.py:29:        n_routed_experts=512,
+sglang/srt/configs/longcat_flash.py:95:        self.n_routed_experts = n_routed_experts
+sglang/srt/configs/nemotron_h.py:290:        n_routed_experts=8,
+sglang/srt/configs/nemotron_h.py:375:        self.n_routed_experts = n_routed_experts
+sglang/srt/configs/nemotron_h.py:519:    def max_n_routed_experts(self) -> int:
+sglang/srt/configs/nemotron_h.py:520:        return self.n_routed_experts
+sglang/srt/configs/nemotron_h.py:551:    def max_n_routed_experts(self) -> int:
+sglang/srt/configs/nemotron_h.py:552:        block_n_routed_experts = [
+sglang/srt/configs/nemotron_h.py:553:            block["n_routed_experts"]
+sglang/srt/configs/nemotron_h.py:557:        max_experts = max(block_n_routed_experts)
+sglang/srt/configs/glm5_next.py:33:    "n_routed_experts",
+sglang/srt/configs/glm5_next.py:107:        n_routed_experts: Optional[int] = 288,
+sglang/srt/configs/glm5_next.py:168:        self.n_routed_experts = n_routed_experts
+sglang/srt/configs/kimi_linear.py:95:        self.n_routed_experts = self.num_experts = num_experts
+sglang/srt/configs/dots3.py:71:        n_routed_experts=128,
+sglang/srt/configs/dots3.py:147:        self.n_routed_experts = n_routed_experts
+sglang/srt/configs/deepseekvl2.py:564:        n_routed_experts=None,
+sglang/srt/configs/deepseekvl2.py:607:        self.n_routed_experts = n_routed_experts
+sglang/srt/configs/deepseek_ocr.py:815:        n_routed_experts=None,
+sglang/srt/configs/deepseek_ocr.py:858:        self.n_routed_experts = n_routed_experts
+sglang/srt/configs/deepseek_v4.py:69:    n_routed_experts: int = 256
+sglang/srt/layers/rocm_linear_utils.py:35:    n_routed_experts: int, num_moe_layers: int, allocate_size: int, embedding_dim: int
+sglang/srt/layers/rocm_linear_utils.py:37:    if embedding_dim != 7168 or n_routed_experts != 256:
+sglang/srt/layers/rocm_linear_utils.py:40:    per_layer_size = 256 * (allocate_size + n_routed_experts)
+sglang/srt/layers/quantization/modelopt_quant.py:3088:                "run_mega_routed_experts (check the MegaMoE token budget)."
+sglang/srt/layers/moe/mega_moe.py:263:    return run_mega_routed_experts(
+sglang/srt/layers/moe/mega_moe.py:281:def run_mega_routed_experts(
+sglang/srt/layers/moe/hash_topk.py:277:            num_physical_routed_experts = (
+sglang/srt/layers/moe/hash_topk.py:286:                num_physical_routed_experts,
+sglang/srt/layers/moe/fused_moe_triton/layer.py:575:    def num_global_routed_experts(self) -> int:
+sglang/srt/layers/moe/fused_moe_triton/layer.py:595:        self.dispatcher.num_local_routed_experts = self._num_local_routed
+sglang/srt/layers/moe/fused_moe_triton/layer.py:1550:                    topk_output.topk_config.allow_routed_experts_capture,
+sglang/srt/layers/moe/fused_moe_triton/layer.py:1841:    allow_routed_experts_capture: bool,
+sglang/srt/layers/moe/fused_moe_triton/layer.py:1852:            allow_routed_experts_capture=allow_routed_experts_capture,
+sglang/srt/layers/moe/waterfill.py:36:    num_routed_experts: int,
+sglang/srt/layers/moe/waterfill.py:45:    old_epr = num_routed_experts // world_size
+sglang/srt/layers/moe/waterfill.py:76:        num_routed_experts: int,
+sglang/srt/layers/moe/waterfill.py:82:        self.num_routed_experts = num_routed_experts
+sglang/srt/layers/moe/waterfill.py:86:        self.old_experts_per_rank = num_routed_experts // world_size
+sglang/srt/layers/moe/waterfill.py:222:                self.num_routed_experts,
+sglang/srt/layers/moe/waterfill.py:232:            self.num_routed_experts,
+sglang/srt/layers/moe/waterfill.py:259:            self.num_routed_experts,
+sglang/srt/layers/moe/topk.py:107:from sglang.srt.state_capturer.routed_experts import get_global_experts_capturer
+sglang/srt/layers/moe/topk.py:269:    allow_routed_experts_capture: bool = True
+sglang/srt/layers/moe/topk.py:568:        allow_routed_experts_capture: bool = True,
+sglang/srt/layers/moe/topk.py:611:            allow_routed_experts_capture=allow_routed_experts_capture,
+sglang/srt/layers/moe/topk.py:880:        n_routed_experts = <redacted>[-1]
+sglang/srt/layers/moe/topk.py:883:            -1, n_routed_experts
+sglang/srt/layers/moe/topk.py:2136:    num_physical_routed_experts: int,
+sglang/srt/layers/moe/topk.py:2157:    num_local_routed = num_physical_routed_experts // ep_size
+sglang/srt/layers/moe/topk.py:2209:def capture_routed_experts_if_allowed(
+sglang/srt/layers/moe/topk.py:2224:    if not topk_config.allow_routed_experts_capture:
+sglang/srt/layers/moe/topk.py:2255:    capture_routed_experts_if_allowed(
+sglang/srt/layers/moe/topk.py:2383:        num_physical_routed_experts = (
+sglang/srt/layers/moe/topk.py:2390:        num_local_routed = num_physical_routed_experts // ep_size
+sglang/srt/layers/moe/topk.py:2434:        num_physical_routed_experts = (
+sglang/srt/layers/moe/topk.py:2443:            num_physical_routed_experts,
+sglang/srt/layers/moe/topk.py:2806:    capture_routed_experts_if_allowed(topk_config, layer_id, topk_ids)
+sglang/srt/layers/moe/token_dispatcher/standard.py:125:        self.num_local_routed_experts = (
+sglang/srt/layers/moe/token_dispatcher/standard.py:195:                    self.moe_ep_rank * self.num_local_routed_experts : (
+sglang/srt/layers/moe/token_dispatcher/standard.py:198:                    * self.num_local_routed_experts
+sglang/srt/layers/moe/token_dispatcher/standard.py:200:                    0, self.num_local_routed_experts, dtype=torch.int32, device=device
+sglang/srt/layers/moe/token_dispatcher/standard.py:206:                            self.num_local_routed_experts,
+sglang/srt/layers/moe/token_dispatcher/standard.py:207:                            self.num_local_routed_experts
+sglang/srt/layers/moe/dwdp/dwdp_manager.py:56:        expert_counts = {e.num_global_routed_experts for _, e in moe_layers}
+sglang/srt/layers/moe/dwdp/dwdp_manager.py:65:                f"DWDP requires num_routed_experts ({num_routed}) to be divisible "
+sglang/srt/layers/moe/dwdp/dwdp_manager.py:69:            num_routed_experts=num_routed,
+sglang/srt/layers/moe/dwdp/dwdp_manager.py:74:            f"DWDP layout: {self.layout.num_routed_experts} experts, "
+sglang/srt/layers/moe/dwdp/dwdp_manager.py:84:            local_params, self.layout.num_routed_experts
+sglang/srt/layers/moe/dwdp/dwdp_manager.py:197:        num_total = self.layout.num_routed_experts
+sglang/srt/layers/moe/dwdp/layout.py:22:        num_routed_experts: int,
+sglang/srt/layers/moe/dwdp/layout.py:26:        self.num_routed_experts = num_routed_experts
+sglang/srt/layers/moe/dwdp/layout.py:30:        num_experts_per_worker = num_routed_experts // dwdp_size
+sglang/srt/layers/moe/dwdp/layout.py:34:            (num_routed_experts - num_experts_per_worker) / (dwdp_size - 1)
+sglang/srt/layers/moe/dwdp/layout.py:38:            num_routed_experts - num_experts_per_worker,
+sglang/srt/layers/moe/dwdp/layout.py:46:            num_experts_total=num_routed_experts,
+sglang/srt/layers/moe/dwdp/layout.py:276:    num_routed_experts: int,
+sglang/srt/layers/moe/dwdp/layout.py:282:            num_experts=num_routed_experts,
+sglang/srt/layers/moe/dwdp/layout.py:284:            full_shape=(num_routed_experts,) + chunk_shape[1:],
+sglang/srt/models/gigachat35.py:461:            self.config.n_routed_experts is not None
+sglang/srt/models/sarvam_moe.py:1374:        if not hasattr(self, "routed_experts_weights_of_layer"):
+sglang/srt/models/sarvam_moe.py:1375:            self.routed_experts_weights_of_layer = {
+sglang/srt/models/xverse_moe.py:105:        self.n_routed_experts = config.num_experts
+sglang/srt/models/xverse_moe.py:107:        if self.tp_size > self.n_routed_experts:
+sglang/srt/models/xverse_moe.py:110:                f"the number of experts {self.n_routed_experts}."
+sglang/srt/models/xverse_moe.py:123:                for i in range(self.n_routed_experts)
+sglang/srt/models/xverse_moe.py:131:            self.n_routed_experts,
+sglang/srt/models/glm4_moe_lite.py:158:                (config.n_routed_experts, config.hidden_size), dtype=torch.float32
+sglang/srt/models/glm4_moe_lite.py:162:            torch.empty((config.n_routed_experts), dtype=torch.float32)
+sglang/srt/models/glm4_moe_lite.py:192:        if self.tp_size > config.n_routed_experts:
+sglang/srt/models/glm4_moe_lite.py:195:                f"the number of experts {config.n_routed_experts}."
+sglang/srt/models/glm4_moe_lite.py:209:            num_experts=config.n_routed_experts
+sglang/srt/models/glm4_moe_lite.py:280:                config.n_routed_experts + get_exec().moe.ep_num_redundant_experts
+sglang/srt/models/glm4_moe_lite.py:623:            self.config.n_routed_experts is not None
+sglang/srt/models/glm4_moe_lite.py:871:        self._routed_experts_weights_of_layer = LazyValue(
+sglang/srt/models/glm4_moe_lite.py:904:            num_experts=config.n_routed_experts + self.num_fused_shared_experts,
+sglang/srt/models/glm4_moe_lite.py:908:    def routed_experts_weights_of_layer(self):
+sglang/srt/models/glm4_moe_lite.py:909:        return self._routed_experts_weights_of_layer.value
+sglang/srt/models/glm4_moe_lite.py:986:            num_logical_experts=config.n_routed_experts,
+sglang/srt/models/glm4_moe_lite.py:1024:                f"mlp.experts.{self.config.n_routed_experts}",
+sglang/srt/models/glm4_moe_lite.py:1078:                        name = f"model.layers.{layer_id}.mlp.experts.{self.config.n_routed_experts}.{suffix}"
+sglang/srt/models/glm4_moe_lite.py:1089:            num_experts=self.config.n_routed_experts + self.num_fused_shared_experts,
+sglang/srt/models/glm4_moe_nextn.py:168:            num_experts=self.config.n_routed_experts + self.num_fused_shared_experts,
+sglang/srt/models/qwen2_moe.py:646:            run_mega_routed_experts,
+sglang/srt/models/qwen2_moe.py:689:        final_hidden_states = run_mega_routed_experts(
+sglang/srt/models/bailing_moe.py:1084:            self.routed_experts_weights_of_layer = {
+sglang/srt/models/transformers.py:1152:            ("num_local_experts", "num_experts", "n_routed_experts"),
+sglang/srt/models/transformers.py:1164:    def routed_experts_weights_of_layer(self) -> dict[int, list[torch.Tensor]]:
+sglang/srt/models/transformers.py:1200:            ("num_local_experts", "num_experts", "n_routed_experts"),
+sglang/srt/models/gpt_oss.py:784:        self._routed_experts_weights_of_layer = LazyValue(
+sglang/srt/models/gpt_oss.py:793:    def routed_experts_weights_of_layer(self):
+sglang/srt/models/gpt_oss.py:794:        return self._routed_experts_weights_of_layer.value
+sglang/srt/models/qwen3_next.py:1018:        self._routed_experts_weights_of_layer = LazyValue(
+sglang/srt/models/qwen3_next.py:1027:    def routed_experts_weights_of_layer(self):
+sglang/srt/models/qwen3_next.py:1028:        return self._routed_experts_weights_of_layer.value
+sglang/srt/models/qwen3_5.py:2789:        self._routed_experts_weights_of_layer = LazyValue(
+sglang/srt/models/qwen3_5.py:2800:    def routed_experts_weights_of_layer(self):
+sglang/srt/models/qwen3_5.py:2801:        return self._routed_experts_weights_of_layer.value
+sglang/srt/models/kimi_vl.py:237:        if getattr(config, "n_routed_experts", None):
+sglang/srt/models/kimi_vl.py:244:                num_experts=config.n_routed_experts,
+sglang/srt/models/afmoe.py:164:        self.n_routed_experts = getattr(config, "num_experts", None)
+sglang/srt/models/afmoe.py:165:        if self.n_routed_experts is None:
+sglang/srt/models/afmoe.py:168:        if self.tp_size > self.n_routed_experts:
+sglang/srt/models/afmoe.py:171:                f"the number of experts {self.n_routed_experts}."
+sglang/srt/models/afmoe.py:184:            self.n_routed_experts,
+sglang/srt/models/afmoe.py:191:            torch.zeros(self.n_routed_experts, dtype=torch.float32),
+sglang/srt/models/afmoe.py:205:                for idx in range(self.n_routed_experts)
+sglang/srt/models/glm5_next.py:918:            self.config.n_routed_experts is not None
+sglang/srt/models/glm5_next.py:1039:            and config.n_routed_experts == 256
+sglang/srt/models/glm5_next.py:1071:                    config.n_routed_experts,
+sglang/srt/models/glm5_next.py:1273:        self._routed_experts_weights_of_layer = LazyValue(
+sglang/srt/models/glm5_next.py:1314:    def routed_experts_weights_of_layer(self):
+sglang/srt/models/glm5_next.py:1315:        return self._routed_experts_weights_of_layer.value
+sglang/srt/models/glm5_next.py:1377:                or getattr(text_config, "n_routed_experts", None) != 288
+sglang/srt/models/glm5_next.py:1588:            num_experts=self.config.n_routed_experts + self.num_fused_shared_experts,
+sglang/srt/models/glm5_next.py:1641:                    f"mlp.experts.{self.config.n_routed_experts}",
+sglang/srt/models/glm5_next.py:1841:            num_logical_experts=config.n_routed_experts,
+sglang/srt/models/deepseek_v2.py:477:                (config.n_routed_experts, config.hidden_size),
+sglang/srt/models/deepseek_v2.py:497:                (config.n_routed_experts), dtype=correction_bias_dtype
+sglang/srt/models/deepseek_v2.py:507:                torch.empty(config.n_routed_experts, dtype=torch.float32),
+sglang/srt/models/deepseek_v2.py:513:            num_experts=config.n_routed_experts,
+sglang/srt/models/deepseek_v2.py:605:            num_experts_for_moe = config.n_routed_experts + self.moe_ep_size
+sglang/srt/models/deepseek_v2.py:610:                config.n_routed_experts + self.num_fused_shared_experts
+sglang/srt/models/deepseek_v2.py:630:        if self.tp_size > config.n_routed_experts:
+sglang/srt/models/deepseek_v2.py:633:                f"the number of experts {config.n_routed_experts}."
+sglang/srt/models/deepseek_v2.py:684:                num_experts=config.n_routed_experts,
+sglang/srt/models/deepseek_v2.py:859:                config.n_routed_experts + get_exec().moe.ep_num_redundant_experts
+sglang/srt/models/deepseek_v2.py:2713:            self.config.n_routed_experts is not None
+sglang/srt/models/deepseek_v2.py:2939:            and config.n_routed_experts == 256
+sglang/srt/models/deepseek_v2.py:2972:                    config.n_routed_experts,
+sglang/srt/models/deepseek_v2.py:3232:        self._routed_experts_weights_of_layer = LazyValue(
+sglang/srt/models/deepseek_v2.py:3249:                f"mlp.experts.{self.config.n_routed_experts}",
+sglang/srt/models/deepseek_v2.py:3261:    def routed_experts_weights_of_layer(self):
+sglang/srt/models/deepseek_v2.py:3262:        return self._routed_experts_weights_of_layer.value
+sglang/srt/models/deepseek_v2.py:3296:            num_experts=self.config.n_routed_experts + self.num_fused_shared_experts,
+sglang/srt/models/deepseek_v2.py:3304:                    num_experts=self.config.n_routed_experts
+sglang/srt/models/deepseek_v2.py:3343:            # Allow-list of n_routed_experts values that have been validated
+sglang/srt/models/deepseek_v2.py:3351:            or hf_config.n_routed_experts not in (256, 384)
+sglang/srt/models/deepseek_v2.py:3354:                hf_config.n_routed_experts == 384
+sglang/srt/models/deepseek_v2.py:3439:            num_logical_experts=config.n_routed_experts,
+sglang/srt/models/laguna.py:659:        self._routed_experts_weights_of_layer = LazyValue(
+sglang/srt/models/laguna.py:668:    def routed_experts_weights_of_layer(self):
+sglang/srt/models/laguna.py:669:        return self._routed_experts_weights_of_layer.value
+sglang/srt/models/deepseek_v4_dspark.py:598:    n_routed = int(getattr(config, "dspark_n_routed_experts", 0) or 0)
+sglang/srt/models/deepseek_v4_dspark.py:605:        stage_config.n_routed_experts = n_routed
+sglang/srt/models/deepseek_v4_dspark.py:1087:            num_experts=(self.config.n_routed_experts + self.num_fused_shared_experts),
+sglang/srt/models/deepseek_v4_dspark.py:1101:                    f".mlp.experts.{self.config.n_routed_experts}.",
+sglang/srt/models/kimi_k3.py:482:            num_experts=getattr(config, "n_routed_experts", config.num_experts),
+sglang/srt/models/kimi_linear.py:108:            num_experts=config.n_routed_experts,
+sglang/srt/models/deepseek.py:120:        self.n_routed_experts = config.n_routed_experts
+sglang/srt/models/deepseek.py:122:        if self.tp_size > self.n_routed_experts:
+sglang/srt/models/deepseek.py:125:                f"the number of experts {self.n_routed_experts}."
+sglang/srt/models/deepseek.py:142:                for idx in range(self.n_routed_experts)
+sglang/srt/models/deepseek.py:149:            self.n_routed_experts,
+sglang/srt/models/deepseek.py:338:            config.n_routed_experts is not None
+sglang/srt/models/kimi_k25.py:796:    def routed_experts_weights_of_layer(self):
+sglang/srt/models/kimi_k25.py:798:            self.language_model._routed_experts_weights_of_layer.value
+sglang/srt/models/kimi_k25.py:921:            num_logical_experts=text_config.n_routed_experts,
+sglang/srt/models/sdar_moe.py:677:        if not hasattr(self, "routed_experts_weights_of_layer"):
+sglang/srt/models/sdar_moe.py:678:            self.routed_experts_weights_of_layer = LazyValue(
+sglang/srt/models/glm4_moe.py:410:                (config.n_routed_experts, config.hidden_size), dtype=torch.float32
+sglang/srt/models/glm4_moe.py:414:            torch.empty((config.n_routed_experts), dtype=torch.float32)
+sglang/srt/models/glm4_moe.py:445:        if self.tp_size > config.n_routed_experts:
+sglang/srt/models/glm4_moe.py:448:                f"the number of experts {config.n_routed_experts}."
+sglang/srt/models/glm4_moe.py:460:            num_experts=config.n_routed_experts + self.num_fused_shared_experts,
+sglang/srt/models/glm4_moe.py:558:                config.n_routed_experts + get_exec().moe.ep_num_redundant_experts
+sglang/srt/models/glm4_moe.py:933:            self.config.n_routed_experts is not None
+sglang/srt/models/glm4_moe.py:1173:            num_experts=self.config.n_routed_experts + self.num_fused_shared_experts,
+sglang/srt/models/glm4_moe.py:1184:                f"mlp.experts.{self.config.n_routed_experts}",
+sglang/srt/models/glm4_moe.py:1410:            num_logical_experts=config.n_routed_experts,
+sglang/srt/models/llada2.py:939:        if not hasattr(self, "routed_experts_weights_of_layer"):
+sglang/srt/models/llada2.py:940:            self.routed_experts_weights_of_layer = LazyValue(
+sglang/srt/models/nemotron_h.py:184:        self.n_routed_experts = config.n_routed_experts
+sglang/srt/models/nemotron_h.py:193:            config.n_routed_experts,
+sglang/srt/models/nemotron_h.py:199:            torch.empty(config.n_routed_experts, dtype=torch.float32)
+sglang/srt/models/nemotron_h.py:203:            num_experts=config.n_routed_experts
+sglang/srt/models/nemotron_h.py:1033:            num_experts=self.config.max_n_routed_experts,
+sglang/srt/models/hunyuan_v3.py:102:        self.n_routed_experts = config.num_experts
+sglang/srt/models/hunyuan_v3.py:148:            num_experts=self.n_routed_experts,
+sglang/srt/models/qwen3_vl_moe.py:397:        # if not hasattr(self, "routed_experts_weights_of_layer"):
+sglang/srt/models/qwen3_vl_moe.py:398:        #     self.routed_experts_weights_of_layer = {
+sglang/srt/models/deepseek_v4.py:4914:        self._routed_experts_weights_of_layer = LazyValue(
+sglang/srt/models/deepseek_v4.py:4991:    def routed_experts_weights_of_layer(self):
+sglang/srt/models/deepseek_v4.py:4992:        return self._routed_experts_weights_of_layer.value
+sglang/srt/models/deepseek_v4.py:5402:            num_experts=self.config.n_routed_experts + self.num_fused_shared_experts,
+sglang/srt/models/deepseek_v4.py:5407:                num_experts=self.config.n_routed_experts
+sglang/srt/models/deepseek_v4.py:5500:                            f"mlp.experts.{self.config.n_routed_experts}",
+sglang/srt/models/deepseek_v4.py:5788:            num_logical_experts=config.n_routed_experts,
+sglang/srt/models/glm4v_moe.py:138:            num_experts=self.config.n_routed_experts + self.num_fused_shared_experts,
+sglang/srt/models/glm4v_moe.py:163:                # Shared expert becomes expert ID = n_routed_experts
+sglang/srt/models/glm4v_moe.py:166:                    f"mlp.experts.{self.config.n_routed_experts}",
+sglang/srt/models/qwen3_5_text.py:236:        self._routed_experts_weights_of_layer = LazyValue(
+sglang/srt/models/qwen3_5_text.py:245:    def routed_experts_weights_of_layer(self):
+sglang/srt/models/qwen3_5_text.py:246:        return self._routed_experts_weights_of_layer.value
+sglang/srt/models/longcat_flash.py:141:# cublas, benchmarked per router shape (hidden_size, n_routed_experts) on H200.
+sglang/srt/models/longcat_flash.py:201:        self.n_routed_experts = config.n_routed_experts
+sglang/srt/models/longcat_flash.py:202:        self.n_routed_experts = self.n_routed_experts + zero_expert_num
+sglang/srt/models/longcat_flash.py:206:            self.n_routed_experts,
+sglang/srt/models/longcat_flash.py:213:            torch.zeros((self.n_routed_experts), dtype=rounter_params_dtype)
+sglang/srt/models/longcat_flash.py:216:            (config.hidden_size, self.n_routed_experts)
+sglang/srt/models/longcat_flash.py:252:        self.num_experts = config.n_routed_experts
+sglang/srt/models/longcat_flash.py:264:        if self.tp_size > config.n_routed_experts:
+sglang/srt/models/longcat_flash.py:267:                f"the number of experts {config.n_routed_experts}."
+sglang/srt/models/longcat_flash.py:940:            num_experts=self.config.n_routed_experts,
+sglang/srt/models/longcat_flash.py:1121:            num_logical_experts=config.n_routed_experts,
+sglang/srt/models/exaone_moe.py:142:        self.n_routed_experts = config.num_experts
+sglang/srt/models/exaone_moe.py:645:        self._routed_experts_weights_of_layer = LazyValue(
+sglang/srt/models/exaone_moe.py:654:    def routed_experts_weights_of_layer(self):
+sglang/srt/models/exaone_moe.py:655:        return self._routed_experts_weights_of_layer.value
+sglang/srt/models/mimo_v2.py:377:            torch.empty((config.n_routed_experts, config.hidden_size), dtype=self.dtype)
+sglang/srt/models/mimo_v2.py:388:                torch.empty((config.n_routed_experts), dtype=correction_bias_dtype)
+sglang/srt/models/mimo_v2.py:420:        if self.tp_size > config.n_routed_experts:
+sglang/srt/models/mimo_v2.py:423:                f"the number of experts {config.n_routed_experts}."
+sglang/srt/models/mimo_v2.py:441:            num_experts=config.n_routed_experts
+sglang/srt/models/mimo_v2.py:479:                config.n_routed_experts + get_exec().moe.ep_num_redundant_experts
+sglang/srt/models/mimo_v2.py:1233:        self._routed_experts_weights_of_layer = LazyValue(
+sglang/srt/models/mimo_v2.py:1246:    def routed_experts_weights_of_layer(self):
+sglang/srt/models/mimo_v2.py:1247:        return self._routed_experts_weights_of_layer.value
+sglang/srt/models/mimo_v2.py:1451:            num_experts=self.config.n_routed_experts,
+sglang/srt/models/mimo_v2.py:1699:            num_logical_experts=getattr(config, "n_routed_experts", 1),
+sglang/srt/models/dots3_common/modeling.py:254:            torch.empty((config.n_routed_experts, config.hidden_size))
+sglang/srt/models/dots3_common/modeling.py:258:                torch.empty((config.n_routed_experts), dtype=torch.float32)
+sglang/srt/models/dots3_common/modeling.py:263:            num_experts=config.n_routed_experts,
+sglang/srt/models/dots3_common/modeling.py:300:        if self.tp_size > config.n_routed_experts:
+sglang/srt/models/dots3_common/modeling.py:303:                f"the number of experts {config.n_routed_experts}."
+sglang/srt/models/dots3_common/modeling.py:315:            num_experts=config.n_routed_experts
+sglang/srt/models/dots3_common/modeling.py:383:                config.n_routed_experts + get_exec().moe.ep_num_redundant_experts
+sglang/srt/models/dots3_common/modeling.py:399:                num_local_experts=config.n_routed_experts // self.tp_size,
+sglang/srt/models/dots3_common/modeling.py:1597:            self.config.n_routed_experts is not None
+sglang/srt/models/dots3_common/modeling.py:1852:        self._routed_experts_weights_of_layer = LazyValue(
+sglang/srt/models/dots3_common/modeling.py:1861:    def routed_experts_weights_of_layer(self):
+sglang/srt/models/dots3_common/modeling.py:1862:        return self._routed_experts_weights_of_layer.value
+sglang/srt/models/dots3_common/modeling.py:1871:            or hf_config.n_routed_experts != 256
+sglang/srt/models/dots3_common/modeling.py:2173:            num_experts=self.config.n_routed_experts + self.num_fused_shared_experts,
+sglang/srt/models/dots3_common/modeling.py:2178:                num_experts=self.config.n_routed_experts
+sglang/srt/models/dots3_common/modeling.py:2313:                        f"mlp.experts.{self.config.n_routed_experts}",
+sglang/srt/models/dots3_common/modeling.py:2552:            num_logical_experts=config.n_routed_experts,
+sglang/srt/models/dots3_common/modeling.py:2603:    def routed_experts_weights_of_layer(self):
+sglang/srt/models/dots3_common/modeling.py:2604:        return self.language_model.routed_experts_weights_of_layer
+sglang/srt/models/dots3_common/modeling.py:2738:    def routed_experts_weights_of_layer(self):
+sglang/srt/models/dots3_common/modeling.py:2739:        return self.thinker.language_model.routed_experts_weights_of_layer
+sglang/srt/models/inkling_common/moe.py:60:from sglang.srt.state_capturer.routed_experts import get_global_experts_capturer
+sglang/srt/models/inkling_common/moe.py:292:        n_routed_experts: int,
+sglang/srt/models/inkling_common/moe.py:305:        self.n_routed_experts = n_routed_experts
+sglang/srt/models/inkling_common/moe.py:307:        self.n_total_experts = n_routed_experts + n_shared_experts
+sglang/srt/models/inkling_common/moe.py:335:                torch.empty(self.n_routed_experts, dtype=torch.float32),
+sglang/srt/models/inkling_common/moe.py:443:        # capture_routed_experts_if_allowed, so disable_routed_experts_capture_for_draft
+sglang/srt/models/inkling_common/moe.py:792:        self.n_routed_experts = config.n_routed_experts
+sglang/srt/models/inkling_common/moe.py:804:            n_routed_experts=self.n_routed_experts,
+sglang/srt/models/inkling_common/moe.py:822:            num_experts=self.n_routed_experts,
+sglang/srt/models/inkling_common/moe.py:940:                local = self.n_routed_experts // self.moe_ep_size
+sglang/srt/models/qwen3_moe.py:397:            run_mega_routed_experts,
+sglang/srt/models/qwen3_moe.py:432:        return run_mega_routed_experts(
+sglang/srt/models/qwen3_moe.py:1067:        self.routed_experts_weights_of_layer = LazyValue(
+sglang/srt/models/qwen3_moe.py:1308:        if not hasattr(self, "routed_experts_weights_of_layer"):
+sglang/srt/models/qwen3_moe.py:1309:            self.routed_experts_weights_of_layer = LazyValue(
+sglang/srt/models/deepseek_common/deepseek_weight_loader.py:831:                        f"experts.{i}" for i in range(self.config.n_routed_experts)
+sglang/srt/models/inkling.py:1310:        The checkpoint packs all n_routed_experts in dim 0, but under EP each rank's params
+sglang/srt/models/inkling.py:1319:            # a full per-expert tensor whose dim 0 happens to equal n_routed_experts must
+sglang/srt/models/inkling.py:1323:            or loaded_weight.shape[0] != self.text_config.n_routed_experts
+sglang/srt/models/inkling.py:1326:        local = self.text_config.n_routed_experts // ep_size
+sglang/srt/models/inkling.py:1422:            local = self.text_config.n_routed_experts // ep_size
+sglang/srt/model_loader/parameter_mapper.py:108:                For EP=1: num_local_experts = n_routed_experts + num_fused_shared_experts
+sglang/srt/model_loader/parameter_mapper.py:109:                For EP>1: num_local_experts = n_routed_experts // ep_size + num_fused_shared_experts
+sglang/srt/utils/hf_transformers/mistral_utils.py:48:        config_dict["n_routed_experts"] = 1
+sglang/srt/utils/hf_transformers/mistral_utils.py:277:        "num_experts": "n_routed_experts",
+sglang/srt/model_loader/utils.py:46:        "n_routed_experts",
+sglang/srt/model_loader/expert_pack_loader.py:233:                expected_experts=int(hf_config.n_routed_experts),
+sglang/srt/model_loader/expert_pack_runtime.py:289:        "n_routed_experts": int(value("expert_count")),
+sglang/srt/model_loader/expert_pack/validate.py:108:        (header.num_experts, model["num_routed_experts"], "expert count"),
+sglang/srt/model_loader/expert_pack/build.py:527:            "num_routed_experts": args.num_experts,
+sglang/srt/model_loader/expert_pack/prepare_deepseek_pack.py:49:        "num_routed_experts": model["num_routed_experts"],
+sglang/srt/model_loader/expert_pack/prepare_deepseek_pack.py:109:            (header.num_experts, model["num_routed_experts"], "expert count"),
+sglang/srt/model_loader/expert_pack/prepare_deepseek_pack.py:153:        "num_experts": int(model_config["n_routed_experts"]),
+sglang/srt/disaggregation/prefill.py:792:        if result.routed_experts_output is not None:
+sglang/srt/disaggregation/prefill.py:793:            result.routed_experts_output.finalize()
+sglang/srt/disaggregation/prefill.py:794:            result.routed_experts_output = None
+sglang/srt/disaggregation/prefill.py:1059:                if req.return_routed_experts:
+sglang/srt/disaggregation/prefill.py:1060:                    self.batch_result_processor._maybe_collect_routed_experts(req)
+sglang/srt/disaggregation/encoder/receiver.py:2530:            return_routed_experts=recv_req.return_routed_experts,
+sglang/srt/disaggregation/encoder/receiver.py:2531:            routed_experts_start_len=recv_req.routed_experts_start_len,
+sglang/benchmark/serving.py:707:            "return_routed_experts": args.return_routed_experts,
+sglang/kernels/aot/benchmark/bench_moe_topk_sigmoid.py:39:        n_routed_experts = <redacted>[-1]
+sglang/kernels/aot/benchmark/bench_moe_topk_sigmoid.py:41:            -1, n_routed_experts
+sglang/kernels/ops/moe/deepep_waterfill_kernels.py:272:    num_routed_experts: int,
+sglang/kernels/ops/moe/deepep_waterfill_kernels.py:286:    old_experts_per_rank = num_routed_experts // world_size
+sglang/kernels/ops/moe/triton_hash_topk.py:21:    num_routed_experts: tl.constexpr,
+sglang/kernels/ops/moe/triton_hash_topk.py:41:        router_logits_ptr + token_pos * num_routed_experts + expert_id,
+sglang/kernels/ops/moe/triton_hash_topk.py:53:    shared_id = num_routed_experts + (k_off - topk_routed)
+sglang/kernels/ops/moe/triton_hash_topk.py:72:    num_routed_experts = router_logits.size(1)
+sglang/kernels/ops/moe/triton_hash_topk.py:92:        num_routed_experts=num_routed_experts,

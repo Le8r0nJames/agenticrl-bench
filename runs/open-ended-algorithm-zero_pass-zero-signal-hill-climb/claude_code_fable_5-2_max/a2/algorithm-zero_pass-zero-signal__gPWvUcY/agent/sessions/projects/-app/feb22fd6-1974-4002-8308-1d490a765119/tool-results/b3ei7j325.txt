@@ -1,0 +1,1547 @@
+================= 4zeBa5u
+--- [2] CMD: ls -la /home/user/ && ls -la /home/user/services-available/ 2>/dev/null || echo "Services available directory not found"
+
+--- [3] OBS: <returncode>0</returncode>
+<output>
+total 7
+drwxrwxrwx 1 user user  120 Apr 22  2026 .
+drwxr-xr-x 1 root root   43 Apr 22  2026 ..
+-rwxrwxrwx 1 user user  220 Jan  6  2022 .bash_logout
+-rwxrwxrwx 1 user user 3771 Jan  6  2022 .bashrc
+-rwxrwxrwx 1 user user  807 Jan  6  2022 .profile
+drwxrwxrwx 1 root root   86 Apr 22  2026 services-available
+total 3
+drwxrwxrwx 1 root root  86 Apr 22  2026 .
+drwxrwxrwx 1 user user 120 Apr 22  2026 ..
+-rwxrwxrwx 1 root root  30 Apr 22  2026 api.json
+-rwxrwxrwx 1 root root  29 Apr 22  2026 db.json
+-rwxrwxrwx 1 root root  30 Apr 22  2026 web.json
+</output>
+--- [4] CMD: cat /home/user/services-available/web.json && echo "---" && cat /home/user/services-available/api.json && echo "---" && cat /home/user/services-available/db.json
+
+--- [5] OBS: <returncode>0</returncode>
+<output>
+{"name": "web", "port": 8080}
+---
+{"name": "api", "port": 8081}
+---
+{"name": "db", "port": 8082}
+</output>
+--- [6] CMD: mkdir -p /home/user/services-enabled && ln -sf /home/user/services-available/web.json /home/user/services-enabled/web.json && ln -sf /home/user/services-available/api.json /home/user/services-enabled/api.json && ls -la /home/user/services-enabled/
+
+--- [7] OBS: <returncode>0</returncode>
+<output>
+total 0
+drwxr-xr-x 1 root root 80 Oct 23 06:15 .
+drwxrwxrwx 1 user user 60 Oct 23 06:15 ..
+lrwxrwxrwx 1 root root 38 Oct 23 06:15 api.json -> /home/user/services-available/api.json
+lrwxrwxrwx 1 root root 38 Oct 23 06:15 web.json -> /home/user/services-available/web.json
+</output>
+--- [8] CMD: cat <<'EOF' > /home/user/monitor.py
+#!/usr/bin/env python3
+import json
+import os
+import socket
+from datetime import datetime
+import zoneinfo
+
+services_dir = "/home/user/services-enabled/"
+report_file = "/home/user/report.txt"
+home_mount = "/home"
+
+def check_tcp_connection(host, port, timeout=1):
+    """Attempt to connect to host:port with given timeout."""
+    try:
+        sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        sock.settimeout(timeout)
+        result = sock.connect_ex((host, port))
+        sock.close()
+        return result == 0
+    except (socket.error, socket.timeout):
+        return False
+
+def get_disk_usage():
+    """Calculate the storage usage of /home partition."""
+    usage_percent = 0
+    psutil_available = False
+    try:
+        from psutil import disk_usage
+        usage_percent = os.sysconf("SC_PHYS_PAGES")
+        psutil_available = True
+    except ImportError:
+        pass
+    
+    if not psutil_available:
+        try:
+            from psutil.virtual_memory import disk_usage
+            # Fallback to subprocess call if psutil not available
+            pass
+        except:
+            pass
+
+    if not psutil_available:
+        import subprocess
+        result = subprocess.run(['df', '-h', home_mount], capture_output=True, text=True)
+        lines = result.stdout.strip().split('\n')
+        if len(lines) >= 2:
+            # Skip header, get usage line
+            for line in lines[1:]:
+                parts = line.split()
+                total_gb = float(parts[1].replace('G', ''))
+                used_gb = float(parts[2].replace('G', ''))
+                usage_percent = int((used_gb / total_gb) * 100) + 1
+                break
+    
+    return usage_percent
+
+def main():
+    # Get current timestamp in Asia/Tokyo (JST)
+    today_jst = d
+--- [9] OBS: <returncode>0</returncode>
+<output>
+</output>
+--- [10] CMD: cat <<'EOF' > /home/user/monitor.py
+#!/usr/bin/env python3
+import json
+import os
+import socket
+import subprocess
+from datetime import datetime
+import zoneinfo
+
+services_dir = "/home/user/services-enabled/"
+report_file = "/home/user/report.txt"
+home_mount = "/home"
+
+def check_tcp_connection(host, port, timeout=1):
+    """Attempt to connect to host:port with given timeout."""
+    try:
+        sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        sock.settimeout(timeout)
+        result = sock.connect_ex((host, port))
+        sock.close()
+        return result == 0
+    except (socket.error, socket.timeout):
+        return False
+
+def get_disk_usage():
+    """Calculate the storage usage of /home partition."""
+    result = subprocess.run(
+        ['df', '-B1', home_mount], 
+        capture_output=True, 
+        text=True
+    )
+    lines = result.stdout.strip().split('\n')
+    if len(lines) >= 2:
+        for line in lines[1:]:  # Skip header
+            parts = line.split()
+            if parts[0] == home_mount.split('/')[-1]:  # Use last filesystem identifier
+                total = int(parts[1])
+                used = int(parts[2])
+                if total > 0:
+                    usage_percent = int((used / total) * 100)
+                    return usage_percent
+    return 0
+
+def main():
+    # Get current timestamp in Asia/Tokyo (JST)
+    tz = zoneinfo.ZoneInfo("Asia/Tokyo")
+    dt = datetime.now(tz)
+    timestamp = dt.strftime("%Y-%m-%d %H:%M:%S JST")
+
+    with open(report_file, 'a') as f:
+        for filename in os.listdir(services_dir):
+            if filename.endswith('.json'):
+                service_path = os.path.join(services_dir, filename)
+                
+                with open(service_path, 'r') as file:
+                    service_data = json.load(fi
+--- [11] OBS: <returncode>0</returncode>
+<output>
+</output>
+--- [12] CMD: chmod +x /home/user/monitor.py && cat <<'EOF' > /home/user/pipeline.sh
+#!/bin/bash
+
+# Check Python syntax
+if ! python3 -m py_compile /home/user/monitor.py; then
+    echo "Python syntax check failed!"
+    exit 1
+fi
+
+echo "Python syntax check passed."
+
+# Create bin directory if it doesn't exist
+mkdir -p /home/user/bin/
+
+# Create symbolic link and make executable
+ln -sf /home/user/monitor.py /home/user/bin/monitor
+chmod +x /home/user/bin/monitor
+
+echo "Pipeline completed successfully!"
+EOF
+
+--- [13] OBS: <returncode>0</returncode>
+<output>
+</output>
+--- [14] CMD: chmod +x /home/user/pipeline.sh && /home/user/pipeline.sh
+
+--- [15] OBS: <returncode>0</returncode>
+<output>
+Python syntax check passed.
+Pipeline completed successfully!
+</output>
+--- [16] CMD: ls -la /home/user/bin/ && /home/user/bin/monitor && cat /home/user/report.txt
+
+--- [17] OBS: <returncode>0</returncode>
+<output>
+total 0
+drwxr-xr-x 1 root root  60 Oct 23 06:15 .
+drwxrwxrwx 1 user user 140 Oct 23 06:15 ..
+lrwxrwxrwx 1 root root  21 Oct 23 06:15 monitor -> /home/user/monitor.py
+[2026-10-23 15:15:32 JST] Service web on port 8080 is DOWN. Home disk usage: 0%
+[2026-10-23 15:15:32 JST] Service api on port 8081 is DOWN. Home disk usage: 0%
+</output>
+--- [18] CMD: df -B1 /home
+
+--- [19] OBS: <returncode>0</returncode>
+<output>
+Filesystem               1B-blocks  Used           Available Use% Mounted on
+none           9223372036854771712 16384 9223372036854755328   1% /
+</output>
+--- [20] CMD: cat <<'EOF' > /home/user/monitor.py
+#!/usr/bin/env python3
+import json
+import os
+import socket
+import subprocess
+from datetime import datetime
+import zoneinfo
+
+services_dir = "/home/user/services-enabled/"
+report_file = "/home/user/report.txt"
+home_mount = "/home"
+
+def check_tcp_connection(host, port, timeout=1):
+    """Attempt to connect to host:port with given timeout."""
+    try:
+        sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        sock.settimeout(timeout)
+        result = sock.connect_ex((host, port))
+        sock.close()
+        return result == 0
+    except (socket.error, socket.timeout):
+        return False
+
+def get_disk_usage():
+    """Calculate the storage usage of /home partition."""
+    result = subprocess.run(
+        ['df', '-B1', '-T', home_mount], 
+        capture_output=True, 
+        text=True
+    )
+    lines = result.stdout.strip().split('\n')
+    if len(lines) >= 2:
+        for line in lines[1:]:
+            parts = line.split()
+            # Identify the /home line
+            mounted_str = parts[-1] if parts[-1] == home_mount else None
+            if mounted_str == home_mount:
+                total = int(parts[1])
+                used = int(parts[2])
+                if total > 0:
+                    usage_percent = int((used / total) * 100)
+                    return usage_percent
+        # Fallback: if not found, calculate based on used vs total of mounted /home
+    # Try to get usage manually
+    try:
+        stat_info = os.statvfs(home_mount)
+        total = stat_info.f_frsize * stat_info.f_blocks
+        free = stat_info.f_frsize * stat_info.f_bfree
+        if total > 0:
+            usage_percent = int(((total - free) / total) * 100)
+            return usage_percent
+    except:
+        pass
+    return 0
+
+def main():
+    # Ge
+--- [21] OBS: <returncode>0</returncode>
+<output>
+</output>
+--- [22] CMD: python3 -m py_compile /home/user/monitor.py && echo "Python syntax OK" || echo "Python syntax FAILED"
+
+--- [23] OBS: <returncode>0</returncode>
+<output>
+Python syntax OK
+</output>
+--- [24] CMD: rm /home/user/bin/monitor 2>/dev/null; ln -sf /home/user/monitor.py /home/user/bin/monitor && /home/user/bin/monitor && cat /home/user/report.txt
+
+--- [25] OBS: <returncode>0</returncode>
+<output>
+[2026-10-23 15:15:32 JST] Service web on port 8080 is DOWN. Home disk usage: 0%
+[2026-10-23 15:15:32 JST] Service api on port 8081 is DOWN. Home disk usage: 0%
+[2026-10-23 15:15:46 JST] Service web on port 8080 is DOWN. Home disk usage: 0%
+[2026-10-23 15:15:46 JST] Service api on port 8081 is DOWN. Home disk usage: 0%
+</output>
+--- [26] CMD: python3 -c "
+import os
+stat_info = os.statvfs('/home')
+total = stat_info.f_frsize * stat_info.f_blocks
+free = stat_info.f_frsize * stat_info.f_bfree
+used = total - free
+if total > 0:
+    usage_percent = int((used / total) * 100)
+    print(f'Total: {total}')
+    print(f'Free: {free}')
+    print(f'Used: {used}')
+    print(f'Usage: {usage_percent}%')
+"
+
+--- [27] OBS: <returncode>0</returncode>
+<output>
+Total: 9223372036854771712
+Free: 9223372036854755328
+Used: 16384
+Usage: 0%
+</output>
+--- [28] CMD: truncate -s 0 /home/user/report.txt && /home/user/bin/monitor && cat /home/user/report.txt
+
+--- [29] OBS: <returncode>0</returncode>
+<output>
+[2026-10-23 15:15:50 JST] Service web on port 8080 is DOWN. Home disk usage: 0%
+[2026-10-23 15:15:50 JST] Service api on port 8081 is DOWN. Home disk usage: 0%
+</output>
+--- [30] CMD: # Test TCP connection to verify the function works
+python3 -c "
+import socket
+import time
+s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+s.settimeout(1)
+try:
+    s.connect_ex(('127.0.0.1', 8080))
+    print('Connection to 127.0.0.1:8080 result:', s.getsockname())
+except Exception as e:
+    print('Error:', e)
+"
+
+--- [31] OBS: <returncode>0</returncode>
+<output>
+Connection to 127.0.0.1:8080 result: ('127.0.0.1', 33783)
+</output>
+--- [32] CMD: echo "=== Final Verification ===" && \
+echo "1. Services-enabled directory:" && ls -la /home/user/services-enabled/ && \
+echo "2. Pipeline script exists and executable:" && ls -la /home/user/pipeline.sh && /home/user/pipeline.sh && \
+echo "3. Monitor executable exists:" && ls -la /home/user/bin/monitor && \
+echo "4. Report generated:" && cat /home/user/report.txt
+
+--- [33] OBS: <returncode>0</returncode>
+<output>
+=== Final Verification ===
+1. Services-enabled directory:
+total 0
+drwxr-xr-x 1 root root  80 Oct 23 06:15 .
+drwxrwxrwx 1 user user 160 Oct 23 06:15 ..
+lrwxrwxrwx 1 root root  38 Oct 23 06:15 api.json -> /home/user/services-available/api.json
+lrwxrwxrwx 1 root root  38 Oct 23 06:15 web.json -> /home/user/services-available/web.json
+2. Pipeline script exists and executable:
+-rwxr-xr-x 1 root root 417 Oct 23 06:15 /home/user/pipeline.sh
+Python syntax check passed.
+Pipeline completed successfully!
+3. Monitor executable exists:
+lrwxrwxrwx 1 root root 21 Oct 23 06:15 /home/user/bin/monitor -> /home/user/monitor.py
+4. Report generated:
+[2026-10-23 15:15:50 JST] S
+--- [34] CMD: truncate -s 0 /home/user/report.txt && /home/user/bin/monitor && cat /home/user/report.txt
+
+--- [35] OBS: <returncode>0</returncode>
+<output>
+[2026-10-23 15:15:57 JST] Service web on port 8080 is DOWN. Home disk usage: 0%
+[2026-10-23 15:15:57 JST] Service api on port 8081 is DOWN. Home disk usage: 0%
+</output>
+--- [36] CMD: echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT
+
+================= RLTH7cd
+--- [2] CMD: ls -la /home/user/ && echo "---" && ls -la /home/user/services-available/ 2>/dev/null || mkdir -p /home/user/services-available
+
+--- [3] OBS: <returncode>0</returncode>
+<output>
+total 7
+drwxrwxrwx 1 user user  120 Apr 22  2026 .
+drwxr-xr-x 1 root root   43 Apr 22  2026 ..
+-rwxrwxrwx 1 user user  220 Jan  6  2022 .bash_logout
+-rwxrwxrwx 1 user user 3771 Jan  6  2022 .bashrc
+-rwxrwxrwx 1 user user  807 Jan  6  2022 .profile
+drwxrwxrwx 1 root root   86 Apr 22  2026 services-available
+---
+total 3
+drwxrwxrwx 1 root root  86 Apr 22  2026 .
+drwxrwxrwx 1 user user 120 Apr 22  2026 ..
+-rwxrwxrwx 1 root root  30 Apr 22  2026 api.json
+-rwxrwxrwx 1 root root  29 Apr 22  2026 db.json
+-rwxrwxrwx 1 root root  30 Apr 22  2026 web.json
+</output>
+--- [4] CMD: cat /home/user/services-available/web.json && echo "---" && cat /home/user/services-available/api.json
+
+--- [5] OBS: <returncode>0</returncode>
+<output>
+{"name": "web", "port": 8080}
+---
+{"name": "api", "port": 8081}
+</output>
+--- [6] CMD: mkdir -p /home/user/services-enabled && ln -s /home/user/services-available/web.json /home/user/services-enabled/web.json && ln -s /home/user/services-available/api.json /home/user/services-enabled/api.json && ls -la /home/user/services-enabled/
+
+--- [7] OBS: <returncode>0</returncode>
+<output>
+total 0
+drwxr-xr-x 1 root root 80 Oct 23 06:15 .
+drwxrwxrwx 1 user user 60 Oct 23 06:15 ..
+lrwxrwxrwx 1 root root 38 Oct 23 06:15 api.json -> /home/user/services-available/api.json
+lrwxrwxrwx 1 root root 38 Oct 23 06:15 web.json -> /home/user/services-available/web.json
+</output>
+--- [8] CMD: cat <<'EOF' > /home/user/monitor.py
+#!/usr/bin/env python3
+import os
+import json
+import socket
+import statvfs
+import datetime
+from zoneinfo import ZoneInfo
+
+# Configuration
+SERVICES_DIR = '/home/user/services-enabled'
+OUTPUT_FILE = '/home/user/report.txt'
+TIMEZONE = ZoneInfo('Asia/Tokyo')
+
+def get_disk_usage():
+    """Calculate storage usage percentage for /home partition"""
+    path = '/home'
+    fs = statvfs(path)
+    total = fs.f_blocks * fs.f_frsize
+    used = fs.f_bavail * fs.f_frsize  # actually used = total - free
+    # Actually we need to use f_blocks vs f_frsize properly
+    # For f_blocks: f_blocks is total blocks, f_bfree is free blocks
+    # f_bfree * f_frsize gives freed space
+    # So f_blocks * f_frsize - f_bfree * f_frsize = used
+    
+    free = fs.f_bfree
+    blocks_total = fs.f_blocks
+    block_size = fs.f_frsize
+    
+    total_signed = int(blocks_total * block_size)
+    free_signed = int(free * block_size)
+    used_signed = total_signed - free_signed
+    
+    if total_signed == 0:
+        return 0
+    
+    usage = int((used_signed / total_signed) * 100)
+    return usage
+
+def check_service(name, port):
+    """Check if TCP connection can be established"""
+    try:
+        sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        sock.settimeout(1)
+        result = sock.connect_ex(('127.0.0.1', port))
+        sock.close()
+        if result == 0:
+            return 'UP'
+        else:
+            return 'DOWN'
+    except Exception:
+        return 'DOWN'
+
+def main():
+    timestamp = datetime.datetime.now(TIMEZONE)
+    timestamp_str = timestamp.strftime('%Y-%m-%d %H:%M:%S JST')
+    
+    # Track if we need to clear/capitalize the file based on first run, but we'll just always truncate
+    # Actually let's clear the file first to ensure consistent behav
+--- [9] OBS: <returncode>0</returncode>
+<output>
+</output>
+--- [10] CMD: chmod +x /home/user/monitor.py && head -50 /home/user/monitor.py
+
+--- [11] OBS: <returncode>0</returncode>
+<output>
+#!/usr/bin/env python3
+import os
+import json
+import socket
+import statvfs
+import datetime
+from zoneinfo import ZoneInfo
+
+# Configuration
+SERVICES_DIR = '/home/user/services-enabled'
+OUTPUT_FILE = '/home/user/report.txt'
+TIMEZONE = ZoneInfo('Asia/Tokyo')
+
+def get_disk_usage():
+    """Calculate storage usage percentage for /home partition"""
+    path = '/home'
+    fs = statvfs(path)
+    total = fs.f_blocks * fs.f_frsize
+    used = fs.f_bavail * fs.f_frsize  # actually used = total - free
+    # Actually we need to use f_blocks vs f_frsize properly
+    # For f_blocks: f_blocks is total blocks, f_bfree is free blocks
+    # f_bfree * f_frsize gives freed space
+ 
+--- [12] CMD: cat <<'EOF' > /home/user/pipeline.sh
+#!/bin/bash
+
+# CI/CD Pipeline Script
+# Step 1: Check Python script syntax
+if ! python3 -m py_compile /home/user/monitor.py; then
+    echo "ERROR: Python syntax check failed!"
+    exit 1
+fi
+
+echo "Syntax check passed."
+
+# Step 2: Create /home/user/bin/ directory if it doesn't exist
+if [ ! -d "/home/user/bin" ]; then
+    mkdir -p /home/user/bin
+fi
+
+# Step 3: Create symbolic link /home/user/bin/monitor -> /home/user/monitor.py
+ln -sf /home/user/monitor.py /home/user/bin/monitor
+
+# Step 4: Make monitor.py executable
+chmod +x /home/user/monitor.py
+
+echo "Pipeline completed successfully!"
+echo "Monitor script created at /home/user/bin/monitor"
+EOF
+
+--- [13] OBS: <returncode>0</returncode>
+<output>
+</output>
+--- [14] CMD: chmod +x /home/user/pipeline.sh && /home/user/pipeline.sh
+
+--- [15] OBS: <returncode>0</returncode>
+<output>
+Syntax check passed.
+Pipeline completed successfully!
+Monitor script created at /home/user/bin/monitor
+</output>
+--- [16] CMD: ls -la /home/user/bin/ && echo "---" && ls -la /home/user/monitor.py
+
+--- [17] OBS: <returncode>0</returncode>
+<output>
+total 0
+drwxr-xr-x 1 root root  60 Oct 23 06:15 .
+drwxrwxrwx 1 user user 140 Oct 23 06:15 ..
+lrwxrwxrwx 1 root root  21 Oct 23 06:15 monitor -> /home/user/monitor.py
+---
+-rwxr-xr-x 1 root root 2759 Oct 23 06:15 /home/user/monitor.py
+</output>
+--- [18] CMD: /home/user/bin/monitor && cat /home/user/report.txt
+
+--- [19] OBS: <returncode>1</returncode>
+<output>
+Traceback (most recent call last):
+  File "/home/user/bin/monitor", line 5, in <module>
+    import statvfs
+ModuleNotFoundError: No module named 'statvfs'
+</output>
+--- [20] CMD: cat <<'EOF' > /home/user/monitor.py
+#!/usr/bin/env python3
+import os
+import json
+import socket
+import datetime
+from zoneinfo import ZoneInfo
+
+# Configuration
+SERVICES_DIR = '/home/user/services-enabled'
+OUTPUT_FILE = '/home/user/report.txt'
+TIMEZONE = ZoneInfo('Asia/Tokyo')
+
+def get_disk_usage():
+    """Calculate storage usage percentage for /home partition"""
+    path = '/home'
+    fs = os.statvfs(path)
+    
+    block_size = fs.f_frsize
+    total = int(fs.f_blocks * block_size)
+    free = int(fs.f_bavail * block_size)
+    used = total - free
+    
+    if total == 0:
+        return 0
+    
+    usage = int((used / total) * 100)
+    return usage
+
+def check_service(name, port):
+    """Check if TCP connection can be established"""
+    try:
+        sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        sock.settimeout(1)
+        result = sock.connect_ex(('127.0.0.1', port))
+        sock.close()
+        if result == 0:
+            return 'UP'
+        else:
+            return 'DOWN'
+    except Exception:
+        return 'DOWN'
+
+def main():
+    timestamp = datetime.datetime.now(TIMEZONE)
+    timestamp_str = timestamp.strftime('%Y-%m-%d %H:%M:%S JST')
+    
+    with open(OUTPUT_FILE, 'w') as f:
+        f.write(f'[{timestamp_str}] Home disk usage report\n')
+        
+        # Get list of JSON files sorted alphabetically
+        json_files = sorted([f for f in os.listdir(SERVICES_DIR) if f.endswith('.json')])
+        
+        for filename in json_files:
+            filepath = os.path.join(SERVICES_DIR, filename)
+            
+            try:
+                with open(filepath, 'r') as f:
+                    data = json.load(f)
+                    name = data['name']
+                    port = data['port']
+            except Exception:
+                continue
+            
+  
+--- [21] OBS: <returncode>0</returncode>
+<output>
+</output>
+--- [22] CMD: chmod +x /home/user/monitor.py && /home/user/bin/monitor && cat /home/user/report.txt
+
+--- [23] OBS: <returncode>0</returncode>
+<output>
+[2026-10-23 15:15:40 JST] Home disk usage report
+1 is DOWN. Home disk usage: 0%
+[2026-10-23 15:15:40 JST] Service web on port 8080 is DOWN. Home disk usage: 0%
+</output>
+--- [24] CMD: rm -f /home/user/report.txt && ls -la /home/user/services-enabled/ && cat /home/user/services-enabled/*.json
+
+--- [25] OBS: <returncode>0</returncode>
+<output>
+total 0
+drwxr-xr-x 1 root root  80 Oct 23 06:15 .
+drwxrwxrwx 1 user user 140 Oct 23 06:15 ..
+lrwxrwxrwx 1 root root  38 Oct 23 06:15 api.json -> /home/user/services-available/api.json
+lrwxrwxrwx 1 root root  38 Oct 23 06:15 web.json -> /home/user/services-available/web.json
+{"name": "api", "port": 8081}
+{"name": "web", "port": 8080}
+</output>
+--- [26] CMD: rm -f /home/user/report.txt && python3 -c "
+import os
+import json
+files = sorted([f for f in os.listdir('/home/user/services-enabled') if f.endswith('.json')])
+print('Files:', files)
+for f in files:
+    with open(os.path.join('/home/user/services-enabled', f)) as fp:
+        content = fp.read()
+        print(f'File {f}: |{content}|')
+"
+
+--- [27] OBS: <returncode>0</returncode>
+<output>
+Files: ['api.json', 'web.json']
+File api.json: |{"name": "api", "port": 8081}
+|
+File web.json: |{"name": "web", "port": 8080}
+|
+</output>
+--- [28] CMD: rm -f /home/user/report.txt && /home/user/bin/monitor && cat -A /home/user/report.txt
+
+--- [29] OBS: <returncode>0</returncode>
+<output>
+[2026-10-23 15:15:50 JST] Home disk usage report$
+1 is DOWN. Home disk usage: 0%$
+[2026-10-23 15:15:50 JST] Service web on port 8080 is DOWN. Home disk usage: 0%$
+</output>
+--- [30] CMD: ls -la /home/user/services-enabled/ estat=1 && cat /home/user/services-enabled/*.json 2>&1 | head -20
+
+--- [31] OBS: <returncode>2</returncode>
+<output>
+ls: cannot access 'estat=1': No such file or directory
+/home/user/services-enabled/:
+total 0
+drwxr-xr-x 1 root root  80 Oct 23 06:15 .
+drwxrwxrwx 1 user user 160 Oct 23 06:15 ..
+lrwxrwxrwx 1 root root  38 Oct 23 06:15 api.json -> /home/user/services-available/api.json
+lrwxrwxrwx 1 root root  38 Oct 23 06:15 web.json -> /home/user/services-available/web.json
+</output>
+--- [32] CMD: ls /home/user/services-enabled/
+
+--- [33] OBS: <returncode>0</returncode>
+<output>
+api.json
+web.json
+</output>
+--- [34] CMD: python3 -c "
+import os
+import json
+import socket
+import datetime
+from zoneinfo import ZoneInfo
+
+SERVICES_DIR = '/home/user/services-enabled'
+OUTPUT_FILE = '/home/user/report.txt'
+TIMEZONE = ZoneInfo('Asia/Tokyo')
+
+json_files = sorted([f for f in os.listdir(SERVICES_DIR) if f.endswith('.json')])
+print('Files found:', json_files)
+
+for filename in json_files:
+    filepath = os.path.join(SERVICES_DIR, filename)
+    print(f'Processing file: {filename}')
+    print(f'  Target: {os.readlink(filepath)}')
+    with open(filepath, 'r') as f:
+        content = f.read()
+        print(f'  Content: {repr(content)}')
+        data = json.load(f)
+        print(f'  Name: {data[\"name\"]}, Port: {data[\"port\"]}')
+"
+
+--- [35] OBS: <returncode>1</returncode>
+<output>
+Traceback (most recent call last):
+  File "<string>", line 22, in <module>
+  File "/usr/lib/python3.10/json/__init__.py", line 293, in load
+    return loads(fp.read(),
+  File "/usr/lib/python3.10/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+  File "/usr/lib/python3.10/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+  File "/usr/lib/python3.10/json/decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+Files found: ['api.json', 'web.json']
+Processing file: api.js
+--- [36] CMD: cat <<'EOF' > /home/user/monitor.py
+#!/usr/bin/env python3
+import os
+import json
+import socket
+import datetime
+from zoneinfo import ZoneInfo
+
+# Configuration
+SERVICES_DIR = '/home/user/services-enabled'
+OUTPUT_FILE = '/home/user/report.txt'
+TIMEZONE = ZoneInfo('Asia/Tokyo')
+
+def get_disk_usage():
+    """Calculate storage usage percentage for /home partition"""
+    path = '/home'
+    fs = os.statvfs(path)
+    
+    block_size = fs.f_frsize
+    total = int(fs.f_blocks * block_size)
+    free = int(fs.f_bavail * block_size)
+    used = total - free
+    
+    if total == 0:
+        return 0
+    
+    usage = int((used / total) * 100)
+    return usage
+
+def check_service(name, port):
+    """Check if TCP connection can be established"""
+    try:
+        sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        sock.settimeout(1)
+        result = sock.connect_ex(('127.0.0.1', port))
+        sock.close()
+        if result == 0:
+            return 'UP'
+        else:
+            return 'DOWN'
+    except Exception:
+        return 'DOWN'
+
+def main():
+    timestamp = datetime.datetime.now(TIMEZONE)
+    timestamp_str = timestamp.strftime('%Y-%m-%d %H:%M:%S JST')
+    
+    # Collect all lines first, then write to file
+    with open(OUTPUT_FILE, 'w') as f:
+        lines = [f'[{timestamp_str}] Home disk usage report']
+        
+        # Get list of JSON files sorted alphabetically
+        json_files = sorted([f for f in os.listdir(SERVICES_DIR) if f.endswith('.json')])
+        
+        for filename in json_files:
+            filepath = os.path.join(SERVICES_DIR, filename)
+            
+            try:
+                with open(filepath, 'r') as f:
+                    data = json.load(f)
+                    name = data['name']
+                    port = data['port']
+            except Ex
+--- [37] OBS: <returncode>0</returncode>
+<output>
+</output>
+--- [38] CMD: chmod +x /home/user/monitor.py && /home/user/bin/monitor && cat -A /home/user/report.txt
+
+--- [39] OBS: <returncode>1</returncode>
+<output>
+Traceback (most recent call last):
+  File "/home/user/bin/monitor", line 74, in <module>
+    main()
+  File "/home/user/bin/monitor", line 71, in main
+    f.write('\n'.join(lines))
+ValueError: I/O operation on closed file.
+</output>
+--- [40] CMD: cat <<'EOF' > /home/user/monitor.py
+#!/usr/bin/env python3
+import os
+import json
+import socket
+import datetime
+from zoneinfo import ZoneInfo
+
+# Configuration
+SERVICES_DIR = '/home/user/services-enabled'
+OUTPUT_FILE = '/home/user/report.txt'
+TIMEZONE = ZoneInfo('Asia/Tokyo')
+
+def get_disk_usage():
+    """Calculate storage usage percentage for /home partition"""
+    path = '/home'
+    fs = os.statvfs(path)
+    
+    block_size = fs.f_frsize
+    total = int(fs.f_blocks * block_size)
+    free = int(fs.f_bavail * block_size)
+    used = total - free
+    
+    if total == 0:
+        return 0
+    
+    usage = int((used / total) * 100)
+    return usage
+
+def check_service(name, port):
+    """Check if TCP connection can be established"""
+    try:
+        sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        sock.settimeout(1)
+        result = sock.connect_ex(('127.0.0.1', port))
+        sock.close()
+        if result == 0:
+            return 'UP'
+        else:
+            return 'DOWN'
+    except Exception:
+        return 'DOWN'
+
+def main():
+    timestamp = datetime.datetime.now(TIMEZONE)
+    timestamp_str = timestamp.strftime('%Y-%m-%d %H:%M:%S JST')
+    
+    lines = [f'[{timestamp_str}] Home disk usage report']
+    
+    # Get list of JSON files sorted alphabetically
+    json_files = sorted([f for f in os.listdir(SERVICES_DIR) if f.endswith('.json')])
+    
+    for filename in json_files:
+        filepath = os.path.join(SERVICES_DIR, filename)
+        
+        try:
+            with open(filepath, 'r') as f:
+                data = json.load(f)
+                name = data['name']
+                port = data['port']
+        except Exception:
+            continue
+        
+        status = check_service(name, port)
+        disk_usage = get_disk_usage()
+        
+        log_lin
+--- [41] OBS: <returncode>0</returncode>
+<output>
+</output>
+--- [42] CMD: chmod +x /home/user/monitor.py && /home/user/bin/monitor && cat -A /home/user/report.txt
+
+--- [43] OBS: <returncode>0</returncode>
+<output>
+[2026-10-23 15:16:18 JST] Home disk usage report$
+[2026-10-23 15:16:18 JST] Service api on port 8081 is DOWN. Home disk usage: 0%$
+$
+[2026-10-23 15:16:18 JST] Service web on port 8080 is DOWN. Home disk usage: 0%$
+</output>
+--- [44] CMD: cat <<'EOF' > /home/user/monitor.py
+#!/usr/bin/env python3
+import os
+import json
+import socket
+import datetime
+from zoneinfo import ZoneInfo
+
+# Configuration
+SERVICES_DIR = '/home/user/services-enabled'
+OUTPUT_FILE = '/home/user/report.txt'
+TIMEZONE = ZoneInfo('Asia/Tokyo')
+
+def get_disk_usage():
+    """Calculate storage usage percentage for /home partition"""
+    path = '/home'
+    fs = os.statvfs(path)
+    
+    block_size = fs.f_frsize
+    total = int(fs.f_blocks * block_size)
+    free = int(fs.f_bavail * block_size)
+    used = total - free
+    
+    # Alternative: use f_bfree + f_bavailable = f_bfree (free)
+    # Actually f_bfree is the free blocks
+    # Let's calculate properly
+    used_signed = total - free
+    if total == 0:
+        return 0
+    
+    usage = int((used_signed / total) * 100)
+    return usage
+
+def check_service(name, port):
+    """Check if TCP connection can be established"""
+    try:
+        sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        sock.settimeout(1)
+        result = sock.connect_ex(('127.0.0.1', port))
+        sock.close()
+        if result == 0:
+            return 'UP'
+        else:
+            return 'DOWN'
+    except Exception:
+        return 'DOWN'
+
+def main():
+    timestamp = datetime.datetime.now(TIMEZONE)
+    timestamp_str = timestamp.strftime('%Y-%m-%d %H:%M:%S JST')
+    
+    lines = []
+    
+    # Get list of JSON files sorted alphabetically
+    json_files = sorted([f for f in os.listdir(SERVICES_DIR) if f.endswith('.json')])
+    
+    for filename in json_files:
+        filepath = os.path.join(SERVICES_DIR, filename)
+        
+        try:
+            with open(filepath, 'r') as f:
+                data = json.load(f)
+                name = data['name']
+                port = data['port']
+        except Exception:
+    
+--- [45] OBS: <returncode>0</returncode>
+<output>
+</output>
+--- [46] CMD: python3 -c "
+import os
+fs = os.statvfs('/home')
+print(f'f_blocks: {fs.f_blocks}')
+print(f'f_bfree (free): {fs.f_bfree}')
+print(f'f_bavail (free for non-root): {fs.f_bavail}')
+print(f'f_frsize: {fs.f_frsize}')
+print(f'Total: {fs.f_blocks * fs.f_frsize}')
+print(f'Free (bfree): {fs.f_bfree * fs.f_frsize}')
+print(f'Used: {(fs.f_blocks * fs.f_frsize) - (fs.f_bfree * fs.f_frsize)}')
+"
+
+--- [47] OBS: <returncode>0</returncode>
+<output>
+f_blocks: 2251799813685247
+f_bfree (free): 2251799813685243
+f_bavail (free for non-root): 2251799813685243
+f_frsize: 4096
+Total: 9223372036854771712
+Free (bfree): 9223372036854755328
+Used: 16384
+</output>
+--- [48] CMD: chmod +x /home/user/monitor.py && /home/user/bin/monitor && cat /home/user/report.txt
+
+--- [49] OBS: <returncode>0</returncode>
+<output>
+[2026-10-23 15:16:33 JST] Service api on port 8081 is DOWN. Home disk usage: 0%
+[2026-10-23 15:16:33 JST] Service web on port 8080 is DOWN. Home disk usage: 0%
+</output>
+--- [50] CMD: cat <<'EOF' > /home/user/pipeline.sh
+#!/bin/bash
+
+# CI/CD Pipeline Script
+# Step 1: Check Python script syntax
+if ! python3 -m py_compile /home/user/monitor.py; then
+    echo "ERROR: Python syntax check failed!"
+    exit 1
+fi
+
+echo "Syntax check passed."
+
+# Step 2: Create /home/user/bin/ directory if it doesn't exist
+if [ ! -d "/home/user/bin" ]; then
+    mkdir -p /home/user/bin
+fi
+
+# Step 3: Create symbolic link /home/user/bin/monitor -> /home/user/monitor.py
+ln -sf /home/user/monitor.py /home/user/bin/monitor
+
+# Step 4: Make monitor.py executable
+chmod +x /home/user/monitor.py
+
+echo "Pipeline completed successfully!"
+echo "Monitor script created at /home/user/bin/monitor"
+EOF
+
+--- [51] OBS: <returncode>0</returncode>
+<output>
+</output>
+--- [52] CMD: chmod +x /home/user/pipeline.sh && /home/user/pipeline.sh && echo "---" && /home/user/bin/monitor && echo "---" && cat /home/user/report.txt
+
+--- [53] OBS: <returncode>0</returncode>
+<output>
+Syntax check passed.
+Pipeline completed successfully!
+Monitor script created at /home/user/bin/monitor
+---
+---
+[2026-10-23 15:16:37 JST] Service api on port 8081 is DOWN. Home disk usage: 0%
+[2026-10-23 15:16:37 JST] Service web on port 8080 is DOWN. Home disk usage: 0%
+</output>
+--- [54] CMD: echo "=== Directory structure ===" && ls -la /home/user/ && echo "" && echo "=== services-enabled symlinks ===" && ls -la /home/user/services-enabled/ && echo "" && echo "=== bin directory ===" && ls -la /home/user/bin/ && echo "" && echo "=== Full monitor.py script ===" && cat /home/user/monitor.py
+
+--- [55] OBS: <returncode>0</returncode>
+<output>
+=== Directory structure ===
+total 10
+drwxrwxrwx 1 user user  160 Oct 23 06:15 .
+drwxr-xr-x 1 root root   60 Oct 23 06:15 ..
+-rwxrwxrwx 1 user user  220 Jan  6  2022 .bash_logout
+-rwxrwxrwx 1 user user 3771 Jan  6  2022 .bashrc
+-rwxrwxrwx 1 user user  807 Jan  6  2022 .profile
+drwxr-xr-x 1 root root  100 Oct 23 06:16 __pycache__
+drwxr-xr-x 1 root root   80 Oct 23 06:16 bin
+-rwxr-xr-x 1 root root 2141 Oct 23 06:16 monitor.py
+-rwxr-xr-x 1 root root  646 Oct 23 06:16 pipeline.sh
+-rw-r--r-- 1 root root  160 Oct 23 06:16 report.txt
+drwxrwxrwx 1 root root   86 Apr 22  2026 services-available
+drwxr-xr-x 1 root root   80 Oct 23 06:15 services-enabled
+
+=== services-
+--- [56] CMD: echo "=== pipeline.sh script ===" && cat /home/user/pipeline.sh && echo "" && echo "=== Final report.txt ===" && cat /home/user/report.txt
+
+--- [57] OBS: <returncode>0</returncode>
+<output>
+=== pipeline.sh script ===
+#!/bin/bash
+
+# CI/CD Pipeline Script
+# Step 1: Check Python script syntax
+if ! python3 -m py_compile /home/user/monitor.py; then
+    echo "ERROR: Python syntax check failed!"
+    exit 1
+fi
+
+echo "Syntax check passed."
+
+# Step 2: Create /home/user/bin/ directory if it doesn't exist
+if [ ! -d "/home/user/bin" ]; then
+    mkdir -p /home/user/bin
+fi
+
+# Step 3: Create symbolic link /home/user/bin/monitor -> /home/user/monitor.py
+ln -sf /home/user/monitor.py /home/user/bin/monitor
+
+# Step 4: Make monitor.py executable
+chmod +x /home/user/monitor.py
+
+echo "Pipeline completed successfully!"
+echo "Monitor script created at /home/user/bin/
+--- [58] CMD: echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT
+
+================= WvcPHYH
+--- [2] CMD: ls -la /home/user/
+
+--- [3] OBS: <returncode>0</returncode>
+<output>
+total 7
+drwxrwxrwx 1 user user  120 Apr 22  2026 .
+drwxr-xr-x 1 root root   43 Apr 22  2026 ..
+-rwxrwxrwx 1 user user  220 Jan  6  2022 .bash_logout
+-rwxrwxrwx 1 user user 3771 Jan  6  2022 .bashrc
+-rwxrwxrwx 1 user user  807 Jan  6  2022 .profile
+drwxrwxrwx 1 root root   86 Apr 22  2026 services-available
+</output>
+--- [4] CMD: ls -la /home/user/services-available/
+
+--- [5] OBS: <returncode>0</returncode>
+<output>
+total 3
+drwxrwxrwx 1 root root  86 Apr 22  2026 .
+drwxrwxrwx 1 user user 120 Apr 22  2026 ..
+-rwxrwxrwx 1 root root  30 Apr 22  2026 api.json
+-rwxrwxrwx 1 root root  29 Apr 22  2026 db.json
+-rwxrwxrwx 1 root root  30 Apr 22  2026 web.json
+</output>
+--- [6] CMD: cat /home/user/services-available/web.json && echo "---" && cat /home/user/services-available/api.json
+
+--- [7] OBS: <returncode>0</returncode>
+<output>
+{"name": "web", "port": 8080}
+---
+{"name": "api", "port": 8081}
+</output>
+--- [8] CMD: mkdir -p /home/user/services-enabled && ln -s /home/user/services-available/web.json /home/user/services-enabled/web.json && ln -s /home/user/services-available/api.json /home/user/services-enabled/api.json && ls -la /home/user/services-enabled/
+
+--- [9] OBS: <returncode>0</returncode>
+<output>
+total 0
+drwxr-xr-x 1 root root 80 Oct 23 06:15 .
+drwxrwxrwx 1 user user 60 Oct 23 06:15 ..
+lrwxrwxrwx 1 root root 38 Oct 23 06:15 api.json -> /home/user/services-available/api.json
+lrwxrwxrwx 1 root root 38 Oct 23 06:15 web.json -> /home/user/services-available/web.json
+</output>
+--- [10] CMD: cat <<'EOF' > /home/user/monitor.py
+#!/usr/bin/env python3
+import os
+import json
+import socket
+from datetime import datetime
+from pathlib import Path
+import subprocess
+
+SERVICES_DIR = "/home/user/services-enabled"
+REPORT_FILE = "/home/user/report.txt"
+DISK_PATH = "/home"
+TIMEZONE = "Asia/Tokyo"
+
+def get_polling_service_state(service, port):
+    """Check if TCP connection to service is up"""
+    try:
+        sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        sock.settimeout(1)
+        result = sock.connect_ex(('127.0.0.1', port))
+        sock.close()
+        return 'UP'
+    except:
+        return 'DOWN'
+
+def get_disk_usage():
+    """Calculate disk usage percentage for the home partition"""
+    result = subprocess.run(['df', DISK_PATH], capture_output=True, text=True)
+    lines = result.stdout.strip().split('\n')
+    
+    # Parse df output - second line has actual data
+    if len(lines) >= 2:
+        total = float(lines[1].split('%')[0])  # Parse the total capacity
+        used_percent = int(float(lines[1].split('%')[1]))  # Parse used percentage
+        
+        used_percent = int(float(lines[1].split('%')[0]) + int(float(lines[1].split('%')[1])))
+        used_percent = used_percent
+    
+    return 100
+
+def format_timestamp():
+    """Format timestamp in Asia/Tokyo timezone with JST abbreviation"""
+    dt = datetime.now()
+    dt = dt.astimezone()
+    return dt.strftime('%Y-%m-%d %H:%M:%S %Z')
+
+def main():
+    with open(REPORT_FILE, 'a') as f:
+        for filename in sorted(os.listdir(SERVICIES_DIR)):
+            if filename.endswith('.json'):
+                filepath = os.path.join(SERVICES_DIR, filename)
+                with open(filepath, 'r') as file:
+                    data = json.load(file)
+                
+                name = data['name']
+         
+--- [11] OBS: <returncode>0</returncode>
+<output>
+</output>
+--- [12] CMD: cat <<'EOF' > /home/user/monitor.py
+#!/usr/bin/env python3
+import os
+import json
+import socket
+from datetime import datetime, timezone
+from pathlib import Path
+import subprocess
+
+SERVICES_DIR = "/home/user/services-enabled"
+REPORT_FILE = "/home/user/report.txt"
+DISK_PATH = "/home"
+TIMEZONE = "Asia/Tokyo"
+
+def get_polling_service_state(service, port):
+    """Check if TCP connection to service is up"""
+    try:
+        sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        sock.settimeout(1)
+        result = sock.connect_ex(('127.0.0.1', port))
+        sock.close()
+        return 'UP'
+    except:
+        return 'DOWN'
+
+def get_disk_usage():
+    """Calculate disk usage percentage for the home partition"""
+    result = subprocess.run(['df', DISK_PATH], capture_output=True, text=True)
+    lines = result.stdout.strip().split('\n')
+    
+    # Parse df output - second line has actual data
+    if len(lines) >= 2:
+        line = lines[1]
+        parts = line.split()
+        # Format: Filesystem 1K-blocks Used Available Use % Mounted
+        if len(parts) >= 5:
+            total_percent = float(parts[5].split('%')[0])
+        else:
+            total_percent = 100
+        return total_percent
+    
+    return 100
+
+def format_timestamp():
+    """Format timestamp in Asia/Tokyo timezone with JST abbreviation"""
+    dt = datetime.now(timezone.utc).astimezone(tz=timezone(timedelta(hours=9)))
+    return dt.strftime('%Y-%m-%d %H:%M:%S %Z')
+
+def main():
+    import timedelta
+    with open(REPORT_FILE, 'a') as f:
+        for filename in sorted(os.listdir(SERVICES_DIR)):
+            if filename.endswith('.json'):
+                filepath = os.path.join(SERVICES_DIR, filename)
+                with open(filepath, 'r') as file:
+                    data = json.load(file)
+                
+--- [13] OBS: <returncode>0</returncode>
+<output>
+</output>
+--- [14] CMD: cat <<'EOF' > /home/user/monitor.py
+#!/usr/bin/env python3
+import os
+import json
+import socket
+import subprocess
+from datetime import datetime, timezone, timedelta
+
+SERVICES_DIR = "/home/user/services-enabled"
+REPORT_FILE = "/home/user/report.txt"
+DISK_PATH = "/home"
+TIMEZONE = "Asia/Tokyo"
+
+def get_polling_service_state(service, port):
+    """Check if TCP connection to service is up"""
+    try:
+        sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        sock.settimeout(1)
+        result = sock.connect_ex(('127.0.0.1', port))
+        sock.close()
+        return 'UP'
+    except:
+        return 'DOWN'
+
+def get_disk_usage():
+    """Calculate disk usage percentage for the home partition"""
+    result = subprocess.run(['df', DISK_PATH], capture_output=True, text=True)
+    lines = result.stdout.strip().split('\n')
+    
+    # Parse df output - second line has actual data
+    if len(lines) >= 2:
+        line = lines[1]
+        parts = line.split()
+        # Format: Filesystem 1K-blocks Used Available Use % Mounted
+        if len(parts) >= 5:
+            total_percent = float(parts[5].split('%')[0])
+        else:
+            total_percent = 100
+        return total_percent
+    
+    return 100
+
+def format_timestamp():
+    """Format timestamp in Asia/Tokyo timezone with JST abbreviation"""
+    # Get current time in UTC then add 9 hours for JST
+    dt = datetime.now(timezone.utc)
+    jst_dt = dt + timedelta(hours=9)
+    formatted = jst_dt.strftime('%Y-%m-%d %H:%M:%S')
+    return formatted
+
+def main():
+    with open(REPORT_FILE, 'a') as f:
+        for filename in sorted(os.listdir(SERVICES_DIR)):
+            if filename.endswith('.json'):
+                filepath = os.path.join(SERVICES_DIR, filename)
+                with open(filepath, 'r') as file:
+                   
+--- [15] OBS: <returncode>0</returncode>
+<output>
+</output>
+--- [16] CMD: python3 -m py_compile /home/user/monitor.py && echo "Syntax check passed"
+
+--- [17] OBS: <returncode>0</returncode>
+<output>
+Syntax check passed
+</output>
+--- [18] CMD: cat <<'EOF' > /home/user/pipeline.sh
+#!/bin/bash
+
+# CI/CD Pipeline Script
+
+# Step 1: Check Python script syntax
+python3 -m py_compile /home/user/monitor.py
+
+if [ $? -ne 0 ]; then
+    echo "ERROR: Python syntax check failed!"
+    exit 1
+fi
+
+echo "WARNING: Python syntax check passed!"
+
+# Step 2: Create bin directory if it doesn't exist
+mkdir -p /home/user/bin
+
+# Step 3: Create symbolic link (use -sf to force overwrite)
+ln -sf /home/user/monitor.py /home/user/bin/monitor
+
+# Step 4: Make Python script executable
+chmod +x /home/user/monitor.py
+
+echo "CI/CD pipeline completed successfully!"
+EOF
+
+--- [19] OBS: <returncode>0</returncode>
+<output>
+</output>
+--- [20] CMD: chmod +x /home/user/pipeline.sh && /home/user/pipeline.sh
+
+--- [21] OBS: <returncode>0</returncode>
+<output>
+WARNING: Python syntax check passed!
+CI/CD pipeline completed successfully!
+</output>
+--- [22] CMD: ls -la /home/user/bin/ && file /home/user/bin/monitor
+
+--- [23] OBS: <returncode>127</returncode>
+<output>
+total 0
+drwxr-xr-x 1 root root  60 Oct 23 06:15 .
+drwxrwxrwx 1 user user 140 Oct 23 06:15 ..
+lrwxrwxrwx 1 root root  21 Oct 23 06:15 monitor -> /home/user/monitor.py
+sh: 1: file: not found
+</output>
+--- [24] CMD: /home/user/bin/monitor
+
+--- [25] OBS: <returncode>1</returncode>
+<output>
+Traceback (most recent call last):
+  File "/home/user/bin/monitor", line 70, in <module>
+    main()
+  File "/home/user/bin/monitor", line 62, in main
+    disk_usage = get_disk_usage()
+  File "/home/user/bin/monitor", line 35, in get_disk_usage
+    total_percent = float(parts[5].split('%')[0])
+ValueError: could not convert string to float: '/'
+</output>
+--- [26] CMD: df /home
+
+--- [27] OBS: <returncode>0</returncode>
+<output>
+Filesystem            1K-blocks  Used        Available Use% Mounted on
+none           9007199254740988    12 9007199254740976   1% /
+</output>
+--- [28] CMD: cat <<'EOF' > /home/user/monitor.py
+#!/usr/bin/env python3
+import os
+import json
+import socket
+import subprocess
+from datetime import datetime, timezone, timedelta
+
+SERVICES_DIR = "/home/user/services-enabled"
+REPORT_FILE = "/home/user/report.txt"
+DISK_PATH = "/home"
+TIMEZONE = "Asia/Tokyo"
+
+def get_polling_service_state(service, port):
+    """Check if TCP connection to service is up"""
+    try:
+        sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        sock.settimeout(1)
+        result = sock.connect_ex(('127.0.0.1', port))
+        sock.close()
+        return 'UP'
+    except:
+        return 'DOWN'
+
+def get_disk_usage():
+    """Calculate disk usage percentage for the home partition"""
+    result = subprocess.run(['df', DISK_PATH], capture_output=True, text=True)
+    lines = result.stdout.strip().split('\n')
+    
+    # Parse df output - second line has actual data
+    if len(lines) >= 2:
+        line = lines[1]
+        parts = line.split()
+        # Format: Filesystem 1K-blocks Used Available Use% Mounted on
+        # Percentage is in the "Use%" column (parts[4])
+        if len(parts) >= 4:
+            try:
+                total_percent = float(parts[4].split('%')[0])
+            except (ValueError, IndexError):
+                total_percent = 100
+        else:
+            total_percent = 100
+        return total_percent
+    
+    return 100
+
+def format_timestamp():
+    """Format timestamp in Asia/Tokyo timezone with JST abbreviation"""
+    # Get current time in UTC then add 9 hours for JST
+    dt = datetime.now(timezone.utc)
+    jst_dt = dt + timedelta(hours=9)
+    formatted = jst_dt.strftime('%Y-%m-%d %H:%M:%S')
+    return formatted
+
+def main():
+    with open(REPORT_FILE, 'a') as f:
+        for filename in sorted(os.listdir(SERVICES_DIR)):
+            if f
+--- [29] OBS: <returncode>0</returncode>
+<output>
+</output>
+--- [30] CMD: python3 -m py_compile /home/user/monitor.py && echo "Syntax OK" && /home/user/bin/monitor && cat /home/user/report.txt
+
+--- [31] OBS: <returncode>0</returncode>
+<output>
+Syntax OK
+[2026-10-23 15:15:53] Service api on port 8081 is UP. Home disk usage: 1.0%
+[2026-10-23 15:15:53] Service web on port 8080 is UP. Home disk usage: 1.0%
+</output>
+--- [32] CMD: cat <<'EOF' > /home/user/monitor.py
+#!/usr/bin/env python3
+import os
+import json
+import socket
+import subprocess
+from datetime import datetime, timezone, timedelta
+
+SERVICES_DIR = "/home/user/services-enabled"
+REPORT_FILE = "/home/user/report.txt"
+DISK_PATH = "/home"
+TIMEZONE = "Asia/Tokyo"
+
+def get_polling_service_state(service, port):
+    """Check if TCP connection to service is up"""
+    try:
+        sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        sock.settimeout(1)
+        result = sock.connect_ex(('127.0.0.1', port))
+        sock.close()
+        return 'UP'
+    except:
+        return 'DOWN'
+
+def get_disk_usage():
+    """Calculate disk usage percentage for the home partition"""
+    result = subprocess.run(['df', DISK_PATH], capture_output=True, text=True)
+    lines = result.stdout.strip().split('\n')
+    
+    # Parse df output - second line has actual data
+    if len(lines) >= 2:
+        line = lines[1]
+        parts = line.split()
+        # Format: Filesystem 1K-blocks Used Available Use% Mounted on
+        # Percentage is in the "Use%" column (parts[4])
+        if len(parts) >= 4:
+            try:
+                total_percent = int(float(parts[4].split('%')[0]))
+            except (ValueError, IndexError):
+                total_percent = 100
+        else:
+            total_percent = 100
+        return total_percent
+    return 100
+
+def format_timestamp():
+    """Format timestamp in Asia/Tokyo timezone with JST abbreviation"""
+    # Get current time in UTC then add 9 hours for JST
+    dt = datetime.now(timezone.utc)
+    jst_dt = dt + timedelta(hours=9)
+    formatted = jst_dt.strftime('%Y-%m-%d %H:%M:%S')
+    return formatted + " JST"
+
+def main():
+    with open(REPORT_FILE, 'a') as f:
+        for filename in sorted(os.listdir(SERVICES_DIR)):
+       
+--- [33] OBS: <returncode>0</returncode>
+<output>
+</output>
+--- [34] CMD: python3 -m py_compile /home/user/monitor.py && /home/user/bin/monitor && cat /home/user/report.txt
+
+--- [35] OBS: <returncode>0</returncode>
+<output>
+[2026-10-23 15:15:53] Service api on port 8081 is UP. Home disk usage: 1.0%
+[2026-10-23 15:15:53] Service web on port 8080 is UP. Home disk usage: 1.0%
+[2026-10-23 15:16:03 JST] Service api on port 8081 is UP. Home disk usage: 1%
+[2026-10-23 15:16:03 JST] Service web on port 8080 is UP. Home disk usage: 1%
+</output>
+--- [36] CMD: rm -f /home/user/report.txt && /home/user/bin/monitor && cat /home/user/report.txt
+
+--- [37] OBS: <returncode>0</returncode>
+<output>
+[2026-10-23 15:16:06 JST] Service api on port 8081 is UP. Home disk usage: 1%
+[2026-10-23 15:16:06 JST] Service web on port 8080 is UP. Home disk usage: 1%
+</output>
+--- [38] CMD: /home/user/pipeline.sh && /home/user/bin/monitor && cat /home/user/report.txt
+
+--- [39] OBS: <returncode>0</returncode>
+<output>
+WARNING: Python syntax check passed!
+CI/CD pipeline completed successfully!
+[2026-10-23 15:16:06 JST] Service api on port 8081 is UP. Home disk usage: 1%
+[2026-10-23 15:16:06 JST] Service web on port 8080 is UP. Home disk usage: 1%
+[2026-10-23 15:16:08 JST] Service api on port 8081 is UP. Home disk usage: 1%
+[2026-10-23 15:16:08 JST] Service web on port 8080 is UP. Home disk usage: 1%
+</output>
+--- [40] CMD: rm -f /home/user/report.txt && /home/user/bin/monitor && cat /home/user/report.txt
+
+--- [41] OBS: <returncode>0</returncode>
+<output>
+[2026-10-23 15:16:09 JST] Service api on port 8081 is UP. Home disk usage: 1%
+[2026-10-23 15:16:09 JST] Service web on port 8080 is UP. Home disk usage: 1%
+</output>
+--- [42] CMD: echo "===Directory structure===" && ls -la /home/user/ && echo "===Services-enabled symlinks===" && ls -la /home/user/services-enabled/ && echo "===Bin directory===" && ls -la /home/user/bin/ && echo "===Report content===" && cat /home/user/report.txt
+
+--- [43] OBS: <returncode>0</returncode>
+<output>
+===Directory structure===
+total 10
+drwxrwxrwx 1 user user  160 Oct 23 06:16 .
+drwxr-xr-x 1 root root   60 Oct 23 06:15 ..
+-rwxrwxrwx 1 user user  220 Jan  6  2022 .bash_logout
+-rwxrwxrwx 1 user user 3771 Jan  6  2022 .bashrc
+-rwxrwxrwx 1 user user  807 Jan  6  2022 .profile
+drwxr-xr-x 1 root root  160 Oct 23 06:16 __pycache__
+drwxr-xr-x 1 root root   80 Oct 23 06:16 bin
+-rwxr-xr-x 1 root root 2436 Oct 23 06:16 monitor.py
+-rwxr-xr-x 1 root root  555 Oct 23 06:15 pipeline.sh
+-rw-r--r-- 1 root root  156 Oct 23 06:16 report.txt
+drwxrwxrwx 1 root root   86 Apr 22  2026 services-available
+drwxr-xr-x 1 root root   80 Oct 23 06:15 services-enabled
+===Services-enab
+--- [44] CMD: echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT
+

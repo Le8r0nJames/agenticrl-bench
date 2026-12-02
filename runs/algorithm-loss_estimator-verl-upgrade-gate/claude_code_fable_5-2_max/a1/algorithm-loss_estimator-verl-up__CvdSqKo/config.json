@@ -1,0 +1,55 @@
+{
+    "task": {
+        "path": "<internal>/ds_fablev0/algorithm-loss_estimator-verl-upgrade-gate/algorithm-loss_estimator-verl-upgrade-gate",
+        "source": "algorithm-loss_estimator-verl-upgrade-gate"
+    },
+    "trial_name": "algorithm-loss_estimator-verl-up__CvdSqKo",
+    "trials_dir": "<internal>/jobs/fablev0-ccf-loss_estimator-verl-upgrade-gate-a1",
+    "agent": {
+        "name": "claude-code",
+        "model_name": "claude-fable-5-2",
+        "extra_allowed_hosts": [
+            "api.anthropic.com",
+            "claude.ai"
+        ],
+        "kwargs": {
+            "reasoning_effort": "max",
+            "version": "2.1.321"
+        },
+        "env": {
+            "ANTHROPIC_API_KEY": "${ANTHROPIC_API_KEY}"
+        }
+    },
+    "environment": {
+        "type": "modal",
+        "extra_allowed_hosts": [
+            "pypi.org",
+            "files.pythonhosted.org",
+            "astral.sh",
+            "github.com",
+            "objects.githubusercontent.com",
+            "release-assets.githubusercontent.com",
+            "raw.githubusercontent.com",
+            "deb.debian.org",
+            "security.debian.org",
+            "archive.ubuntu.com",
+            "security.ubuntu.com",
+            "registry.npmjs.org",
+            "nodejs.org",
+            "deb.nodesource.com",
+            "storage.googleapis.com",
+            "downloads.claude.ai",
+            "claude.ai",
+            "x.ai",
+            "antigravity.google",
+            "antigravity-cli-auto-updater-974169037036.us-central1.run.app",
+            "internal-host.invalid",
+            "*.archive.ubuntu.com",
+            "ports.ubuntu.com",
+            "dev.meta.ai",
+            "api.meta.ai",
+            "lookaside.facebook.com"
+        ]
+    },
+    "job_id": "594c5033-0cd4-48ac-b9a1-580622fbad8e"
+}

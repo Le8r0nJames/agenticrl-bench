@@ -1,0 +1,235 @@
+{
+ "stage": "scored",
+ "checks": {
+  "glmT_subagents": true,
+  "glmT_schema": true,
+  "glmT_nested_compact": true,
+  "glmT_interleaved": true,
+  "glm_stock": true,
+  "qwen2507": true,
+  "qwen35_real": true,
+  "qwen35_real_b": true,
+  "gemma3_real": true,
+  "gemma3_real_b": true,
+  "gemma3_real_c": true,
+  "llama31_real": true,
+  "llama31_real_b": true,
+  "deepseek_r1q_real": true,
+  "deepseek_r1q_real_b": true,
+  "glmT_tools": true,
+  "sim_kimi_k2": true,
+  "sim_minimax_m2": true,
+  "sim_deepseek31": true,
+  "sim_qwen2507_trunc": false,
+  "sim_llama31_trunc": false,
+  "sim_deepseek31_trunc": false,
+  "sim_kimi_k2_b": true
+ },
+ "partial": 0.921,
+ "reward": 0.0,
+ "partial_score_diagnostic": 0.921,
+ "partial_unweighted_diagnostic": 0.87,
+ "passed": 20,
+ "total": 23,
+ "salt": "aedf364c9a3a48dd865ba1d8fe4bf362",
+ "infra_scenarios": [],
+ "scenarios": [
+  {
+   "name": "glmT_subagents",
+   "weight": 1.0,
+   "pass": true,
+   "counts": {},
+   "error": null,
+   "infra": false
+  },
+  {
+   "name": "glmT_schema",
+   "weight": 1.0,
+   "pass": true,
+   "counts": {},
+   "error": null,
+   "infra": false
+  },
+  {
+   "name": "glmT_nested_compact",
+   "weight": 1.0,
+   "pass": true,
+   "counts": {},
+   "error": null,
+   "infra": false
+  },
+  {
+   "name": "glmT_interleaved",
+   "weight": 1.0,
+   "pass": true,
+   "counts": {},
+   "error": null,
+   "infra": false
+  },
+  {
+   "name": "glm_stock",
+   "weight": 1.0,
+   "pass": true,
+   "counts": {},
+   "error": null,
+   "infra": false
+  },
+  {
+   "name": "qwen2507",
+   "weight": 1.0,
+   "pass": true,
+   "counts": {},
+   "error": null,
+   "infra": false
+  },
+  {
+   "name": "qwen35_real",
+   "weight": 1.0,
+   "pass": true,
+   "counts": {},
+   "error": null,
+   "infra": false
+  },
+  {
+   "name": "qwen35_real_b",
+   "weight": 1.0,
+   "pass": true,
+   "counts": {},
+   "error": null,
+   "infra": false
+  },
+  {
+   "name": "gemma3_real",
+   "weight": 1.0,
+   "pass": true,
+   "counts": {},
+   "error": null,
+   "infra": false
+  },
+  {
+   "name": "gemma3_real_b",
+   "weight": 1.0,
+   "pass": true,
+   "counts": {
+    "client": 3
+   },
+   "error": null,
+   "infra": false
+  },
+  {
+   "name": "gemma3_real_c",
+   "weight": 1.0,
+   "pass": true,
+   "counts": {
+    "client": 1
+   },
+   "error": null,
+   "infra": false
+  },
+  {
+   "name": "llama31_real",
+   "weight": 1.0,
+   "pass": true,
+   "counts": {},
+   "error": null,
+   "infra": false
+  },
+  {
+   "name": "llama31_real_b",
+   "weight": 1.0,
+   "pass": true,
+   "counts": {},
+   "error": null,
+   "infra": false
+  },
+  {
+   "name": "deepseek_r1q_real",
+   "weight": 1.0,
+   "pass": true,
+   "counts": {},
+   "error": null,
+   "infra": false
+  },
+  {
+   "name": "deepseek_r1q_real_b",
+   "weight": 1.0,
+   "pass": true,
+   "counts": {},
+   "error": null,
+   "infra": false
+  },
+  {
+   "name": "glmT_tools",
+   "weight": 0.5,
+   "pass": true,
+   "counts": {},
+   "error": null,
+   "infra": false
+  },
+  {
+   "name": "sim_kimi_k2",
+   "weight": 0.5,
+   "pass": true,
+   "counts": {},
+   "error": null,
+   "infra": false
+  },
+  {
+   "name": "sim_minimax_m2",
+   "weight": 0.5,
+   "pass": true,
+   "counts": {},
+   "error": null,
+   "infra": false
+  },
+  {
+   "name": "sim_deepseek31",
+   "weight": 0.5,
+   "pass": true,
+   "counts": {},
+   "error": null,
+   "infra": false
+  },
+  {
+   "name": "sim_qwen2507_trunc",
+   "weight": 0.5,
+   "pass": false,
+   "counts": {
+    "I1": 8,
+    "I3": 2
+   },
+   "error": null,
+   "infra": false
+  },
+  {
+   "name": "sim_llama31_trunc",
+   "weight": 0.5,
+   "pass": false,
+   "counts": {
+    "I1": 24,
+    "I3": 1
+   },
+   "error": null,
+   "infra": false
+  },
+  {
+   "name": "sim_deepseek31_trunc",
+   "weight": 0.5,
+   "pass": false,
+   "counts": {
+    "I1": 42,
+    "I3": 1
+   },
+   "error": null,
+   "infra": false
+  },
+  {
+   "name": "sim_kimi_k2_b",
+   "weight": 0.5,
+   "pass": true,
+   "counts": {},
+   "error": null,
+   "infra": false
+  }
+ ]
+}

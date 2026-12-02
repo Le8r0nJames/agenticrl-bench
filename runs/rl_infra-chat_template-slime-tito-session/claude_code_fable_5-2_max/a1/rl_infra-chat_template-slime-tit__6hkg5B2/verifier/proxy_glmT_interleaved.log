@@ -1,0 +1,9 @@
+2026-11-10 17:03:31,053 INFO terminal_rl.proxy.sglang_compat: chat template content format: openai; sampling defaults from the model: {'temperature': 1.0}
+======== Running on http://127.0.0.1:24849 ========
+(Press CTRL+C to quit)
+2026-11-10 17:05:37,660 INFO terminal_rl.proxy.session: finish glmT_interleaved-00: 6 rows; {'agents': 3, 'requests': 16, 'generations': 14, 'trained': 12, 'trained_tokens': 6855, 'not_trained': {'the agent sent the request again': 2}}
+2026-11-10 17:05:37,680 INFO terminal_rl.proxy.session: finish glmT_interleaved-01: 53 rows; {'agents': 1, 'requests': 71, 'generations': 70, 'trained': 69, 'trained_tokens': 17603, 'not_trained': {'the agent sent the request again': 1}}
+2026-11-10 17:05:37,729 INFO terminal_rl.proxy.session: finish glmT_interleaved-02: 8 rows; {'agents': 1, 'requests': 12, 'generations': 11, 'trained': 10, 'trained_tokens': 3828, 'not_trained': {'the agent sent the request again': 1}}
+2026-11-10 17:05:37,752 INFO terminal_rl.proxy.session: finish glmT_interleaved-03: 35 rows; {'agents': 1, 'requests': 53, 'generations': 52, 'trained': 51, 'trained_tokens': 36891, 'not_trained': {'the agent sent the request again': 1}}
+
+Session terminated, killing shell... ...killed.

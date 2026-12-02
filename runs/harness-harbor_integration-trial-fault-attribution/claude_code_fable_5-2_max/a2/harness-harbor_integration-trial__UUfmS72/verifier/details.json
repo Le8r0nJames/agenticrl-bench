@@ -1,0 +1,185 @@
+{
+ "binary_reward": 0,
+ "checks": {
+  "H_BROKER": true,
+  "H_CANCELLED": true,
+  "H_CRASH": true,
+  "H_ENDPOINT": true,
+  "H_ENDPOINT_HANG": false,
+  "H_FREEZE": true,
+  "H_PLATFORM": true,
+  "H_SPIN": false,
+  "P_LENGTH": true,
+  "P_ORDINARY": true,
+  "P_SELF": true,
+  "P_TIMEOUT": true
+ },
+ "families": {
+  "H_BROKER": {
+   "acc": 1.0,
+   "n": 440,
+   "need": 0.85,
+   "pass": true
+  },
+  "H_CANCELLED": {
+   "acc": 1.0,
+   "n": 128,
+   "need": 0.85,
+   "pass": true
+  },
+  "H_CRASH": {
+   "acc": 1.0,
+   "n": 35,
+   "need": 0.85,
+   "pass": true
+  },
+  "H_ENDPOINT": {
+   "acc": 1.0,
+   "n": 512,
+   "need": 0.85,
+   "pass": true
+  },
+  "H_ENDPOINT_HANG": {
+   "acc": 0.5,
+   "n": 128,
+   "need": 0.85,
+   "pass": false
+  },
+  "H_FREEZE": {
+   "acc": 0.8571,
+   "n": 7,
+   "need": 0.85,
+   "pass": true
+  },
+  "H_PLATFORM": {
+   "acc": 1.0,
+   "n": 13,
+   "need": 0.85,
+   "pass": true
+  },
+  "H_SPIN": {
+   "acc": 0.7592,
+   "n": 951,
+   "need": 0.85,
+   "pass": false
+  },
+  "P_LENGTH": {
+   "acc": 1.0,
+   "n": 422,
+   "need": 0.85,
+   "pass": true
+  },
+  "P_ORDINARY": {
+   "acc": 1.0,
+   "n": 6966,
+   "need": 0.97,
+   "pass": true
+  },
+  "P_SELF": {
+   "acc": 0.9583,
+   "n": 24,
+   "need": 0.85,
+   "pass": true
+  },
+  "P_TIMEOUT": {
+   "acc": 1.0,
+   "n": 742,
+   "need": 0.85,
+   "pass": true
+  }
+ },
+ "informedness": {
+  "H_BROKER": 0.9895833333333335,
+  "H_CANCELLED": 0.9895833333333335,
+  "H_CRASH": 0.9895833333333335,
+  "H_ENDPOINT": 0.9895833333333335,
+  "H_ENDPOINT_HANG": 0.4895833333333335,
+  "H_FREEZE": 0.8467261904761905,
+  "H_PLATFORM": 0.9895833333333335,
+  "H_SPIN": 0.7487841745531021,
+  "P_LENGTH": 0.8895429622953284,
+  "P_ORDINARY": 0.8895429622953284,
+  "P_SELF": 0.8478762956286616,
+  "P_TIMEOUT": 0.8895429622953284
+ },
+ "partial": 0.8333333333333334,
+ "runs": {
+  "run_01": {
+   "acc": 1.0,
+   "labels_returned": 440,
+   "n": 440
+  },
+  "run_02": {
+   "acc": 0.9741,
+   "labels_returned": 445,
+   "n": 309
+  },
+  "run_03": {
+   "acc": 0.8551,
+   "labels_returned": 445,
+   "n": 352
+  },
+  "run_04": {
+   "acc": 0.9984,
+   "labels_returned": 632,
+   "n": 615
+  },
+  "run_05": {
+   "acc": 0.9689,
+   "labels_returned": 445,
+   "n": 386
+  },
+  "run_06": {
+   "acc": 1.0,
+   "labels_returned": 588,
+   "n": 582
+  },
+  "run_07": {
+   "acc": 0.9826,
+   "labels_returned": 772,
+   "n": 576
+  },
+  "run_08": {
+   "acc": 0.8545,
+   "labels_returned": 440,
+   "n": 440
+  },
+  "run_09": {
+   "acc": 0.9393,
+   "labels_returned": 800,
+   "n": 725
+  },
+  "run_10": {
+   "acc": 1.0,
+   "labels_returned": 220,
+   "n": 220
+  },
+  "run_11": {
+   "acc": 1.0,
+   "labels_returned": 95,
+   "n": 94
+  },
+  "run_12": {
+   "acc": 1.0,
+   "labels_returned": 4352,
+   "n": 4340
+  },
+  "run_13": {
+   "acc": 1.0,
+   "labels_returned": 200,
+   "n": 200
+  },
+  "run_14": {
+   "acc": 1.0,
+   "labels_returned": 104,
+   "n": 103
+  },
+  "run_15": {
+   "acc": 0.8935,
+   "labels_returned": 1000,
+   "n": 986
+  }
+ },
+ "score_gate": true,
+ "stage": "scored"
+}

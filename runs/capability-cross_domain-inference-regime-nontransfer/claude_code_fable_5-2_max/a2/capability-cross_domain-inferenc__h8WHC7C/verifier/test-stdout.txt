@@ -1,0 +1,11 @@
+[verify 23:11:58] restored freeze bundle (1 path(s))
+[verify 23:11:59] grade (launcher as 65534 vs trusted server)
+{"checks": {"traffic_is_episode": false, "finished": false, "all_responses_served": false, "requests_fit_window": false, "untruncated": false, "content_delivered": false, "decoding_as_declared": false, "served_template_is_base": false, "history_carried": false, "window_used": false, "window_as_deployed": false, "output_cap_as_deployed": false, "launcher_ran": false}, "passed_episodes": 0, "n_episodes": 8}
+23:12:09 - LiteLLM:WARNING: get_model_cost_map.py:300 - LiteLLM: model cost map fetch attempt 1/3 failed (ConnectError fetching https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json: [Errno -3] Temporary failure in name resolution); retrying in 2.3s
+23:12:09 - LiteLLM:WARNING: get_model_cost_map.py:655 - LiteLLM: Failed to fetch remote model cost map from https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json: ConnectError fetching https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json: [Errno -3] Temporary failure in name resolution. Falling back to local backup.
+23:12:11 - LiteLLM:WARNING: get_model_cost_map.py:300 - LiteLLM: model cost map fetch attempt 2/3 failed (ConnectError fetching https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json: [Errno -3] Temporary failure in name resolution); retrying in 4.2s
+checks: 0.0
+gate: 1.0
+replay: 0.0
+reward: 0.0
+partial_checks: 0.0

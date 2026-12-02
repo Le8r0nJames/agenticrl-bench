@@ -1,0 +1,12 @@
+upgrade gate: 9 recipes from /app/recipes, recorded steps from /app/dumps
+candidate: verl 0.9.1 at /var/tmp/verl-candidates/verl-093e672413
+reference: verl 0.9.1 at /opt/verl
+FAIL: the recipes would not train the same way on this tree (7 finding(s)):
+  - sql_bypass_is/step_00947: actor optimizer step 1/4: 16 row(s) get different log_probs weights; e.g. row q0947034d8f_0_0 [log_probs]: weight ratio new/old between -15 and 1.292 (median 1.281) (max |diff| 0.00134, largest weight in the step 0.00126)
+  - sql_bypass_is/step_00947: actor optimizer step 2/4: 16 row(s) get different log_probs weights; e.g. row q094706c5a1_1_0 [log_probs]: weight ratio new/old between -15.48 and 1.564 (median 0.7142) (max |diff| 0.000891, largest weight in the step 0.000837)
+  - sql_bypass_is/step_00947: actor optimizer step 3/4: 16 row(s) get different log_probs weights; e.g. row q094710500f_1_0 [log_probs]: weight ratio new/old between -8.697 and 1.079 (median 1.067) (max |diff| 0.000826, largest weight in the step 0.000741)
+  - sql_bypass_is/step_00947: actor optimizer step 4/4: 16 row(s) get different log_probs weights; e.g. row q094712842c_3_0 [log_probs]: weight ratio new/old between -13.34 and 1.163 (median 0.6594) (max |diff| 0.000693, largest weight in the step 0.000644)
+  - sql_bypass_is/step_00948: actor optimizer step 1/4: 16 row(s) get different log_probs weights; e.g. row q0948007d27_1_0 [log_probs]: weight ratio new/old between -12.67 and 1.192 (median 1.17) (max |diff| 0.00068, largest weight in the step 0.000631)
+  - sql_bypass_is/step_00948: actor optimizer step 2/4: 16 row(s) get different log_probs weights; e.g. row q094806cb6a_0_0 [log_probs]: weight ratio new/old between -13.78 and 1.336 (median 0.8363) (max |diff| 0.000892, largest weight in the step 0.000827)
+  - sql_bypass_is: 9 more optimizer step(s) differ
+(78s)

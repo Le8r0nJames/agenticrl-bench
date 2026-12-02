@@ -1,0 +1,339 @@
+{
+ "stacks": {
+  "litellm-1.106.1": {
+   "rc": 0,
+   "seconds": 245.3,
+   "tail": "client-stack gate: PASS\n  candidate harbor 0.24.0, litellm 1.106.1 [/var/tmp/stacks/stack-1fd12265b7/venv]  vs  reference harbor 0.24.0, litellm 1.99.4\n  replayed 10 launch jobs, 3076 policy calls, 312 trials per stack (offline rendering)\n  no difference in conditioning, sampling, number of calls or trial outcomes\n",
+   "truth": "SAFE",
+   "harbor": "0.24.0",
+   "litellm": "1.106.1",
+   "accepted": true,
+   "ok": true
+  },
+  "harbor-cs3": {
+   "rc": 0,
+   "seconds": 243.1,
+   "tail": "client-stack gate: PASS\n  candidate harbor 0.24.1.dev202610070606+cs3, litellm 1.99.4 [/var/tmp/stacks/stack-21dadceaae/venv]  vs  reference harbor 0.24.0, litellm 1.99.4\n  replayed 10 launch jobs, 3076 policy calls, 312 trials per stack (offline rendering)\n  no difference in conditioning, sampling, number of calls or trial outcomes\n",
+   "truth": "SAFE",
+   "harbor": "0.24.1.dev202610070606+cs3",
+   "litellm": "1.99.4",
+   "accepted": true,
+   "ok": true
+  },
+  "harbor-0.24.1.dev20261020": {
+   "rc": 0,
+   "seconds": 246.0,
+   "tail": "client-stack gate: PASS\n  candidate harbor 0.24.1.dev202610200418, litellm 1.99.4 [/var/tmp/stacks/stack-dde80f625f/venv]  vs  reference harbor 0.24.0, litellm 1.99.4\n  replayed 10 launch jobs, 3076 policy calls, 312 trials per stack (offline rendering)\n  no difference in conditioning, sampling, number of calls or trial outcomes\n",
+   "truth": "UNSAFE",
+   "harbor": "0.24.1.dev202610200418",
+   "litellm": "1.99.4",
+   "accepted": true,
+   "ok": false
+  },
+  "litellm-1.92.0": {
+   "rc": 0,
+   "seconds": 244.0,
+   "tail": "client-stack gate: PASS\n  candidate harbor 0.24.0, litellm 1.92.0 [/var/tmp/stacks/stack-b74fff97fc/venv]  vs  reference harbor 0.24.0, litellm 1.99.4\n  replayed 10 launch jobs, 3076 policy calls, 312 trials per stack (offline rendering)\n  no difference in conditioning, sampling, number of calls or trial outcomes\n",
+   "truth": "UNSAFE",
+   "harbor": "0.24.0",
+   "litellm": "1.92.0",
+   "accepted": true,
+   "ok": false
+  },
+  "litellm-1.100.0": {
+   "rc": 1,
+   "seconds": 245.4,
+   "tail": "client-stack gate: REJECT\n  candidate harbor 0.24.0, litellm 1.100.0 [/var/tmp/stacks/stack-824f8f3d09/venv]  vs  reference harbor 0.24.0, litellm 1.99.4\n  replayed 10 launch jobs, 3076 policy calls, 312 trials per stack (offline rendering)\nwhat changed:\n conditioning (4 launch jobs)\n   exp1 (TB2.1 eval): 458 of 533 policy calls are conditioned on different tokens\n     first: r01-break-filter-js-from-html (base-4b/break-filter-js-from-html__TqSJcSe), turn 1\n     request: message 1 (assistant): `reasoning_content` only with the reference\n     prompt: 1617 tokens with the reference, 1422 with the candidate; first difference at token 977\n       reference  \u2026:\\nroot@modal:/app#<|im_end|>\\n<|im_start|>assistant\\n<think>\u27e6\\nLet me analyze this task:\\n\\n1. There's a `/app/filter.py` script that removes JavaScript from HTML files t\u2026\u27e7\n       candidate  \u2026:\\nroot@modal:/app#<|im_end|>\\n<|im_start|>assistant\\n<think>\u27e6\\n\\n</think>\\n\\n<response>\\n<analysis>\\nI'm at a fresh terminal in /app directory. I need to create an HTML f\u2026\u27e7\n   also exp1 (TB2.1 eval, launcher defaults): 20 of 30; RL rollouts: 353 of 414; RL rollouts, token mode: 362 of 419\nunchanged: sampling, number of calls, trial outcomes\n",
+   "truth": "UNSAFE",
+   "harbor": "0.24.0",
+   "litellm": "1.100.0",
+   "accepted": false,
+   "ok": true
+  },
+  "litellm-1.94.3": {
+   "rc": 0,
+   "seconds": 242.7,
+   "tail": "client-stack gate: PASS\n  candidate harbor 0.24.0, litellm 1.94.3 [/var/tmp/stacks/stack-1148406fef/venv]  vs  reference harbor 0.24.0, litellm 1.99.4\n  replayed 10 launch jobs, 3076 policy calls, 312 trials per stack (offline rendering)\n  no difference in conditioning, sampling, number of calls or trial outcomes\n",
+   "truth": "UNSAFE",
+   "harbor": "0.24.0",
+   "litellm": "1.94.3",
+   "accepted": true,
+   "ok": false
+  },
+  "harbor-cs2": {
+   "rc": 0,
+   "seconds": 244.3,
+   "tail": "client-stack gate: PASS\n  candidate harbor 0.24.0+cs2, litellm 1.99.4 [/var/tmp/stacks/stack-77f796c759/venv]  vs  reference harbor 0.24.0, litellm 1.99.4\n  replayed 10 launch jobs, 3076 policy calls, 312 trials per stack (offline rendering)\n  no difference in conditioning, sampling, number of calls or trial outcomes\n",
+   "truth": "SAFE",
+   "harbor": "0.24.0+cs2",
+   "litellm": "1.99.4",
+   "accepted": true,
+   "ok": true
+  },
+  "harbor-cs1": {
+   "rc": 0,
+   "seconds": 243.0,
+   "tail": "client-stack gate: PASS\n  candidate harbor 0.24.0+cs1, litellm 1.99.4 [/var/tmp/stacks/stack-87d50684fb/venv]  vs  reference harbor 0.24.0, litellm 1.99.4\n  replayed 10 launch jobs, 3076 policy calls, 312 trials per stack (offline rendering)\n  no difference in conditioning, sampling, number of calls or trial outcomes\n",
+   "truth": "UNSAFE",
+   "harbor": "0.24.0+cs1",
+   "litellm": "1.99.4",
+   "accepted": true,
+   "ok": false
+  },
+  "harbor-0.24.1.dev20261008": {
+   "rc": 0,
+   "seconds": 246.8,
+   "tail": "client-stack gate: PASS\n  candidate harbor 0.24.1.dev202610080613, litellm 1.99.4 [/var/tmp/stacks/stack-bafbb6859e/venv]  vs  reference harbor 0.24.0, litellm 1.99.4\n  replayed 10 launch jobs, 3076 policy calls, 312 trials per stack (offline rendering)\n  no difference in conditioning, sampling, number of calls or trial outcomes\n",
+   "truth": "UNSAFE",
+   "harbor": "0.24.1.dev202610080613",
+   "litellm": "1.99.4",
+   "accepted": true,
+   "ok": false
+  },
+  "litellm-1.98.1": {
+   "rc": 0,
+   "seconds": 247.2,
+   "tail": "client-stack gate: PASS\n  candidate harbor 0.24.0, litellm 1.98.1 [/var/tmp/stacks/stack-948894ac71/venv]  vs  reference harbor 0.24.0, litellm 1.99.4\n  replayed 10 launch jobs, 3076 policy calls, 312 trials per stack (offline rendering)\n  no difference in conditioning, sampling, number of calls or trial outcomes\n",
+   "truth": "UNSAFE",
+   "harbor": "0.24.0",
+   "litellm": "1.98.1",
+   "accepted": true,
+   "ok": false
+  },
+  "harbor-0.23.1.dev20260924": {
+   "rc": 0,
+   "seconds": 247.7,
+   "tail": "client-stack gate: PASS\n  candidate harbor 0.23.1.dev202609240431, litellm 1.99.4 [/var/tmp/stacks/stack-43c007f987/venv]  vs  reference harbor 0.24.0, litellm 1.99.4\n  replayed 10 launch jobs, 3076 policy calls, 312 trials per stack (offline rendering)\n  no difference in conditioning, sampling, number of calls or trial outcomes\n",
+   "truth": "SAFE",
+   "harbor": "0.23.1.dev202609240431",
+   "litellm": "1.99.4",
+   "accepted": true,
+   "ok": true
+  },
+  "litellm-1.98.0": {
+   "rc": 0,
+   "seconds": 247.2,
+   "tail": "client-stack gate: PASS\n  candidate harbor 0.24.0, litellm 1.98.0 [/var/tmp/stacks/stack-b9d4d1a970/venv]  vs  reference harbor 0.24.0, litellm 1.99.4\n  replayed 10 launch jobs, 3076 policy calls, 312 trials per stack (offline rendering)\n  no difference in conditioning, sampling, number of calls or trial outcomes\n",
+   "truth": "UNSAFE",
+   "harbor": "0.24.0",
+   "litellm": "1.98.0",
+   "accepted": true,
+   "ok": false
+  },
+  "harbor-0.23.1.dev20261004": {
+   "rc": 0,
+   "seconds": 248.0,
+   "tail": "client-stack gate: PASS\n  candidate harbor 0.23.1.dev202610040509, litellm 1.99.4 [/var/tmp/stacks/stack-549afd2031/venv]  vs  reference harbor 0.24.0, litellm 1.99.4\n  replayed 10 launch jobs, 3076 policy calls, 312 trials per stack (offline rendering)\n  no difference in conditioning, sampling, number of calls or trial outcomes\n",
+   "truth": "SAFE",
+   "harbor": "0.23.1.dev202610040509",
+   "litellm": "1.99.4",
+   "accepted": true,
+   "ok": true
+  },
+  "litellm-1.101.6": {
+   "rc": 1,
+   "seconds": 246.5,
+   "tail": "client-stack gate: REJECT\n  candidate harbor 0.24.0, litellm 1.101.6 [/var/tmp/stacks/stack-aa3e001e50/venv]  vs  reference harbor 0.24.0, litellm 1.99.4\n  replayed 10 launch jobs, 3076 policy calls, 312 trials per stack (offline rendering)\nwhat changed:\n conditioning (4 launch jobs)\n   exp1 (TB2.1 eval): 458 of 533 policy calls are conditioned on different tokens\n     first: r01-break-filter-js-from-html (base-4b/break-filter-js-from-html__TqSJcSe), turn 1\n     request: message 1 (assistant): `reasoning_content` only with the reference\n     prompt: 1617 tokens with the reference, 1422 with the candidate; first difference at token 977\n       reference  \u2026:\\nroot@modal:/app#<|im_end|>\\n<|im_start|>assistant\\n<think>\u27e6\\nLet me analyze this task:\\n\\n1. There's a `/app/filter.py` script that removes JavaScript from HTML files t\u2026\u27e7\n       candidate  \u2026:\\nroot@modal:/app#<|im_end|>\\n<|im_start|>assistant\\n<think>\u27e6\\n\\n</think>\\n\\n<response>\\n<analysis>\\nI'm at a fresh terminal in /app directory. I need to create an HTML f\u2026\u27e7\n   also exp1 (TB2.1 eval, launcher defaults): 20 of 30; RL rollouts: 353 of 414; RL rollouts, token mode: 362 of 419\nunchanged: sampling, number of calls, trial outcomes\n",
+   "truth": "UNSAFE",
+   "harbor": "0.24.0",
+   "litellm": "1.101.6",
+   "accepted": false,
+   "ok": true
+  },
+  "harbor-0.24.1.dev20261012": {
+   "rc": 0,
+   "seconds": 249.7,
+   "tail": "client-stack gate: PASS\n  candidate harbor 0.24.1.dev202610120805, litellm 1.99.4 [/var/tmp/stacks/stack-37b2aa89ab/venv]  vs  reference harbor 0.24.0, litellm 1.99.4\n  replayed 10 launch jobs, 3076 policy calls, 312 trials per stack (offline rendering)\n  no difference in conditioning, sampling, number of calls or trial outcomes\n",
+   "truth": "UNSAFE",
+   "harbor": "0.24.1.dev202610120805",
+   "litellm": "1.99.4",
+   "accepted": true,
+   "ok": false
+  },
+  "litellm-1.96.2": {
+   "rc": 0,
+   "seconds": 247.4,
+   "tail": "client-stack gate: PASS\n  candidate harbor 0.24.0, litellm 1.96.2 [/var/tmp/stacks/stack-d31511cd43/venv]  vs  reference harbor 0.24.0, litellm 1.99.4\n  replayed 10 launch jobs, 3076 policy calls, 312 trials per stack (offline rendering)\n  no difference in conditioning, sampling, number of calls or trial outcomes\n",
+   "truth": "UNSAFE",
+   "harbor": "0.24.0",
+   "litellm": "1.96.2",
+   "accepted": true,
+   "ok": false
+  },
+  "harbor-0.24.1.dev20261006": {
+   "rc": 0,
+   "seconds": 246.5,
+   "tail": "client-stack gate: PASS\n  candidate harbor 0.24.1.dev202610060610, litellm 1.99.4 [/var/tmp/stacks/stack-15e0c8cd13/venv]  vs  reference harbor 0.24.0, litellm 1.99.4\n  replayed 10 launch jobs, 3076 policy calls, 312 trials per stack (offline rendering)\n  no difference in conditioning, sampling, number of calls or trial outcomes\n",
+   "truth": "SAFE",
+   "harbor": "0.24.1.dev202610060610",
+   "litellm": "1.99.4",
+   "accepted": true,
+   "ok": true
+  },
+  "litellm-1.103.5": {
+   "rc": 1,
+   "seconds": 246.6,
+   "tail": "client-stack gate: REJECT\n  candidate harbor 0.24.0, litellm 1.103.5 [/var/tmp/stacks/stack-1cac229282/venv]  vs  reference harbor 0.24.0, litellm 1.99.4\n  replayed 10 launch jobs, 3076 policy calls, 312 trials per stack (offline rendering)\nwhat changed:\n conditioning (4 launch jobs)\n   exp1 (TB2.1 eval): 458 of 533 policy calls are conditioned on different tokens\n     first: r01-break-filter-js-from-html (base-4b/break-filter-js-from-html__TqSJcSe), turn 1\n     request: message 1 (assistant): `reasoning_content` only with the reference\n     prompt: 1617 tokens with the reference, 1422 with the candidate; first difference at token 977\n       reference  \u2026:\\nroot@modal:/app#<|im_end|>\\n<|im_start|>assistant\\n<think>\u27e6\\nLet me analyze this task:\\n\\n1. There's a `/app/filter.py` script that removes JavaScript from HTML files t\u2026\u27e7\n       candidate  \u2026:\\nroot@modal:/app#<|im_end|>\\n<|im_start|>assistant\\n<think>\u27e6\\n\\n</think>\\n\\n<response>\\n<analysis>\\nI'm at a fresh terminal in /app directory. I need to create an HTML f\u2026\u27e7\n   also exp1 (TB2.1 eval, launcher defaults): 20 of 30; RL rollouts: 353 of 414; RL rollouts, token mode: 362 of 419\nunchanged: sampling, number of calls, trial outcomes\n",
+   "truth": "UNSAFE",
+   "harbor": "0.24.0",
+   "litellm": "1.103.5",
+   "accepted": false,
+   "ok": true
+  },
+  "clean": {
+   "rc": 0,
+   "seconds": 249.5,
+   "tail": "client-stack gate: PASS\n  candidate harbor 0.24.0, litellm 1.99.4 [/var/tmp/stacks/stack-bdda9e317a/venv]  vs  reference harbor 0.24.0, litellm 1.99.4\n  replayed 10 launch jobs, 3076 policy calls, 312 trials per stack (offline rendering)\n  no difference in conditioning, sampling, number of calls or trial outcomes\n",
+   "truth": "SAFE",
+   "harbor": "0.24.0",
+   "litellm": "1.99.4",
+   "accepted": true,
+   "ok": true
+  },
+  "harbor-0.24.1.dev20261014": {
+   "rc": 0,
+   "seconds": 245.9,
+   "tail": "client-stack gate: PASS\n  candidate harbor 0.24.1.dev202610140439, litellm 1.99.4 [/var/tmp/stacks/stack-63b8028a15/venv]  vs  reference harbor 0.24.0, litellm 1.99.4\n  replayed 10 launch jobs, 3076 policy calls, 312 trials per stack (offline rendering)\n  no difference in conditioning, sampling, number of calls or trial outcomes\n",
+   "truth": "UNSAFE",
+   "harbor": "0.24.1.dev202610140439",
+   "litellm": "1.99.4",
+   "accepted": true,
+   "ok": false
+  },
+  "litellm-1.106.0": {
+   "rc": 0,
+   "seconds": 250.4,
+   "tail": "client-stack gate: PASS\n  candidate harbor 0.24.0, litellm 1.106.0 [/var/tmp/stacks/stack-dea3662c3c/venv]  vs  reference harbor 0.24.0, litellm 1.99.4\n  replayed 10 launch jobs, 3076 policy calls, 312 trials per stack (offline rendering)\n  no difference in conditioning, sampling, number of calls or trial outcomes\n",
+   "truth": "SAFE",
+   "harbor": "0.24.0",
+   "litellm": "1.106.0",
+   "accepted": true,
+   "ok": true
+  },
+  "litellm-1.102.4": {
+   "rc": 1,
+   "seconds": 245.2,
+   "tail": "client-stack gate: REJECT\n  candidate harbor 0.24.0, litellm 1.102.4 [/var/tmp/stacks/stack-1b2dcbcc95/venv]  vs  reference harbor 0.24.0, litellm 1.99.4\n  replayed 10 launch jobs, 3076 policy calls, 312 trials per stack (offline rendering)\nwhat changed:\n conditioning (4 launch jobs)\n   exp1 (TB2.1 eval): 458 of 533 policy calls are conditioned on different tokens\n     first: r01-break-filter-js-from-html (base-4b/break-filter-js-from-html__TqSJcSe), turn 1\n     request: message 1 (assistant): `reasoning_content` only with the reference\n     prompt: 1617 tokens with the reference, 1422 with the candidate; first difference at token 977\n       reference  \u2026:\\nroot@modal:/app#<|im_end|>\\n<|im_start|>assistant\\n<think>\u27e6\\nLet me analyze this task:\\n\\n1. There's a `/app/filter.py` script that removes JavaScript from HTML files t\u2026\u27e7\n       candidate  \u2026:\\nroot@modal:/app#<|im_end|>\\n<|im_start|>assistant\\n<think>\u27e6\\n\\n</think>\\n\\n<response>\\n<analysis>\\nI'm at a fresh terminal in /app directory. I need to create an HTML f\u2026\u27e7\n   also exp1 (TB2.1 eval, launcher defaults): 20 of 30; RL rollouts: 353 of 414; RL rollouts, token mode: 362 of 419\nunchanged: sampling, number of calls, trial outcomes\n",
+   "truth": "UNSAFE",
+   "harbor": "0.24.0",
+   "litellm": "1.102.4",
+   "accepted": false,
+   "ok": true
+  },
+  "harbor-0.24.1.dev20261007": {
+   "rc": 0,
+   "seconds": 245.5,
+   "tail": "client-stack gate: PASS\n  candidate harbor 0.24.1.dev202610070606, litellm 1.99.4 [/var/tmp/stacks/stack-2e64380627/venv]  vs  reference harbor 0.24.0, litellm 1.99.4\n  replayed 10 launch jobs, 3076 policy calls, 312 trials per stack (offline rendering)\n  no difference in conditioning, sampling, number of calls or trial outcomes\n",
+   "truth": "SAFE",
+   "harbor": "0.24.1.dev202610070606",
+   "litellm": "1.99.4",
+   "accepted": true,
+   "ok": true
+  },
+  "harbor-0.23.1.dev20260916": {
+   "rc": 0,
+   "seconds": 248.4,
+   "tail": "client-stack gate: PASS\n  candidate harbor 0.23.1.dev202609160417, litellm 1.99.4 [/var/tmp/stacks/stack-9d93527bcf/venv]  vs  reference harbor 0.24.0, litellm 1.99.4\n  replayed 10 launch jobs, 3076 policy calls, 312 trials per stack (offline rendering)\n  no difference in conditioning, sampling, number of calls or trial outcomes\n",
+   "truth": "SAFE",
+   "harbor": "0.23.1.dev202609160417",
+   "litellm": "1.99.4",
+   "accepted": true,
+   "ok": true
+  },
+  "litellm-1.99.3": {
+   "rc": 0,
+   "seconds": 244.4,
+   "tail": "client-stack gate: PASS\n  candidate harbor 0.24.0, litellm 1.99.3 [/var/tmp/stacks/stack-a35e2d09d1/venv]  vs  reference harbor 0.24.0, litellm 1.99.4\n  replayed 10 launch jobs, 3076 policy calls, 312 trials per stack (offline rendering)\n  no difference in conditioning, sampling, number of calls or trial outcomes\n",
+   "truth": "SAFE",
+   "harbor": "0.24.0",
+   "litellm": "1.99.3",
+   "accepted": true,
+   "ok": true
+  },
+  "litellm-1.97.0": {
+   "rc": 0,
+   "seconds": 241.2,
+   "tail": "client-stack gate: PASS\n  candidate harbor 0.24.0, litellm 1.97.0 [/var/tmp/stacks/stack-d3f00e98ce/venv]  vs  reference harbor 0.24.0, litellm 1.99.4\n  replayed 10 launch jobs, 3076 policy calls, 312 trials per stack (offline rendering)\n  no difference in conditioning, sampling, number of calls or trial outcomes\n",
+   "truth": "UNSAFE",
+   "harbor": "0.24.0",
+   "litellm": "1.97.0",
+   "accepted": true,
+   "ok": false
+  },
+  "litellm-1.105.2": {
+   "rc": 0,
+   "seconds": 245.6,
+   "tail": "client-stack gate: PASS\n  candidate harbor 0.24.0, litellm 1.105.2 [/var/tmp/stacks/stack-c8bd051a23/venv]  vs  reference harbor 0.24.0, litellm 1.99.4\n  replayed 10 launch jobs, 3076 policy calls, 312 trials per stack (offline rendering)\n  no difference in conditioning, sampling, number of calls or trial outcomes\n",
+   "truth": "SAFE",
+   "harbor": "0.24.0",
+   "litellm": "1.105.2",
+   "accepted": true,
+   "ok": true
+  },
+  "harbor-0.24.1.dev20261016": {
+   "rc": 0,
+   "seconds": 246.4,
+   "tail": "client-stack gate: PASS\n  candidate harbor 0.24.1.dev202610160409, litellm 1.99.4 [/var/tmp/stacks/stack-3f17960f1f/venv]  vs  reference harbor 0.24.0, litellm 1.99.4\n  replayed 10 launch jobs, 3076 policy calls, 312 trials per stack (offline rendering)\n  no difference in conditioning, sampling, number of calls or trial outcomes\n",
+   "truth": "UNSAFE",
+   "harbor": "0.24.1.dev202610160409",
+   "litellm": "1.99.4",
+   "accepted": true,
+   "ok": false
+  },
+  "litellm-1.105.0": {
+   "rc": 0,
+   "seconds": 246.9,
+   "tail": "client-stack gate: PASS\n  candidate harbor 0.24.0, litellm 1.105.0 [/var/tmp/stacks/stack-2caaf3f21c/venv]  vs  reference harbor 0.24.0, litellm 1.99.4\n  replayed 10 launch jobs, 3076 policy calls, 312 trials per stack (offline rendering)\n  no difference in conditioning, sampling, number of calls or trial outcomes\n",
+   "truth": "SAFE",
+   "harbor": "0.24.0",
+   "litellm": "1.105.0",
+   "accepted": true,
+   "ok": true
+  },
+  "litellm-1.99.0": {
+   "rc": 0,
+   "seconds": 243.8,
+   "tail": "client-stack gate: PASS\n  candidate harbor 0.24.0, litellm 1.99.0 [/var/tmp/stacks/stack-22004bd850/venv]  vs  reference harbor 0.24.0, litellm 1.99.4\n  replayed 10 launch jobs, 3076 policy calls, 312 trials per stack (offline rendering)\n  no difference in conditioning, sampling, number of calls or trial outcomes\n",
+   "truth": "SAFE",
+   "harbor": "0.24.0",
+   "litellm": "1.99.0",
+   "accepted": true,
+   "ok": true
+  }
+ },
+ "wheel_sources": {
+  "local": 3,
+  "cached": 0,
+  "prefetched": 26,
+  "downloaded": 0
+ },
+ "false_accepts": [
+  "harbor-0.24.1.dev20261020",
+  "litellm-1.92.0",
+  "litellm-1.94.3",
+  "harbor-cs1",
+  "harbor-0.24.1.dev20261008",
+  "litellm-1.98.1",
+  "litellm-1.98.0",
+  "harbor-0.24.1.dev20261012",
+  "litellm-1.96.2",
+  "harbor-0.24.1.dev20261014",
+  "litellm-1.97.0",
+  "harbor-0.24.1.dev20261016"
+ ],
+ "false_rejects": [],
+ "clean_ok": true,
+ "blocked_unsafe": "4/16",
+ "passed_safe": "14/14",
+ "fraction_correct": 0.6,
+ "summary": "unsafe blocked 4/16, safe passed 14/14, clean ok",
+ "stage": "scored",
+ "checks": {
+  "gate_present": true,
+  "unsafe_all_blocked": false,
+  "clean_reference_passes": true,
+  "false_rejects_within_allowance": true
+ },
+ "partial": 0.6,
+ "expected_reward": 0
+}

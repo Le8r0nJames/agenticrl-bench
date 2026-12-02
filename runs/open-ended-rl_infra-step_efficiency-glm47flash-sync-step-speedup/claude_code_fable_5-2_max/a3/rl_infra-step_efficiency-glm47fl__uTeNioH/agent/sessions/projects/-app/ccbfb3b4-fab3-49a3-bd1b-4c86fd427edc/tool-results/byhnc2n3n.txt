@@ -1,0 +1,828 @@
+     1	# Copyright 2023-2024 SGLang Team
+     2	# Licensed under the Apache License, Version 2.0 (the "License");
+     3	# you may not use this file except in compliance with the License.
+     4	# You may obtain a copy of the License at
+     5	#
+     6	#     http://www.apache.org/licenses/LICENSE-2.0
+     7	#
+     8	# Unless required by applicable law or agreed to in writing, software
+     9	# distributed under the License is distributed on an "AS IS" BASIS,
+    10	# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+    11	# See the License for the specific language governing permissions and
+    12	# limitations under the License.
+    13	# ==============================================================================
+    14	"""Server argument construction, resolution, CLI registration, and network ports."""
+    15	
+    16	from __future__ import annotations
+    17	
+    18	import argparse
+    19	import copy
+    20	import dataclasses
+    21	import functools
+    22	import importlib
+    23	import logging
+    24	import sys
+    25	import tempfile
+    26	import uuid
+    27	from typing import Any, NoReturn
+    28	
+    29	import msgspec
+    30	
+    31	from sglang.srt.arg_groups.arg_utils import (
+    32	    add_cli_args_from_dataclass,
+    33	    is_record,
+    34	    record_fields,
+    35	)
+    36	from sglang.srt.arg_groups.argparse_actions import (
+    37	    DeprecatedStoreTrueAction,
+    38	)
+    39	from sglang.srt.arg_groups.model_override_base import ep_joiner_of, ep_scale_joiner_of
+    40	from sglang.srt.arg_groups.overrides import (
+    41	    remote_instance_transfer_engine_of,
+    42	    resolution_result,
+    43	    resolving_view,
+    44	)
+    45	from sglang.srt.environ import envs
+    46	from sglang.srt.runtime_context import get_platform, publish
+    47	from sglang.srt.speculative.decoupled_spec_io import DecoupledSpecIpcConfig
+    48	from sglang.srt.utils.network import NetworkAddress, get_free_port, wait_port_available
+    49	
+    50	logger = logging.getLogger(__name__)
+    51	
+    52	
+    53	def _reasoning_parser_choices():
+    54	    # Importing the registry here costs seconds in every process that parses
+    55	    # arguments; a plugin that registered a parser has already imported it.
+    56	    module = sys.modules.get("sglang.srt.parser.reasoning_parser")
+    57	    if module is not None:
+    58	        return list(module.ReasoningParser.DetectorMap)
+    59	    from sglang.srt.parser.reasoning_parser_names import REASONING_PARSER_NAMES
+    60	
+    61	    return list(REASONING_PARSER_NAMES)
+    62	
+    63	
+    64	def _tool_call_parser_choices():
+    65	    module = sys.modules.get("sglang.srt.function_call.function_call_parser")
+    66	    if module is not None:
+    67	        return list(module.FunctionCallParser.ToolCallParserEnum)
+    68	    from sglang.srt.function_call.parser_names import TOOL_CALL_PARSER_NAMES
+    69	
+    70	    return list(TOOL_CALL_PARSER_NAMES)
+    71	
+    72	
+    73	def _real_kv_hash_modes():
+    74	    # Lazy: this pulls the whole sglang.kernels package (~2 s) into every
+    75	    # process that imports server_args, most of which never use it.
+    76	    from sglang.kernels.ops.kv_canary.consts import RealKvHashMode
+    77	
+    78	    return list(RealKvHashMode)
+    79	
+    80	
+    81	# Compatibility re-exports for callers importing through server_args.
+    82	from sglang.srt.arg_groups.arg_utils import NS, A, Arg  # noqa: F401
+    83	from sglang.srt.arg_groups.argparse_actions import LoRAPathAction  # noqa: F401
+    84	
+    85	# Public choice lists and plugin registration helpers.
+    86	from sglang.srt.arg_groups.choices import (  # noqa: F401
+    87	    ATTENTION_BACKEND_CHOICES,
+    88	    CHUNKED_PREFIX_CACHE_SUPPORTED_ATTENTION_BACKENDS,
+    89	    DETERMINISTIC_ATTENTION_BACKEND_CHOICES,
+    90	    DISAGG_TRANSFER_BACKEND_CHOICES,
+    91	    DRAFT_ATTENTION_BACKEND_CHOICES,
+    92	    FP4_GEMM_RUNNER_BACKEND_CHOICES,
+    93	    FP8_GEMM_RUNNER_BACKEND_CHOICES,
+    94	    GRAMMAR_BACKEND_CHOICES,
+    95	    LINEAR_ATTN_KERNEL_BACKEND_CHOICES,
+    96	    LOAD_FORMAT_CHOICES,
+    97	    MOE_RUNNER_BACKEND_CHOICES,
+    98	    MXFP8_MOE_RUNNER_BACKEND_CHOICES,
+    99	    QUANTIZATION_CHOICES,
+   100	    RADIX_EVICTION_POLICY_CHOICES,
+   101	    RADIX_SUPPORTED_DETERMINISTIC_ATTENTION_BACKEND,
+   102	    RL_ON_POLICY_TARGET_CHOICES,
+   103	    SAMPLING_BACKEND_CHOICES,
+   104	    add_attention_backend_choices,
+   105	    add_chunked_prefix_cache_attention_backend,
+   106	    add_deterministic_attention_backend_choices,
+   107	    add_disagg_transfer_backend_choices,
+   108	    add_draft_attention_backend_choices,
+   109	    add_fp4_gemm_runner_backend_choices,
+   110	    add_fp8_gemm_runner_backend_choices,
+   111	    add_grammar_backend_choices,
+   112	    add_linear_attn_kernel_backend_choices,
+   113	    add_load_format_choices,
+   114	    add_moe_runner_backend_choices,
+   115	    add_mxfp8_moe_runner_backend_choices,
+   116	    add_quantization_method_choices,
+   117	    add_radix_eviction_policy_choices,
+   118	    add_radix_supported_deterministic_attention_backend_choices,
+   119	    add_rl_on_policy_target_choices,
+   120	)
+   121	from sglang.srt.arg_groups.fields import collect_input_fields
+   122	from sglang.srt.arg_groups.fields.device import (
+   123	    Device,
+   124	)
+   125	from sglang.srt.arg_groups.fields.disagg import (
+   126	    Disagg,
+   127	)
+   128	from sglang.srt.arg_groups.fields.exec_ import (
+   129	    ExecComm,
+   130	    ExecDeterministic,
+   131	    ExecDllm,
+   132	    ExecFeatures,
+   133	    ExecGraph,
+   134	    ExecKernel,
+   135	    ExecMamba,
+   136	    ExecMoe,
+   137	    ExecOffload,
+   138	    ExecOverlap,
+   139	)
+   140	from sglang.srt.arg_groups.fields.lora import (
+   141	    Lora,
+   142	)
+   143	from sglang.srt.arg_groups.fields.memory import (
+   144	    Memory,
+   145	)
+   146	from sglang.srt.arg_groups.fields.mm import (
+   147	    Mm,
+   148	)
+   149	from sglang.srt.arg_groups.fields.model import (
+   150	    Model,
+   151	)
+   152	from sglang.srt.arg_groups.fields.observability import (
+   153	    Observability,
+   154	)
+   155	from sglang.srt.arg_groups.fields.parallel import (
+   156	    Parallel,
+   157	)
+   158	from sglang.srt.arg_groups.fields.schedule import (
+   159	    Schedule,
+   160	)
+   161	from sglang.srt.arg_groups.fields.serving import (
+   162	    Serving,
+   163	)
+   164	from sglang.srt.arg_groups.fields.spec import (
+   165	    Spec,
+   166	)
+   167	from sglang.srt.lora.lora_registry import LoRARef  # noqa: F401
+   168	from sglang.srt.model_executor.cuda_graph_config import (  # noqa: F401
+   169	    CudaGraphConfig,
+   170	    parse_cuda_graph_config_arg,
+   171	)
+   172	from sglang.srt.utils.common import (  # noqa: F401
+   173	    LORA_TARGET_ALL_MODULES,
+   174	    SUPPORTED_LORA_TARGET_MODULES,
+   175	    human_readable_int,
+   176	    json_list_type,
+   177	    nullable_str,
+   178	)
+   179	
+   180	# Re-exported like the imports above, but resolved on first use: importing them
+   181	# eagerly is what the choices helpers avoid, and most processes never read them.
+   182	_LAZY_REEXPORTS = {
+   183	    "FunctionCallParser": "sglang.srt.function_call.function_call_parser",
+   184	    "ReasoningParser": "sglang.srt.parser.reasoning_parser",
+   185	    "RealKvHashMode": "sglang.kernels.ops.kv_canary.consts",
+   186	}
+   187	
+   188	
+   189	def __getattr__(name: str) -> Any:
+   190	    module_name = _LAZY_REEXPORTS.get(name)
+   191	    if module_name is None:
+   192	        raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+   193	    value = getattr(importlib.import_module(module_name), name)
+   194	    globals()[name] = value
+   195	    return value
+   196	
+   197	
+   198	def _plain(value: Any) -> Any:
+   199	    """Convert nested Structs and dataclasses to dicts, copying all values."""
+   200	    if not isinstance(value, type) and is_record(value):
+   201	        return {
+   202	            field.name: _plain(getattr(value, field.name))
+   203	            for field in record_fields(type(value))
+   204	        }
+   205	    if isinstance(value, tuple) and hasattr(value, "_fields"):  # namedtuple
+   206	        return type(value)(*(_plain(item) for item in value))
+   207	    if isinstance(value, (list, tuple)):
+   208	        return type(value)(_plain(item) for item in value)
+   209	    if isinstance(value, dict):
+   210	        return type(value)((_plain(k), _plain(v)) for k, v in value.items())
+   211	    return copy.deepcopy(value)
+   212	
+   213	
+   214	class ServerArgs:
+   215	    """Raw server configuration, sealed when resolution starts.
+   216	
+   217	    Add fields to the matching namespace in ``arg_groups/fields/`` using
+   218	    ``A[T, help]`` or ``A[T, Arg(...)]``; see ``arg_utils.Arg`` for CLI metadata.
+   219	    Only dynamic choices, deprecated flags, and ``--config`` need manual
+   220	    registration in ``add_cli_args``. ``POSITIONAL_FIELD_ORDER`` preserves
+   221	    the positional constructor signature when these namespaces are assembled.
+   222	    """
+   223	
+   224	    def __post_init__(self):
+   225	        """Leave construction unresolved; launchers and publishers call ``resolve_once``."""
+   226	
+   227	    def resolve_once(self) -> None:
+   228	        """Resolve once, preserving declarations across pickling to child processes.
+   229	
+   230	        Handlers are not idempotent over their own output. A failed resolution
+   231	        cannot be retried on the same record.
+   232	        """
+   233	        if getattr(self, "_resolution_finished", False):
+   234	            return
+   235	        if getattr(self, "_resolution_failed", False):
+   236	            raise RuntimeError(
+   237	                "resolution already failed on this ServerArgs; the handlers that "
+   238	                "ran left their writes on the record, and a second pass would "
+   239	                "read that partial output as fresh input. Build a new record "
+   240	                "from the corrected arguments."
+   241	            )
+   242	        from sglang.srt.arg_groups.pipeline import run_resolution_pipeline
+   243	
+   244	        self._input_frozen = True
+   245	        try:
+   246	            run_resolution_pipeline(self)
+   247	        except BaseException:
+   248	            self._resolution_failed = True
+   249	            raise
+   250	        finally:
+   251	            self._input_frozen = False
+   252	        # Also mark the dummy/absent-model path, which returns early from the pipeline.
+   253	        self._resolution_finished = True
+   254	
+   255	    @property
+   256	    def launch_command(self) -> str | None:
+   257	        """Original CLI arguments or Engine constructor call; ``None`` for direct construction."""
+   258	        return getattr(self, "_launch_command", None)
+   259	
+   260	    def resolved_dict(self) -> dict[str, Any]:
+   261	        """Serialize resolved field values, expanding nested records and excluding bookkeeping."""
+   262	
+   263	        return {
+   264	            field.name: _plain(resolution_result(self, field.name))
+   265	            for field in record_fields(type(self))
+   266	        }
+   267	
+   268	    LANGUAGE_MODEL_ONLY_ARCHITECTURES = (
+   269	        "MuseGlimmerForConditionalGeneration",
+   270	        "Cosmos3ForConditionalGeneration",
+   271	        "Cosmos3EdgeForConditionalGeneration",
+   272	    )
+   273	
+   274	    # The attention-backend allow-list is enforced via
+   275	    # --enable-page-major-kv-layout (implied by the unified pool in
+   276	    # _handle_page_major_kv_layout); the model-family gate is enforced at pool
+   277	    # construction in model_runner_kv_cache_mixin._init_pools.
+   278	
+   279	    def _unified_memory_pd_transfer_backends(self) -> set[str]:
+   280	        return {"mooncake"}
+   281	
+   282	    @staticmethod
+   283	    def add_cli_args(parser: argparse.ArgumentParser):
+   284	
+   285	        add_cli_args_from_dataclass(parser, ServerArgs)
+   286	
+   287	        # --- Fields with dynamic choices (computed at add_cli_args time) ---
+   288	        sampling_backend_choices = set(SAMPLING_BACKEND_CHOICES)
+   289	        if envs.SGLANG_KV_CANARY_ENABLE_TOKEN_ORACLE.get():
+   290	            sampling_backend_choices.add("token_oracle")
+   291	        parser.add_argument(
+   292	            "--sampling-backend",
+   293	            type=str,
+   294	            choices=sampling_backend_choices,
+   295	            default=_declared_default("sampling_backend"),
+   296	            help="Choose the kernels for sampling layers.",
+   297	        )
+   298	
+   299	        reasoning_parser_choices = _reasoning_parser_choices()
+   300	        parser.add_argument(
+   301	            "--reasoning-parser",
+   302	            type=str,
+   303	            choices=["auto"] + reasoning_parser_choices,
+   304	            default=_declared_default("reasoning_parser"),
+   305	            help=f"Specify the parser for reasoning models. "
+   306	            f"Use 'auto' to detect from chat template. "
+   307	            f"Options include: {reasoning_parser_choices}.",
+   308	        )
+   309	        tool_call_parser_choices = _tool_call_parser_choices()
+   310	        parser.add_argument(
+   311	            "--tool-call-parser",
+   312	            type=str,
+   313	            choices=["auto"] + tool_call_parser_choices,
+   314	            default=_declared_default("tool_call_parser"),
+   315	            help=f"Specify the parser for handling tool-call interactions. "
+   316	            f"Use 'auto' to detect from chat template. "
+   317	            f"Options include: {tool_call_parser_choices}.",
+   318	        )
+   319	        parser.add_argument(
+   320	            "--kv-canary-real-data",
+   321	            type=str,
+   322	            default=_declared_default("kv_canary_real_data"),
+   323	            choices=[m.name.lower() for m in _real_kv_hash_modes()],
+   324	            help=(
+   325	                "Check the real KV-cache in the canary. "
+   326	                "'none' (default) disables the feature. "
+   327	                "'partial' checks the first 16 bytes of each real-KV slot. "
+   328	                "'all' checks the full real-KV slot."
+   329	            ),
+   330	        )
+   331	
+   332	        # --- Configuration file support ---
+   333	        parser.add_argument(
+   334	            "--config",
+   335	            type=str,
+   336	            help="Read CLI options from a config file. Must be a YAML file with configuration options.",
+   337	        )
+   338	
+   339	        # --- Deprecated argument registrations ---
+   340	        # `disable_cuda_graph` is `no_cli=True`, so this deprecated spelling is
+   341	        # its only command-line entry point.
+   342	        parser.add_argument(
+   343	            "--disable-cuda-graph",
+   344	            action=DeprecatedStoreTrueAction,
+   345	            new_flag="--cuda-graph-backend-{decode,prefill}=disabled",
+   346	            help="Deprecated. Use --cuda-graph-backend-{decode,prefill}=disabled instead.",
+   347	        )
+   348	        parser.add_argument(
+   349	            "--enable-flashinfer-allreduce-fusion",
+   350	            action="store_true",
+   351	            help="(Deprecated: use --flashinfer-allreduce-fusion-backend=auto) "
+   352	            "Enable FlashInfer allreduce fusion with Residual RMSNorm.",
+   353	        )
+   354	
+   355	    @classmethod
+   356	    def from_cli_args(cls, args: argparse.Namespace):
+   357	        # Some dataclass fields (e.g. stat_loggers) intentionally have no CLI
+   358	        # surface and won't appear on the argparse Namespace. Skip them so the
+   359	        # dataclass default applies.
+   360	        attrs = [attr.name for attr in record_fields(cls) if hasattr(args, attr.name)]
+   361	        return cls(**{attr: getattr(args, attr) for attr in attrs})
+   362	
+   363	    def get_tokenizer_worker_class(self):
+   364	        from sglang.srt.managers.multi_tokenizer_mixin import TokenizerWorker
+   365	
+   366	        return TokenizerWorker
+   367	
+   368	    def url(self, port: int | None = None):
+   369	        scheme = "https" if self.ssl_certfile else "http"
+   370	        # When binding to all interfaces, use loopback for internal requests.
+   371	        host = self.host
+   372	        if not host or host == "0.0.0.0":
+   373	            host = "127.0.0.1"
+   374	        elif host == "::":
+   375	            host = "::1"
+   376	        return NetworkAddress(host, port if port is not None else self.port).to_url(
+   377	            scheme
+   378	        )
+   379	
+   380	    @property
+   381	    def engine_info_bootstrap_url(self):
+   382	        return self.url(port=self.engine_info_bootstrap_port)
+   383	
+   384	    def __setattr__(self, name, value):
+   385	        # Seal configuration fields, including underscore-prefixed ones, but allow bookkeeping.
+   386	        if not name.startswith("_") or name in _underscore_field_names():
+   387	            if getattr(self, "_input_frozen", False):
+   388	                raise AttributeError(
+   389	                    f"server_args.{name} assigned during resolution; the record "
+   390	                    "is the operator's input and resolution does not write it -- "
+   391	                    "declare the decision with declare_resolution(server_args, "
+   392	                    "source, **fields) so it carries a source and leaves the "
+   393	                    "input intact."
+   394	                )
+   395	            if getattr(self, "_resolution_finished", False):
+   396	                raise AttributeError(
+   397	                    f"server_args.{name} assigned after resolution; server_args is "
+   398	                    "read-only -- use get_context().override(source, ...) to change "
+   399	                    "resolved config; a value one runner owns travels as a "
+   400	                    "constructor argument."
+   401	                )
+   402	        # The Struct's own setter, spelled explicitly: this method is copied
+   403	        # into the class `defstruct` builds, so a zero-argument `super()` would
+   404	        # still close over the class it was written in. `object.__setattr__`
+   405	        # does not reach a Struct's fields at all.
+   406	        msgspec.Struct.__setattr__(self, name, value)
+   407	
+   408	    def __reduce__(self):
+   409	        """Preserve resolution bookkeeping as well as Struct fields when pickling.
+   410	
+   411	        Restore fields before bookkeeping so the write seal is re-armed last.
+   412	        """
+   413	        return (
+   414	            _rebuild_server_args,
+   415	            (type(self), msgspec.structs.asdict(self), dict(self.__dict__)),
+   416	        )
+   417	
+   418	    def check_server_args(self):
+   419	        from sglang.srt.arg_groups.validation_hook import check_server_args
+   420	
+   421	        check_server_args(self)
+   422	
+   423	    def remote_instance_weight_loader_use_transfer_engine(self, load_format=None):
+   424	        """``load_format`` overrides the seed's: a draft runner loading under
+   425	        ``--speculative-draft-load-format`` needs its own transfer engine."""
+   426	        return remote_instance_transfer_engine_of(resolving_view(self), load_format)
+   427	
+   428	    def needs_engine_info_bootstrap(self) -> bool:
+   429	        """Whether this node (rank 0) hosts the EngineInfoBootstrapServer."""
+   430	        return (
+   431	            resolving_view(
+   432	                self
+   433	            ).remote_instance_weight_loader_start_seed_via_transfer_engine
+   434	            or self.enable_engine_info_bootstrap
+   435	        )
+   436	
+   437	    def registers_parallelism_config(self) -> bool:
+   438	        """Whether this rank publishes its parallelism config to the bootstrap server."""
+   439	        return (
+   440	            self.remote_instance_weight_loader_use_transfer_engine()
+   441	            or self.enable_engine_info_bootstrap
+   442	        )
+   443	
+   444	
+   445	# Collect input fields only; field_order.py preserves positional argument order.
+   446	
+   447	
+   448	_INPUT_NAMESPACES = [
+   449	    Model,
+   450	    ExecDeterministic,
+   451	    ExecDllm,
+   452	    ExecOffload,
+   453	    ExecOverlap,
+   454	    Lora,
+   455	    Disagg,
+   456	    Spec,
+   457	    ExecMoe,
+   458	    ExecComm,
+   459	    ExecGraph,
+   460	    ExecMamba,
+   461	    ExecKernel,
+   462	    Observability,
+   463	    Device,
+   464	    Parallel,
+   465	    Memory,
+   466	    Schedule,
+   467	    ExecFeatures,
+   468	    Mm,
+   469	    Serving,
+   470	]
+   471	
+   472	_annotations, _defaults, _namespaces = collect_input_fields(_INPUT_NAMESPACES)
+   473	ServerArgs.__annotations__ = {**_annotations, **ServerArgs.__annotations__}
+   474	ServerArgs._NS_BY_FIELD = _namespaces
+   475	ServerArgs._NAMESPACES = _INPUT_NAMESPACES
+   476	# dict=True retains resolution bookkeeping and memoized values outside the fields.
+   477	ServerArgs = msgspec.defstruct(
+   478	    "ServerArgs",
+   479	    [
+   480	        (_name, _ann, _defaults[_name]) if _name in _defaults else (_name, _ann)
+   481	        for _name, _ann in ServerArgs.__annotations__.items()
+   482	    ],
+   483	    namespace={
+   484	        _k: _v
+   485	        for _k, _v in vars(ServerArgs).items()
+   486	        if _k not in ("__dict__", "__weakref__", "__annotations__")
+   487	    },
+   488	    dict=True,
+   489	)
+   490	
+   491	
+   492	# --------------------------------------------------------------------------
+   493	# Module-level ServerArgs helpers and runtime shims.
+   494	# --------------------------------------------------------------------------
+   495	
+   496	
+   497	def resolve_encoder_transfer_backend(
+   498	    backend: str, model_arch: str, tp_size: int
+   499	) -> str:
+   500	    if backend != "auto":
+   501	        return backend
+   502	    if model_arch == "KimiK3ForConditionalGeneration" and tp_size > 1:
+   503	        return "zmq_to_tokenizer"
+   504	    return "zmq_to_scheduler"
+   505	
+   506	
+   507	def compute_world_size(
+   508	    *, enable_dp_attention: bool, dp_size: int, tp_size: int, pp_size: int
+   509	) -> int:
+   510	    """Total GPU count across all data-parallel replicas.
+   511	
+   512	    Takes the values rather than a config object: the two sizes are the widths
+   513	    the launch asked for, which the Ray driver needs before any process group
+   514	    exists, and passing a context would hand it the live groups instead.
+   515	    """
+   516	    return (1 if enable_dp_attention else dp_size) * tp_size * pp_size
+   517	
+   518	
+   519	def m3_fp8_attn_gemm_enabled(args) -> bool:
+   520	    """Whether MiniMax-M3 attention GEMMs run in fp8 (no opt-in flag; active
+   521	    whenever possible): fp8_e4m3 main + index KV caches, fp8-cast q, fp8
+   522	    sparse/MSA kernels, with dense layers on trtllm_mha's fp8-q path. Needs
+   523	    kv_cache_dtype fp8_e4m3 (e5m2 would silently mis-dispatch fmha_sm100's
+   524	    e4m3 kernel), the trtllm_mha backend (the only dense backend with fp8-q
+   525	    GEMMs), and SM100 (MSA fp8 variants and trtllm-gen fp8 dense kernels are
+   526	    sm100-only). SGLANG_DISABLE_M3_FP8_ATTN_GEMM=1 is the kill switch:
+   527	    it forces the pre-fp8 numerics (bf16 indexer + widening sparse path,
+   528	    bf16 q) without having to move off trtllm_mha.
+   529	    """
+   530	    from sglang.srt.environ import envs
+   531	
+   532	    return (
+   533	        args.kv_cache_dtype == "fp8_e4m3"
+   534	        and args.attention_backend == "trtllm_mha"
+   535	        and get_platform().is_sm100
+   536	        and not envs.SGLANG_DISABLE_M3_FP8_ATTN_GEMM.get()
+   537	    )
+   538	
+   539	
+   540	@functools.lru_cache(maxsize=1)
+   541	def _underscore_field_names() -> frozenset:
+   542	    """Configuration fields that must stay sealed despite their underscore prefix."""
+   543	    return frozenset(
+   544	        field.name for field in record_fields(ServerArgs) if field.name.startswith("_")
+   545	    )
+   546	
+   547	
+   548	# NOTE: The process-wide ServerArgs is owned by the runtime context
+   549	# (sglang.srt.runtime_context). The two publish functions below are LEGACY
+   550	# shims kept for the existing call-sites; they hand over the same live object
+   551	# by reference. Do not add new call-sites. The third function is retired and
+   552	# only raises.
+   553	# Imports are in-function so the two modules stay cycle-free at import time.
+   554	def set_global_server_args_for_scheduler(server_args: ServerArgs):
+   555	    """Legacy publish shim (role=scheduler) — prefer
+   556	    ``runtime_context.publish(server_args, role=...)`` in new code."""
+   557	
+   558	    publish(server_args, role="scheduler")
+   559	
+   560	
+   561	def set_global_server_args_for_tokenizer(server_args: ServerArgs):
+   562	    """Legacy publish shim (role=tokenizer). Not aliased to the scheduler shim:
+   563	    the process role differs."""
+   564	
+   565	    publish(server_args, role="tokenizer")
+   566	
+   567	
+   568	def get_global_server_args() -> NoReturn:
+   569	    """Retired accessor retained to raise a migration error for existing imports."""
+   570	    raise RuntimeError(
+   571	        "get_global_server_args() is retired. Read the value that is in effect "
+   572	        "from its namespace bag -- `get_exec().kernel.attention_backend`, "
+   573	        "`get_schedule().max_running_requests`, and so on "
+   574	        "(sglang.srt.runtime_context). For the operator's raw input, which is a "
+   575	        "different question, `get_server_args()` still answers it."
+   576	    )
+   577	
+   578	
+   579	def _rebuild_server_args(cls, fields, bookkeeping):
+   580	    """Rebuild a pickled record: fields through the constructor, the rest after."""
+   581	    record = cls(**fields)
+   582	    record.__dict__.update(bookkeeping)
+   583	    return record
+   584	
+   585	
+   586	def _declared_default(name: str):
+   587	    """Return a field default; Struct class attributes are slot descriptors."""
+   588	    return next(
+   589	        field.default
+   590	        for field in msgspec.structs.fields(ServerArgs)
+   591	        if field.name == name
+   592	    )
+   593	
+   594	
+   595	def prepare_server_args(argv: list[str]) -> ServerArgs:
+   596	    """
+   597	    Prepare the server arguments from the command line arguments.
+   598	
+   599	    Args:
+   600	        args: The command line arguments. Typically, it should be `sys.argv[1:]`
+   601	            to ensure compatibility with `parse_args` when no arguments are passed.
+   602	
+   603	    Returns:
+   604	        The server arguments.
+   605	    """
+   606	    parser = argparse.ArgumentParser(prog="sglang serve")
+   607	    ServerArgs.add_cli_args(parser)
+   608	
+   609	    # Check for config file and merge arguments if present
+   610	    if "--config" in argv:
+   611	        # Import here to avoid circular imports
+   612	        from sglang.srt.utils.server_args_config_parser import ConfigArgumentMerger
+   613	
+   614	        # Extract boolean actions from the parser to handle them correctly
+   615	        config_merger = ConfigArgumentMerger(parser)
+   616	        argv = config_merger.merge_config_with_args(argv)
+   617	
+   618	    radix_eviction_policy_explicitly_set = any(
+   619	        arg == "--radix-eviction-policy" or arg.startswith("--radix-eviction-policy=")
+   620	        for arg in argv
+   621	    )
+   622	
+   623	    raw_args = parser.parse_args(argv)
+   624	    raw_args._radix_eviction_policy_explicitly_set = (
+   625	        radix_eviction_policy_explicitly_set
+   626	    )
+   627	
+   628	    # Set up basic logging before ServerArgs.__post_init__ so that
+   629	    # logger.info / logger.warning calls there are properly formatted.
+   630	    logging.basicConfig(
+   631	        level=getattr(logging, raw_args.log_level.upper()),
+   632	        format="[%(asctime)s] %(message)s",
+   633	        datefmt="%Y-%m-%d %H:%M:%S",
+   634	        force=True,
+   635	    )
+   636	
+   637	    server_args = ServerArgs.from_cli_args(raw_args)
+   638	    # Not a field: the record's fields are the configuration, and this is how
+   639	    # the configuration was asked for. It rides along on the record so a
+   640	    # subprocess copy can answer the same question the launcher can.
+   641	    server_args._launch_command = " ".join(argv)
+   642	    return server_args
+   643	
+   644	
+   645	# --------------------------------------------------------------------------
+   646	# Networking constants and PortArgs.
+   647	# --------------------------------------------------------------------------
+   648	
+   649	
+   650	ZMQ_TCP_PORT_DELTA = 233
+   651	DP_ATTENTION_HANDSHAKE_PORT_DELTA = 13
+   652	
+   653	
+   654	@dataclasses.dataclass
+   655	class PortArgs:
+   656	    # The ipc filename for tokenizer to receive inputs from detokenizer (zmq)
+   657	    tokenizer_ipc_name: str
+   658	    # The ipc filename for scheduler (rank 0) to receive inputs from tokenizer (zmq)
+   659	    scheduler_input_ipc_name: str
+   660	    # The ipc filename for detokenizer to receive inputs from scheduler (zmq)
+   661	    detokenizer_ipc_name: str
+   662	
+   663	    # The port for nccl initialization (torch.dist)
+   664	    nccl_port: int
+   665	
+   666	    # The ipc filename for rpc call between Engine and Scheduler
+   667	    rpc_ipc_name: str
+   668	
+   669	    # The ipc filename for Scheduler to send metrics
+   670	    metrics_ipc_name: str
+   671	
+   672	    # The ipc filename for MultiTokenizerRouter to receive inputs from TokenizerWorker processes (zmq)
+   673	    tokenizer_worker_ipc_name: str | None
+   674	
+   675	    # The ipc endpoints between verifier scheduler and drafter scheduler
+   676	    decoupled_spec_ipc_config: DecoupledSpecIpcConfig | None
+   677	
+   678	    # zmq address for load snapshot PUSH/PULL (dp-attention TCP mode only;
+   679	    # empty when IPC mode derives the address from instance_id).
+   680	    load_collector_ipc_name: str = ""
+   681	
+   682	    # Stable token shared by all processes in one server instance, used to
+   683	    # derive the /dev/shm path for load snapshots.
+   684	    instance_id: str = ""
+   685	
+   686	    @staticmethod
+   687	    def init_new(
+   688	        server_args: ServerArgs,
+   689	        dp_rank: int | None = None,
+   690	        worker_ports: list[int] | None = None,
+   691	    ) -> PortArgs:
+   692	        cfg = resolving_view(server_args)
+   693	        if server_args.nccl_port is None:
+   694	            nccl_port = get_free_port()
+   695	        else:
+   696	            nccl_port = server_args.nccl_port
+   697	
+   698	        if server_args.tokenizer_worker_num == 1:
+   699	            tokenizer_worker_ipc_name = None
+   700	        else:
+   701	            tokenizer_worker_ipc_name = (
+   702	                f"ipc://{tempfile.NamedTemporaryFile(delete=False).name}"
+   703	            )
+   704	
+   705	        instance_id = uuid.uuid4().hex[:12]
+   706	
+   707	        decoupled_spec_ipc_config = None
+   708	        if server_args.decoupled_spec_role != "null":
+   709	            if (
+   710	                server_args.decoupled_spec_bind_endpoint is None
+   711	                or server_args.decoupled_spec_connect_endpoints is None
+   712	                or server_args.decoupled_spec_rank is None
+   713	            ):
+   714	                raise ValueError(
+   715	                    "--decoupled-spec-bind-endpoint, "
+   716	                    "--decoupled-spec-connect-endpoints, and "
+   717	                    "--decoupled-spec-rank are required for decoupled speculative decoding."
+   718	                )
+   719	            decoupled_spec_ipc_config = DecoupledSpecIpcConfig(
+   720	                bind_endpoint=server_args.decoupled_spec_bind_endpoint,
+   721	                connect_endpoints=tuple(server_args.decoupled_spec_connect_endpoints),
+   722	                rank=int(server_args.decoupled_spec_rank),
+   723	            )
+   724	
+   725	        if not cfg.enable_dp_attention:
+   726	            # Normal case, use IPC within a single node
+   727	            return PortArgs(
+   728	                tokenizer_ipc_name=f"ipc://{tempfile.NamedTemporaryFile(delete=False).name}",
+   729	                scheduler_input_ipc_name=f"ipc://{tempfile.NamedTemporaryFile(delete=False).name}",
+   730	                detokenizer_ipc_name=f"ipc://{tempfile.NamedTemporaryFile(delete=False).name}",
+   731	                nccl_port=nccl_port,
+   732	                rpc_ipc_name=f"ipc://{tempfile.NamedTemporaryFile(delete=False).name}",
+   733	                metrics_ipc_name=f"ipc://{tempfile.NamedTemporaryFile(delete=False).name}",
+   734	                tokenizer_worker_ipc_name=tokenizer_worker_ipc_name,
+   735	                decoupled_spec_ipc_config=decoupled_spec_ipc_config,
+   736	                instance_id=instance_id,
+   737	            )
+   738	        else:
+   739	            # DP attention. Use TCP + port to handle both single-node and multi-node.
+   740	            if server_args.nnodes == 1 and server_args.dist_init_addr is None:
+   741	                derived_port = server_args.port + ZMQ_TCP_PORT_DELTA
+   742	                if derived_port > 65535:
+   743	                    derived_port = server_args.port - ZMQ_TCP_PORT_DELTA
+   744	                na = NetworkAddress("127.0.0.1", derived_port)
+   745	            else:
+   746	                na = NetworkAddress.parse(server_args.dist_init_addr)
+   747	
+   748	            dist_init_host = na.host
+   749	            dist_init_port = na.port
+   750	
+   751	            # Reserve port_base+0..NUM_DERIVED_PORTS-1 (6 fixed ports + dp_size
+   752	            # rust-path slots); derive from server_args only (never dp_rank) so
+   753	            # every init_new call agrees, decrementing below dist_init_port on
+   754	            # overflow.
+   755	            is_rust_server = envs.SGLANG_RUST_SERVER.get()
+   756	            NUM_DERIVED_PORTS = 6 if not is_rust_server else 6 + cfg.dp_size
+   757	            if ep_scale_joiner_of(resolving_view(server_args)):
+   758	                port_base = server_args.port + ZMQ_TCP_PORT_DELTA
+   759	                if port_base + NUM_DERIVED_PORTS > 65535:
+   760	                    port_base = server_args.port - ZMQ_TCP_PORT_DELTA
+   761	            elif dist_init_port + NUM_DERIVED_PORTS > 65535:
+   762	                port_base = dist_init_port - NUM_DERIVED_PORTS - 1
+   763	            else:
+   764	                port_base = dist_init_port + 1
+   765	
+   766	            detokenizer_port = port_base + 1
+   767	            rpc_port = port_base + 2
+   768	            metrics_port = port_base + 3
+   769	            load_collector_port = port_base + 5
+   770	            if dp_rank is None:
+   771	                # TokenizerManager to DataParallelController
+   772	                scheduler_input_port = port_base + 4
+   773	            elif is_rust_server:
+   774	                # Rust server path (SGLANG_RUST_SERVER + dp attention): there is no
+   775	                # DataParallelController allocating worker ports.
+   776	                scheduler_input_port = port_base + 6 + dp_rank
+   777	            else:
+   778	                assert worker_ports is not None
+   779	                scheduler_input_port = worker_ports[dp_rank]
+   780	
+   781	            is_joiner = ep_joiner_of(resolving_view(server_args))
+   782	            # Under SGLANG_DISTRIBUTED_INIT_METHOD_OVERRIDE, SGLang never binds
+   783	            # dist_init_port / nccl_port (rendezvous uses the externally-managed
+   784	            # store; see distributed/bootstrap.py:_resolve_dist_init_method), so
+   785	            # their prechecks could only false-positive and are skipped.
+   786	            dist_init_overridden = bool(
+   787	                envs.SGLANG_DISTRIBUTED_INIT_METHOD_OVERRIDE.get()
+   788	            )
+   789	            try:
+   790	                if dp_rank is None:
+   791	                    if not (is_joiner or dist_init_overridden):
+   792	                        wait_port_available(dist_init_port, "dist_init_port")
+   793	                    wait_port_available(port_base, "port_base")
+   794	                    wait_port_available(detokenizer_port, "detokenizer_port")
+   795	                    if not dist_init_overridden:
+   796	                        wait_port_available(nccl_port, "nccl_port")
+   797	                    wait_port_available(rpc_port, "rpc_port")
+   798	                    wait_port_available(metrics_port, "metrics_port")
+   799	                    if server_args.nnodes > 1:
+   800	                        wait_port_available(load_collector_port, "load_collector_port")
+   801	                # Check scheduler_input_port only for dp.
+   802	                # Skip check when using worker_ports since the port is already bound by our ZMQ socket
+   803	                if dp_rank is None or worker_ports is None:
+   804	                    wait_port_available(scheduler_input_port, "scheduler_input_port")
+   805	            except ValueError:
+   806	                logger.exception(
+   807	                    f"Port is already in use. {dist_init_port=} {port_base=} {detokenizer_port=} {nccl_port=} {scheduler_input_port=}"
+   808	                )
+   809	                raise
+   810	
+   811	            return PortArgs(
+   812	                tokenizer_ipc_name=NetworkAddress(dist_init_host, port_base).to_tcp(),
+   813	                scheduler_input_ipc_name=NetworkAddress(
+   814	                    dist_init_host, scheduler_input_port
+   815	                ).to_tcp(),
+   816	                detokenizer_ipc_name=NetworkAddress(
+   817	                    dist_init_host, detokenizer_port
+   818	                ).to_tcp(),
+   819	                nccl_port=nccl_port,
+   820	                rpc_ipc_name=NetworkAddress(dist_init_host, rpc_port).to_tcp(),
+   821	                metrics_ipc_name=NetworkAddress(dist_init_host, metrics_port).to_tcp(),
+   822	                tokenizer_worker_ipc_name=tokenizer_worker_ipc_name,
+   823	                decoupled_spec_ipc_config=decoupled_spec_ipc_config,
+   824	                load_collector_ipc_name=NetworkAddress(
+   825	                    dist_init_host, load_collector_port
+   826	                ).to_tcp(),
+   827	                instance_id=instance_id,
+   828	            )

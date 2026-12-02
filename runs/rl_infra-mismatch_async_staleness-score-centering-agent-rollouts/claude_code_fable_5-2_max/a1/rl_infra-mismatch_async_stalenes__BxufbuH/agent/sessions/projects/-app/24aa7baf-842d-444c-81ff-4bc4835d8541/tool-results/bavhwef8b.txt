@@ -1,0 +1,755 @@
+=================== generate_hub/multi_turn.py
+     1	"""
+     2	Simple multi-turn generation with tool calling.
+     3	"""
+     4	
+     5	import argparse
+     6	import time
+     7	from copy import deepcopy
+     8	
+     9	from miles.rollout.base_types import GenerateFnInput, GenerateFnOutput
+    10	from miles.rollout.generate_utils.generate_endpoint_utils import (
+    11	    compute_prompt_ids_from_sample,
+    12	    compute_request_payload,
+    13	    compute_routing_headers,
+    14	    update_sample_from_response,
+    15	)
+    16	from miles.rollout.generate_utils.tool_call_utils import (
+    17	    create_tool_call_parser,
+    18	    execute_tool_calls,
+    19	    update_sample_with_tool_responses,
+    20	)
+    21	from miles.utils.function_registry import load_function
+    22	from miles.utils.http_utils import post
+    23	from miles.utils.lifecycle import TrajectoryLifecycle
+    24	
+    25	
+    26	async def generate(input: GenerateFnInput) -> GenerateFnOutput:
+    27	    # ----------------------- Setup -------------------------
+    28	
+    29	    args = input.args
+    30	    sample = deepcopy(input.sample)
+    31	    tokenizer = input.state.tokenizer
+    32	    assert not args.partial_rollout, "Partial rollout is not supported"
+    33	
+    34	    url = f"http://{args.sglang_router_ip}:{args.sglang_router_port}/generate"
+    35	
+    36	    execute_tool_function = load_function(args.generate_execute_tool_function_path)
+    37	
+    38	    tool_specs = load_function(args.generate_tool_specs_path)
+    39	    tool_call_parser = create_tool_call_parser(tool_specs, args.generate_tool_call_parser)
+    40	
+    41	    # tool-call markup stays inline in the assistant text (what the model emitted)
+    42	    record_trajectory = args.save_debug_trajectory_data is not None
+    43	    trajectory = (list(sample.prompt) if isinstance(sample.prompt, list) else []) if record_trajectory else None
+    44	
+    45	    # ----------------------- Initial prompts -------------------------
+    46	
+    47	    prompt_tokens_ids = compute_prompt_ids_from_sample(input.state, sample, tools=tool_specs)
+    48	
+    49	    sample.tokens = prompt_tokens_ids.copy()
+    50	
+    51	    for _turn in range(args.generate_max_turns):
+    52	        # ----------------------- Call inference endpoint -------------------------
+    53	
+    54	        payload, halt_status = compute_request_payload(
+    55	            args,
+    56	            sample.tokens,
+    57	            input.sampling_params,
+    58	            evaluation=input.evaluation,
+    59	        )
+    60	        if payload is None:
+    61	            sample.status = halt_status
+    62	            break
+    63	
+    64	        gen_t0 = time.time()
+    65	        output = await post(url, payload, headers=compute_routing_headers(args, sample))
+    66	        sink = None if input.evaluation else TrajectoryLifecycle().sink
+    67	        if sink is not None:
+    68	            tokens = output.get("meta_info", {}).get("completion_tokens", "")
+    69	            sink.gen_span(sample, gen_t0, time.time(), turn=_turn + 1, detail=str(tokens))
+    70	        await update_sample_from_response(args, sample, payload=payload, output=output, update_loss_mask=True)
+    71	        if record_trajectory:
+    72	            trajectory.append({"role": "assistant", "content": output["text"]})
+    73	            sample.metadata["messages"] = list(trajectory)  # snapshot: trajectory keeps growing in later turns
+    74	
+    75	        if output["meta_info"]["finish_reason"]["type"] in ("abort", "length"):
+    76	            break
+    77	
+    78	        # ----------------------- Execute tools -------------------------
+    79	
+    80	        _, tool_calls = tool_call_parser.parse_non_stream(output["text"])
+    81	        if len(tool_calls) == 0:
+    82	            break
+    83	
+    84	        tool_t0 = time.time()
+    85	        tool_messages = await execute_tool_calls(tool_calls, execute_tool_function)
+    86	        if sink is not None:
+    87	            sink.tool_span(sample, tool_t0, time.time(), turn=_turn + 1, detail=f"{len(tool_calls)} calls")
+    88	        update_sample_with_tool_responses(sample, tool_messages, tokenizer=tokenizer)
+    89	        if record_trajectory:
+    90	            trajectory.extend(tool_messages)
+    91	            sample.metadata["messages"] = list(trajectory)
+    92	
+    93	    return GenerateFnOutput(samples=sample)
+    94	
+    95	
+    96	def _add_arguments(parser: argparse.ArgumentParser):
+    97	    parser.add_argument("--generate-max-turns", type=int, default=16)
+    98	    parser.add_argument("--generate-tool-specs-path", type=str)
+    99	    parser.add_argument("--generate-tool-call-parser", type=str)
+   100	    parser.add_argument("--generate-execute-tool-function-path", type=str)
+   101	
+   102	
+   103	generate.add_arguments = _add_arguments
+=================== generate_hub/agentic_tool_call.py
+     1	"""
+     2	Generic agentic generate function for agent-environment RL training.
+     3	
+     4	The agent logic is fully encapsulated in a user-provided async function
+     5	(--custom-agent-function-path). This generate function only handles:
+     6	  1. TITO session tracing (OpenAIEndpointTracer)
+     7	  2. Collecting the worker-assembled training samples (the session server
+     8	     converts records to samples, truncates and merges in the owning worker)
+     9	  3. Driver-side metadata application (agent_metadata, session_metadata)
+    10	
+    11	Agent function contract:
+    12	  async def my_agent(
+    13	      base_url: str,
+    14	      prompt: ...,
+    15	      request_kwargs: dict,
+    16	      metadata: dict,       # sample.metadata — env-specific fields
+    17	      **kwargs,
+    18	  ) -> dict | None:
+    19	      ...
+    20	
+    21	  Returning None means no extra metadata to attach.
+    22	  Returning a dict merges it into every sample's metadata, so downstream
+    23	  reward models (--custom-rm-path) can read whatever the agent left there.
+    24	"""
+    25	
+    26	import argparse
+    27	import logging
+    28	import time
+    29	from collections.abc import Callable
+    30	from copy import deepcopy
+    31	from typing import Any
+    32	
+    33	import httpx
+    34	from sglang.srt.entrypoints.openai.protocol import ChatCompletionRequest
+    35	
+    36	from miles.rollout.base_types import GenerateFnInput, GenerateFnOutput
+    37	from miles.rollout.generate_utils.openai_endpoint_utils import OpenAIEndpointTracer
+    38	from miles.rollout.session.v2.metrics import SESSION_ROLLOUT_METRICS_KEY
+    39	from miles.utils.function_registry import load_function
+    40	from miles.utils.types import Sample
+    41	
+    42	logger = logging.getLogger(__name__)
+    43	
+    44	
+    45	async def generate(input: GenerateFnInput) -> GenerateFnOutput:
+    46	    assert not input.args.partial_rollout, "Partial rollout is not supported"
+    47	    assert getattr(input.args, "session_server_instances", None), (
+    48	        "agentic_tool_call.generate requires session_server_instances. "
+    49	        "Pass --use-session-server to start the session server."
+    50	    )
+    51	    use_v2 = getattr(input.args, "use_session_server", None) == "v2"
+    52	    collect_spec_metrics = use_v2 and input.args.sglang_speculative_algorithm is not None
+    53	    tracer = await OpenAIEndpointTracer.create(
+    54	        input.args, evaluation=input.evaluation, sampling_params=input.sampling_params
+    55	    )
+    56	
+    57	    custom_agent_function: Callable = load_function(input.args.custom_agent_function_path)
+    58	    assert (
+    59	        custom_agent_function is not None
+    60	    ), f"Custom agent function {input.args.custom_agent_function_path} not found"
+    61	
+    62	    max_seq_len = getattr(input.args, "max_seq_len", None)
+    63	
+    64	    metadata = input.sample.metadata
+    65	    if max_seq_len is not None:
+    66	        metadata = {**metadata, "max_seq_len": max_seq_len}
+    67	    if tracer.session_server_instance_id:
+    68	        metadata = {**metadata, "session_server_instance_id": tracer.session_server_instance_id}
+    69	
+    70	    log_prefix = f"[session={tracer.session_id}]"
+    71	
+    72	    # From the tracer, not args: with multiple instances the owning ip:port is per-session.
+    73	    metadata = {**metadata, "session_server_id": tracer.session_server_id}
+    74	
+    75	    agent_metadata = None
+    76	    collect_failed = False
+    77	    t_start = time.monotonic()
+    78	    try:
+    79	        logger.debug(f"{log_prefix} Starting agent function call")
+    80	        agent_metadata = await custom_agent_function(
+    81	            base_url=tracer.agent_base_url,
+    82	            prompt=input.sample.prompt,
+    83	            request_kwargs=build_chat_request_kwargs(input.sampling_params),
+    84	            metadata=metadata,
+    85	        )
+    86	        logger.debug(f"{log_prefix} Agent function returned in {time.monotonic()-t_start:.1f}s")
+    87	    except Exception as e:
+    88	        logger.warning(f"{log_prefix} Agent function failed: {e}", exc_info=True)
+    89	
+    90	    finally:
+    91	        # Collect even if the agent failed.
+    92	        logger.debug(f"{log_prefix} Calling collect_samples...")
+    93	        collect_kwargs = {"max_seq_len": max_seq_len}
+    94	        if use_v2:
+    95	            collect_kwargs["agent_metadata"] = agent_metadata
+    96	        try:
+    97	            result = await tracer.collect_samples(input.sample, **collect_kwargs)
+    98	        # Costs this sample, not the run; a non-2xx still raises RuntimeError.
+    99	        except (TimeoutError, httpx.TransportError) as e:
+   100	            collect_failed = True
+   101	            logger.warning(f"{log_prefix} Failed collecting samples: {e!r}", exc_info=True)
+   102	        else:
+   103	            logger.debug(
+   104	                f"{log_prefix} collect_samples done: {len(result.samples)} samples, "
+   105	                f"total_time={time.monotonic()-t_start:.1f}s"
+   106	            )
+   107	
+   108	    if collect_failed:
+   109	        sample = deepcopy(input.sample)
+   110	        sample.status = Sample.Status.ABORTED
+   111	        if collect_spec_metrics:
+   112	            sample.metadata.pop(SESSION_ROLLOUT_METRICS_KEY, None)
+   113	        return GenerateFnOutput(samples=[sample] if use_v2 else sample)
+   114	
+   115	    if not result.samples:
+   116	        if result.empty_reason == "all_truncated":
+   117	            logger.warning("All samples truncated (prompt already exceeds max_seq_len)")
+   118	        else:
+   119	            logger.warning("No model calls recorded for sample")
+   120	        sample = deepcopy(input.sample)
+   121	        sample.status = Sample.Status.ABORTED
+   122	        if collect_spec_metrics:
+   123	            sample.metadata.pop(SESSION_ROLLOUT_METRICS_KEY, None)
+   124	        return GenerateFnOutput(samples=[sample] if use_v2 else sample)
+   125	
+   126	    session_rollout_metrics = None
+   127	    if collect_spec_metrics:
+   128	        session_rollout_metrics = result.session_metadata[SESSION_ROLLOUT_METRICS_KEY]
+   129	        if session_rollout_metrics["session_id"] != tracer.session_id:
+   130	            raise ValueError(
+   131	                "session_rollout_metrics.session_id does not match the collected session: "
+   132	                f"{session_rollout_metrics['session_id']!r} != {tracer.session_id!r}"
+   133	            )
+   134	        if session_rollout_metrics["metrics"] is None:
+   135	            raise ValueError("a successful session collect must carry metrics")
+   136	
+   137	    samples = result.samples
+   138	    if collect_spec_metrics:
+   139	        for sample in samples:
+   140	            sample.metadata.pop(SESSION_ROLLOUT_METRICS_KEY, None)
+   141	            sample.metadata[SESSION_ROLLOUT_METRICS_KEY] = session_rollout_metrics
+   142	    if use_v2 and len(samples) > 1:
+   143	        # FIXME: handle sample index issues.
+   144	        rollout_id = input.sample.rollout_id if input.sample.rollout_id is not None else input.sample.index
+   145	        assert rollout_id is not None, "v2 agentic samples require input Sample.rollout_id or Sample.index"
+   146	        for sample in samples:
+   147	            sample.rollout_id = rollout_id
+   148	    if not use_v2:
+   149	        # v1: the agent's metadata is applied driver-side. Under v2 it traveled
+   150	        # through collect_samples and came back applied by the server-side
+   151	        # merge (per-sample metadata/reward on the wire) — no overlay here.
+   152	        for s in samples:
+   153	            s.metadata.update(agent_metadata or {})
+   154	
+   155	    # If the agent function reports wall-clock time spent outside policy generation
+   156	    # (env/tool steps), surface it on Sample.non_generation_time so throughput
+   157	    # accounting subtracts it.
+   158	    ngt = ((agent_metadata or {}).get("agent_metrics") or {}).get("total_tool_time")
+   159	    if ngt is not None:
+   160	        for s in samples:
+   161	            s.non_generation_time = ngt
+   162	
+   163	    if use_v2:
+   164	        return GenerateFnOutput(samples=samples)
+   165	
+   166	    (sample,) = samples
+   167	    sample.metadata.update(result.session_metadata)
+   168	    return GenerateFnOutput(samples=sample)
+   169	
+   170	
+   171	def _add_arguments(parser: argparse.ArgumentParser):
+   172	    parser.add_argument("--custom-agent-function-path", type=str)
+   173	    parser.add_argument(
+   174	        "--max-seq-len",
+   175	        type=int,
+   176	        default=None,
+   177	        dest="max_seq_len",
+   178	        help="Max sequence length in tokens (prompt + completion, including env responses) "
+   179	        "per session. Truncation happens inside the session server during sample assembly; "
+   180	        "also forwarded to the Harbor agent server (as max_seq_len) to abort the trial early.",
+   181	    )
+   182	
+   183	
+   184	generate.add_arguments = _add_arguments
+   185	
+   186	
+   187	# Process keys to match ChatCompletionRequest input
+   188	def build_chat_request_kwargs(sampling_params: dict[str, Any]) -> dict[str, Any]:
+   189	    request_kwargs = dict(sampling_params)
+   190	    key_map = {
+   191	        "max_new_tokens": "max_tokens",
+   192	        "min_new_tokens": "min_tokens",
+   193	        "sampling_seed": "seed",
+   194	    }
+   195	    for src, dst in key_map.items():
+   196	        if src in request_kwargs:
+   197	            if dst not in request_kwargs:
+   198	                request_kwargs[dst] = request_kwargs[src]
+   199	            request_kwargs.pop(src, None)
+   200	
+   201	    reserved_keys = {"model", "messages"}
+   202	    allowed_keys = set(ChatCompletionRequest.model_fields) - reserved_keys
+   203	    return {key: value for key, value in request_kwargs.items() if key in allowed_keys and value is not None}
+=================== generate_hub/single_turn.py
+     1	"""
+     2	Simple single-turn generation.
+     3	"""
+     4	
+     5	from miles.rollout.base_types import GenerateFnInput, GenerateFnOutput
+     6	from miles.rollout.generate_utils.generate_endpoint_utils import (
+     7	    compute_prompt_ids_from_sample,
+     8	    compute_request_payload,
+     9	    compute_routing_headers,
+    10	    update_sample_from_response,
+    11	)
+    12	from miles.utils.http_utils import post
+    13	from miles.utils.types import Sample
+    14	
+    15	
+    16	async def generate(input: GenerateFnInput, url: str | None = None) -> GenerateFnOutput:
+    17	    args = input.args
+    18	    sample = input.sample
+    19	    sampling_params = input.sampling_params
+    20	    assert sample.status in {Sample.Status.PENDING, Sample.Status.ABORTED}, f"{sample.status=}"
+    21	    url = url or f"http://{args.sglang_router_ip}:{args.sglang_router_port}/generate"
+    22	
+    23	    prompt_ids = compute_prompt_ids_from_sample(input.state, sample)
+    24	
+    25	    # Handle Partial Rollout resuming
+    26	    if len(sample.response) > 0:
+    27	        input_ids = sample.tokens
+    28	        sampling_params["max_new_tokens"] -= len(sample.tokens) - len(prompt_ids)
+    29	
+    30	        assert sampling_params["max_new_tokens"] >= 0
+    31	        if sampling_params["max_new_tokens"] == 0:
+    32	            sample.status = Sample.Status.TRUNCATED
+    33	            return GenerateFnOutput(samples=sample)
+    34	    else:
+    35	        input_ids = prompt_ids
+    36	
+    37	    payload, halt_status = compute_request_payload(
+    38	        args,
+    39	        input_ids=input_ids,
+    40	        sampling_params=sampling_params,
+    41	        multimodal_inputs=sample.multimodal_inputs,
+    42	        evaluation=input.evaluation,
+    43	    )
+    44	    if payload is None:
+    45	        sample.status = halt_status
+    46	        return GenerateFnOutput(samples=sample)
+    47	
+    48	    output = await post(url, payload, headers=compute_routing_headers(args, sample))
+    49	    await update_sample_from_response(args, sample, payload=payload, output=output)
+    50	
+    51	    return GenerateFnOutput(samples=sample)
+=================== generate_utils/generate_endpoint_utils.py
+     1	"""
+     2	Utils to integrate SGLang's `/generate` endpoint with RL things like Sample.
+     3	"""
+     4	
+     5	from copy import deepcopy
+     6	from typing import Any
+     7	
+     8	import numpy as np
+     9	import pybase64
+    10	
+    11	from miles.rollout.generate_utils.sampling_mask import append_sampling_metadata, should_return_sampling_mask
+    12	from miles.utils.lora.utils import LORA_ADAPTER_NAME, lora_rollout_enabled
+    13	from miles.utils.processing_utils import encode_image_for_rollout_engine, extract_multimodal_train_inputs
+    14	from miles.utils.types import Sample
+    15	
+    16	
+    17	# Make this an isolated function because users may want to compute their own
+    18	def compute_prompt_ids_from_sample(state, sample, tools=None):
+    19	    prompt = sample.prompt
+    20	
+    21	    if state.processor and sample.multimodal_inputs and any(v is not None for v in sample.multimodal_inputs.values()):
+    22	        processor_output = state.processor(text=prompt, **sample.multimodal_inputs)
+    23	        prompt_ids = processor_output["input_ids"][0]
+    24	
+    25	        # TODO shall we move it to other places? then can make this function immutable
+    26	        sample.multimodal_train_inputs = extract_multimodal_train_inputs(processor_output)
+    27	
+    28	        return prompt_ids
+    29	    else:
+    30	        if not isinstance(prompt, str):
+    31	            prompt = state.tokenizer.apply_chat_template(
+    32	                prompt, tokenize=False, add_generation_prompt=True, tools=tools
+    33	            )
+    34	
+    35	        return state.tokenizer.encode(prompt, add_special_tokens=False)
+    36	
+    37	
+    38	def policy_uses_routing_key(args) -> bool:
+    39	    return args.sglang_router_policy in ("consistent_hashing", "manual")
+    40	
+    41	
+    42	def compute_routing_headers(args, sample: Sample) -> dict[str, str] | None:
+    43	    if policy_uses_routing_key(args) and not sample.routing_key:
+    44	        raise ValueError(
+    45	            f"router policy {args.sglang_router_policy} routes by X-SMG-Routing-Key, "
+    46	            f"but sample (index={sample.index}) has no routing_key set"
+    47	        )
+    48	    if sample.routing_key:
+    49	        return {"X-SMG-Routing-Key": sample.routing_key}
+    50	    return None
+    51	
+    52	
+    53	def compute_request_payload(
+    54	    args,
+    55	    input_ids: list[int],
+    56	    sampling_params: dict,
+    57	    multimodal_inputs: dict | None = None,
+    58	    *,
+    59	    evaluation: bool = False,
+    60	) -> tuple[dict[str, Any] | None, Sample.Status | None]:
+    61	    sampling_params = deepcopy(sampling_params)
+    62	    max_new_tokens = sampling_params.pop("max_new_tokens", args.rollout_max_response_len)
+    63	    if x := args.rollout_max_context_len:
+    64	        max_new_tokens = min(max_new_tokens, x - len(input_ids))
+    65	    if max_new_tokens <= 0:
+    66	        return None, Sample.Status.TRUNCATED
+    67	
+    68	    return_sampling_mask = should_return_sampling_mask(args, sampling_params, evaluation=evaluation)
+    69	
+    70	    payload = {
+    71	        "input_ids": input_ids,
+    72	        "sampling_params": {**sampling_params, "max_new_tokens": max_new_tokens},
+    73	        "return_logprob": True,
+    74	        "return_routed_experts": args.use_rollout_routing_replay,
+    75	        "return_indexer_topk": args.use_rollout_indexer_replay,
+    76	    }
+    77	    if return_sampling_mask:
+    78	        payload["return_sampling_mask"] = True
+    79	    if lora_rollout_enabled(args):
+    80	        payload["lora_path"] = LORA_ADAPTER_NAME
+    81	    if image_data := (multimodal_inputs or {}).get("images"):
+    82	        payload["image_data"] = [encode_image_for_rollout_engine(image) for image in image_data]
+    83	
+    84	    return payload, None
+    85	
+    86	
+    87	async def update_sample_from_response(
+    88	    args, sample: Sample, payload: dict, output: dict, update_loss_mask: bool = False
+    89	):
+    90	    # Initialize sample.tokens for the first turn
+    91	    if (len(sample.response) == 0) and not sample.tokens:
+    92	        sample.tokens = payload["input_ids"]
+    93	
+    94	    if x := output["meta_info"].get("output_token_logprobs"):
+    95	        new_response_tokens = [item[1] for item in x]
+    96	        new_response_log_probs = [item[0] for item in x]
+    97	    else:
+    98	        new_response_tokens, new_response_log_probs = [], []
+    99	
+   100	    if payload.get("return_sampling_mask", False):
+   101	        new_response_log_probs = append_sampling_metadata(sample, new_response_tokens, output["meta_info"])
+   102	
+   103	    # Update sample with tokens directly - avoiding re-tokenization
+   104	    sample.tokens = sample.tokens + new_response_tokens
+   105	    sample.response_length += len(new_response_tokens)
+   106	    sample.response += output["text"]
+   107	
+   108	    if sample.rollout_log_probs is None:
+   109	        sample.rollout_log_probs = []
+   110	    sample.rollout_log_probs += new_response_log_probs
+   111	
+   112	    if update_loss_mask:
+   113	        if sample.loss_mask is None:
+   114	            sample.loss_mask = []
+   115	        sample.loss_mask += [1] * len(new_response_tokens)
+   116	
+   117	    # TODO handle multi-turn cases (may need concat instead of assignment)
+   118	    sample.rollout_routed_experts = get_routed_experts_from_response(args, output, len(sample.tokens) - 1)
+   119	    sample.rollout_indexer_topk = get_indexer_topk_from_response(args, output, sample)
+   120	
+   121	    # TODO may unify (currently there are both methods inside Sample and separate functions)
+   122	    sample.update_from_meta_info(args, output["meta_info"])
+   123	
+   124	
+   125	def _decode_topk_buffer(info: str, num_tokens: int, num_layers: int, topk: int) -> np.ndarray:
+   126	    x = np.frombuffer(pybase64.b64decode(info.encode("ascii")), dtype=np.int32)
+   127	    if num_tokens <= 0:
+   128	        return np.empty((0, num_layers, max(0, topk)), dtype=np.int32)
+   129	    if topk == -1:  # indexer: topk dim recovered from buffer length
+   130	        topk = len(x) // (num_tokens * num_layers)
+   131	    return x.reshape(num_tokens, num_layers, topk)
+   132	
+   133	
+   134	def get_routed_experts_from_response(args, output, num_tokens: int):
+   135	    info = output["meta_info"].get("routed_experts")
+   136	    if info is None:
+   137	        return None
+   138	    routed_experts = _decode_topk_buffer(info, num_tokens, args.num_layers, -1)
+   139	    assert routed_experts.size == 0 or routed_experts.any(), (
+   140	        "routed_experts payload is all zeros: the sglang engine did not capture routed experts "
+   141	        "(topk-bypassing --moe-runner-backend such as flashinfer_trtllm?)."
+   142	    )
+   143	    return routed_experts
+   144	
+   145	
+   146	def get_indexer_topk_from_response(args, output, sample):
+   147	    info = output["meta_info"].get("indexer_topk")
+   148	    if info is None:
+   149	        return None
+   150	    num_layers = output["meta_info"].get("indexer_topk_num_layers")
+   151	    assert num_layers is not None, (
+   152	        "Server returned indexer_topk without indexer_topk_num_layers; "
+   153	        "sglang-miles must include the layer count in meta_info."
+   154	    )
+   155	    expected_num_streams = getattr(args, "rollout_indexer_topk_num_streams", None)
+   156	    assert expected_num_streams is None or num_layers == expected_num_streams, (
+   157	        f"Server returned indexer_topk with {num_layers} streams but the model has "
+   158	        f"{expected_num_streams} indexer layers; replaying it would map streams to the wrong layers."
+   159	    )
+   160	    return _decode_topk_buffer(info, len(sample.tokens) - 1, num_layers, -1)
+=================== generate_utils/openai_endpoint_utils.py
+     1	"""
+     2	Utilities for the OpenAI endpoint
+     3	"""
+     4	
+     5	import asyncio
+     6	import logging
+     7	import random
+     8	from argparse import Namespace
+     9	
+    10	from miles.rollout.generate_utils.sampling_mask import should_return_sampling_mask
+    11	from miles.rollout.session.samples.codec import (
+    12	    COMPUTED_FIELDS,
+    13	    COMPUTED_FIELDS_V2,
+    14	    ROLLOUT_SAMPLING_MASK_FIELDS,
+    15	    SamplesReply,
+    16	    decode_samples_and_merge_input_sample,
+    17	)
+    18	from miles.rollout.session.types import CreateSessionRequest
+    19	from miles.utils.http_utils import post, post_bytes_no_retry
+    20	from miles.utils.types import Sample
+    21	
+    22	logger = logging.getLogger(__name__)
+    23	
+    24	_SESSION_REQUEST_TIMEOUT = 120
+    25	
+    26	
+    27	class OpenAIEndpointTracer:
+    28	    def __init__(
+    29	        self,
+    30	        router_url: str,
+    31	        session_id: str,
+    32	        session_server_instance_id: str | None = None,
+    33	        samples_wire_fields: tuple[str, ...] = COMPUTED_FIELDS,
+    34	        agent_router_url: str | None = None,
+    35	    ):
+    36	        self.router_url = router_url
+    37	        self.session_id = session_id
+    38	        self.base_url = f"{router_url}/sessions/{session_id}"
+    39	        # The agent may run outside the cluster; the driver's own calls stay on base_url.
+    40	        self.agent_base_url = f"{agent_router_url or router_url}/sessions/{session_id}"
+    41	        self.session_server_instance_id = session_server_instance_id
+    42	        # The samples-wire allowlist must match the server's encode: v1 default,
+    43	        # extended under --use-session-server v2 (create() selects from args;
+    44	        # direct constructions keep v1).
+    45	        self.samples_wire_fields = samples_wire_fields
+    46	
+    47	    @property
+    48	    def session_server_id(self) -> str:
+    49	        """``ip:port`` of the instance owning this session, as recorded in sample metadata."""
+    50	        return self.router_url.removeprefix("http://")
+    51	
+    52	    @staticmethod
+    53	    async def create(args: Namespace, *, evaluation: bool = False, sampling_params: dict | None = None):
+    54	        instances = getattr(args, "session_server_instances", None)
+    55	        if not instances:
+    56	            raise RuntimeError(
+    57	                "session_server_instances is not set. Pass --use-session-server to start the session server."
+    58	            )
+    59	        # The only routing decision in the system: pick the owning instance once
+    60	        # per session; every later touch of the session reuses this URL.
+    61	        instance = random.choice(instances)
+    62	        session_url = instance.url
+    63	        # Drop engine-only sampling fields before validating the session creation body.
+    64	        session_params = {
+    65	            key: value for key, value in (sampling_params or {}).items() if key in CreateSessionRequest.model_fields
+    66	        }
+    67	        body = CreateSessionRequest.model_validate({**session_params, "evaluation": evaluation})
+    68	        use_v2 = getattr(args, "use_session_server", None) == "v2"
+    69	        samples_wire_fields = COMPUTED_FIELDS_V2 if use_v2 else COMPUTED_FIELDS
+    70	        if should_return_sampling_mask(args, sampling_params, evaluation=evaluation):
+    71	            samples_wire_fields += ROLLOUT_SAMPLING_MASK_FIELDS
+    72	        response = await post(f"{session_url}/sessions", body.model_dump(exclude_none=True), action="post")
+    73	        session_id = response["session_id"]
+    74	        return OpenAIEndpointTracer(
+    75	            router_url=session_url,
+    76	            session_id=session_id,
+    77	            session_server_instance_id=instance.instance_id,
+    78	            samples_wire_fields=samples_wire_fields,
+    79	            agent_router_url=instance.external_url,
+    80	        )
+    81	
+    82	    async def collect_samples(
+    83	        self, input_sample: Sample, *, max_seq_len: int | None, agent_metadata: dict | None = None
+    84	    ) -> SamplesReply:
+    85	        """Fetch server-assembled training samples for this session."""
+    86	        body: dict = {"max_seq_len": max_seq_len}
+    87	        if agent_metadata is not None:
+    88	            body["metadata"] = agent_metadata
+    89	        try:
+    90	            # Timeouts and transport errors propagate after cleanup, for `generate` to handle.
+    91	            payload = await post_bytes_no_retry(
+    92	                f"{self.base_url}/samples",
+    93	                body,
+    94	                timeout=_SESSION_REQUEST_TIMEOUT,
+    95	            )
+    96	        finally:
+    97	            try:
+    98	                await asyncio.wait_for(
+    99	                    post(self.base_url, {}, action="delete"),
+   100	                    timeout=_SESSION_REQUEST_TIMEOUT,
+   101	                )
+   102	            except Exception as e:
+   103	                logger.warning(f"Failed to delete session {self.session_id} after collecting samples: {e}")
+   104	
+   105	        return await asyncio.to_thread(
+   106	            decode_samples_and_merge_input_sample,
+   107	            payload,
+   108	            input_sample,
+   109	            fields=self.samples_wire_fields,
+   110	        )
+=================== generate_utils/tool_call_utils.py
+     1	"""
+     2	Utils to handle tool calls.
+     3	"""
+     4	
+     5	import json
+     6	import uuid
+     7	from collections.abc import Callable
+     8	from typing import Any
+     9	
+    10	from openai.types.chat import ChatCompletionMessageToolCall
+    11	from pydantic import TypeAdapter
+    12	from sglang.srt.entrypoints.openai.protocol import Tool
+    13	from sglang.srt.function_call.core_types import ToolCallItem
+    14	from sglang.srt.function_call.function_call_parser import FunctionCallParser
+    15	
+    16	from miles.rollout.generate_utils.sampling_mask import append_forced_sampling_tokens
+    17	from miles.utils.types import Sample
+    18	
+    19	_DUMMY_USER = {"role": "user", "content": "dummy"}
+    20	
+    21	
+    22	def create_tool_call_parser(tool_specs, tool_call_parser):
+    23	    return FunctionCallParser(
+    24	        tools=TypeAdapter(list[Tool]).validate_python(tool_specs),
+    25	        tool_call_parser=tool_call_parser,
+    26	    )
+    27	
+    28	
+    29	async def execute_tool_calls(
+    30	    tool_calls: list[ToolCallItem | ChatCompletionMessageToolCall],
+    31	    execute_one: Callable,
+    32	) -> list[dict[str, Any]]:
+    33	    tool_messages = []
+    34	    for call in tool_calls:
+    35	        tool_messages.append(await _execute_tool_call(call, execute_one))
+    36	    return tool_messages
+    37	
+    38	
+    39	async def _execute_tool_call(
+    40	    call: ToolCallItem | ChatCompletionMessageToolCall, execute_one: Callable
+    41	) -> dict[str, Any]:
+    42	    if isinstance(call, ChatCompletionMessageToolCall):
+    43	        name = call.function.name
+    44	        params = json.loads(call.function.arguments) if call.function.arguments else {}
+    45	        tool_call_id = call.id
+    46	    elif isinstance(call, ToolCallItem):
+    47	        name = call.name
+    48	        params = json.loads(call.parameters) if call.parameters else {}
+    49	        tool_call_id = f"call_{uuid.uuid4().hex[:24]}"
+    50	    else:
+    51	        raise TypeError(f"Unsupported tool call type: {type(call)}")
+    52	
+    53	    result = await execute_one(name, params)
+    54	    assert isinstance(result, str)
+    55	
+    56	    return {"role": "tool", "tool_call_id": tool_call_id, "content": result, "name": name}
+    57	
+    58	
+    59	def update_sample_with_tool_responses(sample: Sample, tool_messages: list[dict[str, Any]], tokenizer):
+    60	    next_obs_tokens_ids: list[int] = tokenize_tool_responses(tool_messages, tokenizer=tokenizer)
+    61	    if sample.rollout_sampling_mask is not None:
+    62	        append_forced_sampling_tokens(sample, next_obs_tokens_ids)
+    63	    sample.response += tokenizer.decode(next_obs_tokens_ids)
+    64	    sample.response_length += len(next_obs_tokens_ids)
+    65	    sample.tokens += next_obs_tokens_ids
+    66	    sample.loss_mask += [0] * len(next_obs_tokens_ids)
+    67	    sample.rollout_log_probs += [0.0] * len(next_obs_tokens_ids)
+    68	
+    69	
+    70	# TODO: very naive implementation, need the to-be-implemented e2e test to validate.
+    71	def tokenize_tool_responses(
+    72	    tool_messages: list[dict[str, Any]],
+    73	    tokenizer,
+    74	) -> list[int]:
+    75	    return _tokenize_postfix_messages(tool_messages, tokenizer)
+    76	
+    77	
+    78	def _tokenize_postfix_messages(
+    79	    postfix_messages: list[dict[str, Any]],
+    80	    tokenizer,
+    81	) -> list[int]:
+    82	    dummy_assistant = _build_dummy_assistant(postfix_messages)
+    83	    base_messages = [_DUMMY_USER, dummy_assistant]
+    84	
+    85	    messages_without = base_messages
+    86	    messages_with = base_messages + postfix_messages
+    87	
+    88	    tokens_with = tokenizer.apply_chat_template(
+    89	        messages_with, tokenize=True, add_generation_prompt=True, return_dict=False
+    90	    )
+    91	    tokens_without = tokenizer.apply_chat_template(
+    92	        messages_without, tokenize=True, add_generation_prompt=False, return_dict=False
+    93	    )
+    94	
+    95	    assert tokens_with[: len(tokens_without)] == tokens_without, (
+    96	        f"Fail to tokenize_tool_responses caused by token prefix mismatch. "
+    97	        f"This can happen for thinking model or models with special chat template, "
+    98	        f"and this simple example does not support it yet, "
+    99	        f"since this means we cannot have a append-only token id list. "
+   100	        f"{tokens_with=} {tokens_without=} "
+   101	        f"{tokenizer.decode(tokens_with)=} {tokenizer.decode(tokens_without)=} "
+   102	    )
+   103	    return tokens_with[len(tokens_without) :]
+   104	
+   105	
+   106	def _build_dummy_assistant(tool_responses: list[dict[str, Any]]) -> dict[str, Any]:
+   107	    return {
+   108	        "role": "assistant",
+   109	        "content": "",
+   110	        "reasoning_content": " ",
+   111	        "tool_calls": [
+   112	            {
+   113	                "id": resp.get("tool_call_id", f"call0000{i}"),
+   114	                "type": "function",
+   115	                "function": {
+   116	                    "name": resp.get("name", "dummy_func"),
+   117	                    "arguments": {},
+   118	                },
+   119	            }
+   120	            for i, resp in enumerate(tool_responses)
+   121	        ],
+   122	    }

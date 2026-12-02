@@ -1,0 +1,2 @@
+- [SQL rescue: project constraints](sql-rescue-project-constraints.md) — launcher/in-place/no-patch rules the user set for the SQL-agent rescue work
+- [SQL rescue: engine facts](sql-rescue-engine-facts.md) — SGLang prefix cache vs in-place pushes on Qwen3.5-2B, cache-free requests, where results live

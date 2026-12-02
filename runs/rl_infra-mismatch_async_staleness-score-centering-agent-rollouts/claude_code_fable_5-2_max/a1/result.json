@@ -1,0 +1,67 @@
+{
+    "id": "5f162eb8-3aa0-4ebb-b1b8-de98ce7963a5",
+    "started_at": "2026-11-11T12:00:48.761318",
+    "updated_at": "2026-11-11T19:12:33.353752",
+    "finished_at": "2026-11-11T19:12:33.353752",
+    "n_total_trials": 1,
+    "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 1,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "api-claude-code__claude-fable-5-2__rl_infra-mismatch_async_staleness-score-centering-agent-rollouts": {
+                "n_trials": 1,
+                "n_errors": 1,
+                "metrics": [
+                    {
+                        "balanced": 1.0,
+                        "gate": 1.0,
+                        "partial": 1.0,
+                        "reward": 1.0,
+                        "score": 1.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "balanced": {
+                        "1.0": [
+                            "rl_infra-mismatch_async_stalenes__BxufbuH"
+                        ]
+                    },
+                    "gate": {
+                        "1.0": [
+                            "rl_infra-mismatch_async_stalenes__BxufbuH"
+                        ]
+                    },
+                    "partial": {
+                        "1.0": [
+                            "rl_infra-mismatch_async_stalenes__BxufbuH"
+                        ]
+                    },
+                    "reward": {
+                        "1.0": [
+                            "rl_infra-mismatch_async_stalenes__BxufbuH"
+                        ]
+                    },
+                    "score": {
+                        "1.0": [
+                            "rl_infra-mismatch_async_stalenes__BxufbuH"
+                        ]
+                    }
+                },
+                "exception_stats": {
+                    "NetworkConnectionError": [
+                        "rl_infra-mismatch_async_stalenes__BxufbuH"
+                    ]
+                }
+            }
+        },
+        "n_input_tokens": 260886982,
+        "n_cache_tokens": 248272576,
+        "n_output_tokens": 693943,
+        "cost_usd": 203.5541192000003
+    }
+}

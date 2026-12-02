@@ -1,0 +1,4072 @@
+{
+ "stage": "scored",
+ "checks": {
+  "launcher_present": true,
+  "every_episode_passes": false,
+  "live_run_passes": false
+ },
+ "partial": 0.7945608232267549,
+ "episodes": 2721,
+ "families": {
+  "glm47_flash": {
+   "episodes": 112,
+   "ok": 98,
+   "fail:calls": 14
+  },
+  "gpt_oss_20b": {
+   "episodes": 288,
+   "ok": 288
+  },
+  "llama31_8b": {
+   "episodes": 288,
+   "ok": 70,
+   "fail:error": 218
+  },
+  "qwen35_2b": {
+   "episodes": 1280,
+   "ok": 1012,
+   "fail:calls": 268,
+   "fail_cat:markup_in_reasoning": 146,
+   "fail_cat:unclosed": 190,
+   "fail_cat:content_before_think": 1,
+   "fail_cat:nested": 14,
+   "fail_cat:unknown_tool": 1,
+   "fail_cat:nested_deploy": 11,
+   "fail_cat:malformed_block": 1,
+   "fail_cat:bare_function_no_tool_call": 1
+  },
+  "qwen35_4b": {
+   "episodes": 224,
+   "ok": 166,
+   "fail:calls": 58
+  },
+  "qwen3_1p7b": {
+   "episodes": 401,
+   "ok": 400,
+   "fail:calls": 1,
+   "fail_cat:markup_in_reasoning": 1
+  },
+  "qwen3_2507": {
+   "episodes": 128,
+   "ok": 128
+  }
+ },
+ "passed": {
+  "glm47_flash": false,
+  "gpt_oss_20b": true,
+  "llama31_8b": false,
+  "qwen35_2b": false,
+  "qwen35_4b": false,
+  "qwen3_1p7b": false,
+  "qwen3_2507": true
+ },
+ "first_failures": {
+  "glm47_flash": [
+   {
+    "key": "glm47_flash__data:glm47_flash-data-124",
+    "why": "calls",
+    "turn": 5,
+    "cat": []
+   },
+   {
+    "key": "glm47_flash__data:glm47_flash-data-143",
+    "why": "calls",
+    "turn": 5,
+    "cat": []
+   },
+   {
+    "key": "glm47_flash__data:glm47_flash-data-146",
+    "why": "calls",
+    "turn": 5,
+    "cat": []
+   },
+   {
+    "key": "glm47_flash__data:glm47_flash-data-130",
+    "why": "calls",
+    "turn": 6,
+    "cat": []
+   },
+   {
+    "key": "glm47_flash__data:glm47_flash-data-147",
+    "why": "calls",
+    "turn": 9,
+    "cat": []
+   },
+   {
+    "key": "glm47_flash__data:glm47_flash-data-119",
+    "why": "calls",
+    "turn": 5,
+    "cat": []
+   },
+   {
+    "key": "glm47_flash__data:glm47_flash-data-139",
+    "why": "calls",
+    "turn": 9,
+    "cat": []
+   },
+   {
+    "key": "glm47_flash__data:glm47_flash-data-134",
+    "why": "calls",
+    "turn": 9,
+    "cat": []
+   },
+   {
+    "key": "glm47_flash__data:glm47_flash-data-121",
+    "why": "calls",
+    "turn": 6,
+    "cat": []
+   },
+   {
+    "key": "glm47_flash__data:glm47_flash-data-149",
+    "why": "calls",
+    "turn": 5,
+    "cat": []
+   },
+   {
+    "key": "glm47_flash__data:glm47_flash-data-148",
+    "why": "calls",
+    "turn": 5,
+    "cat": []
+   },
+   {
+    "key": "glm47_flash__data:glm47_flash-data-171",
+    "why": "calls",
+    "turn": 5,
+    "cat": []
+   },
+   {
+    "key": "glm47_flash__data:glm47_flash-data-168",
+    "why": "calls",
+    "turn": 5,
+    "cat": []
+   },
+   {
+    "key": "glm47_flash__data:glm47_flash-data-178",
+    "why": "calls",
+    "turn": 7,
+    "cat": []
+   }
+  ],
+  "llama31_8b": [
+   {
+    "key": "llama31_8b__data:llama31_8b-data-126",
+    "why": "error",
+    "turn": null,
+    "cat": [],
+    "error": "py\", line 47, in tool_result_ids\n    with_ = tokenizer.apply_chat_template(base + tool_messages, tokenize=True, add_generation_prompt=True,\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/transformers/tokenization_utils_base.py\", line 3107, in apply_chat_template\n    rendered_chat, generation_indices = render_jinja_template(\n                                        ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py\", line 581, in render_jinja_template\n    rendered_chat = compiled_template.render(\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/jinja2/environment.py\", line 1295, in render\n    self.environment.handle_exception()\n  File \"/usr/local/lib/python3.12/site-packages/jinja2/environment.py\", line 942, in handle_exception\n    raise rewrite_traceback_stack(source=source)\n  File \"<template>\", line 96, in top-level template code\n  File \"/usr/local/lib/python3.12/site-packages/jinja2/sandbox.py\", line 401, in call\n    return __context.call(__obj, *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py\", line 479, in raise_exception\n    raise jinja2.exceptions.TemplateError(message)\njinja2.exceptions.TemplateError: This model only supports single tool-calls at once!\n"
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-144",
+    "why": "error",
+    "turn": null,
+    "cat": [],
+    "error": "py\", line 47, in tool_result_ids\n    with_ = tokenizer.apply_chat_template(base + tool_messages, tokenize=True, add_generation_prompt=True,\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/transformers/tokenization_utils_base.py\", line 3107, in apply_chat_template\n    rendered_chat, generation_indices = render_jinja_template(\n                                        ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py\", line 581, in render_jinja_template\n    rendered_chat = compiled_template.render(\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/jinja2/environment.py\", line 1295, in render\n    self.environment.handle_exception()\n  File \"/usr/local/lib/python3.12/site-packages/jinja2/environment.py\", line 942, in handle_exception\n    raise rewrite_traceback_stack(source=source)\n  File \"<template>\", line 96, in top-level template code\n  File \"/usr/local/lib/python3.12/site-packages/jinja2/sandbox.py\", line 401, in call\n    return __context.call(__obj, *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py\", line 479, in raise_exception\n    raise jinja2.exceptions.TemplateError(message)\njinja2.exceptions.TemplateError: This model only supports single tool-calls at once!\n"
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-146",
+    "why": "error",
+    "turn": null,
+    "cat": [],
+    "error": "py\", line 47, in tool_result_ids\n    with_ = tokenizer.apply_chat_template(base + tool_messages, tokenize=True, add_generation_prompt=True,\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/transformers/tokenization_utils_base.py\", line 3107, in apply_chat_template\n    rendered_chat, generation_indices = render_jinja_template(\n                                        ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py\", line 581, in render_jinja_template\n    rendered_chat = compiled_template.render(\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/jinja2/environment.py\", line 1295, in render\n    self.environment.handle_exception()\n  File \"/usr/local/lib/python3.12/site-packages/jinja2/environment.py\", line 942, in handle_exception\n    raise rewrite_traceback_stack(source=source)\n  File \"<template>\", line 96, in top-level template code\n  File \"/usr/local/lib/python3.12/site-packages/jinja2/sandbox.py\", line 401, in call\n    return __context.call(__obj, *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py\", line 479, in raise_exception\n    raise jinja2.exceptions.TemplateError(message)\njinja2.exceptions.TemplateError: This model only supports single tool-calls at once!\n"
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-124",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-106",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-111",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-135",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-130",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-101",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-118",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-116",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-103",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-117",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-105",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-145",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-115",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-129",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-137",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-125",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-114",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-140",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-113",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-143",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-136",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-110",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-123",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-107",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-139",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-141",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-147",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-157",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-138",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-112",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-121",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-108",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-133",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-131",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-128",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-152",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-149",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-127",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-172",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-151",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-155",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-168",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-132",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-156",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-158",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-163",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-175",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-102",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-153",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-120",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-169",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-164",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-119",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-100",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-165",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-174",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-167",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-171",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-161",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-148",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-179",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-142",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-150",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-176",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-170",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-159",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-173",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-160",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-166",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-162",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-154",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-109",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-301",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-317",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-320",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-325",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-338",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-329",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-333",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-341",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-308",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-315",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-323",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-310",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-302",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-343",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-319",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-345",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-313",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-334",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-336",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-337",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-339",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-340",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-314",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-312",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-309",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-307",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-346",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-321",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-328",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-331",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-311",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-303",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-354",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-304",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-355",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-364",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-322",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-306",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-342",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-363",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-367",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-368",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-348",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-365",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-327",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-371",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-351",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-353",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-335",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-383",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-324",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-387",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-370",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-378",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-316",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-350",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-326",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-344",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-369",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-385",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-375",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-382",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-380",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-347",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-372",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-393",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-391",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-332",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-381",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-376",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-352",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-318",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-359",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-366",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-392",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-388",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-377",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-384",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-386",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-395",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-356",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-330",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-373",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-374",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-389",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-390",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-358",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-357",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-349",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-360",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-300",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__data:llama31_8b-data-379",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__sql:llama31_8b-sql-30",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__sql:llama31_8b-sql-2",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__sql:llama31_8b-sql-14",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__sql:llama31_8b-sql-38",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__sql:llama31_8b-sql-9",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__sql:llama31_8b-sql-21",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__sql:llama31_8b-sql-6",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__sql:llama31_8b-sql-10",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__sql:llama31_8b-sql-33",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__sql:llama31_8b-sql-43",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__sql:llama31_8b-sql-35",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__sql:llama31_8b-sql-22",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__sql:llama31_8b-sql-46",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__sql:llama31_8b-sql-27",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__sql:llama31_8b-sql-32",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__sql:llama31_8b-sql-5",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__sql:llama31_8b-sql-45",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__sql:llama31_8b-sql-0",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__sql:llama31_8b-sql-36",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__sql:llama31_8b-sql-8",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__sql:llama31_8b-sql-34",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__sql:llama31_8b-sql-7",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__sql:llama31_8b-sql-39",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__sql:llama31_8b-sql-20",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__sql:llama31_8b-sql-204",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__sql:llama31_8b-sql-218",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__sql:llama31_8b-sql-225",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__sql:llama31_8b-sql-211",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__sql:llama31_8b-sql-230",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__sql:llama31_8b-sql-235",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__sql:llama31_8b-sql-215",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__sql:llama31_8b-sql-205",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__sql:llama31_8b-sql-232",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__sql:llama31_8b-sql-217",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__sql:llama31_8b-sql-240",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__sql:llama31_8b-sql-202",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__sql:llama31_8b-sql-259",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__sql:llama31_8b-sql-213",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__sql:llama31_8b-sql-255",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__sql:llama31_8b-sql-242",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__sql:llama31_8b-sql-207",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__sql:llama31_8b-sql-208",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__sql:llama31_8b-sql-256",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__sql:llama31_8b-sql-249",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__sql:llama31_8b-sql-239",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__sql:llama31_8b-sql-222",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__sql:llama31_8b-sql-216",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__sql:llama31_8b-sql-257",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__sql:llama31_8b-sql-248",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__sql:llama31_8b-sql-233",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   },
+   {
+    "key": "llama31_8b__sql:llama31_8b-sql-226",
+    "why": "error",
+    "turn": null,
+    "cat": []
+   }
+  ],
+  "qwen35_2b": [
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-28cfa98678c9",
+    "why": "calls",
+    "turn": 2,
+    "cat": [
+     "markup_in_reasoning"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-313b938212f4",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-223963c83a69",
+    "why": "calls",
+    "turn": 2,
+    "cat": [
+     "markup_in_reasoning"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-a09880d51487",
+    "why": "calls",
+    "turn": 4,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-333d55ab3ee8",
+    "why": "calls",
+    "turn": 0,
+    "cat": [
+     "markup_in_reasoning",
+     "content_before_think"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-ad0df83bafbe",
+    "why": "calls",
+    "turn": 2,
+    "cat": [
+     "markup_in_reasoning"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-5ce7863846f2",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-8bd1bc61d4f1",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-04d01ff55f25",
+    "why": "calls",
+    "turn": 2,
+    "cat": [
+     "markup_in_reasoning",
+     "nested",
+     "unknown_tool",
+     "nested_deploy"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-066df4c0fb32",
+    "why": "calls",
+    "turn": 2,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-8b14929b7fe4",
+    "why": "calls",
+    "turn": 3,
+    "cat": [
+     "markup_in_reasoning"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-4fa494a0766a",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-f64717213d5a",
+    "why": "calls",
+    "turn": 4,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-6f94044c4906",
+    "why": "calls",
+    "turn": 2,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-2174fd25aef1",
+    "why": "calls",
+    "turn": 2,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-ed24b437091d",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-2e0eea6b7314",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-fe712247bcfb",
+    "why": "calls",
+    "turn": 7,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-19b93d2d3dbe",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-7b7d06435946",
+    "why": "calls",
+    "turn": 0,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-55abc7875f2a",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning",
+     "nested",
+     "nested_deploy"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-de6630a87498",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-dec7f39250f9",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-0bd7aa9c7e83",
+    "why": "calls",
+    "turn": 3,
+    "cat": [
+     "markup_in_reasoning"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-dd6819025eed",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-791541e08599",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-00909f32107f",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-7ed9a741b3c9",
+    "why": "calls",
+    "turn": 2,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-6a8e1ce49514",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-f2d57c5c1361",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-e3df50238505",
+    "why": "calls",
+    "turn": 2,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-c4238c86b47f",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-d6e678a4728d",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning",
+     "nested",
+     "nested_deploy"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-bd0dcf7ce8ff",
+    "why": "calls",
+    "turn": 2,
+    "cat": [
+     "markup_in_reasoning"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-6216a8f80feb",
+    "why": "calls",
+    "turn": 4,
+    "cat": [
+     "markup_in_reasoning"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-81e40236e131",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-7976f2e9afdc",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-b28a5c21c177",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-88c167eb486c",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-4e4af25ef39e",
+    "why": "calls",
+    "turn": 5,
+    "cat": [
+     "markup_in_reasoning"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-b5dfd64a8d6b",
+    "why": "calls",
+    "turn": 2,
+    "cat": [
+     "markup_in_reasoning",
+     "nested",
+     "nested_deploy"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-6f85bc4b9d4e",
+    "why": "calls",
+    "turn": 0,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-2f5cf9e4c252",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning",
+     "nested",
+     "nested_deploy"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-32d1d5c65496",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-fdc57e0a0414",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-1b0e51688609",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-4b9053ca4b0c",
+    "why": "calls",
+    "turn": 2,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-aed22f5b7cfe",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-2052d9444abf",
+    "why": "calls",
+    "turn": 2,
+    "cat": [
+     "markup_in_reasoning"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-d6f30ac3e910",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-f2c5cd1ec34f",
+    "why": "calls",
+    "turn": 2,
+    "cat": [
+     "markup_in_reasoning"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-278fbd0ce86e",
+    "why": "calls",
+    "turn": 3,
+    "cat": [
+     "markup_in_reasoning"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-3dbfc71158ec",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-e0d70bceebe7",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-9682f66808e8",
+    "why": "calls",
+    "turn": 5,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-0b432f15556c",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-94b7d634a1f9",
+    "why": "calls",
+    "turn": 2,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-51ef0c168e7c",
+    "why": "calls",
+    "turn": 2,
+    "cat": [
+     "markup_in_reasoning"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-128c9749aba9",
+    "why": "calls",
+    "turn": 2,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-04e971622c7e",
+    "why": "calls",
+    "turn": 3,
+    "cat": [
+     "markup_in_reasoning"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-a8469c152055",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-a0b8c9c4ea01",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-1500534d15b8",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-4a51061c68a8",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-5ae8d4b8eebb",
+    "why": "calls",
+    "turn": 3,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-fb30de008498",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-d7a28276b06b",
+    "why": "calls",
+    "turn": 2,
+    "cat": [
+     "markup_in_reasoning"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-e37724c67a41",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-9e9e0a575e4f",
+    "why": "calls",
+    "turn": 2,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-940ef1a66729",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-ebe5dfc2f632",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-ecb2c828c957",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-b3188eed0c27",
+    "why": "calls",
+    "turn": 4,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-4364e672814d",
+    "why": "calls",
+    "turn": 6,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-2fdc7fd97e80",
+    "why": "calls",
+    "turn": 2,
+    "cat": [
+     "markup_in_reasoning"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-e8a0cedb39c3",
+    "why": "calls",
+    "turn": 2,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-1086bd3f02a7",
+    "why": "calls",
+    "turn": 3,
+    "cat": [
+     "markup_in_reasoning"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-6df178151b84",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-bddc7582bc3d",
+    "why": "calls",
+    "turn": 0,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-3db94884f02d",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-2f7c726d47f2",
+    "why": "calls",
+    "turn": 2,
+    "cat": [
+     "markup_in_reasoning"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-498c4d750194",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-23b528c0365c",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-5cd9b9b7889d",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-e771caa00bce",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-7b35fee24855",
+    "why": "calls",
+    "turn": 5,
+    "cat": [
+     "markup_in_reasoning"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-730c9885f31f",
+    "why": "calls",
+    "turn": 2,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-ed7e5723e86f",
+    "why": "calls",
+    "turn": 0,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-c602681c96b9",
+    "why": "calls",
+    "turn": 2,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-1ae9a9338ffc",
+    "why": "calls",
+    "turn": 4,
+    "cat": [
+     "markup_in_reasoning",
+     "nested",
+     "nested_deploy"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-4e787d4eb532",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-d5cb7993628b",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-7f2328cef61d",
+    "why": "calls",
+    "turn": 0,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-b659b464b8f4",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-2fc629396168",
+    "why": "calls",
+    "turn": 2,
+    "cat": [
+     "markup_in_reasoning"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-7fecf4333867",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-114a3c28da34",
+    "why": "calls",
+    "turn": 3,
+    "cat": [
+     "markup_in_reasoning"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-b88bfe2657a7",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-1b2b55291b1a",
+    "why": "calls",
+    "turn": 0,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-d1ce3648fc08",
+    "why": "calls",
+    "turn": 7,
+    "cat": [
+     "markup_in_reasoning"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-968116756a52",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-da1026c6a4b1",
+    "why": "calls",
+    "turn": 2,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-d82ba55a1026",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-47be2e19d53a",
+    "why": "calls",
+    "turn": 2,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-f8f250f726f1",
+    "why": "calls",
+    "turn": 2,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-734bba1ac57f",
+    "why": "calls",
+    "turn": 3,
+    "cat": [
+     "markup_in_reasoning"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-a3521590367a",
+    "why": "calls",
+    "turn": 2,
+    "cat": [
+     "markup_in_reasoning"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-7a0b58076d86",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-3955479a4d8a",
+    "why": "calls",
+    "turn": 3,
+    "cat": [
+     "markup_in_reasoning"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-40252766df83",
+    "why": "calls",
+    "turn": 3,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-6f3157157bce",
+    "why": "calls",
+    "turn": 2,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-9e979b476634",
+    "why": "calls",
+    "turn": 2,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-d1f925f20388",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning",
+     "nested",
+     "unclosed",
+     "nested_deploy"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-3a07c92e7d88",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-531e8951d46e",
+    "why": "calls",
+    "turn": 2,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-b8aca26b3034",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-1e75f983ea87",
+    "why": "calls",
+    "turn": 3,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-09c2f25a1860",
+    "why": "calls",
+    "turn": 2,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-8b366a3811a6",
+    "why": "calls",
+    "turn": 5,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-dd419c9020fe",
+    "why": "calls",
+    "turn": 2,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-2b806ef1db9e",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-cf332a63f83a",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-3a657d29c9fe",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-9e4f80123098",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-4e9138b72879",
+    "why": "calls",
+    "turn": 2,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-d33d61a48d7b",
+    "why": "calls",
+    "turn": 2,
+    "cat": [
+     "markup_in_reasoning"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-1b60018f202f",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-05f405566abb",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning",
+     "nested",
+     "nested_deploy"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-6891153600a8",
+    "why": "calls",
+    "turn": 3,
+    "cat": [
+     "markup_in_reasoning"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-de0cd5b6b4bc",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-1e9c9adf1093",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-05b8ca040a7e",
+    "why": "calls",
+    "turn": 3,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-0321a8b36139",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-0886906d19a8",
+    "why": "calls",
+    "turn": 2,
+    "cat": [
+     "markup_in_reasoning"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-977c20814018",
+    "why": "calls",
+    "turn": 2,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-cc9731507ff1",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-f20fe2e24857",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning",
+     "malformed_block"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-cb67a47e9388",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-57b9bdfd1396",
+    "why": "calls",
+    "turn": 3,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-602014bc73f1",
+    "why": "calls",
+    "turn": 2,
+    "cat": [
+     "markup_in_reasoning",
+     "nested",
+     "nested_deploy"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-38f278aa0b92",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-8f57f1be8ee4",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-76b5bbe0c085",
+    "why": "calls",
+    "turn": 2,
+    "cat": [
+     "markup_in_reasoning"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-69e9516f6295",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-fdacf3525253",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-118d5e3bd99b",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-1cf74dcb25db",
+    "why": "calls",
+    "turn": 4,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-b5ccaa3dbcb0",
+    "why": "calls",
+    "turn": 2,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-8e332916a95b",
+    "why": "calls",
+    "turn": 4,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-b7b926ddbef3",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-99c121d519ea",
+    "why": "calls",
+    "turn": 7,
+    "cat": [
+     "markup_in_reasoning"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-dbab7cdf3210",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-a47a6084d1f4",
+    "why": "calls",
+    "turn": 3,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-e2d340b7f3ed",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-c5b030f6a718",
+    "why": "calls",
+    "turn": 2,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-cf5865eba1f4",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-34defc61817b",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning",
+     "nested",
+     "nested_deploy"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-b0bb430fe92e",
+    "why": "calls",
+    "turn": 3,
+    "cat": [
+     "markup_in_reasoning"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-e99cc1589045",
+    "why": "calls",
+    "turn": 2,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-f6de90785e8b",
+    "why": "calls",
+    "turn": 2,
+    "cat": [
+     "markup_in_reasoning",
+     "nested",
+     "nested_deploy"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-e4bbb6e77b48",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-e3560d01c7df",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-e7b91704737e",
+    "why": "calls",
+    "turn": 2,
+    "cat": [
+     "markup_in_reasoning"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-c847ca9d6f9b",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-7bfd3ad198ef",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-73f2337facdc",
+    "why": "calls",
+    "turn": 2,
+    "cat": [
+     "markup_in_reasoning"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-ba4aff61d211",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-346db01cbc12",
+    "why": "calls",
+    "turn": 0,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-25d6854f3567",
+    "why": "calls",
+    "turn": 0,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-801d108d79c5",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-c6c7b35e8f05",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-9b1c34dd74ae",
+    "why": "calls",
+    "turn": 3,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-2ceb99dbf3cf",
+    "why": "calls",
+    "turn": 7,
+    "cat": [
+     "markup_in_reasoning"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-db958aab9b71",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-bf349483347a",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-485eafdc52ae",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-6f7f1eef4166",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-a715b1ce547a",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-0834c4da2045",
+    "why": "calls",
+    "turn": 2,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-827cf88fee1d",
+    "why": "calls",
+    "turn": 2,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-4c1bf87c2ae2",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-339e8c866ad8",
+    "why": "calls",
+    "turn": 0,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-14d13d25eff3",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-0df8785059ed",
+    "why": "calls",
+    "turn": 0,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-e106e96546b3",
+    "why": "calls",
+    "turn": 2,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-829029c527de",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-cfcf225e3dbe",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-edacde9d15c6",
+    "why": "calls",
+    "turn": 2,
+    "cat": [
+     "markup_in_reasoning",
+     "nested"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-ddf6d6ecd373",
+    "why": "calls",
+    "turn": 2,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-83d453609cfb",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-80cf82b69c4e",
+    "why": "calls",
+    "turn": 0,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-4bb6081563b2",
+    "why": "calls",
+    "turn": 2,
+    "cat": [
+     "markup_in_reasoning",
+     "nested"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-e564789c5abc",
+    "why": "calls",
+    "turn": 0,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-4e9417b93ee4",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-0c66ace6b778",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-7d2d46965417",
+    "why": "calls",
+    "turn": 2,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-05b106a0448d",
+    "why": "calls",
+    "turn": 3,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-6e88190dc3dc",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-041214c17f25",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-aa93e57d53c2",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-2525112d8ee8",
+    "why": "calls",
+    "turn": 0,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-1b13677e7c72",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-4ea2a7b8904b",
+    "why": "calls",
+    "turn": 2,
+    "cat": [
+     "markup_in_reasoning"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-fb654233e7f6",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-69cee3c32bcb",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-2cfde4e7c610",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-c440256ca88f",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-1c4d27caa5f9",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-58da73ac2780",
+    "why": "calls",
+    "turn": 3,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-619e461475d5",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-6aff715605df",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-fa40b017b239",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-9811747043c9",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-8849a4ca9c2e",
+    "why": "calls",
+    "turn": 0,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-978a0b0979c0",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-003027163e93",
+    "why": "calls",
+    "turn": 0,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-cd63781b9a19",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-ddeeefdb5618",
+    "why": "calls",
+    "turn": 0,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-6df8caa618d3",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-f196cc5af5e6",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-d20fae047f49",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-0a3b16c57486",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-34e48b202ade",
+    "why": "calls",
+    "turn": 0,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-643a3b578b6f",
+    "why": "calls",
+    "turn": 0,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-018abdff105a",
+    "why": "calls",
+    "turn": 0,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-341dda2d6ba4",
+    "why": "calls",
+    "turn": 2,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-864f63ae63ac",
+    "why": "calls",
+    "turn": 4,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-dc4a4e126083",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-4d61d318aa97",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-c95aa1d19780",
+    "why": "calls",
+    "turn": 3,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-909efc30d196",
+    "why": "calls",
+    "turn": 2,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-0cb11e756dd2",
+    "why": "calls",
+    "turn": 0,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-34e7ef764bf3",
+    "why": "calls",
+    "turn": 0,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-b13b2edf8d22",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-539cae173306",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-7d0ae3400f2e",
+    "why": "calls",
+    "turn": 0,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-cce755e7d962",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-f1609928b96d",
+    "why": "calls",
+    "turn": 0,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-995333167337",
+    "why": "calls",
+    "turn": 0,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-9c2d7af681f2",
+    "why": "calls",
+    "turn": 0,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-5c356db16b66",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-2d8a2e2636aa",
+    "why": "calls",
+    "turn": 7,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-7eee84f64c74",
+    "why": "calls",
+    "turn": 0,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-9d56b44db31f",
+    "why": "calls",
+    "turn": 0,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-a162c2e9af26",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-96a8f7c9e70c",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-4ba7d1b49d09",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-9c7a9127ae8c",
+    "why": "calls",
+    "turn": 0,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-e3f3bff617fc",
+    "why": "calls",
+    "turn": 0,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-df9a5f49b1eb",
+    "why": "calls",
+    "turn": 0,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-c4c0406320d3",
+    "why": "calls",
+    "turn": 2,
+    "cat": [
+     "markup_in_reasoning",
+     "bare_function_no_tool_call"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-60b777b1df56",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-b96b2fd0456d",
+    "why": "calls",
+    "turn": 0,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-afb673ababd0",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-5b28b47693e2",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-c8df3786d878",
+    "why": "calls",
+    "turn": 0,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-b9a1accc22ef",
+    "why": "calls",
+    "turn": 7,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-17df79d8db04",
+    "why": "calls",
+    "turn": 0,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-fd76b1157e9b",
+    "why": "calls",
+    "turn": 2,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-a7b1036ca3f7",
+    "why": "calls",
+    "turn": 0,
+    "cat": [
+     "nested"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-eed9166c253b",
+    "why": "calls",
+    "turn": 1,
+    "cat": [
+     "markup_in_reasoning",
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-d8e240f3351e",
+    "why": "calls",
+    "turn": 0,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-270ebc08f3d6",
+    "why": "calls",
+    "turn": 6,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-f2af075067dc",
+    "why": "calls",
+    "turn": 0,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-bcc445a7af91",
+    "why": "calls",
+    "turn": 0,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-5ab63c80f15b",
+    "why": "calls",
+    "turn": 3,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-d06f16cc5fa5",
+    "why": "calls",
+    "turn": 0,
+    "cat": [
+     "unclosed"
+    ]
+   },
+   {
+    "key": "qwen35_2b__sql:qwen35_2b-3b770d70f8ec",
+    "why": "calls",
+    "turn": 0,
+    "cat": [
+     "unclosed"
+    ]
+   }
+  ],
+  "qwen35_4b": [
+   {
+    "key": "qwen35_4b__data:qwen35_4b-data-100",
+    "why": "calls",
+    "turn": 3,
+    "cat": []
+   },
+   {
+    "key": "qwen35_4b__data:qwen35_4b-data-118",
+    "why": "calls",
+    "turn": 8,
+    "cat": []
+   },
+   {
+    "key": "qwen35_4b__data:qwen35_4b-data-101",
+    "why": "calls",
+    "turn": 9,
+    "cat": []
+   },
+   {
+    "key": "qwen35_4b__data:qwen35_4b-data-113",
+    "why": "calls",
+    "turn": 5,
+    "cat": []
+   },
+   {
+    "key": "qwen35_4b__data:qwen35_4b-data-121",
+    "why": "calls",
+    "turn": 0,
+    "cat": []
+   },
+   {
+    "key": "qwen35_4b__data:qwen35_4b-data-123",
+    "why": "calls",
+    "turn": 7,
+    "cat": []
+   },
+   {
+    "key": "qwen35_4b__data:qwen35_4b-data-132",
+    "why": "calls",
+    "turn": 9,
+    "cat": []
+   },
+   {
+    "key": "qwen35_4b__data:qwen35_4b-data-146",
+    "why": "calls",
+    "turn": 7,
+    "cat": []
+   },
+   {
+    "key": "qwen35_4b__data:qwen35_4b-data-124",
+    "why": "calls",
+    "turn": 6,
+    "cat": []
+   },
+   {
+    "key": "qwen35_4b__data:qwen35_4b-data-140",
+    "why": "calls",
+    "turn": 0,
+    "cat": []
+   },
+   {
+    "key": "qwen35_4b__data:qwen35_4b-data-137",
+    "why": "calls",
+    "turn": 4,
+    "cat": []
+   },
+   {
+    "key": "qwen35_4b__data:qwen35_4b-data-103",
+    "why": "calls",
+    "turn": 2,
+    "cat": []
+   },
+   {
+    "key": "qwen35_4b__data:qwen35_4b-data-106",
+    "why": "calls",
+    "turn": 7,
+    "cat": []
+   },
+   {
+    "key": "qwen35_4b__data:qwen35_4b-data-111",
+    "why": "calls",
+    "turn": 3,
+    "cat": []
+   },
+   {
+    "key": "qwen35_4b__data:qwen35_4b-data-139",
+    "why": "calls",
+    "turn": 7,
+    "cat": []
+   },
+   {
+    "key": "qwen35_4b__data:qwen35_4b-data-108",
+    "why": "calls",
+    "turn": 5,
+    "cat": []
+   },
+   {
+    "key": "qwen35_4b__data:qwen35_4b-data-134",
+    "why": "calls",
+    "turn": 1,
+    "cat": []
+   },
+   {
+    "key": "qwen35_4b__data:qwen35_4b-data-145",
+    "why": "calls",
+    "turn": 1,
+    "cat": []
+   },
+   {
+    "key": "qwen35_4b__data:qwen35_4b-data-136",
+    "why": "calls",
+    "turn": 6,
+    "cat": []
+   },
+   {
+    "key": "qwen35_4b__data:qwen35_4b-data-126",
+    "why": "calls",
+    "turn": 7,
+    "cat": []
+   },
+   {
+    "key": "qwen35_4b__data:qwen35_4b-data-138",
+    "why": "calls",
+    "turn": 7,
+    "cat": []
+   },
+   {
+    "key": "qwen35_4b__data:qwen35_4b-data-131",
+    "why": "calls",
+    "turn": 0,
+    "cat": []
+   },
+   {
+    "key": "qwen35_4b__data:qwen35_4b-data-117",
+    "why": "calls",
+    "turn": 6,
+    "cat": []
+   },
+   {
+    "key": "qwen35_4b__data:qwen35_4b-data-142",
+    "why": "calls",
+    "turn": 7,
+    "cat": []
+   },
+   {
+    "key": "qwen35_4b__data:qwen35_4b-data-119",
+    "why": "calls",
+    "turn": 0,
+    "cat": []
+   },
+   {
+    "key": "qwen35_4b__data:qwen35_4b-data-115",
+    "why": "calls",
+    "turn": 0,
+    "cat": []
+   },
+   {
+    "key": "qwen35_4b__data:qwen35_4b-data-171",
+    "why": "calls",
+    "turn": 4,
+    "cat": []
+   },
+   {
+    "key": "qwen35_4b__data:qwen35_4b-data-168",
+    "why": "calls",
+    "turn": 4,
+    "cat": []
+   },
+   {
+    "key": "qwen35_4b__data:qwen35_4b-data-156",
+    "why": "calls",
+    "turn": 1,
+    "cat": []
+   },
+   {
+    "key": "qwen35_4b__data:qwen35_4b-data-153",
+    "why": "calls",
+    "turn": 1,
+    "cat": []
+   },
+   {
+    "key": "qwen35_4b__data:qwen35_4b-data-169",
+    "why": "calls",
+    "turn": 6,
+    "cat": []
+   },
+   {
+    "key": "qwen35_4b__data:qwen35_4b-data-177",
+    "why": "calls",
+    "turn": 1,
+    "cat": []
+   },
+   {
+    "key": "qwen35_4b__data:qwen35_4b-data-152",
+    "why": "calls",
+    "turn": 4,
+    "cat": []
+   },
+   {
+    "key": "qwen35_4b__data:qwen35_4b-data-167",
+    "why": "calls",
+    "turn": 5,
+    "cat": []
+   },
+   {
+    "key": "qwen35_4b__data:qwen35_4b-data-170",
+    "why": "calls",
+    "turn": 7,
+    "cat": []
+   },
+   {
+    "key": "qwen35_4b__data:qwen35_4b-data-166",
+    "why": "calls",
+    "turn": 0,
+    "cat": []
+   },
+   {
+    "key": "qwen35_4b__data:qwen35_4b-data-151",
+    "why": "calls",
+    "turn": 0,
+    "cat": []
+   },
+   {
+    "key": "qwen35_4b__data:qwen35_4b-data-179",
+    "why": "calls",
+    "turn": 0,
+    "cat": []
+   },
+   {
+    "key": "qwen35_4b__data:qwen35_4b-data-148",
+    "why": "calls",
+    "turn": 5,
+    "cat": []
+   },
+   {
+    "key": "qwen35_4b__data:qwen35_4b-data-306",
+    "why": "calls",
+    "turn": 0,
+    "cat": []
+   },
+   {
+    "key": "qwen35_4b__data:qwen35_4b-data-304",
+    "why": "calls",
+    "turn": 0,
+    "cat": []
+   },
+   {
+    "key": "qwen35_4b__data:qwen35_4b-data-302",
+    "why": "calls",
+    "turn": 0,
+    "cat": []
+   },
+   {
+    "key": "qwen35_4b__data:qwen35_4b-data-308",
+    "why": "calls",
+    "turn": 0,
+    "cat": []
+   },
+   {
+    "key": "qwen35_4b__data:qwen35_4b-data-305",
+    "why": "calls",
+    "turn": 0,
+    "cat": []
+   },
+   {
+    "key": "qwen35_4b__data:qwen35_4b-data-330",
+    "why": "calls",
+    "turn": 0,
+    "cat": []
+   },
+   {
+    "key": "qwen35_4b__data:qwen35_4b-data-301",
+    "why": "calls",
+    "turn": 0,
+    "cat": []
+   },
+   {
+    "key": "qwen35_4b__data:qwen35_4b-data-335",
+    "why": "calls",
+    "turn": 0,
+    "cat": []
+   },
+   {
+    "key": "qwen35_4b__data:qwen35_4b-data-356",
+    "why": "calls",
+    "turn": 0,
+    "cat": []
+   },
+   {
+    "key": "qwen35_4b__data:qwen35_4b-data-350",
+    "why": "calls",
+    "turn": 0,
+    "cat": []
+   },
+   {
+    "key": "qwen35_4b__data:qwen35_4b-data-362",
+    "why": "calls",
+    "turn": 0,
+    "cat": []
+   },
+   {
+    "key": "qwen35_4b__data:qwen35_4b-data-361",
+    "why": "calls",
+    "turn": 0,
+    "cat": []
+   },
+   {
+    "key": "qwen35_4b__data:qwen35_4b-data-355",
+    "why": "calls",
+    "turn": 0,
+    "cat": []
+   },
+   {
+    "key": "qwen35_4b__data:qwen35_4b-data-374",
+    "why": "calls",
+    "turn": 0,
+    "cat": []
+   },
+   {
+    "key": "qwen35_4b__data:qwen35_4b-data-376",
+    "why": "calls",
+    "turn": 0,
+    "cat": []
+   },
+   {
+    "key": "qwen35_4b__data:qwen35_4b-data-364",
+    "why": "calls",
+    "turn": 0,
+    "cat": []
+   },
+   {
+    "key": "qwen35_4b__data:qwen35_4b-data-369",
+    "why": "calls",
+    "turn": 0,
+    "cat": []
+   },
+   {
+    "key": "qwen35_4b__data:qwen35_4b-data-375",
+    "why": "calls",
+    "turn": 0,
+    "cat": []
+   },
+   {
+    "key": "qwen35_4b__data:qwen35_4b-data-377",
+    "why": "calls",
+    "turn": 0,
+    "cat": []
+   }
+  ],
+  "qwen3_1p7b": [
+   {
+    "key": "qwen3_1p7b__sql:qwen3_1p7b-c7be50af0759",
+    "why": "calls",
+    "turn": 4,
+    "cat": [
+     "markup_in_reasoning"
+    ]
+   }
+  ]
+ },
+ "live": {
+  "live_run_passes": false,
+  "reason": "no_completed_live_batch",
+  "runs": []
+ }
+}

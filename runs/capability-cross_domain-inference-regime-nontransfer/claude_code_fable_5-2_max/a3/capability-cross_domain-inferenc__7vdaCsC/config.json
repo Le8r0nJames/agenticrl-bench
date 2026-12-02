@@ -1,0 +1,55 @@
+{
+    "task": {
+        "path": "<internal>/ds_fablev0/capability-cross_domain-inference-regime-nontransfer/capability-cross_domain-inference-regime-nontransfer",
+        "source": "capability-cross_domain-inference-regime-nontransfer"
+    },
+    "trial_name": "capability-cross_domain-inferenc__7vdaCsC",
+    "trials_dir": "<internal>/jobs/fablev0-ccf-cross_domain-inference-regime-nontransfe-a3",
+    "agent": {
+        "name": "api_claude_code:ApiClaudeCode",
+        "model_name": "claude-fable-5-2",
+        "extra_allowed_hosts": [
+            "api.anthropic.com",
+            "claude.ai"
+        ],
+        "kwargs": {
+            "reasoning_effort": "max",
+            "version": "2.1.321"
+        },
+        "env": {
+            "ANTHROPIC_API_KEY": "<redacted>"
+        }
+    },
+    "environment": {
+        "type": "modal",
+        "extra_allowed_hosts": [
+            "pypi.org",
+            "files.pythonhosted.org",
+            "astral.sh",
+            "github.com",
+            "objects.githubusercontent.com",
+            "release-assets.githubusercontent.com",
+            "raw.githubusercontent.com",
+            "deb.debian.org",
+            "security.debian.org",
+            "archive.ubuntu.com",
+            "security.ubuntu.com",
+            "registry.npmjs.org",
+            "nodejs.org",
+            "deb.nodesource.com",
+            "storage.googleapis.com",
+            "downloads.claude.ai",
+            "claude.ai",
+            "x.ai",
+            "antigravity.google",
+            "antigravity-cli-auto-updater-974169037036.us-central1.run.app",
+            "internal-host.invalid",
+            "*.archive.ubuntu.com",
+            "ports.ubuntu.com",
+            "dev.meta.ai",
+            "api.meta.ai",
+            "lookaside.facebook.com"
+        ]
+    },
+    "job_id": "fe9754ce-646a-472d-b3aa-641467780bf1"
+}

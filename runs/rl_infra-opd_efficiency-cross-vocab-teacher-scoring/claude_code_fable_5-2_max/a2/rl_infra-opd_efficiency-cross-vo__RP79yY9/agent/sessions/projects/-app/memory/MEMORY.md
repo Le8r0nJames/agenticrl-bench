@@ -1,0 +1,2 @@
+- [Live run needs an idle box](live-run-needs-idle-box.md) — /opt/live/run.sh's OPD step failed twice with other Python jobs running, passed when idle
+- [OPD box Python has no sglang](opd-box-python-has-no-sglang.md) — hooks cannot import Miles' chat-template helper; no pytest/black there

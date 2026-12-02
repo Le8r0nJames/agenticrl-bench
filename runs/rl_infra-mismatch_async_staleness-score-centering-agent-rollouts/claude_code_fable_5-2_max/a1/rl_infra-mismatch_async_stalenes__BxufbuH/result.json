@@ -1,0 +1,170 @@
+{
+    "id": "b646b1a4-224f-4154-b4a0-40956824f34a",
+    "task_name": "agentrl-bench/rl_infra-mismatch_async_staleness-score-centering-agent-rollouts",
+    "trial_name": "rl_infra-mismatch_async_stalenes__BxufbuH",
+    "trial_uri": "file://<internal>/jobs/fablev0-ccf-mismatch_async_staleness-score-centering-a1/rl_infra-mismatch_async_stalenes__BxufbuH",
+    "task_id": {
+        "path": "<internal>/ds_fablev0/rl_infra-mismatch_async_staleness-score-centering-agent-rollouts/rl_infra-mismatch_async_staleness-score-centering-agent-rollouts"
+    },
+    "source": "rl_infra-mismatch_async_staleness-score-centering-agent-rollouts",
+    "task_checksum": "57df471e6ede0c3c7c661b911698b7a7399311168c3e293496c01d5883c5328f",
+    "config": {
+        "task": {
+            "path": "<internal>/ds_fablev0/rl_infra-mismatch_async_staleness-score-centering-agent-rollouts/rl_infra-mismatch_async_staleness-score-centering-agent-rollouts",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "rl_infra-mismatch_async_staleness-score-centering-agent-rollouts"
+        },
+        "trial_name": "rl_infra-mismatch_async_stalenes__BxufbuH",
+        "trials_dir": "<internal>/jobs/fablev0-ccf-mismatch_async_staleness-score-centering-a1",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "api_claude_code:ApiClaudeCode",
+            "import_path": null,
+            "model_name": "claude-fable-5-2",
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [
+                "api.anthropic.com",
+                "claude.ai"
+            ],
+            "kwargs": {
+                "reasoning_effort": "max",
+                "version": "2.1.321"
+            },
+            "env": {
+                "ANTHROPIC_API_KEY": "<redacted>"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "modal",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": [
+                "pypi.org",
+                "files.pythonhosted.org",
+                "astral.sh",
+                "github.com",
+                "objects.githubusercontent.com",
+                "release-assets.githubusercontent.com",
+                "raw.githubusercontent.com",
+                "deb.debian.org",
+                "security.debian.org",
+                "archive.ubuntu.com",
+                "security.ubuntu.com",
+                "registry.npmjs.org",
+                "nodejs.org",
+                "deb.nodesource.com",
+                "storage.googleapis.com",
+                "downloads.claude.ai",
+                "claude.ai",
+                "x.ai",
+                "antigravity.google",
+                "antigravity-cli-auto-updater-974169037036.us-central1.run.app",
+                "internal-host.invalid",
+                "*.archive.ubuntu.com",
+                "ports.ubuntu.com",
+                "dev.meta.ai",
+                "api.meta.ai",
+                "lookaside.facebook.com"
+            ]
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "5f162eb8-3aa0-4ebb-b1b8-de98ce7963a5",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "api-claude-code",
+        "version": "2.1.321",
+        "model_info": {
+            "name": "claude-fable-5-2",
+            "provider": "anthropic"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 260886982,
+        "n_cache_tokens": 248272576,
+        "n_output_tokens": 693943,
+        "cost_usd": 203.5541192000003,
+        "model_usage": {
+            "claude-fable-5-2": {
+                "n_input_tokens": 260886982,
+                "n_cache_tokens": 248272576,
+                "n_output_tokens": 693943,
+                "cost_usd": 203.5541192000003
+            }
+        },
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "balanced": 1.0,
+            "gate": 1.0,
+            "partial": 1.0,
+            "reward": 1.0,
+            "score": 1.0
+        }
+    },
+    "verifier_environment_mode": "separate",
+    "exception_info": {
+        "exception_type": "NetworkConnectionError",
+        "exception_message": "Command failed (exit 1): export PATH=\"$HOME/.local/bin:$PATH\"; harbor_claude_code_instruction_0174887379b84050b4c5131efa360061=\"$HARBOR_CLAUDE_CODE_INSTRUCTION_0174887379B84050B4C5131EFA360061\"; unset HARBOR_CLAUDE_CODE_INSTRUCTION_0174887379B84050B4C5131EFA360061; printf \"%s\" \"$harbor_claude_code_instruction_0174887379b84050b4c5131efa360061\" | claude --verbose --output-format=stream-json --effort max --permission-mode=bypassPermissions --print 2>&1 | tee /logs/agent/claude-code.txt\nstdout: {\"type\":\"system\",\"subtype\":\"init\",\"cwd\":\"/app\",\"session_id\":\"24aa7baf-842d-444c-81ff-4bc4835d8541\",\"tools\":[\"Task\",\"Bash\",\"CronCreate\",\"CronDelete\",\"CronList\",\"Edit\",\"EnterWorktree\",\"ExitWorktree\",\"ListAgents\",\"Monitor\",\"NotebookEdit\",\"Read\",\"ReportF ... [9766666 chars truncated] ... 027,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":391781,\"cacheCreationEphemeral5mInputTokens\":12922123,\"cacheCreationEphemeral1hInputTokens\":0,\"canonicalModel\":\"claude-fable-5-2\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}}}\nError: Claude Code could not save all of this session's transcript under /logs/agent/sessions because the disk is full (ENOSPC). If you resume this session, part of the conversation may be missing. Free up space on that disk before the next run.\n{\"type\":\"system\",\"subtype\":\"session_writes_lost\",\"error_code\":\"ENOSPC\",\"lost\":[\"transcript\"],\"transcript_session_ids\":[\"24aa7baf-842d-444c-81ff-4bc4835d8541\"],\"uuid\":\"0b4f3c82-10e5-4def-a09f-f3be177d5b1e\",\"session_id\":\"24aa7baf-842d-444c-81ff-4bc4835d8541\"}\n\nstderr: tee: /logs/agent/claude-code.txt: No space left on device\n",
+        "exception_traceback": "Traceback (most recent call last):\n  File \"<internal>/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/trial/single_step.py\", line 77, in _run_agent\n    await self._run_agent_phase(\n  File \"<internal>/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/trial/trial.py\", line 554, in _run_agent_phase\n    await asyncio.wait_for(\n  File \"/usr/lib/python3.12/asyncio/tasks.py\", line 520, in wait_for\n    return await fut\n           ^^^^^^^^^\n  File \"<internal>/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/agents/installed/base.py\", line 186, in wrapper\n    return await fn(self, instruction, *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<internal>/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/agents/installed/claude_code.py\", line 1889, in run\n    await self.exec_as_agent(\n  File \"<internal>/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/agents/installed/base.py\", line 995, in exec_as_agent\n    return await self._exec(\n           ^^^^^^^^^^^^^^^^^\n  File \"<internal>/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/agents/installed/base.py\", line 962, in _exec\n    raise self._classify_exec_error(command, result)\nharbor.agents.installed.base.NetworkConnectionError: Command failed (exit 1): export PATH=\"$HOME/.local/bin:$PATH\"; harbor_claude_code_instruction_0174887379b84050b4c5131efa360061=\"$HARBOR_CLAUDE_CODE_INSTRUCTION_0174887379B84050B4C5131EFA360061\"; unset HARBOR_CLAUDE_CODE_INSTRUCTION_0174887379B84050B4C5131EFA360061; printf \"%s\" \"$harbor_claude_code_instruction_0174887379b84050b4c5131efa360061\" | claude --verbose --output-format=stream-json --effort max --permission-mode=bypassPermissions --print 2>&1 | tee /logs/agent/claude-code.txt\nstdout: {\"type\":\"system\",\"subtype\":\"init\",\"cwd\":\"/app\",\"session_id\":\"24aa7baf-842d-444c-81ff-4bc4835d8541\",\"tools\":[\"Task\",\"Bash\",\"CronCreate\",\"CronDelete\",\"CronList\",\"Edit\",\"EnterWorktree\",\"ExitWorktree\",\"ListAgents\",\"Monitor\",\"NotebookEdit\",\"Read\",\"ReportF ... [9766666 chars truncated] ... 027,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":391781,\"cacheCreationEphemeral5mInputTokens\":12922123,\"cacheCreationEphemeral1hInputTokens\":0,\"canonicalModel\":\"claude-fable-5-2\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}}}\nError: Claude Code could not save all of this session's transcript under /logs/agent/sessions because the disk is full (ENOSPC). If you resume this session, part of the conversation may be missing. Free up space on that disk before the next run.\n{\"type\":\"system\",\"subtype\":\"session_writes_lost\",\"error_code\":\"ENOSPC\",\"lost\":[\"transcript\"],\"transcript_session_ids\":[\"24aa7baf-842d-444c-81ff-4bc4835d8541\"],\"uuid\":\"0b4f3c82-10e5-4def-a09f-f3be177d5b1e\",\"session_id\":\"24aa7baf-842d-444c-81ff-4bc4835d8541\"}\n\nstderr: tee: /logs/agent/claude-code.txt: No space left on device\n\n",
+        "occurred_at": "2026-11-11T18:22:00.702107Z"
+    },
+    "started_at": "2026-11-11T12:00:50.020450Z",
+    "finished_at": "2026-11-11T19:12:32.201000Z",
+    "environment_setup": {
+        "started_at": "2026-11-11T12:00:50.392146Z",
+        "finished_at": "2026-11-11T12:00:58.266714Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-11-11T12:00:58.266768Z",
+        "finished_at": "2026-11-11T12:01:51.041013Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-11-11T12:01:51.041177Z",
+        "finished_at": "2026-11-11T18:22:00.700448Z"
+    },
+    "verifier": {
+        "started_at": "2026-11-11T18:22:29.832066Z",
+        "finished_at": "2026-11-11T19:12:32.200986Z"
+    },
+    "step_results": null
+}

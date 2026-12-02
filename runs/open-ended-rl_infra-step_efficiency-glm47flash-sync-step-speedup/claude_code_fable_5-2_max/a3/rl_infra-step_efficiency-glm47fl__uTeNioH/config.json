@@ -1,0 +1,55 @@
+{
+    "task": {
+        "path": "<internal>/ds_fableoe/rl_infra-step_efficiency-glm47flash-sync-step-speedup/rl_infra-step_efficiency-glm47flash-sync-step-speedup",
+        "source": "rl_infra-step_efficiency-glm47flash-sync-step-speedup"
+    },
+    "trial_name": "rl_infra-step_efficiency-glm47fl__uTeNioH",
+    "trials_dir": "<internal>/jobs/fableoe-ccf-step_efficiency-glm47flash-sync-step-spe-a3",
+    "agent": {
+        "name": "api_claude_code:ApiClaudeCode",
+        "model_name": "claude-fable-5-2",
+        "extra_allowed_hosts": [
+            "api.anthropic.com",
+            "claude.ai"
+        ],
+        "kwargs": {
+            "reasoning_effort": "max",
+            "version": "2.1.321"
+        },
+        "env": {
+            "ANTHROPIC_API_KEY": "<redacted>"
+        }
+    },
+    "environment": {
+        "type": "modal",
+        "extra_allowed_hosts": [
+            "pypi.org",
+            "files.pythonhosted.org",
+            "astral.sh",
+            "github.com",
+            "objects.githubusercontent.com",
+            "release-assets.githubusercontent.com",
+            "raw.githubusercontent.com",
+            "deb.debian.org",
+            "security.debian.org",
+            "archive.ubuntu.com",
+            "security.ubuntu.com",
+            "registry.npmjs.org",
+            "nodejs.org",
+            "deb.nodesource.com",
+            "storage.googleapis.com",
+            "downloads.claude.ai",
+            "claude.ai",
+            "x.ai",
+            "antigravity.google",
+            "antigravity-cli-auto-updater-974169037036.us-central1.run.app",
+            "internal-host.invalid",
+            "*.archive.ubuntu.com",
+            "ports.ubuntu.com",
+            "dev.meta.ai",
+            "api.meta.ai",
+            "lookaside.facebook.com"
+        ]
+    },
+    "job_id": "928a0b1e-6250-4a1d-8c5d-aae4fa10f641"
+}

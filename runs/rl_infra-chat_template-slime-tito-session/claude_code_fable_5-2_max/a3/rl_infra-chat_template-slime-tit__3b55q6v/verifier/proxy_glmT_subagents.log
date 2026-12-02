@@ -1,0 +1,25 @@
+======== Running on http://127.0.0.1:21452 ========
+(Press CTRL+C to quit)
+2026-11-11 16:16:55,493 INFO terminal_rl.proxy.server: session glmT_subagents-00/explore-1: request repeated after it was answered, sending answer bff112e21d0d469486bfd47ca604034d again
+2026-11-11 16:16:55,552 INFO terminal_rl.proxy.server: session glmT_subagents-01/explore-1: request repeated after it was answered, sending answer 86b791b0b8104bb88d4b48a69543b407 again
+2026-11-11 16:16:56,271 INFO terminal_rl.proxy.server: session glmT_subagents-01/explore-1: generation d1345b10ed9b4e3d84ea6f1333070641 aborted by the engine after 214 tokens (injected_abort), retrying
+2026-11-11 16:16:57,002 INFO terminal_rl.proxy.server: session glmT_subagents-00/explore-1: generation 5eed1df7b056426abda92bee7e3653e6 aborted by the engine after 470 tokens (injected_abort), retrying
+2026-11-11 16:16:59,024 INFO terminal_rl.proxy.server: session glmT_subagents-02/explore-1: request repeated after it was answered, sending answer 9286cba70ee944c38705f35333c446f7 again
+2026-11-11 16:16:59,935 INFO terminal_rl.proxy.server: session glmT_subagents-04: generation aaefc573bec94b089e4167c7781e2834 aborted by the engine after 45 tokens (injected_abort), retrying
+2026-11-11 16:17:00,489 INFO terminal_rl.proxy.server: session glmT_subagents-02/explore-1: generation 77a60afb74e243c9b513363f11ec2c1d aborted by the engine after 464 tokens (injected_abort), retrying
+2026-11-11 16:17:01,287 INFO terminal_rl.proxy.server: session glmT_subagents-03: request repeated after it was answered, sending answer 5bd89d284a3245a3988d972fb4618108 again
+2026-11-11 16:17:05,660 INFO terminal_rl.proxy.server: session glmT_subagents-04: request repeated after it was answered, sending answer d6bb4e9d2aeb4974bc8b7d5feebc57f1 again
+2026-11-11 16:17:09,465 INFO terminal_rl.proxy.server: session glmT_subagents-00: request repeated after it was answered, sending answer 5a30d788b23049f3a946668fe8dca3d4 again
+2026-11-11 16:17:13,077 INFO terminal_rl.proxy.server: session glmT_subagents-02: generation a4c03b5d175c471ab7f200eaf9513cec aborted by the engine after 243 tokens (injected_abort), retrying
+2026-11-11 16:17:20,563 INFO terminal_rl.proxy.server: session glmT_subagents-02: request repeated after it was answered, sending answer 837adfcd01dc452fbf7118e75499af20 again
+2026-11-11 16:17:23,024 INFO terminal_rl.proxy.server: session glmT_subagents-01: request repeated after it was answered, sending answer 868fbfc2d1414e24b5cc44e0c0ddfd17 again
+2026-11-11 16:17:34,569 INFO terminal_rl.proxy.server: session glmT_subagents-03: generation 15ce6c3b9725425fa7d5434c14f72aee aborted by the engine after 157 tokens (injected_abort), retrying
+2026-11-11 16:17:39,426 INFO terminal_rl.proxy.server: session glmT_subagents-01: generation b99cc95920bb42bcbc19bb789ab81e41 aborted by the engine after 542 tokens (injected_abort), retrying
+2026-11-11 16:18:08,967 INFO terminal_rl.proxy.server: session glmT_subagents-00: generation e661aabed1a6428ea34f32d3a467763c aborted by the engine after 206 tokens (injected_abort), retrying
+2026-11-11 16:18:29,562 INFO terminal_rl.proxy.session: session glmT_subagents-00 finished: 48 rows; glmT_subagents-00: 46 generations (43 on a prompt that continues nothing earlier), rows of 44 rows, 45 turns, 1 dropped (the agent went away); glmT_subagents-00/explore-1: 5 generations (3 on a prompt that continues nothing earlier), rows of 3+1+1 turns; glmT_subagents-00/explore-0: 4 generations (1 on a prompt that continues nothing earlier), rows of 3 turns, 1 dropped (the agent went away)
+2026-11-11 16:18:29,726 INFO terminal_rl.proxy.session: session glmT_subagents-01 finished: 29 rows; glmT_subagents-01: 24 generations (21 on a prompt that continues nothing earlier), rows of 21 rows, 23 turns, 1 dropped (the agent went away); glmT_subagents-01/explore-0: 7 generations (4 on a prompt that continues nothing earlier), rows of 3+1+1+1 turns, 1 dropped (the agent went away); glmT_subagents-01/explore-1: 6 generations (4 on a prompt that continues nothing earlier), rows of 3+1+1+1 turns
+2026-11-11 16:18:29,832 INFO terminal_rl.proxy.session: session glmT_subagents-02 finished: 14 rows; glmT_subagents-02: 3 generations (3 on a prompt that continues nothing earlier), rows of 1+1+1 turns; glmT_subagents-02/explore-0: 7 generations (6 on a prompt that continues nothing earlier), rows of 1+1+1+1+1+1 turns, 1 dropped (the agent went away); glmT_subagents-02/explore-1: 5 generations (5 on a prompt that continues nothing earlier), rows of 1+1+1+1+1 turns
+2026-11-11 16:18:29,860 INFO terminal_rl.proxy.session: session glmT_subagents-03 finished: 18 rows; glmT_subagents-03: 19 generations (18 on a prompt that continues nothing earlier), rows of 18 rows, 18 turns, 1 dropped (the agent went away)
+2026-11-11 16:18:29,909 INFO terminal_rl.proxy.session: session glmT_subagents-04 finished: 7 rows; glmT_subagents-04: 8 generations (7 on a prompt that continues nothing earlier), rows of 1+1+1+1+1+1+1 turns, 1 dropped (the agent went away)
+
+Session terminated, killing shell... ...killed.

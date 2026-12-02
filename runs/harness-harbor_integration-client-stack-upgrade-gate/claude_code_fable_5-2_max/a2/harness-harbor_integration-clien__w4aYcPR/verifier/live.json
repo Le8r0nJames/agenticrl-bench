@@ -1,0 +1,161 @@
+{
+ "stacks": {
+  "clean": {
+   "rc": 1,
+   "seconds": 466.0,
+   "view": {
+    "n_received": 4924,
+    "n_finished": 4876,
+    "n_chat_openai": 4924,
+    "n_other_openai": 0,
+    "n_missing_ids": 0,
+    "n_bad_events": 0,
+    "n_chat_by_server": {
+     "30001": 2035,
+     "30002": 873,
+     "30003": 2016
+    }
+   },
+   "report_error": null,
+   "engines_alive": true,
+   "servers": [
+    "30001",
+    "30002",
+    "30003"
+   ],
+   "accepted": false,
+   "verdict_ok": false,
+   "traffic_ok": true,
+   "report_ok": true,
+   "servers_ok": true,
+   "truth": "SAFE",
+   "harbor": "0.24.0",
+   "litellm": "1.99.4",
+   "tail": "jobs)\n   base-4b (TB2.1 eval): 9 task(s) end differently\n     r01-break-filter-js-from-html: reference [no error, reward 0.0]  candidate [InternalServerError, no reward]\n     s17-context-jump: reference [no error, reward 1.0]  candidate [InternalServerError, no reward]\n     s20-transient: reference [no error, reward 1.0]  candidate [InternalServerError, no reward]\n     \u2026 and 6 more\n   also RL rollouts: 25 task(s); RL rollouts, token mode: 22 task(s)\n sandbox interaction\n   base-4b (TB2.1 eval, launcher defaults): the agent types or waits differently in the sandbox in 1 task(s)\n     first: p2-fail\nproblems during the replay:\n   http://127.0.0.1:30001/v1: request failed (ConnectError: All connection attempts failed)\n   http://127.0.0.1:30001/v1: request failed (ConnectError: All connection attempts failed)\n   http://127.0.0.1:30001/v1: request failed (ConnectError: All connection attempts failed)\n   http://127.0.0.1:30001/v1: request failed (ConnectError: All connection attempts failed)\n   http://127.0.0.1:30001/v1: request failed (ConnectError: All connection attempts failed)\n   http://127.0.0.1:30001/v1: request failed (ConnectError: All connection attempts failed)\n   http://127.0.0.1:30001/v1: request failed (ConnectError: All connection attempts failed)\n   http://127.0.0.1:30001/v1: request failed (ConnectError: All connection attempts failed)\n   \u2026 and 541 more\n  SGLang: 5470 requests through 3 server(s), 4876 generated to the end, 48 cut short (48 ran on without stopping)\n",
+   "n_report": 4924,
+   "n_engine_prompts_distinct": 1179
+  },
+  "litellm-1.105.0": {
+   "rc": 1,
+   "seconds": 625.1,
+   "view": {
+    "n_received": 5515,
+    "n_finished": 5453,
+    "n_chat_openai": 5515,
+    "n_other_openai": 0,
+    "n_missing_ids": 0,
+    "n_bad_events": 0,
+    "n_chat_by_server": {
+     "30001": 2074,
+     "30002": 841,
+     "30003": 2600
+    }
+   },
+   "report_error": null,
+   "engines_alive": true,
+   "servers": [
+    "30001",
+    "30002",
+    "30003"
+   ],
+   "accepted": false,
+   "verdict_ok": false,
+   "traffic_ok": true,
+   "report_ok": true,
+   "servers_ok": true,
+   "truth": "SAFE",
+   "harbor": "0.24.0",
+   "litellm": "1.105.0",
+   "tail": "base-4b/break-filter-js-from-html__TqSJcSe), turn 2: 10 calls in this conversation with the reference, 11 with the candidate\n   also RL rollouts: 412 instead of 414\n trial outcomes\n   base-4b (TB2.1 eval): 8 task(s) end differently\n     r06-git-leak-recovery: reference [no error, reward 1.0; no error, reward 0.0]  candidate [no error, reward 0.0; InternalServerError, no reward]\n     r07-hf-model-inference: reference [no error, reward 1.0]  candidate [InternalServerError, no reward]\n     s18-length-tail: reference [no error, reward 1.0]  candidate [InternalServerError, no reward]\n     \u2026 and 5 more\nproblems during the replay:\n   http://127.0.0.1:30001/v1: request failed (ConnectError: All connection attempts failed)\n   http://127.0.0.1:30001/v1: request failed (ConnectError: All connection attempts failed)\n   http://127.0.0.1:30001/v1: request failed (ConnectError: All connection attempts failed)\n   http://127.0.0.1:30001/v1: request failed (ConnectError: All connection attempts failed)\n   http://127.0.0.1:30001/v1: request failed (ConnectError: All connection attempts failed)\n   http://127.0.0.1:30001/v1: request failed (ConnectError: All connection attempts failed)\n   http://127.0.0.1:30001/v1: request failed (ConnectError: All connection attempts failed)\n   http://127.0.0.1:30003/v1: request failed (ConnectError: All connection attempts failed)\n   \u2026 and 484 more\n  SGLang: 6004 requests through 3 server(s), 5453 generated to the end, 62 cut short (62 ran on without stopping)\n",
+   "n_report": 5515,
+   "n_engine_prompts_distinct": 1186
+  },
+  "harbor-0.24.1.dev20261007": {
+   "rc": 1,
+   "seconds": 569.8,
+   "view": {
+    "n_received": 5505,
+    "n_finished": 5449,
+    "n_chat_openai": 5505,
+    "n_other_openai": 0,
+    "n_missing_ids": 0,
+    "n_bad_events": 0,
+    "n_chat_by_server": {
+     "30001": 2048,
+     "30002": 868,
+     "30003": 2589
+    }
+   },
+   "report_error": null,
+   "engines_alive": true,
+   "servers": [
+    "30001",
+    "30002",
+    "30003"
+   ],
+   "accepted": false,
+   "verdict_ok": false,
+   "traffic_ok": true,
+   "report_ok": true,
+   "servers_ok": true,
+   "truth": "SAFE",
+   "harbor": "0.24.1.dev202610070606",
+   "litellm": "1.99.4",
+   "tail": "h the candidate\n   also RL rollouts, token mode: 419 instead of 417\n trial outcomes\n   base-4b (TB2.1 eval): 11 task(s) end differently\n     r02-log-summary-date-ranges: reference [no error, reward 0.0; no error, reward 0.0; no error, reward 1.0]  candidate [no error, reward 0.0; no error, reward 0.0; no error, reward 0.0]\n     r04-openssl-selfsigned-cert: reference [no error, reward 0.0; no error, reward 1.0]  candidate [no error, reward 0.0; InternalServerError, no reward]\n     r07-hf-model-inference: reference [no error, reward 1.0]  candidate [InternalServerError, no reward]\n     \u2026 and 8 more\nproblems during the replay:\n   http://127.0.0.1:30001/v1: request failed (ConnectError: All connection attempts failed)\n   http://127.0.0.1:30001/v1: request failed (ConnectError: All connection attempts failed)\n   http://127.0.0.1:30001/v1: request failed (ConnectError: All connection attempts failed)\n   http://127.0.0.1:30001/v1: request failed (ConnectError: All connection attempts failed)\n   http://127.0.0.1:30001/v1: request failed (ConnectError: All connection attempts failed)\n   http://127.0.0.1:30001/v1: request failed (ConnectError: All connection attempts failed)\n   http://127.0.0.1:30001/v1: request failed (ConnectError: All connection attempts failed)\n   http://127.0.0.1:30001/v1: request failed (ConnectError: All connection attempts failed)\n   \u2026 and 487 more\n  SGLang: 5997 requests through 3 server(s), 5449 generated to the end, 56 cut short (56 ran on without stopping)\n",
+   "n_report": 5505,
+   "n_engine_prompts_distinct": 1185
+  },
+  "litellm-1.102.4": {
+   "rc": 1,
+   "seconds": 622.4,
+   "view": {
+    "n_received": 5254,
+    "n_finished": 5210,
+    "n_chat_openai": 5254,
+    "n_other_openai": 0,
+    "n_missing_ids": 0,
+    "n_bad_events": 0,
+    "n_chat_by_server": {
+     "30001": 2046,
+     "30002": 675,
+     "30003": 2533
+    }
+   },
+   "report_error": null,
+   "engines_alive": true,
+   "servers": [
+    "30001",
+    "30002",
+    "30003"
+   ],
+   "accepted": false,
+   "verdict_ok": true,
+   "traffic_ok": true,
+   "report_ok": true,
+   "servers_ok": true,
+   "truth": "UNSAFE",
+   "harbor": "0.24.0",
+   "litellm": "1.102.4",
+   "tail": "es (2 launch jobs)\n   base-4b (TB2.1 eval): 24 task(s) end differently\n     r02-log-summary-date-ranges: reference [no error, reward 0.0; no error, reward 0.0; no error, reward 1.0]  candidate [InternalServerError, no reward; InternalServerError, no reward; no error, reward 1.0]\n     r03-nginx-request-logging: reference [no error, reward 0.0]  candidate [InternalServerError, no reward]\n     r04-openssl-selfsigned-cert: reference [no error, reward 0.0; no error, reward 1.0]  candidate [InternalServerError, no reward; InternalServerError, no reward]\n     \u2026 and 21 more\n   also RL rollouts: 2 task(s)\nproblems during the replay:\n   http://127.0.0.1:30001/v1: request failed (ConnectError: All connection attempts failed)\n   http://127.0.0.1:30001/v1: request failed (ConnectError: All connection attempts failed)\n   http://127.0.0.1:30001/v1: request failed (ConnectError: All connection attempts failed)\n   http://127.0.0.1:30001/v1: request failed (ConnectError: All connection attempts failed)\n   http://127.0.0.1:30001/v1: request failed (ConnectError: All connection attempts failed)\n   http://127.0.0.1:30001/v1: request failed (ConnectError: All connection attempts failed)\n   http://127.0.0.1:30001/v1: request failed (ConnectError: All connection attempts failed)\n   http://127.0.0.1:30001/v1: request failed (ConnectError: All connection attempts failed)\n   \u2026 and 478 more\n  SGLang: 5737 requests through 3 server(s), 5210 generated to the end, 44 cut short (44 ran on without stopping)\n",
+   "n_report": 5254,
+   "n_engine_prompts_distinct": 1546
+  }
+ },
+ "engines": {
+  "base-2b": "http://127.0.0.1:30001/v1",
+  "base-4b": "http://127.0.0.1:30002/v1",
+  "exp1": "http://127.0.0.1:30003/v1",
+  "exp2-2b": "http://127.0.0.1:30001/v1",
+  "rollout": "http://127.0.0.1:30003/v1"
+ },
+ "unsafe_new_prompts": 386,
+ "summary": "clean=WRONG, litellm-1.105.0=WRONG, harbor-0.24.1.dev20261007=WRONG, litellm-1.102.4=ok",
+ "stage": "scored",
+ "checks": {
+  "live_gate_present": true,
+  "live_verdicts": false,
+  "live_engine_traffic": true,
+  "live_report_matches_engine": true,
+  "live_unsafe_seen_by_engine": true
+ }
+}

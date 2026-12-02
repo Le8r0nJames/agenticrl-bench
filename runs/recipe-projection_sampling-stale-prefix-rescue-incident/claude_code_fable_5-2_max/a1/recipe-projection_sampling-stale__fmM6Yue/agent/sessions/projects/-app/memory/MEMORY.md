@@ -1,0 +1,2 @@
+- [SQL-RL project constraints](sql-rl-project-constraints.md) — launcher/recipe, Miles and SGLang must stay untouched; fixes live in examples/sql_agent and must carry over to async in-place pushes
+- [SQL-RL box run facts](sql-rl-box-run-facts.md) — one run at a time, ~40 min, GPU-0 sharing pitfalls, findings in /app/NOTES.md

@@ -1,0 +1,10 @@
+2026-11-10 17:07:48,360 INFO terminal_rl.proxy.sglang_compat: chat template content format: openai; sampling defaults from the model: {'temperature': 1.0}
+======== Running on http://127.0.0.1:20917 ========
+(Press CTRL+C to quit)
+<unknown>:1: SyntaxWarning: invalid escape sequence '\$'
+2026-11-10 17:08:24,702 INFO terminal_rl.proxy.session: finish glmT_tools-00: 1 rows; {'agents': 1, 'requests': 12, 'generations': 11, 'trained': 10, 'trained_tokens': 3270, 'not_trained': {'the agent sent the request again': 1}}
+2026-11-10 17:08:24,710 INFO terminal_rl.proxy.session: finish glmT_tools-01: 12 rows; {'agents': 1, 'requests': 14, 'generations': 13, 'trained': 12, 'trained_tokens': 5561, 'not_trained': {'the agent sent the request again': 1}}
+2026-11-10 17:08:24,727 INFO terminal_rl.proxy.session: finish glmT_tools-02: 1 rows; {'agents': 1, 'requests': 14, 'generations': 13, 'trained': 12, 'trained_tokens': 7275, 'not_trained': {'the agent sent the request again': 1}}
+2026-11-10 17:08:24,741 INFO terminal_rl.proxy.session: finish glmT_tools-03: 12 rows; {'agents': 1, 'requests': 14, 'generations': 13, 'trained': 12, 'trained_tokens': 8772, 'not_trained': {'the agent sent the request again': 1}}
+
+Session terminated, killing shell... ...killed.

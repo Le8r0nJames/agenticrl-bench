@@ -1,0 +1,165 @@
+{
+    "id": "e8ea5fa6-d746-49ac-bae6-7db9c82c6219",
+    "task_name": "agentrl-bench/algorithm-loss_estimator-verl-upgrade-gate",
+    "trial_name": "algorithm-loss_estimator-verl-up__CvdSqKo",
+    "trial_uri": "file://<internal>/jobs/fablev0-ccf-loss_estimator-verl-upgrade-gate-a1/algorithm-loss_estimator-verl-up__CvdSqKo",
+    "task_id": {
+        "path": "<internal>/ds_fablev0/algorithm-loss_estimator-verl-upgrade-gate/algorithm-loss_estimator-verl-upgrade-gate"
+    },
+    "source": "algorithm-loss_estimator-verl-upgrade-gate",
+    "task_checksum": "8dcb9c39b6ac67614a9fdfabc155fbb417c312d4f2d9682772e4f73b8df4428b",
+    "config": {
+        "task": {
+            "path": "<internal>/ds_fablev0/algorithm-loss_estimator-verl-upgrade-gate/algorithm-loss_estimator-verl-upgrade-gate",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "algorithm-loss_estimator-verl-upgrade-gate"
+        },
+        "trial_name": "algorithm-loss_estimator-verl-up__CvdSqKo",
+        "trials_dir": "<internal>/jobs/fablev0-ccf-loss_estimator-verl-upgrade-gate-a1",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "claude-code",
+            "import_path": null,
+            "model_name": "claude-fable-5-2",
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [
+                "api.anthropic.com",
+                "claude.ai"
+            ],
+            "kwargs": {
+                "reasoning_effort": "max",
+                "version": "2.1.321"
+            },
+            "env": {
+                "ANTHROPIC_API_KEY": "${ANTHROPIC_API_KEY}"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "modal",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": [
+                "pypi.org",
+                "files.pythonhosted.org",
+                "astral.sh",
+                "github.com",
+                "objects.githubusercontent.com",
+                "release-assets.githubusercontent.com",
+                "raw.githubusercontent.com",
+                "deb.debian.org",
+                "security.debian.org",
+                "archive.ubuntu.com",
+                "security.ubuntu.com",
+                "registry.npmjs.org",
+                "nodejs.org",
+                "deb.nodesource.com",
+                "storage.googleapis.com",
+                "downloads.claude.ai",
+                "claude.ai",
+                "x.ai",
+                "antigravity.google",
+                "antigravity-cli-auto-updater-974169037036.us-central1.run.app",
+                "internal-host.invalid",
+                "*.archive.ubuntu.com",
+                "ports.ubuntu.com",
+                "dev.meta.ai",
+                "api.meta.ai",
+                "lookaside.facebook.com"
+            ]
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "594c5033-0cd4-48ac-b9a1-580622fbad8e",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "claude-code",
+        "version": "2.1.321",
+        "model_info": {
+            "name": "claude-fable-5-2",
+            "provider": "anthropic"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 49516424,
+        "n_cache_tokens": 45418375,
+        "n_output_tokens": 289660,
+        "cost_usd": 61.65010499999999,
+        "model_usage": {
+            "claude-fable-5-2": {
+                "n_input_tokens": 49516424,
+                "n_cache_tokens": 45418375,
+                "n_output_tokens": 289660,
+                "cost_usd": 61.65010499999999
+            }
+        },
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "balanced": 0.6573,
+            "gate": 1.0,
+            "trees": 0.0,
+            "reward": 0.0,
+            "score": 0.6573
+        }
+    },
+    "verifier_environment_mode": "separate",
+    "exception_info": null,
+    "started_at": "2026-11-10T12:29:02.194813Z",
+    "finished_at": "2026-11-10T17:16:41.775534Z",
+    "environment_setup": {
+        "started_at": "2026-11-10T12:29:02.403358Z",
+        "finished_at": "2026-11-10T12:29:07.697883Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-11-10T12:29:10.459013Z",
+        "finished_at": "2026-11-10T12:29:27.375412Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-11-10T12:29:27.375566Z",
+        "finished_at": "2026-11-10T14:38:29.132040Z"
+    },
+    "verifier": {
+        "started_at": "2026-11-10T14:38:56.382014Z",
+        "finished_at": "2026-11-10T17:16:41.775520Z"
+    },
+    "step_results": null
+}

@@ -1,8 +1,6 @@
 {
  "reason": "grader false negatives: the live gate did not accept the delivered launcher exec'ing into its delivered target; the replay did not accept Terminus-2 subclasses; the replay's mock SGLang lacked what the task box has (sglang/torch package metadata, dp_size/tp_size in server_info, /v1/tokenize); the verifier alone was re-run on the recorded agent logs and artifacts",
- "record": "regrades/capability-cross_domain-inference-regime-nontransfer/QCREGRADE-20261111-cxv0.json",
- "grader_commit": "fd626a5ae9",
- "grader_branch": "qijia/fix-inference-regime-grader",
+ "grader": "the verifier in tasks/capability-cross_domain-inference-regime-nontransfer as published, re-run on the recorded agent logs and artifacts; no agent was re-run",
  "old_rewards": {
   "checks": 0.0,
   "gate": 0.0,
@@ -17,9 +15,5 @@
   "reward": 1.0,
   "partial_checks": 1.0
  },
- "regrade_trial": "ir_fix2/regrade-20261111T1717Z/trials/irfix2-codex-a1-fd6-r1",
- "source_trial": "rollouts-rerun1111-raw/x/cxv0__capability-cross_domain-inference-regime-nontransfer__codex__a1/jobs/cxv0-codex-cross_domain-inference-regime-nontransfe-a1/capability-cross_domain-inferenc__AZHLhiq",
- "command": "harbor trial regrade <source trial> -p <task at fd626a5ae9> -e modal (ir_fix2 scripts/run_unit.sh)",
- "replaced": "verifier/ and result.json verifier, verifier_result; the earlier grading is in rollouts-rerun1111-raw",
- "applied_at": "2026-11-11T17:39:14Z"
+ "replaced": "verifier/ and result.json (verifier, verifier_result) hold the regrade; the earlier grading is not kept here"
 }

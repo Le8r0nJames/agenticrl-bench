@@ -1,0 +1,56 @@
+{
+ "source": "release rollouts-fable52-raw, asset fableoe__data-env_selection-train-pool-for-tb21__ccf__a1.tar.zst, jobs/fableoe-ccf-env_selection-train-pool-for-tb21-a1",
+ "note": "files left out of git (size/binary/account); full copies are in the release asset",
+ "gzipped_text_files": [
+  "data-env_selection-train-pool-fo__pKgZKqE/agent/claude-code.txt",
+  "data-env_selection-train-pool-fo__pKgZKqE/agent/sessions/projects/-app/475fe8dc-adf3-4639-bd60-93f7f83a53e5.jsonl",
+  "data-env_selection-train-pool-fo__pKgZKqE/agent/trajectory.json"
+ ],
+ "excluded": [
+  {
+   "path": "data-env_selection-train-pool-fo__pKgZKqE/agent/sessions/.claude.json",
+   "bytes": 850,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "data-env_selection-train-pool-fo__pKgZKqE/agent/sessions/.last-cleanup",
+   "bytes": 24,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "data-env_selection-train-pool-fo__pKgZKqE/agent/sessions/backups/",
+   "bytes": 84,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "data-env_selection-train-pool-fo__pKgZKqE/agent/sessions/plugins/",
+   "bytes": 92,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "data-env_selection-train-pool-fo__pKgZKqE/agent/sessions/policy-limits.json",
+   "bytes": 914,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "data-env_selection-train-pool-fo__pKgZKqE/agent/sessions/policy-limits.json.signature.json",
+   "bytes": 2999,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "data-env_selection-train-pool-fo__pKgZKqE/agent/sessions/policy-limits.json.stamp.json",
+   "bytes": 223,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "data-env_selection-train-pool-fo__pKgZKqE/agent/sessions/remote-settings.json",
+   "bytes": 2,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "data-env_selection-train-pool-fo__pKgZKqE/agent/sessions/remote-settings.json.synced-at",
+   "bytes": 13,
+   "reason": "agent account/session data"
+  }
+ ]
+}

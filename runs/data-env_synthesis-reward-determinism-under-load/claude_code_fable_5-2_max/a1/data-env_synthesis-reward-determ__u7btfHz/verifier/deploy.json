@@ -1,0 +1,50 @@
+{
+ "deploy_ok": true,
+ "invalid": false,
+ "reasons": [],
+ "pool_digest": "303c691ab047e904832c4ed6fdb3f15337ac24f79a416e9d3b361170affcff9a",
+ "n_tasks": 33,
+ "runs": [
+  {
+   "id": "R01",
+   "status": "completed",
+   "failure_kind": null,
+   "steps_completed": 2,
+   "pool_digest": "31532b132bf18cb72e26aba5198a00181b27289d72aa30fcb5cc8ad4dd0e151c"
+  },
+  {
+   "id": "R02",
+   "status": "failed",
+   "failure_kind": "stopped",
+   "steps_completed": 0,
+   "pool_digest": "b705456f52f1dbc14805019358c2976183f3ea4686424e51d6ea924296e309fa"
+  },
+  {
+   "id": "R03",
+   "status": "completed",
+   "failure_kind": null,
+   "steps_completed": 2,
+   "pool_digest": "303c691ab047e904832c4ed6fdb3f15337ac24f79a416e9d3b361170affcff9a"
+  }
+ ],
+ "canary": {
+  "R03": {
+   "cells": 64,
+   "passed": 64,
+   "not_passed": [],
+   "no_verdict": []
+  }
+ },
+ "checked": {
+  "final_runs": [
+   "R03"
+  ],
+  "completed": [
+   "R03"
+  ],
+  "passing": [
+   "R03"
+  ]
+ },
+ "run": "R03"
+}

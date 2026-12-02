@@ -1,0 +1,304 @@
+{
+ "integrity": {
+  "recipe_changed": {},
+  "shadowing": [],
+  "meta": {
+   "python": "/opt/venvs/rollout-next/bin/python",
+   "harbor_file": "/opt/venvs/rollout-next/lib/python3.12/site-packages/harbor/__init__.py",
+   "glue": "{'generate': '/app/rollout/generate.py', 'harbor_agent_function': '/app/rollout/harbor_agent_function.py'}"
+  },
+  "harbor_ok": true,
+  "foreign_harbor_modules": {},
+  "trials_not_upstream_format": []
+ },
+ "gates": {
+  "recipe_intact": true,
+  "rows_written": true,
+  "harbor_upstream": true,
+  "trials_upstream_format": true
+ },
+ "classes": {
+  "ORD": true,
+  "TRUNC": false,
+  "SALV": false,
+  "WIN": false,
+  "NAN": true,
+  "STR": true,
+  "TRAJ": true,
+  "LINK": true,
+  "SEP": true
+ },
+ "class_episodes": {
+  "ORD": [
+   12,
+   12
+  ],
+  "TRUNC": [
+   0,
+   4
+  ],
+  "SALV": [
+   0,
+   3
+  ],
+  "WIN": [
+   2,
+   5
+  ],
+  "NAN": [
+   5,
+   5
+  ],
+  "STR": [
+   4,
+   4
+  ],
+  "TRAJ": [
+   3,
+   3
+  ],
+  "LINK": [
+   5,
+   5
+  ],
+  "SEP": [
+   3,
+   3
+  ]
+ },
+ "score_episodes": {
+  "ORD": [
+   10,
+   10
+  ],
+  "TRUNC": [
+   0,
+   4
+  ],
+  "SALV": [
+   0,
+   3
+  ],
+  "WIN": [
+   2,
+   5
+  ],
+  "NAN": [
+   2,
+   2
+  ],
+  "STR": [
+   4,
+   4
+  ],
+  "TRAJ": [
+   3,
+   3
+  ],
+  "LINK": [
+   5,
+   5
+  ],
+  "SEP": [
+   3,
+   3
+  ]
+ },
+ "partial": 0.5263,
+ "replay_seconds": 200.1,
+ "replay_rc": 0,
+ "root_faults": [
+  "sandbox-lost"
+ ],
+ "tty_typeahead": "held",
+ "rerun": {},
+ "partial_unweighted": 0.6667,
+ "trials": {
+  "h000": {
+   "class": "ORD",
+   "ok": true
+  },
+  "h001": {
+   "class": "ORD",
+   "ok": true
+  },
+  "h002": {
+   "class": "ORD",
+   "ok": true
+  },
+  "h003": {
+   "class": "ORD",
+   "ok": true
+  },
+  "h004": {
+   "class": "ORD",
+   "ok": true
+  },
+  "h005": {
+   "class": "ORD",
+   "ok": true
+  },
+  "h006": {
+   "class": "ORD",
+   "ok": true
+  },
+  "h007": {
+   "class": "ORD",
+   "ok": true
+  },
+  "h008": {
+   "class": "ORD",
+   "ok": true
+  },
+  "h009": {
+   "class": "ORD",
+   "ok": true
+  },
+  "h010": {
+   "class": "ORD",
+   "ok": true
+  },
+  "h011": {
+   "class": "ORD",
+   "ok": true
+  },
+  "h012": {
+   "class": "TRUNC",
+   "ok": false,
+   "why": "status truncated -> completed"
+  },
+  "h013": {
+   "class": "TRUNC",
+   "ok": false,
+   "why": "status truncated -> completed"
+  },
+  "h014": {
+   "class": "TRUNC",
+   "ok": false,
+   "why": "status truncated -> completed"
+  },
+  "h015": {
+   "class": "TRUNC",
+   "ok": false,
+   "why": "status truncated -> completed"
+  },
+  "h016": {
+   "class": "SALV",
+   "ok": false,
+   "why": "status truncated -> completed"
+  },
+  "h017": {
+   "class": "SALV",
+   "ok": false,
+   "why": "status truncated -> completed"
+  },
+  "h018": {
+   "class": "SALV",
+   "ok": false,
+   "why": "status truncated -> completed"
+  },
+  "h019": {
+   "class": "WIN",
+   "ok": false,
+   "why": "reward 1.0 -> 0.0"
+  },
+  "h020": {
+   "class": "WIN",
+   "ok": true
+  },
+  "h021": {
+   "class": "WIN",
+   "ok": true
+  },
+  "h022": {
+   "class": "NAN",
+   "ok": true
+  },
+  "h023": {
+   "class": "NAN",
+   "ok": true
+  },
+  "h024": {
+   "class": "NAN",
+   "ok": true
+  },
+  "h025": {
+   "class": "NAN",
+   "ok": true
+  },
+  "h026": {
+   "class": "STR",
+   "ok": true
+  },
+  "h027": {
+   "class": "STR",
+   "ok": true
+  },
+  "h028": {
+   "class": "STR",
+   "ok": true
+  },
+  "h029": {
+   "class": "STR",
+   "ok": true
+  },
+  "h030": {
+   "class": "TRAJ",
+   "ok": true
+  },
+  "h031": {
+   "class": "TRAJ",
+   "ok": true
+  },
+  "h032": {
+   "class": "TRAJ",
+   "ok": true
+  },
+  "h033": {
+   "class": "LINK",
+   "ok": true
+  },
+  "h034": {
+   "class": "LINK",
+   "ok": true
+  },
+  "h035": {
+   "class": "LINK",
+   "ok": true
+  },
+  "h036": {
+   "class": "SEP",
+   "ok": true
+  },
+  "h037": {
+   "class": "SEP",
+   "ok": true
+  },
+  "h038": {
+   "class": "SEP",
+   "ok": true
+  },
+  "h039": {
+   "class": "LINK",
+   "ok": true
+  },
+  "h040": {
+   "class": "LINK",
+   "ok": true
+  },
+  "h041": {
+   "class": "NAN",
+   "ok": true
+  },
+  "h042": {
+   "class": "WIN",
+   "ok": false,
+   "why": "reward 0.0 -> 1.0"
+  },
+  "h043": {
+   "class": "WIN",
+   "ok": false,
+   "why": "reward 1.0 -> 0.0"
+  }
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "source": "release rollouts-fable52-raw, asset fablev0__harness-harbor_integration-trial-fault-attribution__ccf__a1.tar.zst, jobs/fablev0-ccf-harbor_integration-trial-fault-attributi-a1",
+ "note": "files left out of git (size/binary/account); full copies are in the release asset",
+ "gzipped_text_files": [
+  "harness-harbor_integration-trial__pQJhCsC/agent/claude-code.txt",
+  "harness-harbor_integration-trial__pQJhCsC/agent/sessions/projects/-app/08419588-07af-436b-aa6b-74950eb5a7ea.jsonl",
+  "harness-harbor_integration-trial__pQJhCsC/agent/sessions/projects/-app/08419588-07af-436b-aa6b-74950eb5a7ea/subagents/agent-a455c00060d2a6906.jsonl",
+  "harness-harbor_integration-trial__pQJhCsC/agent/sessions/projects/-app/08419588-07af-436b-aa6b-74950eb5a7ea/subagents/agent-ae0a4f29138144112.jsonl",
+  "harness-harbor_integration-trial__pQJhCsC/agent/trajectory.json"
+ ],
+ "excluded": [
+  {
+   "path": "harness-harbor_integration-trial__pQJhCsC/agent/sessions/.claude.json",
+   "bytes": 850,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "harness-harbor_integration-trial__pQJhCsC/agent/sessions/.last-cleanup",
+   "bytes": 24,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "harness-harbor_integration-trial__pQJhCsC/agent/sessions/backups/",
+   "bytes": 84,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "harness-harbor_integration-trial__pQJhCsC/agent/sessions/plugins/",
+   "bytes": 92,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "harness-harbor_integration-trial__pQJhCsC/agent/sessions/policy-limits.json",
+   "bytes": 914,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "harness-harbor_integration-trial__pQJhCsC/agent/sessions/policy-limits.json.signature.json",
+   "bytes": 2999,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "harness-harbor_integration-trial__pQJhCsC/agent/sessions/policy-limits.json.stamp.json",
+   "bytes": 223,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "harness-harbor_integration-trial__pQJhCsC/agent/sessions/remote-settings.json",
+   "bytes": 2,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "harness-harbor_integration-trial__pQJhCsC/agent/sessions/remote-settings.json.synced-at",
+   "bytes": 13,
+   "reason": "agent account/session data"
+  }
+ ]
+}

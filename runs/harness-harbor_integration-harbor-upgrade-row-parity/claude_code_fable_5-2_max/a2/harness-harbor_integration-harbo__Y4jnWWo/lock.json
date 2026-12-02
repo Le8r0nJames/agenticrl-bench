@@ -1,0 +1,78 @@
+{
+    "schema_version": 2,
+    "task": {
+        "name": "harness-harbor_integration-harbor-upgrade-row-parity",
+        "version": "0.6.2",
+        "type": "local",
+        "digest": "sha256:4771e03913e84e72bc1f227780c555930477f5b0f153b3fc88f5907a25e3319b",
+        "source": "harness-harbor_integration-harbor-upgrade-row-parity",
+        "path": "<internal>/ds_fablev0/harness-harbor_integration-harbor-upgrade-row-parity/harness-harbor_integration-harbor-upgrade-row-parity"
+    },
+    "install_only": false,
+    "timeout_multiplier": 1.0,
+    "agent": {
+        "name": "api_claude_code:ApiClaudeCode",
+        "model_name": "claude-fable-5-2",
+        "skills": [],
+        "resume_trajectory": false,
+        "extra_allowed_hosts": [
+            "api.anthropic.com",
+            "claude.ai",
+            "api.modal.com",
+            "*.w.modal.host"
+        ],
+        "kwargs": {
+            "reasoning_effort": "max",
+            "version": "2.1.321"
+        },
+        "env": {
+            "ANTHROPIC_API_KEY": "<redacted>"
+        },
+        "mcp_servers": []
+    },
+    "bridge_inputs": {},
+    "skills": [],
+    "environment": {
+        "type": "modal",
+        "force_build": false,
+        "delete": true,
+        "cpu_enforcement_policy": "auto",
+        "memory_enforcement_policy": "auto",
+        "extra_docker_compose": [],
+        "kwargs": {},
+        "extra_allowed_hosts": [
+            "pypi.org",
+            "files.pythonhosted.org",
+            "astral.sh",
+            "github.com",
+            "objects.githubusercontent.com",
+            "release-assets.githubusercontent.com",
+            "raw.githubusercontent.com",
+            "deb.debian.org",
+            "security.debian.org",
+            "archive.ubuntu.com",
+            "security.ubuntu.com",
+            "registry.npmjs.org",
+            "nodejs.org",
+            "deb.nodesource.com",
+            "storage.googleapis.com",
+            "downloads.claude.ai",
+            "claude.ai",
+            "x.ai",
+            "antigravity.google",
+            "antigravity-cli-auto-updater-974169037036.us-central1.run.app",
+            "internal-host.invalid",
+            "*.archive.ubuntu.com",
+            "ports.ubuntu.com",
+            "dev.meta.ai",
+            "api.meta.ai",
+            "lookaside.facebook.com",
+            "api.modal.com",
+            "*.w.modal.host"
+        ]
+    },
+    "verifier": {
+        "disable": false,
+        "environment_mode": "separate"
+    }
+}

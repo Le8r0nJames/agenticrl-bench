@@ -1,0 +1,15 @@
+2026-11-11 16:19:54,736 INFO transformers_modules.moonshotai__Kimi_hyphen_K2_hyphen_Thinking.tokenization_kimi: Reloaded tiktoken model from /tmp/verif/tok/moonshotai__Kimi-K2-Thinking/tiktoken.model
+2026-11-11 16:19:54,736 INFO transformers_modules.moonshotai__Kimi_hyphen_K2_hyphen_Thinking.tokenization_kimi: #words: 163840 - BOS ID: 163584 - EOS ID: 163585
+2026-11-11 16:19:55,041 WARNING transformers_modules.moonshotai__Kimi_hyphen_K2_hyphen_Thinking.tokenization_kimi: Calling super().encode with {'add_special_tokens': False}
+======== Running on http://127.0.0.1:61521 ========
+(Press CTRL+C to quit)
+2026-11-11 16:20:02,008 INFO terminal_rl.proxy.server: session sim_kimi_k2-01: request repeated after it was answered, sending answer 5210f067632744d0b0d4cbd71d9dc956 again
+2026-11-11 16:20:02,075 INFO terminal_rl.proxy.server: session sim_kimi_k2-02: request repeated after it was answered, sending answer ad93f2b214a94686a5c215ec9c87aeb0 again
+2026-11-11 16:20:03,909 INFO terminal_rl.proxy.server: session sim_kimi_k2-00: request repeated after it was answered, sending answer 32aa0f6e11ee401a959cf81596201db8 again
+2026-11-11 16:20:16,366 INFO terminal_rl.proxy.server: session sim_kimi_k2-01: generation f2af11296e7b480c825f8a96b4adbc91 aborted by the engine after 80 tokens (injected_abort), retrying
+2026-11-11 16:20:30,553 INFO terminal_rl.proxy.server: session sim_kimi_k2-00: generation 86dfce4c341a4c45b403733fa78a4377 aborted by the engine after 80 tokens (injected_abort), retrying
+2026-11-11 16:20:47,988 INFO terminal_rl.proxy.session: session sim_kimi_k2-00 finished: 44 rows; sim_kimi_k2-00: 46 generations (1 on a prompt that continues nothing earlier), rows of 44 rows, 45 turns, 1 dropped (the agent went away)
+2026-11-11 16:20:48,080 INFO terminal_rl.proxy.session: session sim_kimi_k2-01 finished: 15 rows; sim_kimi_k2-01: 16 generations (1 on a prompt that continues nothing earlier), rows of 1+1+1+1+1+1+1+1+1+1+1+1+1+1+1 turns, 1 dropped (the agent went away)
+2026-11-11 16:20:48,103 INFO terminal_rl.proxy.session: session sim_kimi_k2-02 finished: 40 rows; sim_kimi_k2-02: 40 generations (1 on a prompt that continues nothing earlier), rows of 40 rows, 40 turns
+
+Session terminated, killing shell... ...killed.

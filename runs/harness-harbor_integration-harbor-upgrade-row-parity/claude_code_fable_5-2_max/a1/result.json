@@ -1,0 +1,69 @@
+{
+    "id": "79af6aab-262f-469e-a88e-cf606aa98b9c",
+    "started_at": "2026-11-10T16:14:00.476075",
+    "updated_at": "2026-11-10T18:10:21.750294",
+    "finished_at": "2026-11-10T18:10:21.750294",
+    "n_total_trials": 1,
+    "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "api-claude-code__claude-fable-5-2__harness-harbor_integration-harbor-upgrade-row-parity": {
+                "n_trials": 1,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "balanced": 0.5895,
+                        "classes": 0.0,
+                        "gate": 1.0,
+                        "live": 1.0,
+                        "reward": 0.0,
+                        "score": 0.5895
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "balanced": {
+                        "0.5895": [
+                            "harness-harbor_integration-harbo__KFDu2YR"
+                        ]
+                    },
+                    "classes": {
+                        "0.0": [
+                            "harness-harbor_integration-harbo__KFDu2YR"
+                        ]
+                    },
+                    "gate": {
+                        "1.0": [
+                            "harness-harbor_integration-harbo__KFDu2YR"
+                        ]
+                    },
+                    "live": {
+                        "1.0": [
+                            "harness-harbor_integration-harbo__KFDu2YR"
+                        ]
+                    },
+                    "reward": {
+                        "0.0": [
+                            "harness-harbor_integration-harbo__KFDu2YR"
+                        ]
+                    },
+                    "score": {
+                        "0.5895": [
+                            "harness-harbor_integration-harbo__KFDu2YR"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": 126722089,
+        "n_cache_tokens": 125815028,
+        "n_output_tokens": 435479,
+        "cost_usd": 51.651895600000024
+    }
+}

@@ -1,0 +1,720 @@
+   420	
+   421	
+   422	# from https://github.com/volcengine/verl/blob/0bdf7f469854815177e73dcfe9e420836c952e6e/verl/utils/megatron/tensor_parallel.py#L99
+   423	class _VocabParallelEntropy(torch.autograd.Function):
+   424	
+   425	    @staticmethod
+   426	    def forward(ctx, vocab_parallel_logits: torch.Tensor, process_group: dist.ProcessGroup) -> torch.Tensor:
+   427	
+   428	        @torch.compile(dynamic=True)
+   429	        def mul_reduce(a, b):
+   430	            return (a * b).sum(dim=-1, keepdim=True)
+   431	
+   432	        logits_max = vocab_parallel_logits.max(dim=-1, keepdim=True).values
+   433	        dist.all_reduce(logits_max, op=dist.ReduceOp.MAX, group=process_group)
+   434	        normalized_vocab_parallel_logits = vocab_parallel_logits - logits_max
+   435	        normalized_exp_logits = normalized_vocab_parallel_logits.exp_()
+   436	        normalized_sum_exp_logits = normalized_exp_logits.sum(dim=-1, keepdim=True)
+   437	        dist.all_reduce(normalized_sum_exp_logits, group=process_group)
+   438	        softmax_logits = normalized_exp_logits.div_(normalized_sum_exp_logits)
+   439	        sum_softmax_times_logits = mul_reduce(softmax_logits, vocab_parallel_logits)
+   440	        dist.all_reduce(sum_softmax_times_logits, group=process_group)
+   441	        entropy = logits_max + normalized_sum_exp_logits.log() - sum_softmax_times_logits
+   442	        ctx.save_for_backward(vocab_parallel_logits, softmax_logits, sum_softmax_times_logits)
+   443	        return entropy.squeeze(dim=-1)
+   444	
+   445	    @staticmethod
+   446	    def backward(ctx, grad_output: torch.Tensor) -> torch.Tensor:
+   447	        vocab_parallel_logits, softmax_logits, sum_softmax_times_logits = ctx.saved_tensors
+   448	        # reuse softmax_logits as grad
+   449	        vocab_parallel_logits.sub_(sum_softmax_times_logits)
+   450	        softmax_logits.mul_(vocab_parallel_logits)
+   451	        softmax_logits.mul_(grad_output.unsqueeze(dim=-1))
+   452	        # recover vocab_parallel_logits
+   453	        vocab_parallel_logits.add_(sum_softmax_times_logits)
+   454	        softmax_logits.mul_(-1)
+   455	        return softmax_logits, None
+   456	
+   457	
+   458	def compute_entropy_from_logits(logits: torch.Tensor, process_group) -> torch.Tensor:
+   459	    return _VocabParallelEntropy.apply(logits, process_group)
+   460	
+   461	
+   462	def get_grpo_returns(
+   463	    rewards: torch.Tensor,
+   464	    kl: list[torch.Tensor],
+   465	):
+   466	    returns = []
+   467	    for i in range(len(rewards)):
+   468	        returns.append(torch.ones_like(kl[i]) * rewards[i])
+   469	    return returns
+   470	
+   471	
+   472	def get_reinforce_plus_plus_returns(
+   473	    rewards: torch.Tensor,
+   474	    kl: list[torch.Tensor],
+   475	    loss_masks: list[torch.Tensor],
+   476	    response_lengths: list[int],
+   477	    total_lengths: list[int],
+   478	    kl_coef: float,
+   479	    gamma: float,
+   480	) -> list[torch.Tensor]:
+   481	    """
+   482	    Calculates discounted returns for REINFORCE++ (https://arxiv.org/pdf/2501.03262)
+   483	
+   484	    Args:
+   485	        rewards (Tensor): A tensor of scalar rewards for each sequence.
+   486	        kl (List[Tensor]): List of per-token KL divergence tensors for sequence chunks.
+   487	        loss_masks (List[Tensor]): List of response-only loss masks for each full sequence.
+   488	        response_lengths (List[int]): The full length of each response sequence.
+   489	        total_lengths (List[int]): The full length of each sequence (prompt + response).
+   490	        kl_coef (float): Coefficient for the KL penalty.
+   491	        gamma (float): The discount factor.
+   492	
+   493	    Returns:
+   494	        List[torch.Tensor]: A list of return (G_t) tensors for the
+   495	                            local sequence chunks owned by the current GPU rank.
+   496	    """
+   497	
+   498	    cp_size = get_parallel_state().cp.size
+   499	
+   500	    final_returns_chunks = []
+   501	    for i in range(len(rewards)):
+   502	        local_kl_chunk = kl[i]
+   503	        total_len, response_len = total_lengths[i], response_lengths[i]
+   504	
+   505	        if cp_size > 1:
+   506	            # Step 1,2:Gather all chunks and token_offsets from all ranks and reconstruct the full response tensor by splitting and placing each part
+   507	            full_kl_response = all_gather_with_cp(local_kl_chunk, total_len, response_len)
+   508	        else:
+   509	            full_kl_response = local_kl_chunk
+   510	
+   511	        # Step 3: Compute returns on full response kl tensor.
+   512	        token_level_rewards = -kl_coef * full_kl_response
+   513	        full_mask = loss_masks[i]
+   514	        assert full_mask.sum().item() > 0, f"Sequence at index {i} is fully masked."
+   515	        last_idx = full_mask.nonzero(as_tuple=True)[0][-1]
+   516	        token_level_rewards[last_idx] += rewards[i]
+   517	
+   518	        returns_for_seq = torch.zeros_like(token_level_rewards)
+   519	        running_return = 0.0
+   520	        for t in reversed(range(token_level_rewards.size(0))):
+   521	            # G_t = r_t + gamma * G_{t+1}
+   522	            running_return = token_level_rewards[t] + gamma * running_return
+   523	            returns_for_seq[t] = running_return
+   524	
+   525	        # Step 4: Pick up the results corresponding to our local chunk's parts.
+   526	        if cp_size > 1:
+   527	            local_returns_chunk = slice_log_prob_with_cp(returns_for_seq, total_len, response_len)
+   528	        else:
+   529	            local_returns_chunk = returns_for_seq
+   530	
+   531	        final_returns_chunks.append(local_returns_chunk)
+   532	
+   533	    return final_returns_chunks
+   534	
+   535	
+   536	def get_reinforce_plus_plus_baseline_advantages(
+   537	    rewards: torch.Tensor,
+   538	    kl: list[torch.Tensor],
+   539	    loss_masks: list[torch.Tensor],
+   540	    kl_coef: float,
+   541	) -> list[torch.Tensor]:
+   542	    """
+   543	    Calculates the unwhitened advantages for the REINFORCE++-baseline algorithm.
+   544	    Broadcasting the scalar (reward - group_baseline) to each token.
+   545	
+   546	    Args:
+   547	        rewards (Tensor): A tensor of scalar rewards, where the group-wise
+   548	                                baseline has already been subtracted.
+   549	        kl (list[Tensor]): A list of per-token KL divergence tensors. Used to
+   550	                                 get the shape for broadcasting.
+   551	        loss_masks (list[Tensor]): A list of per-token loss masks.
+   552	        kl_coef (float): Coefficient for the KL penalty.
+   553	
+   554	    Returns:
+   555	        list[Tensor]: A list of tensors containing the unwhitened advantages.
+   556	    """
+   557	    # Broadcast to get unwhitened advantages
+   558	    unwhitened_advantages = [
+   559	        torch.ones_like(kl_tensor) * reward_val - kl_coef * kl_tensor
+   560	        for kl_tensor, reward_val in zip(kl, rewards, strict=False)
+   561	    ]
+   562	
+   563	    return unwhitened_advantages
+   564	
+   565	
+   566	def get_advantages_and_returns(
+   567	    total_len: int,
+   568	    response_len: int,
+   569	    values: torch.Tensor,
+   570	    rewards: torch.Tensor,
+   571	    gamma: float,
+   572	    lambd: float,
+   573	) -> tuple[torch.Tensor, torch.Tensor]:
+   574	    """Function that computes advantages and returns from rewards and values.
+   575	    Calculated as in the original PPO paper: https://arxiv.org/abs/1707.06347
+   576	    Note that rewards may include a KL divergence loss term.
+   577	
+   578	    Advantages looks like this:
+   579	    Adv1 =  R1 + γ * λ * R2     + γ^2 * λ^2 * R3       + ...
+   580	            - V1 + γ * (1 - λ) V2 + γ^2 * λ * (1 - λ) V3 + ...
+   581	
+   582	    Returns looks like this:
+   583	    Ret1 =  R1 + γ * λ * R2     + γ^2 * λ^2 * R3       + ...
+   584	                + γ * (1 - λ) V2 + γ^2 * λ * (1 - λ) V3 + ...
+   585	
+   586	    Input:
+   587	    - values: Tensor of shape (response_size,)
+   588	    - rewards: Tensor of shape (response_size,)
+   589	
+   590	    Output:
+   591	    - advantages: Tensor of shape (response_size,)
+   592	    - returns: Tensor of shape (response_size,)
+   593	    """
+   594	
+   595	    cp_size = get_parallel_state().cp.size
+   596	    if cp_size > 1:
+   597	        full_rewards = all_gather_with_cp(rewards, total_len, response_len)
+   598	        full_values = all_gather_with_cp(values, total_len, response_len)
+   599	    else:
+   600	        full_rewards = rewards
+   601	        full_values = values
+   602	
+   603	    lastgaelam = 0
+   604	    advantages_reversed = []
+   605	
+   606	    for t in reversed(range(response_len)):
+   607	        nextvalues = full_values[t + 1] if t < response_len - 1 else 0.0
+   608	        delta = full_rewards[t] + gamma * nextvalues - full_values[t]
+   609	        lastgaelam = delta + gamma * lambd * lastgaelam
+   610	        advantages_reversed.append(lastgaelam)
+   611	    full_advantages = torch.tensor(advantages_reversed[::-1], dtype=full_values.dtype, device=full_values.device)
+   612	    full_returns = full_advantages + full_values
+   613	
+   614	    if cp_size > 1:
+   615	        advantages = slice_log_prob_with_cp(full_advantages, total_len, response_len)
+   616	        returns = slice_log_prob_with_cp(full_returns, total_len, response_len)
+   617	    else:
+   618	        advantages = full_advantages
+   619	        returns = full_returns
+   620	
+   621	    return advantages.detach(), returns
+   622	
+   623	
+   624	def get_advantages_and_returns_batch(
+   625	    total_lengths,
+   626	    response_lengths,
+   627	    values_list,
+   628	    rewards_list,
+   629	    terminal_rewards,
+   630	    qkv_format,
+   631	    max_seq_lens,
+   632	    loss_masks,
+   633	    gamma,
+   634	    lambd,
+   635	    chunked: bool = True,
+   636	):
+   637	    """
+   638	    Batched GAE with CP support, computed over trainable tokens only.
+   639	
+   640	    Semantics:
+   641	      - Masked tokens (`loss_mask == 0`, e.g. tool/env observations in
+   642	        multi-turn rollouts) are not MDP transitions. GAE runs on the
+   643	        subsequence of trainable tokens, so masked tokens carry no reward
+   644	        (including KL shaping), contribute no value delta, and the GAE carry
+   645	        crosses them without extra `gamma * lambd` decay.
+   646	      - The terminal reward is added at the last trainable token, not the last
+   647	        response token.
+   648	      - Fully masked samples get zero advantages and returns; their terminal
+   649	        reward is dropped.
+   650	      - Truncated sequences use the same zero bootstrap as terminated ones:
+   651	        the value after the last trainable token is taken as 0 and the
+   652	        observed terminal reward is still applied.
+   653	      - This function outputs zero advantages and returns at masked positions.
+   654	        Downstream transforms may still shift these entries to nonzero values
+   655	        (advantage whitening applies its affine transform to every position,
+   656	        and the on-policy distillation KL penalty is added per token), but the
+   657	        whitening statistics themselves are mask-weighted, so the injected
+   658	        zeros do not bias them. Correctness relies on the policy and value
+   659	        losses masking these positions out (the policy loss re-zeros
+   660	        advantages at inactive tokens and all loss reducers weight by
+   661	        `loss_mask`), so masked positions never receive gradient.
+   662	
+   663	    C_i is the length of values_list[i] and rewards_list[i] on the current CP rank.
+   664	    Input:
+   665	        total_lengths:     list[int], each sample's total_len
+   666	        response_lengths:  list[int], each sample's response_len
+   667	        values_list:       list[Tensor], each current-CP-rank tensor has shape [C_i]
+   668	        rewards_list:      list[Tensor], same shape as values_list
+   669	        terminal_rewards:  list[float], one scalar sequence reward per sample
+   670	        qkv_format:        str, sequence layout used to split tensors across CP ranks
+   671	        max_seq_lens:      list[int] of BSHD padded lengths, or None for THD
+   672	        loss_masks:        list[Tensor], full-response masks, each has shape [R_i]
+   673	    Output:
+   674	        advantages_list:   list[Tensor], each current-CP-rank tensor has shape [C_i]
+   675	        returns_list:      list[Tensor], same shape
+   676	    """
+   677	
+   678	    with torch.no_grad():
+   679	        B = len(response_lengths)
+   680	        assert B == len(values_list)
+   681	        assert B == len(rewards_list)
+   682	        assert B == len(terminal_rewards)
+   683	        assert B == len(loss_masks)
+   684	
+   685	        cp_size = get_parallel_state().cp.size
+   686	        if cp_size > 1 and qkv_format == "bshd":
+   687	            assert max_seq_lens is not None, "max_seq_lens is required for BSHD with CP"
+   688	            assert B == len(max_seq_lens)
+   689	            max_seq_lens_per_sample = max_seq_lens
+   690	        else:  # qkv_format == "thd" or cp_size == 1
+   691	            max_seq_lens_per_sample = [None] * B
+   692	
+   693	        device = values_list[0].device
+   694	        dtype = values_list[0].dtype
+   695	
+   696	        if cp_size > 1:
+   697	            full_values_list = []
+   698	            full_rewards_list = []
+   699	
+   700	            for total_len, resp_len, v, r, max_seq_len in zip(
+   701	                total_lengths,
+   702	                response_lengths,
+   703	                values_list,
+   704	                rewards_list,
+   705	                max_seq_lens_per_sample,
+   706	                strict=False,
+   707	            ):
+   708	                full_v = all_gather_with_cp(v, total_len, resp_len, qkv_format=qkv_format, max_seq_len=max_seq_len)
+   709	                full_r = all_gather_with_cp(r, total_len, resp_len, qkv_format=qkv_format, max_seq_len=max_seq_len)
+   710	                full_values_list.append(full_v)
+   711	                full_rewards_list.append(full_r)
+   712	
+   713	            # full_values_list[i].shape = [resp_len_i]
+   714	        else:
+   715	            full_values_list = values_list
+   716	            full_rewards_list = rewards_list
+   717	
+   718	        # Compress each sample to its trainable positions so that masked
+   719	        # tokens do not act as MDP transitions in the GAE recursion.
+   720	        trainable_indices = [
+   721	            loss_masks[i][: response_lengths[i]].to(device).nonzero(as_tuple=True)[0] for i in range(B)
+   722	        ]
+   723	        trainable_lengths = [idx.numel() for idx in trainable_indices]
+   724	
+   725	        # pad to max_len for batched GAE
+   726	        max_len = max(trainable_lengths)
+   727	
+   728	        packed_values = torch.zeros(B, max_len, device=device, dtype=dtype)
+   729	        packed_rewards = torch.zeros(B, max_len, device=device, dtype=dtype)
+   730	
+   731	        for i in range(B):
+   732	            K = trainable_lengths[i]
+   733	            if K > 0:
+   734	                idx = trainable_indices[i]
+   735	                packed_values[i, :K] = full_values_list[i][idx]
+   736	                packed_rewards[i, :K] = full_rewards_list[i][idx]
+   737	                packed_rewards[i, K - 1] += terminal_rewards[i]
+   738	
+   739	        if max_len == 0:
+   740	            packed_advantages = torch.zeros(B, 0, device=device, dtype=dtype)
+   741	            packed_returns = torch.zeros(B, 0, device=device, dtype=dtype)
+   742	        elif not chunked:
+   743	            packed_advantages, packed_returns = vanilla_gae(
+   744	                rewards=packed_rewards,
+   745	                values=packed_values,
+   746	                gamma=gamma,
+   747	                lambd=lambd,
+   748	            )
+   749	        else:
+   750	            packed_advantages, packed_returns = chunked_gae(
+   751	                rewards=packed_rewards,
+   752	                values=packed_values,
+   753	                gamma=gamma,
+   754	                lambd=lambd,
+   755	            )
+   756	
+   757	        advantages_list = []
+   758	        returns_list = []
+   759	
+   760	        for i in range(B):
+   761	            resp_len = response_lengths[i]
+   762	            K = trainable_lengths[i]
+   763	
+   764	            adv_full = torch.zeros(resp_len, device=device, dtype=dtype)
+   765	            ret_full = torch.zeros(resp_len, device=device, dtype=dtype)
+   766	            if K > 0:
+   767	                idx = trainable_indices[i]
+   768	                adv_full[idx] = packed_advantages[i, :K]
+   769	                ret_full[idx] = packed_returns[i, :K]
+   770	
+   771	            if cp_size > 1:
+   772	                max_seq_len = max_seq_lens_per_sample[i]
+   773	                adv_full = slice_log_prob_with_cp(
+   774	                    adv_full,
+   775	                    total_lengths[i],
+   776	                    resp_len,
+   777	                    qkv_format=qkv_format,
+   778	                    max_token_len=max_seq_len,
+   779	                )
+   780	                ret_full = slice_log_prob_with_cp(
+   781	                    ret_full,
+   782	                    total_lengths[i],
+   783	                    resp_len,
+   784	                    qkv_format=qkv_format,
+   785	                    max_token_len=max_seq_len,
+   786	                )
+   787	
+   788	            advantages_list.append(adv_full)
+   789	            returns_list.append(ret_full)
+   790	
+   791	    return advantages_list, returns_list
+   792	
+   793	
+   794	def vanilla_gae(
+   795	    rewards: torch.Tensor,
+   796	    values: torch.Tensor,
+   797	    gamma: float,
+   798	    lambd: float,
+   799	):
+   800	    B, T = rewards.shape
+   801	    device = rewards.device
+   802	    dtype = rewards.dtype
+   803	
+   804	    lastgaelam = torch.zeros(B, device=device, dtype=dtype)
+   805	    adv_rev = []
+   806	
+   807	    for t in reversed(range(T)):
+   808	        next_value = values[:, t + 1] if t < T - 1 else 0.0
+   809	        delta = rewards[:, t] + gamma * next_value - values[:, t]
+   810	        lastgaelam = delta + gamma * lambd * lastgaelam
+   811	        adv_rev.append(lastgaelam)
+   812	
+   813	    full_advantages = torch.stack(adv_rev[::-1], dim=1)  # [B, max_len]
+   814	    full_returns = full_advantages + values  # [B, max_len]
+   815	    return full_advantages, full_returns
+   816	
+   817	
+   818	def chunked_gae(
+   819	    rewards: torch.Tensor,
+   820	    values: torch.Tensor,
+   821	    gamma: float,
+   822	    lambd: float,
+   823	    chunk_size: int = 128,
+   824	):
+   825	    """
+   826	    Compute Generalized Advantage Estimation (GAE) using a FlashLinearAttention-
+   827	    inspired algorithm: parallel prefix scan within chunks and recurrent state
+   828	    propagation across chunks.
+   829	
+   830	    This reduces the sequential dependency length from O(T) to O(T / chunk_size),
+   831	    while keeping chunk computations fully parallelizable (O(C^2) per chunk).
+   832	
+   833	    Args:
+   834	        rewards (Tensor): [B, T] reward sequence.
+   835	        values (Tensor):  [B, T] value predictions. The next-value of the final
+   836	                          step is assumed to be zero (standard PPO convention).
+   837	        gamma (float): discount factor.
+   838	        lam (float): GAE lambda.
+   839	        chunk_size (int): sequence chunk length for parallel scan.
+   840	
+   841	    Returns:
+   842	        advantages (Tensor): [B, T] computed advantages.
+   843	        returns (Tensor):    [B, T] advantages + values.
+   844	    """
+   845	
+   846	    # -------------------------------------------------------------------------
+   847	    # Validate inputs
+   848	    # -------------------------------------------------------------------------
+   849	    assert rewards.ndim == 2 and values.ndim == 2
+   850	    B, T = rewards.shape
+   851	    assert values.shape == (B, T)
+   852	
+   853	    device = rewards.device
+   854	    dtype = rewards.dtype
+   855	
+   856	    # -------------------------------------------------------------------------
+   857	    # Build δ_t = r_t + γ * V_{t+1} - V_t   with V_{T} = 0
+   858	    # -------------------------------------------------------------------------
+   859	    next_values = torch.cat(
+   860	        [values[:, 1:], torch.zeros(B, 1, device=device, dtype=dtype)],
+   861	        dim=1,
+   862	    )
+   863	    deltas = rewards + gamma * next_values - values
+   864	
+   865	    # Reformulate backward GAE as a forward scan on the reversed sequence:
+   866	    #   S[i] = Δ[i] + w * S[i - 1],   w = γλ
+   867	    w = gamma * lambd
+   868	    deltas_rev = torch.flip(deltas, dims=[1])  # [B, T]
+   869	
+   870	    # -------------------------------------------------------------------------
+   871	    # Pad to a multiple of chunk_size
+   872	    # -------------------------------------------------------------------------
+   873	    if T % chunk_size != 0:
+   874	        pad = chunk_size - (T % chunk_size)
+   875	        deltas_rev = F.pad(deltas_rev, (0, pad))
+   876	    else:
+   877	        pad = 0
+   878	
+   879	    B, T_pad = deltas_rev.shape
+   880	    n_chunks = T_pad // chunk_size
+   881	
+   882	    deltas_chunks = deltas_rev.view(B, n_chunks, chunk_size)
+   883	
+   884	    # -------------------------------------------------------------------------
+   885	    # Construct the intra-chunk parallel scan kernel M
+   886	    #
+   887	    # For a chunk Δ[0..C-1], we want:
+   888	    #   S_local[t] = sum_{k=0..t} w^(t-k) * Δ[k]
+   889	    #
+   890	    # This is implemented as:
+   891	    #   S_local = Δ @ M
+   892	    #
+   893	    # where:
+   894	    #   M[i, j] = w^(j - i)    if j >= i
+   895	    #             0            otherwise
+   896	    # -------------------------------------------------------------------------
+   897	    idx = torch.arange(chunk_size, device=device)
+   898	    row = idx[:, None]
+   899	    col = idx[None, :]
+   900	    diff = col - row
+   901	
+   902	    M = torch.zeros(chunk_size, chunk_size, device=device, dtype=dtype)
+   903	    mask = diff >= 0
+   904	
+   905	    if w == 0.0:
+   906	        M[mask & (diff == 0)] = 1.0
+   907	    else:
+   908	        M[mask] = w ** diff[mask].to(dtype)
+   909	
+   910	    # pow_vec[t] = w^(t+1), used to inject the recurrent state s_prev
+   911	    if w == 0.0:
+   912	        pow_vec = torch.zeros(chunk_size, device=device, dtype=dtype)
+   913	    else:
+   914	        pow_vec = w ** torch.arange(1, chunk_size + 1, device=device, dtype=dtype)
+   915	
+   916	    # -------------------------------------------------------------------------
+   917	    # Parallel compute local chunk results (assuming initial state = 0)
+   918	    # -------------------------------------------------------------------------
+   919	    deltas_flat = deltas_chunks.reshape(B * n_chunks, chunk_size)
+   920	    S_local_flat = deltas_flat @ M
+   921	    S_local_chunks = S_local_flat.view(B, n_chunks, chunk_size)
+   922	
+   923	    # Effective length of each chunk (the last chunk may be padded)
+   924	    lengths = [chunk_size] * n_chunks
+   925	    if pad > 0:
+   926	        lengths[-1] = chunk_size - pad
+   927	
+   928	    # -------------------------------------------------------------------------
+   929	    # Recurrent propagation between chunks
+   930	    #
+   931	    # Each chunk contributes:
+   932	    #   S_global[t] = S_local[t] + w^(t+1) * s_prev
+   933	    #
+   934	    # And updates:
+   935	    #   s_prev = S_global[last_t]
+   936	    # -------------------------------------------------------------------------
+   937	    S_rev = deltas_rev.new_zeros(B, T_pad)
+   938	    s_prev = torch.zeros(B, device=device, dtype=dtype)
+   939	
+   940	    for c in range(n_chunks):
+   941	        Lc = lengths[c]
+   942	        start = c * chunk_size
+   943	        end = start + Lc
+   944	
+   945	        S_local = S_local_chunks[:, c, :Lc]
+   946	        S_global = S_local + s_prev.unsqueeze(1) * pow_vec[:Lc]
+   947	
+   948	        S_rev[:, start:end] = S_global
+   949	        s_prev = S_global[:, -1]  # state for next chunk
+   950	
+   951	    # Remove padding and flip back to original time order
+   952	    if pad > 0:
+   953	        S_rev = S_rev[:, :T]
+   954	
+   955	    advantages = torch.flip(S_rev, dims=[1])
+   956	    returns = advantages + values
+   957	
+   958	    return advantages, returns
+   959	
+   960	
+   961	def _upcast_chunk_to_fp32(logits_chunk: torch.Tensor, temperature: float) -> torch.Tensor:
+   962	    # copy=True: the TP cross-entropy mutates its input. Scaling after the upcast
+   963	    # keeps the division in fp32 when the caller hands model-precision logits.
+   964	    chunk = logits_chunk.to(torch.float32, copy=True)
+   965	    if temperature > 0 and temperature != 1.0:
+   966	        chunk.div_(temperature)
+   967	    return chunk
+   968	
+   969	
+   970	def calculate_log_probs_and_entropy(
+   971	    logits,
+   972	    tokens,
+   973	    tp_group,
+   974	    with_entropy: bool = False,
+   975	    entropy_requires_grad: bool = True,
+   976	    chunk_size: int = -1,
+   977	    true_on_policy: bool = False,
+   978	    vocab_size: int | None = None,
+   979	    sampling_mask: torch.Tensor | None = None,
+   980	    temperature: float = 1.0,
+   981	    debug_unified_grad_fused_logprob: bool = False,
+   982	):
+   983	    if true_on_policy:
+   984	        assert temperature == 1.0, "true-on-policy scales logits in _iter_response_chunks"
+   985	        return _calculate_log_probs_and_entropy_true_on_policy(
+   986	            logits,
+   987	            tokens,
+   988	            tp_group,
+   989	            with_entropy=with_entropy,
+   990	            entropy_requires_grad=entropy_requires_grad,
+   991	            chunk_size=chunk_size,
+   992	            vocab_size=vocab_size,
+   993	            sampling_mask=sampling_mask,
+   994	        )
+   995	
+   996	    logits = logits.contiguous()
+   997	    entropy = None
+   998	
+   999	    def compute_entropy(logits_chunk: torch.Tensor) -> torch.Tensor:
+  1000	        if entropy_requires_grad:
+  1001	            return compute_entropy_from_logits(_upcast_chunk_to_fp32(logits_chunk, temperature), tp_group)
+  1002	        with torch.no_grad():
+  1003	            return compute_entropy_from_logits(_upcast_chunk_to_fp32(logits_chunk.detach(), temperature), tp_group)
+  1004	
+  1005	    if logits.size(0) != 0:
+  1006	        if chunk_size > 0:
+  1007	            num_chunks = (logits.size(0) - 1) // chunk_size + 1
+  1008	            tokens_chunks = tokens.chunk(num_chunks, dim=0)
+  1009	            logits_chunks = logits.chunk(num_chunks, dim=0)
+  1010	            sampling_mask_chunks = (
+  1011	                sampling_mask.chunk(num_chunks, dim=0) if sampling_mask is not None else [None] * num_chunks
+  1012	            )
+  1013	            log_probs = []
+  1014	            for tokens_chunk, logits_chunk, sampling_mask_chunk in zip(
+  1015	                tokens_chunks, logits_chunks, sampling_mask_chunks, strict=True
+  1016	            ):
+  1017	                log_prob = compute_log_probs(
+  1018	                    _upcast_chunk_to_fp32(logits_chunk, temperature),
+  1019	                    tokens_chunk,
+  1020	                    tp_group,
+  1021	                    sampling_mask=sampling_mask_chunk,
+  1022	                    debug_unified_grad_fused_logprob=debug_unified_grad_fused_logprob,
+  1023	                )
+  1024	                log_probs.append(log_prob)
+  1025	            log_prob = torch.cat(log_probs, dim=0)
+  1026	            if with_entropy:
+  1027	                entropys = []
+  1028	                for _, logits_chunk in zip(tokens_chunks, logits_chunks, strict=True):
+  1029	                    entropy = compute_entropy(logits_chunk)
+  1030	                    entropys.append(entropy)
+  1031	                entropy = torch.cat(entropys, dim=0)
+  1032	        else:
+  1033	            log_prob = compute_log_probs(
+  1034	                _upcast_chunk_to_fp32(logits, temperature),
+  1035	                tokens,
+  1036	                tp_group,
+  1037	                sampling_mask=sampling_mask,
+  1038	                debug_unified_grad_fused_logprob=debug_unified_grad_fused_logprob,
+  1039	            )
+  1040	            if with_entropy:
+  1041	                entropy = compute_entropy(logits)
+  1042	    else:
+  1043	        log_prob = logits.new_zeros((0,), dtype=torch.float32)
+  1044	        if with_entropy:
+  1045	            entropy = logits.new_zeros((0,), dtype=torch.float32)
+  1046	
+  1047	    return log_prob, entropy
+  1048	
+  1049	
+  1050	def _calculate_log_probs_and_entropy_true_on_policy(
+  1051	    logits: torch.Tensor,
+  1052	    tokens: torch.Tensor,
+  1053	    tp_group: dist.ProcessGroup | None,
+  1054	    with_entropy: bool = False,
+  1055	    entropy_requires_grad: bool = True,
+  1056	    chunk_size: int = -1,
+  1057	    vocab_size: int | None = None,
+  1058	    sampling_mask: torch.Tensor | None = None,
+  1059	) -> tuple[torch.Tensor, torch.Tensor | None]:
+  1060	    """True-on-policy log-prob and entropy computation matching SGLang's scoring contract.
+  1061	
+  1062	    Args:
+  1063	        logits: Aligned local logits of shape ``[R, V_local]`` (already
+  1064	            response-sliced and temperature-scaled by ``_iter_response_chunks``).
+  1065	        tokens: Target tokens of shape ``[R]``.
+  1066	        tp_group: Tensor-parallel process group for vocab gather.
+  1067	        with_entropy: If True, also compute entropy.
+  1068	        entropy_requires_grad: If False, compute entropy as an observed metric
+  1069	            without attaching it to the autograd graph.
+  1070	        chunk_size: Maximum number of response rows processed at once. A
+  1071	            non-positive value processes all rows together.
+  1072	        vocab_size: Real tokenizer vocab size. If provided, padded logits are
+  1073	            truncated after the full-vocab gather and before ``log_softmax``.
+  1074	        sampling_mask: Optional local-vocabulary support used to normalize
+  1075	            log-probabilities. Entropy remains normalized over the full vocab.
+  1076	
+  1077	    Returns:
+  1078	        Tuple of ``(log_probs, entropy)`` where *log_probs* has shape ``[R]``
+  1079	        and *entropy* has shape ``[R]`` or is ``None``.
+  1080	    """
+  1081	    if logits.size(0) == 0:
+  1082	        log_prob = logits.new_zeros((0,))
+  1083	        entropy = logits.new_zeros((0,)) if with_entropy else None
+  1084	        return log_prob, entropy
+  1085	
+  1086	    log_prob_logits = _apply_sampling_mask(logits, sampling_mask)
+  1087	    full_logits = _gather_true_on_policy_full_logits(log_prob_logits, tp_group, vocab_size=vocab_size)
+  1088	    _maybe_dump_top_logprob_backward("full_logits", full_logits)
+  1089	    entropy_logits = None
+  1090	    if with_entropy:
+  1091	        entropy_logits = (
+  1092	            full_logits
+  1093	            if sampling_mask is None
+  1094	            else _gather_true_on_policy_full_logits(logits, tp_group, vocab_size=vocab_size)
+  1095	        )
+  1096	    if chunk_size > 0:
+  1097	        full_logits_chunks = full_logits.split(chunk_size, dim=0)
+  1098	        tokens_chunks = tokens.split(chunk_size, dim=0)
+  1099	        entropy_logits_chunks = (
+  1100	            full_logits_chunks
+  1101	            if entropy_logits is full_logits
+  1102	            else entropy_logits.split(chunk_size, dim=0) if entropy_logits is not None else ()
+  1103	        )
+  1104	    else:
+  1105	        full_logits_chunks = (full_logits,)
+  1106	        tokens_chunks = (tokens,)
+  1107	        entropy_logits_chunks = (entropy_logits,) if entropy_logits is not None else ()
+  1108	
+  1109	    log_prob_chunks = []
+  1110	    entropy_chunks = []
+  1111	    for chunk_index, (full_logits_chunk, tokens_chunk) in enumerate(
+  1112	        zip(full_logits_chunks, tokens_chunks, strict=True)
+  1113	    ):
+  1114	        log_probs_full = torch.log_softmax(full_logits_chunk, dim=-1)
+  1115	        _maybe_dump_top_logprob_backward("log_probs_full", log_probs_full)
+  1116	        log_prob_chunks.append(torch.gather(log_probs_full, dim=-1, index=tokens_chunk.unsqueeze(-1)).squeeze(-1))
+  1117	
+  1118	        if with_entropy:
+  1119	            entropy_logits_chunk = entropy_logits_chunks[chunk_index]
+  1120	            entropy_log_probs = (
+  1121	                log_probs_full
+  1122	                if entropy_logits_chunk is full_logits_chunk
+  1123	                else torch.log_softmax(entropy_logits_chunk, dim=-1)
+  1124	            )
+  1125	            if not entropy_requires_grad:
+  1126	                entropy_log_probs = entropy_log_probs.detach()
+  1127	            probs = entropy_log_probs.exp()
+  1128	            if entropy_requires_grad:
+  1129	                entropy_chunks.append(-(probs * entropy_log_probs).sum(dim=-1))
+  1130	            else:
+  1131	                entropy_chunks.append(-probs.mul_(entropy_log_probs).sum(dim=-1))
+  1132	
+  1133	    log_prob = log_prob_chunks[0] if len(log_prob_chunks) == 1 else torch.cat(log_prob_chunks, dim=0)
+  1134	    _maybe_dump_top_logprob_backward("log_prob", log_prob)
+  1135	    entropy = None
+  1136	    if with_entropy:
+  1137	        entropy = entropy_chunks[0] if len(entropy_chunks) == 1 else torch.cat(entropy_chunks, dim=0)
+  1138	
+  1139	    return log_prob, entropy

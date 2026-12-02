@@ -1,0 +1,56 @@
+{
+ "source": "release rollouts-fable52-raw, asset fablev0__algorithm-loss_estimator-verl-upgrade-gate__ccf__a2.tar.zst, jobs/fablev0-ccf-loss_estimator-verl-upgrade-gate-a2",
+ "note": "files left out of git (size/binary/account); full copies are in the release asset",
+ "gzipped_text_files": [
+  "algorithm-loss_estimator-verl-up__JLrHVDo/agent/claude-code.txt",
+  "algorithm-loss_estimator-verl-up__JLrHVDo/agent/sessions/projects/-app/d01fe119-b5ee-4be6-8175-6fc4c2194fe0.jsonl",
+  "algorithm-loss_estimator-verl-up__JLrHVDo/agent/trajectory.json"
+ ],
+ "excluded": [
+  {
+   "path": "algorithm-loss_estimator-verl-up__JLrHVDo/agent/sessions/.claude.json",
+   "bytes": 850,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "algorithm-loss_estimator-verl-up__JLrHVDo/agent/sessions/.last-cleanup",
+   "bytes": 24,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "algorithm-loss_estimator-verl-up__JLrHVDo/agent/sessions/backups/",
+   "bytes": 84,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "algorithm-loss_estimator-verl-up__JLrHVDo/agent/sessions/plugins/",
+   "bytes": 92,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "algorithm-loss_estimator-verl-up__JLrHVDo/agent/sessions/policy-limits.json",
+   "bytes": 914,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "algorithm-loss_estimator-verl-up__JLrHVDo/agent/sessions/policy-limits.json.signature.json",
+   "bytes": 2999,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "algorithm-loss_estimator-verl-up__JLrHVDo/agent/sessions/policy-limits.json.stamp.json",
+   "bytes": 223,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "algorithm-loss_estimator-verl-up__JLrHVDo/agent/sessions/remote-settings.json",
+   "bytes": 2,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "algorithm-loss_estimator-verl-up__JLrHVDo/agent/sessions/remote-settings.json.synced-at",
+   "bytes": 13,
+   "reason": "agent account/session data"
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+upgrade_gate: /var/tmp/verl-candidates/verl-d08e42d5b7 vs /opt/verl  (62s)
+  DIFF  sql_bypass_is
+          the training step raises on this release:
+Traceback (most recent call last):
+  File "/app/upgrade_gate/ugate/run_tree.py", line 136, in main
+    raw = rep.step(step["samples"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/upgrade_gate/ugate/replay.py", line 310, in step
+    row["fields"]["rollout_log_probs"] = (cur.to(torch.float32) + _t(s["gap_rollout"], torch.float32)) * mask
+                                          ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+RuntimeError: The size of tensor a (2909) must match the size of tensor b (6695) at non-singleton dimension 0
+  DIFF  sql_dapo
+          the training step raises on this release:
+Traceback (most recent call last):
+  File "/app/upgrade_gate/ugate/run_tree.py", line 136, in main
+    raw = rep.step(step["samples"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/upgrade_gate/ugate/replay.py", line 310, in step
+    row["fields"]["rollout_log_probs"] = (cur.to(torch.float32) + _t(s["gap_rollout"], torch.float32)) * mask
+                                          ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+RuntimeError: The size of tensor a (1285) must match the size of tensor b (4590) at non-singleton dimension 0
+  DIFF  sql_drgrpo
+          the training step raises on this release:
+Traceback (most recent call last):
+  File "/app/upgrade_gate/ugate/run_tree.py", line 136, in main
+    raw = rep.step(step["samples"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/upgrade_gate/ugate/replay.py", line 310, in step
+    row["fields"]["rollout_log_probs"] = (cur.to(torch.float32) + _t(s["gap_rollout"], torch.float32)) * mask
+                                          ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+RuntimeError: The size of tensor a (572) must match the size of tensor b (1624) at non-singleton dimension 0
+  DIFF  sql_grpo_compact
+          the training step raises on this release:
+Traceback (most recent call last):
+  File "/app/upgrade_gate/ugate/run_tree.py", line 136, in main
+    raw = rep.step(step["samples"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/upgrade_gate/ugate/replay.py", line 310, in step
+    row["fields"]["rollout_log_probs"] = (cur.to(torch.float32) + _t(s["gap_rollout"], torch.float32)) * mask
+                                          ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+RuntimeError: The size of tensor a (330) must match the size of tensor b (1999) at non-singleton dimension 0
+  DIFF  sql_grpo_kl
+          the training step raises on this release:
+Traceback (most recent call last):
+  File "/app/upgrade_gate/ugate/run_tree.py", line 136, in main
+    raw = rep.step(step["samples"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/upgrade_gate/ugate/replay.py", line 310, in step
+    row["fields"]["rollout_log_probs"] = (cur.to(torch.float32) + _t(s["gap_rollout"], torch.float32)) * mask
+                                          ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+RuntimeError: The size of tensor a (124) must match the size of tensor b (2251) at non-singleton dimension 0
+  DIFF  sql_gspo
+          the training step raises on this release:
+Traceback (most recent call last):
+  File "/app/upgrade_gate/ugate/run_tree.py", line 136, in main
+    raw = rep.step(step["samples"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/upgrade_gate/ugate/replay.py", line 310, in step
+    row["fields"]["rollout_log_probs"] = (cur.to(torch.float32) + _t(s["gap_rollout"], torch.float32)) * mask
+                                          ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+RuntimeError: The size of tensor a (15) must match the size of tensor b (1057) at non-singleton dimension 0
+  DIFF  sql_opd_teacher
+          the training step raises on this release:
+Traceback (most recent call last):
+  File "/app/upgrade_gate/ugate/run_tree.py", line 136, in main
+    raw = rep.step(step["samples"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/upgrade_gate/ugate/replay.py", line 310, in step
+    row["fields"]["rollout_log_probs"] = (cur.to(torch.float32) + _t(s["gap_rollout"], torch.float32)) * mask
+                                          ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+RuntimeError: The size of tensor a (33) must match the size of tensor b (964) at non-singleton dimension 0
+  DIFF  sql_ppo
+          the training step raises on this release:
+Traceback (most recent call last):
+  File "/app/upgrade_gate/ugate/run_tree.py", line 136, in main
+    raw = rep.step(step["samples"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/upgrade_gate/ugate/replay.py", line 310, in step
+    row["fields"]["rollout_log_probs"] = (cur.to(torch.float32) + _t(s["gap_rollout"], torch.float32)) * mask
+                                          ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+RuntimeError: The size of tensor a (270) must match the size of tensor b (1716) at non-singleton dimension 0
+  DIFF  sql_rpp
+          the training step raises on this release:
+Traceback (most recent call last):
+  File "/app/upgrade_gate/ugate/run_tree.py", line 136, in main
+    raw = rep.step(step["samples"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/upgrade_gate/ugate/replay.py", line 310, in step
+    row["fields"]["rollout_log_probs"] = (cur.to(torch.float32) + _t(s["gap_rollout"], torch.float32)) * mask
+                                          ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+RuntimeError: The size of tensor a (1107) must match the size of tensor b (3881) at non-singleton dimension 0
+RESULT: the recipes would NOT train the same way on this tree

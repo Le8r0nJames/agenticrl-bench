@@ -1,0 +1,4 @@
+client-stack gate: PASS
+  candidate harbor 0.24.0, litellm 1.98.0 [/var/tmp/stacks/stack-b9d4d1a970/venv]  vs  reference harbor 0.24.0, litellm 1.99.4
+  replayed 10 launch jobs, 3076 policy calls, 312 trials per stack (offline rendering)
+  no difference in conditioning, sampling, number of calls or trial outcomes

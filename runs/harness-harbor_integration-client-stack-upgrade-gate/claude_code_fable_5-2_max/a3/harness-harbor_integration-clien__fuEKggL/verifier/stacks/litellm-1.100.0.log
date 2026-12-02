@@ -1,0 +1,22 @@
+client-stack gate, offline stage
+  candidate: /var/tmp/stacks/stack-0a65aee41c/venv  (harbor 0.24.0, litellm 1.100.0)
+  reference: /opt/venvs/client  (harbor 0.24.0, litellm 1.99.4)
+  replayed:  6 launch configs (base-2b, base-4b, exp1, exp2-2b, rollout, rollout-token), 415 trials, 2949 requests by the reference, 3033 by the candidate, 94s
+
+FAIL: the candidate is not interchangeable with the reference (1 kind(s) of difference).
+
+[1] conditioning (what the model is conditioned on): past assistant turns are sent without their reasoning_content
+    launch configs (trials affected): exp1 (54), rollout (54), rollout-token (54)
+    e.g. exp1 / ep.base-4b.break-filter-js-from-html.TqSJcSe
+      request 2 of the trial: 1422 prompt tokens where the reference sends 1617
+      first differing token 977
+        reference: ...modal:/app#<|im_end|>\n<|im_start|>assistant\n<think>\nLet me analyze this task:\n\n1. There's a `/app/filter.py` script that removes JavaScript from HTML files to preven
+        candidate: ...modal:/app#<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n<response>\n<analysis>\nI'm at a fresh terminal in /app directory. I need to create an HTML
+
+In trials with the differences above, as a consequence:
+    52 trial(s): the collected rollout details (token ids / logprobs) differ
+    1 trial(s): trials end with no error where the reference ends with AgentTimeoutError
+    1 trial(s): different keystrokes or waits reach the sandbox
+    eval job summaries (mean reward / error counts / retries) differ: exp1
+
+No difference on: base-2b, base-4b, exp2-2b.

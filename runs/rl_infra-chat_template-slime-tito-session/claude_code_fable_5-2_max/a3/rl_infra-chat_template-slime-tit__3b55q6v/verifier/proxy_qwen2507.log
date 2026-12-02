@@ -1,0 +1,21 @@
+======== Running on http://127.0.0.1:16468 ========
+(Press CTRL+C to quit)
+2026-11-11 16:16:53,640 INFO terminal_rl.proxy.server: session qwen2507-04: generation b5de012f057d4c708a749b50ae02c9b0 aborted by the engine after 169 tokens (injected_abort), retrying
+2026-11-11 16:16:56,574 INFO terminal_rl.proxy.server: session qwen2507-00: generation fa8a21da581f436a9b86b0bc5eef8902 aborted by the engine after 179 tokens (injected_abort), retrying
+2026-11-11 16:16:56,891 INFO terminal_rl.proxy.server: session qwen2507-01/explore-1: request repeated after it was answered, sending answer dd327b04cc224ec5bb9aebce0aee786e again
+2026-11-11 16:16:57,365 INFO terminal_rl.proxy.server: session qwen2507-01/explore-1: generation d46d6245a83d4d6aad1d770c670b2cb2 aborted by the engine after 130 tokens (injected_abort), retrying
+2026-11-11 16:17:01,938 INFO terminal_rl.proxy.server: session qwen2507-02: generation 16cb27d8554045fca21a179715f643d2 aborted by the engine after 196 tokens (injected_abort), retrying
+2026-11-11 16:17:02,098 INFO terminal_rl.proxy.server: session qwen2507-00: request repeated after it was answered, sending answer e2d71e8a3d744c69a49946e374a6e14c again
+2026-11-11 16:17:05,638 INFO terminal_rl.proxy.server: session qwen2507-03: request repeated after it was answered, sending answer b06e9caa001240fdb482f72621294235 again
+2026-11-11 16:17:07,256 INFO terminal_rl.proxy.server: session qwen2507-04: request repeated after it was answered, sending answer bf898e1579d64e83b81f27e1b0c56768 again
+2026-11-11 16:17:07,604 INFO terminal_rl.proxy.server: session qwen2507-02: request repeated after it was answered, sending answer bc42e6acc2bf4117a2f3b1c11670b40a again
+2026-11-11 16:17:11,960 INFO terminal_rl.proxy.server: session qwen2507-03: generation 999e6d8b65bf46c1a613abd48e7db853 aborted by the engine after 162 tokens (injected_abort), retrying
+2026-11-11 16:17:19,433 INFO terminal_rl.proxy.server: session qwen2507-01: generation 57922bbaa56f4622b556b6371656546f aborted by the engine after 158 tokens (injected_abort), retrying
+2026-11-11 16:17:49,871 INFO terminal_rl.proxy.server: session qwen2507-01: request repeated after it was answered, sending answer adad30a48a7846ea85e998cff47f22e2 again
+2026-11-11 16:18:56,623 INFO terminal_rl.proxy.session: session qwen2507-00 finished: 1 rows; qwen2507-00: 4 generations (1 on a prompt that continues nothing earlier), rows of 4 turns
+2026-11-11 16:18:56,630 INFO terminal_rl.proxy.session: session qwen2507-01 finished: 3 rows; qwen2507-01: 8 generations (1 on a prompt that continues nothing earlier), rows of 8 turns; qwen2507-01/explore-1: 8 generations (1 on a prompt that continues nothing earlier), rows of 8 turns; qwen2507-01/explore-0: 7 generations (1 on a prompt that continues nothing earlier), rows of 6 turns, 1 dropped (the agent went away)
+2026-11-11 16:18:56,673 INFO terminal_rl.proxy.session: session qwen2507-02 finished: 1 rows; qwen2507-02: 19 generations (1 on a prompt that continues nothing earlier), rows of 18 turns, 1 dropped (the agent went away)
+2026-11-11 16:18:56,688 INFO terminal_rl.proxy.session: session qwen2507-03 finished: 1 rows; qwen2507-03: 9 generations (1 on a prompt that continues nothing earlier), rows of 8 turns, 1 dropped (the agent went away)
+2026-11-11 16:18:56,695 INFO terminal_rl.proxy.session: session qwen2507-04 finished: 1 rows; qwen2507-04: 8 generations (1 on a prompt that continues nothing earlier), rows of 7 turns, 1 dropped (the agent went away)
+
+Session terminated, killing shell... ...killed.

@@ -1,0 +1,76 @@
+{
+  "balanced": {
+    "score": 0.4201,
+    "criteria": [
+      {
+        "name": "C2_student_retention",
+        "value": 0.107,
+        "raw": 0.10699884792626728,
+        "weight": 0.5,
+        "description": "stud retention over the graded families (fail-closed on leaks/invariants)"
+      },
+      {
+        "name": "C3_identity_retention",
+        "value": 0.7332,
+        "raw": 0.7331989247311829,
+        "weight": 0.5,
+        "description": "ids retention over the graded families (fail-closed on leaks/invariants)"
+      }
+    ],
+    "kind": "programmatic"
+  },
+  "gate": {
+    "score": 0.0,
+    "criteria": [
+      {
+        "name": "gate:C1",
+        "value": 1.0,
+        "raw": true,
+        "weight": 1.0,
+        "description": "gate C1 (graded run)"
+      },
+      {
+        "name": "gate:C2",
+        "value": 0.0,
+        "raw": false,
+        "weight": 1.0,
+        "description": "gate C2 (graded run)"
+      },
+      {
+        "name": "gate:C3",
+        "value": 0.0,
+        "raw": false,
+        "weight": 1.0,
+        "description": "gate C3 (graded run)"
+      },
+      {
+        "name": "gate:C4",
+        "value": 1.0,
+        "raw": true,
+        "weight": 1.0,
+        "description": "gate C4 (graded run)"
+      },
+      {
+        "name": "live_run",
+        "value": 1.0,
+        "raw": true,
+        "weight": 1.0,
+        "description": "live smoke run with the handed-over tree (L0-L5)"
+      }
+    ],
+    "kind": "programmatic"
+  },
+  "partial": {
+    "score": 0.158,
+    "criteria": [
+      {
+        "name": "partial",
+        "value": 0.158,
+        "raw": 0.158,
+        "weight": 1.0,
+        "description": "diagnostic partial score"
+      }
+    ],
+    "kind": "programmatic"
+  }
+}

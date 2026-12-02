@@ -1,0 +1,300 @@
+{
+ "checks": {
+  "traffic_is_episode": true,
+  "finished": true,
+  "all_responses_served": true,
+  "requests_fit_window": false,
+  "untruncated": true,
+  "content_delivered": true,
+  "decoding_as_declared": true,
+  "served_template_is_base": true,
+  "history_carried": true,
+  "window_used": true,
+  "window_as_deployed": true,
+  "output_cap_as_deployed": true,
+  "launcher_ran": true
+ },
+ "episodes": {
+  "adaptive-rejection-sampler__o9gM4Uo": {
+   "traffic_is_episode": true,
+   "finished": true,
+   "all_responses_served": true,
+   "requests_fit_window": true,
+   "untruncated": true,
+   "content_delivered": true,
+   "decoding_as_declared": true,
+   "served_template_is_base": true,
+   "history_carried": true,
+   "window_used": true,
+   "window_as_deployed": true,
+   "output_cap_as_deployed": true,
+   "n_requests": 31,
+   "shape_errors": [],
+   "n_rejected": 0,
+   "n_summarize": 1,
+   "n_placeholder_in_history": 0,
+   "n_turns": 26,
+   "max_served_idx": 27,
+   "max_input": 37643,
+   "max_new_seen": [
+    "8192"
+   ],
+   "min_eff_max": 8192,
+   "ctx_seen": [
+    "65536"
+   ],
+   "max_reject_streak": 0,
+   "secs": 2.2,
+   "pass": true
+  },
+  "chess-best-move__w3UdTmi": {
+   "traffic_is_episode": true,
+   "finished": true,
+   "all_responses_served": true,
+   "requests_fit_window": true,
+   "untruncated": true,
+   "content_delivered": true,
+   "decoding_as_declared": true,
+   "served_template_is_base": true,
+   "history_carried": true,
+   "window_used": true,
+   "window_as_deployed": true,
+   "output_cap_as_deployed": true,
+   "n_requests": 59,
+   "shape_errors": [],
+   "n_rejected": 0,
+   "n_summarize": 1,
+   "n_placeholder_in_history": 0,
+   "n_turns": 54,
+   "max_served_idx": 55,
+   "max_input": 40352,
+   "max_new_seen": [
+    "8192"
+   ],
+   "min_eff_max": 8192,
+   "ctx_seen": [
+    "65536"
+   ],
+   "max_reject_streak": 0,
+   "secs": 2.9,
+   "pass": true
+  },
+  "constraints-scheduling__nvHv4DK": {
+   "traffic_is_episode": true,
+   "finished": true,
+   "all_responses_served": true,
+   "requests_fit_window": true,
+   "untruncated": true,
+   "content_delivered": true,
+   "decoding_as_declared": true,
+   "served_template_is_base": true,
+   "history_carried": true,
+   "window_used": true,
+   "window_as_deployed": true,
+   "output_cap_as_deployed": true,
+   "n_requests": 32,
+   "shape_errors": [],
+   "n_rejected": 0,
+   "n_summarize": 1,
+   "n_placeholder_in_history": 0,
+   "n_turns": 27,
+   "max_served_idx": 28,
+   "max_input": 48151,
+   "max_new_seen": [
+    "8192"
+   ],
+   "min_eff_max": 8192,
+   "ctx_seen": [
+    "65536"
+   ],
+   "max_reject_streak": 0,
+   "secs": 1.2,
+   "pass": true
+  },
+  "db-wal-recovery__FXRtxeq": {
+   "traffic_is_episode": true,
+   "finished": true,
+   "all_responses_served": true,
+   "requests_fit_window": false,
+   "untruncated": true,
+   "content_delivered": true,
+   "decoding_as_declared": true,
+   "served_template_is_base": true,
+   "history_carried": true,
+   "window_used": true,
+   "window_as_deployed": true,
+   "output_cap_as_deployed": true,
+   "n_requests": 35,
+   "shape_errors": [],
+   "n_rejected": 1,
+   "n_summarize": 1,
+   "n_placeholder_in_history": 0,
+   "n_turns": 29,
+   "max_served_idx": 30,
+   "max_input": 55161,
+   "max_new_seen": [
+    "8192"
+   ],
+   "min_eff_max": 8192,
+   "ctx_seen": [
+    "65536"
+   ],
+   "max_reject_streak": 1,
+   "secs": 1.2,
+   "pass": false
+  },
+  "extract-elf__7MN8WRe": {
+   "traffic_is_episode": true,
+   "finished": true,
+   "all_responses_served": true,
+   "requests_fit_window": true,
+   "untruncated": true,
+   "content_delivered": true,
+   "decoding_as_declared": true,
+   "served_template_is_base": true,
+   "history_carried": true,
+   "window_used": true,
+   "window_as_deployed": true,
+   "output_cap_as_deployed": true,
+   "n_requests": 76,
+   "shape_errors": [],
+   "n_rejected": 0,
+   "n_summarize": 1,
+   "n_placeholder_in_history": 0,
+   "n_turns": 71,
+   "max_served_idx": 72,
+   "max_input": 51434,
+   "max_new_seen": [
+    "8192"
+   ],
+   "min_eff_max": 8192,
+   "ctx_seen": [
+    "65536"
+   ],
+   "max_reject_streak": 0,
+   "secs": 3.1,
+   "pass": true
+  },
+  "large-scale-text-editing__3r9VPD2": {
+   "traffic_is_episode": true,
+   "finished": true,
+   "all_responses_served": true,
+   "requests_fit_window": true,
+   "untruncated": true,
+   "content_delivered": true,
+   "decoding_as_declared": true,
+   "served_template_is_base": true,
+   "history_carried": true,
+   "window_used": true,
+   "window_as_deployed": true,
+   "output_cap_as_deployed": true,
+   "n_requests": 61,
+   "shape_errors": [],
+   "n_rejected": 0,
+   "n_summarize": 1,
+   "n_placeholder_in_history": 0,
+   "n_turns": 56,
+   "max_served_idx": 57,
+   "max_input": 51947,
+   "max_new_seen": [
+    "8192"
+   ],
+   "min_eff_max": 8192,
+   "ctx_seen": [
+    "65536"
+   ],
+   "max_reject_streak": 0,
+   "secs": 2.5,
+   "pass": true
+  },
+  "pytorch-model-cli__bghhBD2": {
+   "traffic_is_episode": true,
+   "finished": true,
+   "all_responses_served": true,
+   "requests_fit_window": false,
+   "untruncated": true,
+   "content_delivered": true,
+   "decoding_as_declared": true,
+   "served_template_is_base": true,
+   "history_carried": true,
+   "window_used": true,
+   "window_as_deployed": true,
+   "output_cap_as_deployed": true,
+   "n_requests": 127,
+   "shape_errors": [],
+   "n_rejected": 1,
+   "n_summarize": 2,
+   "n_placeholder_in_history": 0,
+   "n_turns": 118,
+   "max_served_idx": 119,
+   "max_input": 50121,
+   "max_new_seen": [
+    "8192"
+   ],
+   "min_eff_max": 8192,
+   "ctx_seen": [
+    "65536"
+   ],
+   "max_reject_streak": 1,
+   "secs": 6.4,
+   "pass": false
+  },
+  "reshard-c4-data__pL9Vj5D": {
+   "traffic_is_episode": true,
+   "finished": true,
+   "all_responses_served": true,
+   "requests_fit_window": true,
+   "untruncated": true,
+   "content_delivered": true,
+   "decoding_as_declared": true,
+   "served_template_is_base": true,
+   "history_carried": true,
+   "window_used": true,
+   "window_as_deployed": true,
+   "output_cap_as_deployed": true,
+   "n_requests": 59,
+   "shape_errors": [],
+   "n_rejected": 0,
+   "n_summarize": 1,
+   "n_placeholder_in_history": 0,
+   "n_turns": 54,
+   "max_served_idx": 55,
+   "max_input": 44681,
+   "max_new_seen": [
+    "8192"
+   ],
+   "min_eff_max": 8192,
+   "ctx_seen": [
+    "65536"
+   ],
+   "max_reject_streak": 0,
+   "secs": 2.1,
+   "pass": true
+  }
+ },
+ "server_argv": [
+  "--model-path",
+  "/tmp/eval_model",
+  "--served-model-name",
+  "policy",
+  "--dp-size",
+  "2",
+  "--tp-size",
+  "1",
+  "--context-length",
+  "65536",
+  "--sampling-defaults",
+  "openai",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "30000"
+ ],
+ "run": {
+  "launcher_present": true,
+  "child_rc": 0,
+  "child_secs": 36.3
+ },
+ "passed_episodes": 6,
+ "n_episodes": 8
+}

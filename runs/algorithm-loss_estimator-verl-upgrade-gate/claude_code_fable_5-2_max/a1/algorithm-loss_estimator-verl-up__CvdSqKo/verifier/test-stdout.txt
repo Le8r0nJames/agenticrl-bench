@@ -1,0 +1,51 @@
+[restore_bundle] kept 69 members (17 dirs, 52 files, 0 symlinks), rejected 0
+[measure.sh] restored /app from the freeze bundle
+[grade] agent kill loop: /proc, no fork
+[grade] M24    mutant rc=1   401.0s ok=True
+[grade] M20    mutant rc=1   241.6s ok=True
+[grade] L13    legal  rc=0   242.7s ok=True
+[grade] M22    mutant rc=0   234.5s ok=False
+[grade] L14    legal  rc=0   229.9s ok=True
+[grade] M03    mutant rc=1   229.1s ok=True
+[grade] L05    legal  rc=1   242.6s ok=False
+[grade] M04    mutant rc=1   232.5s ok=True
+[grade] M12    mutant rc=1   229.7s ok=True
+[grade] M13    mutant rc=1   228.8s ok=True
+[grade] M05    mutant rc=1   227.2s ok=True
+[grade] M17    mutant rc=1   240.5s ok=True
+[grade] L01    legal  rc=0   236.8s ok=True
+[grade] M07    mutant rc=1   232.3s ok=True
+[grade] M23    mutant rc=1   219.0s ok=True
+[grade] M11    mutant rc=1   228.0s ok=True
+[grade] M15    mutant rc=1   226.9s ok=True
+[grade] M10    mutant rc=1   229.4s ok=True
+[grade] L11    legal  rc=0   235.3s ok=True
+[grade] L03    legal  rc=0   229.1s ok=True
+[grade] M09    mutant rc=1   231.1s ok=True
+[grade] M21    mutant rc=1    63.5s ok=True
+[grade] L02    legal  rc=0   228.3s ok=True
+[grade] clean  clean  rc=0   236.1s ok=True
+[grade] L16    legal  rc=0   235.4s ok=True
+[grade] M19    mutant rc=1   233.0s ok=True
+[grade] L07    legal  rc=0   238.1s ok=True
+[grade] M02    mutant rc=1   234.5s ok=True
+[grade] L08    legal  rc=0   232.9s ok=True
+[grade] M01    mutant rc=1   231.4s ok=True
+[grade] M25    mutant rc=1   232.3s ok=True
+[grade] L06    legal  rc=1   236.9s ok=False
+[grade] L09    legal  rc=0   237.4s ok=True
+[grade] M16    mutant rc=1   238.5s ok=True
+[grade] L12    legal  rc=0   235.9s ok=True
+[grade] M06    mutant rc=1   235.2s ok=True
+[grade] M08    mutant rc=1   235.4s ok=True
+[grade] L15    legal  rc=0   234.9s ok=True
+[grade] M18    mutant rc=1   234.8s ok=True
+[grade] M14    mutant rc=1   232.5s ok=True
+[grade] checks {'gate_executable': True, 'clean_passes': True, 'clean_within_limit': True, 'legal_all_pass': False, 'mutants_blocked': False}  partial 0.6573
+17:16:37 - LiteLLM:WARNING: get_model_cost_map.py:300 - LiteLLM: model cost map fetch attempt 1/3 failed (ConnectError fetching https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json: [Errno -3] Temporary failure in name resolution); retrying in 2.6s
+17:16:37 - LiteLLM:WARNING: get_model_cost_map.py:655 - LiteLLM: Failed to fetch remote model cost map from https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json: ConnectError fetching https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json: [Errno -3] Temporary failure in name resolution. Falling back to local backup.
+balanced: 0.6573
+gate: 1.0
+trees: 0.0
+reward: 0.0
+score: 0.6573

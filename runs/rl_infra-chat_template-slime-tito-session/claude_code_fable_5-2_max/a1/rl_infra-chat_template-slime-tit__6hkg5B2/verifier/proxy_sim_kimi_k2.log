@@ -1,0 +1,15 @@
+2026-11-10 17:07:06,948 INFO transformers_modules.moonshotai__Kimi_hyphen_K2_hyphen_Thinking.tokenization_kimi: Reloaded tiktoken model from /tmp/verif/tok/moonshotai__Kimi-K2-Thinking/tiktoken.model
+2026-11-10 17:07:06,948 INFO transformers_modules.moonshotai__Kimi_hyphen_K2_hyphen_Thinking.tokenization_kimi: #words: 163840 - BOS ID: 163584 - EOS ID: 163585
+2026-11-10 17:07:07,283 INFO terminal_rl.proxy.sglang_compat: chat template content format: openai; sampling defaults from the model: {}
+======== Running on http://127.0.0.1:26521 ========
+(Press CTRL+C to quit)
+2026-11-10 17:08:01,933 INFO terminal_rl.proxy.session: finish sim_kimi_k2-00: 44 rows; {'agents': 1, 'requests': 47, 'generations': 47, 'trained': 45, 'trained_tokens': 11747, 'not_trained': {'the agent sent the request again': 1, 'the answer could not be written to the client': 1}}
+2026-11-10 17:08:02,016 INFO terminal_rl.proxy.session: finish sim_kimi_k2-01: 15 rows; {'agents': 1, 'requests': 17, 'generations': 16, 'trained': 15, 'trained_tokens': 4380, 'not_trained': {'the agent sent the request again': 1}}
+2026-11-10 17:08:02,038 INFO terminal_rl.proxy.session: finish sim_kimi_k2-02: 40 rows; {'agents': 1, 'requests': 41, 'generations': 41, 'trained': 40, 'trained_tokens': 5995, 'not_trained': {'the agent sent the request again': 1}}
+
+Session terminated, killing shell...2026-11-10 17:08:02,317 ERROR asyncio: Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x2b0828f03aa0>
+2026-11-10 17:08:02,318 ERROR asyncio: Unclosed connector
+connections: ['deque([(<aiohttp.client_proto.ResponseHandler object at 0x2b0829460a50>, 319.234596408), (<aiohttp.client_proto.ResponseHandler object at 0x2b0829430a50>, 320.16489509), (<aiohttp.client_proto.ResponseHandler object at 0x2b0829431c50>, 320.762244922)])']
+connector: <aiohttp.connector.TCPConnector object at 0x2b0828f03800>
+ ...killed.

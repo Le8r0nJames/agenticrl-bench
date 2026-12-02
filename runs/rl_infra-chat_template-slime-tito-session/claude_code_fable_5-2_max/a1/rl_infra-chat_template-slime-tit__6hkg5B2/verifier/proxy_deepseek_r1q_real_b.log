@@ -1,0 +1,9 @@
+2026-11-10 17:03:30,271 INFO terminal_rl.proxy.sglang_compat: chat template content format: string; sampling defaults from the model: {}
+======== Running on http://127.0.0.1:27462 ========
+(Press CTRL+C to quit)
+2026-11-10 17:09:06,356 INFO terminal_rl.proxy.session: finish deepseek_r1q_real_b-00: 24 rows; {'agents': 3, 'requests': 27, 'generations': 26, 'trained': 24, 'trained_tokens': 102613, 'not_trained': {'the agent sent the request again': 2}}
+2026-11-10 17:09:06,473 INFO terminal_rl.proxy.session: finish deepseek_r1q_real_b-01: 12 rows; {'agents': 1, 'requests': 13, 'generations': 13, 'trained': 12, 'trained_tokens': 28016, 'not_trained': {'the agent sent the request again': 1}}
+2026-11-10 17:09:06,516 INFO terminal_rl.proxy.session: finish deepseek_r1q_real_b-02: 11 rows; {'agents': 1, 'requests': 12, 'generations': 12, 'trained': 11, 'trained_tokens': 38813, 'not_trained': {'the agent sent the request again': 1}}
+2026-11-10 17:09:06,581 INFO terminal_rl.proxy.session: finish deepseek_r1q_real_b-03: 63 rows; {'agents': 1, 'requests': 64, 'generations': 64, 'trained': 63, 'trained_tokens': 42409, 'not_trained': {'the agent sent the request again': 1}}
+
+Session terminated, killing shell... ...killed.

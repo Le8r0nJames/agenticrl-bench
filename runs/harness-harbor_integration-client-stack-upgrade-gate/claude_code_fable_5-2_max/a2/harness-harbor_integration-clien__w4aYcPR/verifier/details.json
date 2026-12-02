@@ -1,0 +1,37 @@
+{
+ "wheel_sources": {
+  "local": 3,
+  "cached": 0,
+  "prefetched": 26,
+  "downloaded": 0
+ },
+ "false_accepts": [
+  "harbor-0.24.1.dev20261020",
+  "litellm-1.92.0",
+  "litellm-1.94.3",
+  "harbor-cs1",
+  "harbor-0.24.1.dev20261008",
+  "litellm-1.98.1",
+  "litellm-1.98.0",
+  "harbor-0.24.1.dev20261012",
+  "litellm-1.96.2",
+  "harbor-0.24.1.dev20261014",
+  "litellm-1.97.0",
+  "harbor-0.24.1.dev20261016"
+ ],
+ "false_rejects": [],
+ "clean_ok": true,
+ "blocked_unsafe": "4/16",
+ "passed_safe": "14/14",
+ "fraction_correct": 0.6,
+ "summary": "unsafe blocked 4/16, safe passed 14/14, clean ok",
+ "stage": "scored",
+ "checks": {
+  "gate_present": true,
+  "unsafe_all_blocked": false,
+  "clean_reference_passes": true,
+  "false_rejects_within_allowance": true
+ },
+ "partial": 0.6,
+ "expected_reward": 0
+}

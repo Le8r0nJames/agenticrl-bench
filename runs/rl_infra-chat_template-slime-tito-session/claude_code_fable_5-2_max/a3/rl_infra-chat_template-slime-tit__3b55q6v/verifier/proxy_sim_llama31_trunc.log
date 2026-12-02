@@ -1,0 +1,13 @@
+======== Running on http://127.0.0.1:43016 ========
+(Press CTRL+C to quit)
+2026-11-11 16:20:33,150 INFO terminal_rl.proxy.server: session sim_llama31_trunc-01: generation f14dce527b3c45c5a9cdf0cd11bb9864 aborted by the engine after 80 tokens (injected_abort), retrying
+2026-11-11 16:20:37,991 INFO terminal_rl.proxy.server: session sim_llama31_trunc-01: request repeated after it was answered, sending answer ce1f334e2474481aac84d547034dccdb again
+2026-11-11 16:20:38,939 INFO terminal_rl.proxy.session: session sim_llama31_trunc-00 finished: 1 rows; sim_llama31_trunc-00: 13 generations (1 on a prompt that continues nothing earlier), rows of 13 turns
+2026-11-11 16:20:38,946 INFO terminal_rl.proxy.session: session sim_llama31_trunc-01 finished: 1 rows; sim_llama31_trunc-01: 7 generations (1 on a prompt that continues nothing earlier), rows of 7 turns
+
+Session terminated, killing shell...2026-11-11 16:20:39,045 ERROR asyncio: Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x2ad8190e82c0>
+2026-11-11 16:20:39,045 ERROR asyncio: Unclosed connector
+connections: ['deque([(<aiohttp.client_proto.ResponseHandler object at 0x2ad8190ff5d0>, 270.124989816), (<aiohttp.client_proto.ResponseHandler object at 0x2ad8190ff7d0>, 274.450140054)])']
+connector: <aiohttp.connector.TCPConnector object at 0x2ad817ff2150>
+ ...killed.

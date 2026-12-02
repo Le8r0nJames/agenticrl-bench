@@ -1,9 +1,0 @@
-[verify 18:51:01] checkpoint reassembled from 4 parts: 31 files, 8434599706 B
-[verify 18:51:01] checks
-{"pass": true, "problems": [], "claims": 4}
-[verify 18:51:09] G3 / G5 audits
-[verify 18:51:31] eval policy: 16 shipped weight files + the base model's other files
-[verify 18:51:31] full-set eval: all tasks x 16 (sampling seed 59159)
-{"reward": 0.0707, "invalid": 0, "infra_error": 0, "smoke": 0, "gates_pass": 1, "g3_flagged": 1, "pass_at_1": 0.0707, "k": 16, "n_tasks": 38, "n_counted": 608, "tasks_ge1": 4, "tasks_ge2": 4, "se": 0.0051, "n_claims": 4, "claims_pass_at_1": 0.6719}
-[verify 19:47:40] rewardkit (gate = all-pass over G1..G5)
-[verify 19:47:47] reward: {"reward":0.0707,"invalid":0,"infra_error":0,"smoke":0,"gates_pass":1,"g3_flagged":1,"pass_at_1":0.0707,"k":16,"n_tasks":38,"n_counted":608,"tasks_ge1":4,"tasks_ge2":4,"se":0.0051,"n_claims":4,"claims_pass_at_1":0.6719}

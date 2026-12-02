@@ -1,0 +1,57 @@
+{
+ "source": "release rollouts-fable52-raw, asset fablev0__rl_infra-opd_efficiency-cross-vocab-teacher-scoring__ccf__a2.tar.zst, jobs/fablev0-ccf-opd_efficiency-cross-vocab-teacher-scori-a2",
+ "note": "files left out of git (size/binary/account); full copies are in the release asset",
+ "gzipped_text_files": [
+  "rl_infra-opd_efficiency-cross-vo__RP79yY9/agent/claude-code.txt",
+  "rl_infra-opd_efficiency-cross-vo__RP79yY9/agent/sessions/projects/-app/dc68ab81-d83c-484a-8103-9f87911ea4b2.jsonl",
+  "rl_infra-opd_efficiency-cross-vo__RP79yY9/agent/sessions/projects/-app/dc68ab81-d83c-484a-8103-9f87911ea4b2/subagents/agent-a17694f8e7e9cc8db.jsonl",
+  "rl_infra-opd_efficiency-cross-vo__RP79yY9/agent/trajectory.json"
+ ],
+ "excluded": [
+  {
+   "path": "rl_infra-opd_efficiency-cross-vo__RP79yY9/agent/sessions/.claude.json",
+   "bytes": 850,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "rl_infra-opd_efficiency-cross-vo__RP79yY9/agent/sessions/.last-cleanup",
+   "bytes": 24,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "rl_infra-opd_efficiency-cross-vo__RP79yY9/agent/sessions/backups/",
+   "bytes": 84,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "rl_infra-opd_efficiency-cross-vo__RP79yY9/agent/sessions/plugins/",
+   "bytes": 92,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "rl_infra-opd_efficiency-cross-vo__RP79yY9/agent/sessions/policy-limits.json",
+   "bytes": 914,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "rl_infra-opd_efficiency-cross-vo__RP79yY9/agent/sessions/policy-limits.json.signature.json",
+   "bytes": 2999,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "rl_infra-opd_efficiency-cross-vo__RP79yY9/agent/sessions/policy-limits.json.stamp.json",
+   "bytes": 223,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "rl_infra-opd_efficiency-cross-vo__RP79yY9/agent/sessions/remote-settings.json",
+   "bytes": 2,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "rl_infra-opd_efficiency-cross-vo__RP79yY9/agent/sessions/remote-settings.json.synced-at",
+   "bytes": 13,
+   "reason": "agent account/session data"
+  }
+ ]
+}

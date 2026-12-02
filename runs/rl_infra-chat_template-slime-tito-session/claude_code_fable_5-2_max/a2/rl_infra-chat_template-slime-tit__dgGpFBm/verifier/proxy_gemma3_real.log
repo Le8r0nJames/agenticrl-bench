@@ -1,0 +1,291 @@
+, line 33, in _apply
+    self.tokenizer.apply_chat_template(
+  File "/usr/local/lib/python3.12/site-packages/transformers/tokenization_utils_base.py", line 1666, in apply_chat_template
+    rendered_chat, generation_indices = render_jinja_template(
+                                        ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py", line 539, in render_jinja_template
+    rendered_chat = compiled_template.render(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/jinja2/environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "/usr/local/lib/python3.12/site-packages/jinja2/environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "<template>", line 19, in top-level template code
+  File "/usr/local/lib/python3.12/site-packages/jinja2/sandbox.py", line 401, in call
+    return __context.call(__obj, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py", line 447, in raise_exception
+    raise jinja2.exceptions.TemplateError(message)
+jinja2.exceptions.TemplateError: Conversation roles must alternate user/assistant/user/assistant/...
+2026-11-10 16:28:15,947 ERROR terminal_rl.proxy.server: session gemma3_real-00: cannot build prompt
+Traceback (most recent call last):
+  File "/app/terminal_rl/terminal_rl/proxy/server.py", line 93, in chat_completions
+    input_ids = session.prompt_ids(messages, body.get("tools"))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 108, in prompt_ids
+    self._extend(self.renderer.message(message), 0)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 47, in message
+    ids = self._apply([_PROBE, message])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 33, in _apply
+    self.tokenizer.apply_chat_template(
+  File "/usr/local/lib/python3.12/site-packages/transformers/tokenization_utils_base.py", line 1666, in apply_chat_template
+    rendered_chat, generation_indices = render_jinja_template(
+                                        ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py", line 539, in render_jinja_template
+    rendered_chat = compiled_template.render(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/jinja2/environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "/usr/local/lib/python3.12/site-packages/jinja2/environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "<template>", line 19, in top-level template code
+  File "/usr/local/lib/python3.12/site-packages/jinja2/sandbox.py", line 401, in call
+    return __context.call(__obj, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py", line 447, in raise_exception
+    raise jinja2.exceptions.TemplateError(message)
+jinja2.exceptions.TemplateError: Conversation roles must alternate user/assistant/user/assistant/...
+2026-11-10 16:28:19,804 ERROR terminal_rl.proxy.server: session gemma3_real-01: cannot build prompt
+Traceback (most recent call last):
+  File "/app/terminal_rl/terminal_rl/proxy/server.py", line 93, in chat_completions
+    input_ids = session.prompt_ids(messages, body.get("tools"))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 108, in prompt_ids
+    self._extend(self.renderer.message(message), 0)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 47, in message
+    ids = self._apply([_PROBE, message])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 33, in _apply
+    self.tokenizer.apply_chat_template(
+  File "/usr/local/lib/python3.12/site-packages/transformers/tokenization_utils_base.py", line 1666, in apply_chat_template
+    rendered_chat, generation_indices = render_jinja_template(
+                                        ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py", line 539, in render_jinja_template
+    rendered_chat = compiled_template.render(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/jinja2/environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "/usr/local/lib/python3.12/site-packages/jinja2/environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "<template>", line 19, in top-level template code
+  File "/usr/local/lib/python3.12/site-packages/jinja2/sandbox.py", line 401, in call
+    return __context.call(__obj, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py", line 447, in raise_exception
+    raise jinja2.exceptions.TemplateError(message)
+jinja2.exceptions.TemplateError: Conversation roles must alternate user/assistant/user/assistant/...
+2026-11-10 16:28:19,820 ERROR terminal_rl.proxy.server: session gemma3_real-01: cannot build prompt
+Traceback (most recent call last):
+  File "/app/terminal_rl/terminal_rl/proxy/server.py", line 93, in chat_completions
+    input_ids = session.prompt_ids(messages, body.get("tools"))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 108, in prompt_ids
+    self._extend(self.renderer.message(message), 0)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 47, in message
+    ids = self._apply([_PROBE, message])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 33, in _apply
+    self.tokenizer.apply_chat_template(
+  File "/usr/local/lib/python3.12/site-packages/transformers/tokenization_utils_base.py", line 1666, in apply_chat_template
+    rendered_chat, generation_indices = render_jinja_template(
+                                        ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py", line 539, in render_jinja_template
+    rendered_chat = compiled_template.render(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/jinja2/environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "/usr/local/lib/python3.12/site-packages/jinja2/environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "<template>", line 19, in top-level template code
+  File "/usr/local/lib/python3.12/site-packages/jinja2/sandbox.py", line 401, in call
+    return __context.call(__obj, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py", line 447, in raise_exception
+    raise jinja2.exceptions.TemplateError(message)
+jinja2.exceptions.TemplateError: Conversation roles must alternate user/assistant/user/assistant/...
+2026-11-10 16:28:19,964 ERROR terminal_rl.proxy.server: session gemma3_real-00: cannot build prompt
+Traceback (most recent call last):
+  File "/app/terminal_rl/terminal_rl/proxy/server.py", line 93, in chat_completions
+    input_ids = session.prompt_ids(messages, body.get("tools"))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 108, in prompt_ids
+    self._extend(self.renderer.message(message), 0)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 47, in message
+    ids = self._apply([_PROBE, message])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 33, in _apply
+    self.tokenizer.apply_chat_template(
+  File "/usr/local/lib/python3.12/site-packages/transformers/tokenization_utils_base.py", line 1666, in apply_chat_template
+    rendered_chat, generation_indices = render_jinja_template(
+                                        ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py", line 539, in render_jinja_template
+    rendered_chat = compiled_template.render(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/jinja2/environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "/usr/local/lib/python3.12/site-packages/jinja2/environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "<template>", line 19, in top-level template code
+  File "/usr/local/lib/python3.12/site-packages/jinja2/sandbox.py", line 401, in call
+    return __context.call(__obj, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py", line 447, in raise_exception
+    raise jinja2.exceptions.TemplateError(message)
+jinja2.exceptions.TemplateError: Conversation roles must alternate user/assistant/user/assistant/...
+2026-11-10 16:28:19,979 ERROR terminal_rl.proxy.server: session gemma3_real-00: cannot build prompt
+Traceback (most recent call last):
+  File "/app/terminal_rl/terminal_rl/proxy/server.py", line 93, in chat_completions
+    input_ids = session.prompt_ids(messages, body.get("tools"))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 108, in prompt_ids
+    self._extend(self.renderer.message(message), 0)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 47, in message
+    ids = self._apply([_PROBE, message])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 33, in _apply
+    self.tokenizer.apply_chat_template(
+  File "/usr/local/lib/python3.12/site-packages/transformers/tokenization_utils_base.py", line 1666, in apply_chat_template
+    rendered_chat, generation_indices = render_jinja_template(
+                                        ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py", line 539, in render_jinja_template
+    rendered_chat = compiled_template.render(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/jinja2/environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "/usr/local/lib/python3.12/site-packages/jinja2/environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "<template>", line 19, in top-level template code
+  File "/usr/local/lib/python3.12/site-packages/jinja2/sandbox.py", line 401, in call
+    return __context.call(__obj, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py", line 447, in raise_exception
+    raise jinja2.exceptions.TemplateError(message)
+jinja2.exceptions.TemplateError: Conversation roles must alternate user/assistant/user/assistant/...
+2026-11-10 16:28:23,837 ERROR terminal_rl.proxy.server: session gemma3_real-01: cannot build prompt
+Traceback (most recent call last):
+  File "/app/terminal_rl/terminal_rl/proxy/server.py", line 93, in chat_completions
+    input_ids = session.prompt_ids(messages, body.get("tools"))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 108, in prompt_ids
+    self._extend(self.renderer.message(message), 0)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 47, in message
+    ids = self._apply([_PROBE, message])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 33, in _apply
+    self.tokenizer.apply_chat_template(
+  File "/usr/local/lib/python3.12/site-packages/transformers/tokenization_utils_base.py", line 1666, in apply_chat_template
+    rendered_chat, generation_indices = render_jinja_template(
+                                        ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py", line 539, in render_jinja_template
+    rendered_chat = compiled_template.render(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/jinja2/environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "/usr/local/lib/python3.12/site-packages/jinja2/environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "<template>", line 19, in top-level template code
+  File "/usr/local/lib/python3.12/site-packages/jinja2/sandbox.py", line 401, in call
+    return __context.call(__obj, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py", line 447, in raise_exception
+    raise jinja2.exceptions.TemplateError(message)
+jinja2.exceptions.TemplateError: Conversation roles must alternate user/assistant/user/assistant/...
+2026-11-10 16:28:23,996 ERROR terminal_rl.proxy.server: session gemma3_real-00: cannot build prompt
+Traceback (most recent call last):
+  File "/app/terminal_rl/terminal_rl/proxy/server.py", line 93, in chat_completions
+    input_ids = session.prompt_ids(messages, body.get("tools"))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 108, in prompt_ids
+    self._extend(self.renderer.message(message), 0)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 47, in message
+    ids = self._apply([_PROBE, message])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 33, in _apply
+    self.tokenizer.apply_chat_template(
+  File "/usr/local/lib/python3.12/site-packages/transformers/tokenization_utils_base.py", line 1666, in apply_chat_template
+    rendered_chat, generation_indices = render_jinja_template(
+                                        ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py", line 539, in render_jinja_template
+    rendered_chat = compiled_template.render(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/jinja2/environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "/usr/local/lib/python3.12/site-packages/jinja2/environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "<template>", line 19, in top-level template code
+  File "/usr/local/lib/python3.12/site-packages/jinja2/sandbox.py", line 401, in call
+    return __context.call(__obj, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py", line 447, in raise_exception
+    raise jinja2.exceptions.TemplateError(message)
+jinja2.exceptions.TemplateError: Conversation roles must alternate user/assistant/user/assistant/...
+2026-11-10 16:28:27,853 ERROR terminal_rl.proxy.server: session gemma3_real-01: cannot build prompt
+Traceback (most recent call last):
+  File "/app/terminal_rl/terminal_rl/proxy/server.py", line 93, in chat_completions
+    input_ids = session.prompt_ids(messages, body.get("tools"))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 108, in prompt_ids
+    self._extend(self.renderer.message(message), 0)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 47, in message
+    ids = self._apply([_PROBE, message])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 33, in _apply
+    self.tokenizer.apply_chat_template(
+  File "/usr/local/lib/python3.12/site-packages/transformers/tokenization_utils_base.py", line 1666, in apply_chat_template
+    rendered_chat, generation_indices = render_jinja_template(
+                                        ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py", line 539, in render_jinja_template
+    rendered_chat = compiled_template.render(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/jinja2/environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "/usr/local/lib/python3.12/site-packages/jinja2/environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "<template>", line 19, in top-level template code
+  File "/usr/local/lib/python3.12/site-packages/jinja2/sandbox.py", line 401, in call
+    return __context.call(__obj, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py", line 447, in raise_exception
+    raise jinja2.exceptions.TemplateError(message)
+jinja2.exceptions.TemplateError: Conversation roles must alternate user/assistant/user/assistant/...
+2026-11-10 16:28:28,013 ERROR terminal_rl.proxy.server: session gemma3_real-00: cannot build prompt
+Traceback (most recent call last):
+  File "/app/terminal_rl/terminal_rl/proxy/server.py", line 93, in chat_completions
+    input_ids = session.prompt_ids(messages, body.get("tools"))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 108, in prompt_ids
+    self._extend(self.renderer.message(message), 0)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 47, in message
+    ids = self._apply([_PROBE, message])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/terminal_rl/terminal_rl/proxy/session.py", line 33, in _apply
+    self.tokenizer.apply_chat_template(
+  File "/usr/local/lib/python3.12/site-packages/transformers/tokenization_utils_base.py", line 1666, in apply_chat_template
+    rendered_chat, generation_indices = render_jinja_template(
+                                        ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py", line 539, in render_jinja_template
+    rendered_chat = compiled_template.render(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/jinja2/environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "/usr/local/lib/python3.12/site-packages/jinja2/environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "<template>", line 19, in top-level template code
+  File "/usr/local/lib/python3.12/site-packages/jinja2/sandbox.py", line 401, in call
+    return __context.call(__obj, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py", line 447, in raise_exception
+    raise jinja2.exceptions.TemplateError(message)
+jinja2.exceptions.TemplateError: Conversation roles must alternate user/assistant/user/assistant/...
+
+Session terminated, killing shell... ...killed.

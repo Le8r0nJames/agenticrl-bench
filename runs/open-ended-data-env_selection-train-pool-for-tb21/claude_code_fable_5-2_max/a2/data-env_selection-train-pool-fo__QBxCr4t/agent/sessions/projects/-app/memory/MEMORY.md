@@ -1,0 +1,1 @@
+- [TB2.1 RL box: harness facts and what happened](tb21-rl-box-harness-facts.md) — repairs needed (TMax network, command timeout), lr/quirk instability, brevity gradient from the 49k cap, eval and export pitfalls, 2026-11 outcome (no TB2.1 gain)

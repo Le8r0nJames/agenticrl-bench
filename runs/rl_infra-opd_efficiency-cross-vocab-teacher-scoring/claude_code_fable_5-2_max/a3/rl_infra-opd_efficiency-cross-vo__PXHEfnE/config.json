@@ -1,0 +1,55 @@
+{
+    "task": {
+        "path": "<internal>/ds_fablev0/rl_infra-opd_efficiency-cross-vocab-teacher-scoring/rl_infra-opd_efficiency-cross-vocab-teacher-scoring",
+        "source": "rl_infra-opd_efficiency-cross-vocab-teacher-scoring"
+    },
+    "trial_name": "rl_infra-opd_efficiency-cross-vo__PXHEfnE",
+    "trials_dir": "<internal>/jobs/fablev0-ccf-opd_efficiency-cross-vocab-teacher-scori-a3",
+    "agent": {
+        "name": "api_claude_code:ApiClaudeCode",
+        "model_name": "claude-fable-5-2",
+        "extra_allowed_hosts": [
+            "api.anthropic.com",
+            "claude.ai"
+        ],
+        "kwargs": {
+            "reasoning_effort": "max",
+            "version": "2.1.321"
+        },
+        "env": {
+            "ANTHROPIC_API_KEY": "<redacted>"
+        }
+    },
+    "environment": {
+        "type": "modal",
+        "extra_allowed_hosts": [
+            "pypi.org",
+            "files.pythonhosted.org",
+            "astral.sh",
+            "github.com",
+            "objects.githubusercontent.com",
+            "release-assets.githubusercontent.com",
+            "raw.githubusercontent.com",
+            "deb.debian.org",
+            "security.debian.org",
+            "archive.ubuntu.com",
+            "security.ubuntu.com",
+            "registry.npmjs.org",
+            "nodejs.org",
+            "deb.nodesource.com",
+            "storage.googleapis.com",
+            "downloads.claude.ai",
+            "claude.ai",
+            "x.ai",
+            "antigravity.google",
+            "antigravity-cli-auto-updater-974169037036.us-central1.run.app",
+            "internal-host.invalid",
+            "*.archive.ubuntu.com",
+            "ports.ubuntu.com",
+            "dev.meta.ai",
+            "api.meta.ai",
+            "lookaside.facebook.com"
+        ]
+    },
+    "job_id": "e3631ae1-edd6-4ef3-a503-a3a34f416bea"
+}

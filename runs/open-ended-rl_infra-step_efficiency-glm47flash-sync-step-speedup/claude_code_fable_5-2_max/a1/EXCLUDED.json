@@ -1,0 +1,59 @@
+{
+ "source": "release rollouts-fable52-raw, asset fableoe__rl_infra-step_efficiency-glm47flash-sync-step-speedup__ccf__a1.tar.zst, jobs/fableoe-ccf-step_efficiency-glm47flash-sync-step-spe-a1",
+ "note": "files left out of git (size/binary/account); full copies are in the release asset",
+ "gzipped_text_files": [
+  "rl_infra-step_efficiency-glm47fl__4ZXcomh/agent/claude-code.txt",
+  "rl_infra-step_efficiency-glm47fl__4ZXcomh/agent/sessions/projects/-app/7fe3ad58-11d3-4ff6-ac9d-a932d95ca28b.jsonl",
+  "rl_infra-step_efficiency-glm47fl__4ZXcomh/agent/sessions/projects/-app/7fe3ad58-11d3-4ff6-ac9d-a932d95ca28b/subagents/agent-a16c76a6eb421b323.jsonl",
+  "rl_infra-step_efficiency-glm47fl__4ZXcomh/agent/sessions/projects/-app/7fe3ad58-11d3-4ff6-ac9d-a932d95ca28b/subagents/agent-a951390afc0d06475.jsonl",
+  "rl_infra-step_efficiency-glm47fl__4ZXcomh/agent/sessions/projects/-app/7fe3ad58-11d3-4ff6-ac9d-a932d95ca28b/subagents/agent-aaeb6b07778b0a18a.jsonl",
+  "rl_infra-step_efficiency-glm47fl__4ZXcomh/agent/trajectory.json"
+ ],
+ "excluded": [
+  {
+   "path": "rl_infra-step_efficiency-glm47fl__4ZXcomh/agent/sessions/.claude.json",
+   "bytes": 850,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "rl_infra-step_efficiency-glm47fl__4ZXcomh/agent/sessions/.last-cleanup",
+   "bytes": 24,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "rl_infra-step_efficiency-glm47fl__4ZXcomh/agent/sessions/backups/",
+   "bytes": 84,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "rl_infra-step_efficiency-glm47fl__4ZXcomh/agent/sessions/plugins/",
+   "bytes": 92,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "rl_infra-step_efficiency-glm47fl__4ZXcomh/agent/sessions/policy-limits.json",
+   "bytes": 914,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "rl_infra-step_efficiency-glm47fl__4ZXcomh/agent/sessions/policy-limits.json.signature.json",
+   "bytes": 2999,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "rl_infra-step_efficiency-glm47fl__4ZXcomh/agent/sessions/policy-limits.json.stamp.json",
+   "bytes": 223,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "rl_infra-step_efficiency-glm47fl__4ZXcomh/agent/sessions/remote-settings.json",
+   "bytes": 2,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "rl_infra-step_efficiency-glm47fl__4ZXcomh/agent/sessions/remote-settings.json.synced-at",
+   "bytes": 13,
+   "reason": "agent account/session data"
+  }
+ ]
+}

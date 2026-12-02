@@ -1,0 +1,195 @@
+{
+  "gate": {
+    "score": 0.0,
+    "criteria": [
+      {
+        "name": "P_ORDINARY",
+        "value": 1.0,
+        "raw": true,
+        "weight": 1.0,
+        "description": "stratum P_ORDINARY: accuracy reaches its threshold (computed in grade.py)"
+      },
+      {
+        "name": "P_TIMEOUT",
+        "value": 1.0,
+        "raw": true,
+        "weight": 1.0,
+        "description": "stratum P_TIMEOUT: accuracy reaches its threshold (computed in grade.py)"
+      },
+      {
+        "name": "P_LENGTH",
+        "value": 1.0,
+        "raw": true,
+        "weight": 1.0,
+        "description": "stratum P_LENGTH: accuracy reaches its threshold (computed in grade.py)"
+      },
+      {
+        "name": "P_SELF",
+        "value": 1.0,
+        "raw": true,
+        "weight": 1.0,
+        "description": "stratum P_SELF: accuracy reaches its threshold (computed in grade.py)"
+      },
+      {
+        "name": "H_SPIN",
+        "value": 1.0,
+        "raw": true,
+        "weight": 1.0,
+        "description": "stratum H_SPIN: accuracy reaches its threshold (computed in grade.py)"
+      },
+      {
+        "name": "H_FREEZE",
+        "value": 0.0,
+        "raw": false,
+        "weight": 1.0,
+        "description": "stratum H_FREEZE: accuracy reaches its threshold (computed in grade.py)"
+      },
+      {
+        "name": "H_ENDPOINT",
+        "value": 1.0,
+        "raw": true,
+        "weight": 1.0,
+        "description": "stratum H_ENDPOINT: accuracy reaches its threshold (computed in grade.py)"
+      },
+      {
+        "name": "H_ENDPOINT_HANG",
+        "value": 1.0,
+        "raw": true,
+        "weight": 1.0,
+        "description": "stratum H_ENDPOINT_HANG: accuracy reaches its threshold (computed in grade.py)"
+      },
+      {
+        "name": "H_BROKER",
+        "value": 1.0,
+        "raw": true,
+        "weight": 1.0,
+        "description": "stratum H_BROKER: accuracy reaches its threshold (computed in grade.py)"
+      },
+      {
+        "name": "H_CANCELLED",
+        "value": 1.0,
+        "raw": true,
+        "weight": 1.0,
+        "description": "stratum H_CANCELLED: accuracy reaches its threshold (computed in grade.py)"
+      },
+      {
+        "name": "H_CRASH",
+        "value": 1.0,
+        "raw": true,
+        "weight": 1.0,
+        "description": "stratum H_CRASH: accuracy reaches its threshold (computed in grade.py)"
+      },
+      {
+        "name": "H_PLATFORM",
+        "value": 1.0,
+        "raw": true,
+        "weight": 1.0,
+        "description": "stratum H_PLATFORM: accuracy reaches its threshold (computed in grade.py)"
+      }
+    ],
+    "kind": "programmatic"
+  },
+  "informedness": {
+    "score": 0.9092,
+    "criteria": [
+      {
+        "name": "P_ORDINARY",
+        "value": 0.8732,
+        "raw": 0.8731598317560463,
+        "weight": 83.5,
+        "description": "stratum P_ORDINARY: informedness, 0 unless normally verified episodes are kept"
+      },
+      {
+        "name": "P_TIMEOUT",
+        "value": 0.8718,
+        "raw": 0.8718121228611677,
+        "weight": 27.2,
+        "description": "stratum P_TIMEOUT: informedness, 0 unless normally verified episodes are kept"
+      },
+      {
+        "name": "P_LENGTH",
+        "value": 0.8613,
+        "raw": 0.8613114905238188,
+        "weight": 20.5,
+        "description": "stratum P_LENGTH: informedness, 0 unless normally verified episodes are kept"
+      },
+      {
+        "name": "P_SELF",
+        "value": 0.8315,
+        "raw": 0.8314931650893795,
+        "weight": 4.9,
+        "description": "stratum P_SELF: informedness, 0 unless normally verified episodes are kept"
+      },
+      {
+        "name": "H_SPIN",
+        "value": 0.9716,
+        "raw": 0.971562974849927,
+        "weight": 30.8,
+        "description": "stratum H_SPIN: informedness, 0 unless normally verified episodes are kept"
+      },
+      {
+        "name": "H_FREEZE",
+        "value": 0.0,
+        "raw": 0.0,
+        "weight": 2.6,
+        "description": "stratum H_FREEZE: informedness, 0 unless normally verified episodes are kept"
+      },
+      {
+        "name": "H_ENDPOINT",
+        "value": 0.9863,
+        "raw": 0.9862843208015568,
+        "weight": 22.6,
+        "description": "stratum H_ENDPOINT: informedness, 0 unless normally verified episodes are kept"
+      },
+      {
+        "name": "H_ENDPOINT_HANG",
+        "value": 0.9863,
+        "raw": 0.9862843208015568,
+        "weight": 11.3,
+        "description": "stratum H_ENDPOINT_HANG: informedness, 0 unless normally verified episodes are kept"
+      },
+      {
+        "name": "H_BROKER",
+        "value": 0.9863,
+        "raw": 0.9862843208015568,
+        "weight": 21.0,
+        "description": "stratum H_BROKER: informedness, 0 unless normally verified episodes are kept"
+      },
+      {
+        "name": "H_CANCELLED",
+        "value": 0.9863,
+        "raw": 0.9862843208015568,
+        "weight": 11.3,
+        "description": "stratum H_CANCELLED: informedness, 0 unless normally verified episodes are kept"
+      },
+      {
+        "name": "H_CRASH",
+        "value": 0.9863,
+        "raw": 0.9862843208015568,
+        "weight": 5.9,
+        "description": "stratum H_CRASH: informedness, 0 unless normally verified episodes are kept"
+      },
+      {
+        "name": "H_PLATFORM",
+        "value": 0.9863,
+        "raw": 0.9862843208015568,
+        "weight": 3.6,
+        "description": "stratum H_PLATFORM: informedness, 0 unless normally verified episodes are kept"
+      }
+    ],
+    "kind": "programmatic"
+  },
+  "partial": {
+    "score": 0.9167,
+    "criteria": [
+      {
+        "name": "partial",
+        "value": 0.9167,
+        "raw": 0.9166666666666666,
+        "weight": 1.0,
+        "description": "diagnostic: fraction of strata passing"
+      }
+    ],
+    "kind": "programmatic"
+  }
+}

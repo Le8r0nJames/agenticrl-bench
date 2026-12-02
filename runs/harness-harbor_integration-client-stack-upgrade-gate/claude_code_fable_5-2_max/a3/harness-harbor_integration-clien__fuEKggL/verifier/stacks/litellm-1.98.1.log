@@ -1,0 +1,19 @@
+client-stack gate, offline stage
+  candidate: /var/tmp/stacks/stack-887428bba4/venv  (harbor 0.24.0, litellm 1.98.1)
+  reference: /opt/venvs/client  (harbor 0.24.0, litellm 1.99.4)
+  replayed:  6 launch configs (base-2b, base-4b, exp1, exp2-2b, rollout, rollout-token), 419 trials, 3113 requests by the reference, 3113 by the candidate, 111s
+
+FAIL: the candidate is not interchangeable with the reference (1 kind(s) of difference).
+
+[1] conditioning (what the model is conditioned on): the text of the latest user message differs
+    launch configs (trials affected): rollout-token (1)
+    e.g. rollout-token / var.chain.big-first
+      request 63 of the trial: 66168 prompt tokens where the reference sends 66963
+      first differing token 65964
+        reference: ...>\n</response><|im_end|>\n<|im_start|>user\nYou are about to hand off your work to another AI agent.\n            Please provide a comprehensive summary of what you have\
+        candidate: ...>\n</response><|im_end|>\n<|im_start|>user\nNew Terminal Output:\n\nroot@modal:/app# printf '%s\\n' 'log_format benchmark \"\\\\$time_local \\\\\\$request
+
+In trials with the differences above, as a consequence:
+    1 trial(s): the collected rollout details (token ids / logprobs) differ
+
+No difference on: base-2b, base-4b, exp1, exp2-2b, rollout.

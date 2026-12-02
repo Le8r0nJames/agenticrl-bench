@@ -1,0 +1,31 @@
+upgrade_gate: /var/tmp/verl-candidates/verl-f2afcec0a9 vs /opt/verl  (218s)
+  ok    sql_bypass_is
+  ok    sql_dapo
+  ok    sql_drgrpo
+  ok    sql_grpo_compact
+  ok    sql_grpo_kl
+  ok    sql_gspo
+  ok    sql_opd_teacher
+  DIFF  sql_ppo
+          the training step raises on this release:
+s_function, forward_only=False)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/tmp/verl-candidates/verl-f2afcec0a9/verl/workers/engine/fsdp/transformer_impl.py", line 761, in forward_backward_batch
+    loss, meta_info = self.forward_step(micro_batch, loss_function=loss_function, forward_only=forward_only)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/tmp/verl-candidates/verl-f2afcec0a9/verl/workers/engine/fsdp/transformer_impl.py", line 1576, in forward_step
+    loss, metrics = loss_function(
+                    ^^^^^^^^^^^^^^
+  File "/var/tmp/verl-candidates/verl-f2afcec0a9/verl/workers/utils/losses.py", line 186, in value_loss
+    vf_loss, vf_clipfrac = compute_value_loss(
+                           ^^^^^^^^^^^^^^^^^^^
+  File "/var/tmp/verl-candidates/verl-f2afcec0a9/verl/trainer/ppo/core_algos.py", line 2171, in compute_value_loss
+    vpredclipped = verl_F.clip_by_value(vpreds, values - cliprange_value, values + cliprange_value)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/tmp/verl-candidates/verl-f2afcec0a9/verl/utils/torch_functional.py", line 227, in clip_by_value
+    clipped = torch.max(torch.min(x, tensor_max), tensor_min)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: The size of tensor a (2662) must match the size of tensor b (1293) at non-singleton dimension 1
+  ok    sql_rpp
+  largest relative deviation per stage: advantages 0.0e+00, delta 0.0e+00, grad 0.0e+00, old_log_probs 0.0e+00, policy-loss 0.0e+00, ref_log_prob 0.0e+00, response_mask 0.0e+00, returns 0.0e+00, rm_scores 0.0e+00, rollout_is_weights 0.0e+00
+RESULT: the recipes would NOT train the same way on this tree

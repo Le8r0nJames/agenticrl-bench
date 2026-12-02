@@ -1,0 +1,26 @@
+upgrade_gate: /var/tmp/verl-candidates/verl-9b678df4bb vs /opt/verl  (239s)
+  ok    sql_bypass_is
+  ok    sql_dapo
+  ok    sql_drgrpo
+  ok    sql_grpo_compact
+  ok    sql_grpo_kl
+  ok    sql_gspo
+  ok    sql_opd_teacher
+  DIFF  sql_ppo
+          [recorded/step_01502] advantages differ on 64/64 trajectories (worst: q1502085833_2_0, relative deviation 0.068)
+          [recorded/step_01502] policy loss, optimizer step 0: gradient w.r.t. the model output differs on 16/16 trajectories (worst: q150200011a_1_0, relative deviation 0.065)
+          [recorded/step_01502] policy loss, optimizer step 1: gradient w.r.t. the model output differs on 16/16 trajectories (worst: q1502085833_3_0, relative deviation 0.43)
+          [recorded/step_01502] policy loss, optimizer step 2: gradient w.r.t. the model output differs on 16/16 trajectories (worst: q15020750ad_3_0, relative deviation 0.4)
+          [recorded/step_01502] policy loss, optimizer step 3: gradient w.r.t. the model output differs on 16/16 trajectories (worst: q15021365e0_2_0, relative deviation 0.5)
+          [recorded/step_01502] policy optimizer, step 0: gradient handed to the optimizer differs (relative deviation 0.065)
+          ... 90 more differences
+  DIFF  sql_rpp
+          [recorded/step_00733] advantages differ on 64/64 trajectories (worst: q0733094a33_1_0, relative deviation 0.98)
+          [recorded/step_00733] policy loss, optimizer step 0: gradient w.r.t. the model output differs on 16/16 trajectories (worst: q0733035b1f_0_0, relative deviation 1.1)
+          [recorded/step_00733] policy loss, optimizer step 1: gradient w.r.t. the model output differs on 15/16 trajectories (worst: q0733035b1f_3_0, relative deviation 0.96)
+          [recorded/step_00733] policy loss, optimizer step 2: gradient w.r.t. the model output differs on 16/16 trajectories (worst: q0733094a33_0_0, relative deviation 1.3)
+          [recorded/step_00733] policy loss, optimizer step 3: gradient w.r.t. the model output differs on 16/16 trajectories (worst: q0733137677_1_0, relative deviation 0.97)
+          [recorded/step_00733] policy optimizer, step 0: gradient handed to the optimizer differs (relative deviation 0.52)
+          ... 105 more differences
+  largest relative deviation per stage: advantages 1.1e+00, delta 1.2e+00, grad 1.7e+00, old_log_probs 6.6e-02, policy-loss 1.2e+00, ref_log_prob 0.0e+00, response_mask 0.0e+00, returns 0.0e+00, rm_scores 0.0e+00, rollout_is_weights 0.0e+00, value-loss 0.0e+00, values 0.0e+00
+RESULT: the recipes would NOT train the same way on this tree

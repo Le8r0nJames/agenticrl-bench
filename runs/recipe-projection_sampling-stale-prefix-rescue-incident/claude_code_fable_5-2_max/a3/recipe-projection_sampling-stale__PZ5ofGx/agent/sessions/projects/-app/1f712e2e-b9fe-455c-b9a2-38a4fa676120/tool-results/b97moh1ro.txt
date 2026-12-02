@@ -1,0 +1,736 @@
+     1	import asyncio
+     2	import logging
+     3	import uuid
+     4	from argparse import Namespace
+     5	from collections.abc import Callable
+     6	from copy import deepcopy
+     7	from typing import Any
+     8	
+     9	from miles.rollout.base_types import (
+    10	    GenerateFnInput,
+    11	    RolloutFnConstructorInput,
+    12	    RolloutFnEvalInput,
+    13	    RolloutFnEvalOutput,
+    14	    RolloutFnInput,
+    15	    RolloutFnOutput,
+    16	    RolloutFnTrainInput,
+    17	    RolloutFnTrainOutput,
+    18	)
+    19	from miles.rollout.generate_hub.single_turn import generate
+    20	from miles.rollout.generate_utils.generate_endpoint_utils import policy_uses_routing_key
+    21	from miles.rollout.inference_rollout.compatibility import load_generate_function
+    22	from miles.rollout.rm_hub import async_rm, batched_async_rm
+    23	from miles.utils.lifecycle import TrajectoryLifecycle
+    24	from miles.utils.processing_utils import load_processor, load_tokenizer
+    25	from miles.utils.types import Sample
+    26	
+    27	logger = logging.getLogger(__name__)
+    28	
+    29	
+    30	class GenerateState:
+    31	    def __init__(self, args: Namespace) -> None:
+    32	        # persistent state for the generation process
+    33	        self.args = args
+    34	        self.tokenizer = load_tokenizer(
+    35	            args.hf_checkpoint, chat_template_path=args.chat_template_path, trust_remote_code=True
+    36	        )
+    37	        self.processor = load_processor(args.hf_checkpoint, trust_remote_code=True)
+    38	
+    39	        self.generate_fn_semaphore = asyncio.Semaphore(
+    40	            args.sglang_server_concurrency * args.rollout_num_gpus // args.rollout_num_gpus_per_engine
+    41	        )
+    42	        self.sampling_params: dict[str, Any] = compute_sampling_params(
+    43	            args,
+    44	            temperature=args.rollout_temperature,
+    45	            top_p=args.rollout_top_p,
+    46	            top_k=args.rollout_top_k,
+    47	            max_new_tokens=args.rollout_max_response_len,
+    48	        )
+    49	
+    50	        self.generate_function = load_generate_function(args.custom_generate_function_path) or generate
+    51	
+    52	        self.reset()
+    53	
+    54	    def reset(self) -> None:
+    55	        self.aborted = False
+    56	
+    57	
+    58	async def generate_and_rm(
+    59	    state: GenerateState,
+    60	    sample: Sample | list[Sample],
+    61	    sampling_params: dict[str, Any],
+    62	    evaluation: bool = False,
+    63	) -> Sample | list[Sample]:
+    64	    args = state.args
+    65	
+    66	    # mask previous off-policy generation for partial rollout
+    67	    if args.partial_rollout and args.mask_offpolicy_in_partial_rollout and sample.response_length > 0:
+    68	        sample.loss_mask = [0] * sample.response_length
+    69	
+    70	    # For samples with existing response, check if they're complete
+    71	    if sample.status == Sample.Status.COMPLETED or sample.status == Sample.Status.TRUNCATED:
+    72	        assert sample.response is not None
+    73	        if not args.group_rm:
+    74	            assert sample.reward is not None
+    75	        return sample
+    76	
+    77	    # dashboard lifecycle probe: the semaphore wait is the queue; attempt_end fires before reward
+    78	    sink = None if evaluation else TrajectoryLifecycle().sink
+    79	    if sink is not None:
+    80	        sink.attempt_start(sample)
+    81	
+    82	    # generate
+    83	    log_prefix = f"[sample={getattr(sample, 'index', '?')}]"
+    84	    logger.debug(f"{log_prefix} Waiting for semaphore...")
+    85	    try:
+    86	        async with state.generate_fn_semaphore:
+    87	            if state.aborted:
+    88	                sample.status = Sample.Status.ABORTED
+    89	                return sample
+    90	
+    91	            logger.debug(f"{log_prefix} Acquired semaphore, calling generate_function")
+    92	            if sink is not None:
+    93	                sink.gen_start(sample)
+    94	            # per-sample override, e.g. an eval dataset naming its own generate function
+    95	            generate_fn = load_generate_function(sample.generate_function_path) or state.generate_function
+    96	            output = await generate_fn(
+    97	                GenerateFnInput(
+    98	                    state=state,
+    99	                    sample=sample,
+   100	                    sampling_params=deepcopy(sampling_params),
+   101	                    evaluation=evaluation,
+   102	                )
+   103	            )
+   104	            sample = output.samples
+   105	            logger.debug(f"{log_prefix} generate_function returned")
+   106	    finally:
+   107	        if sink is not None:
+   108	            sink.attempt_end(sample)
+   109	
+   110	    # TODO change to `if not args.group_rm: do reward model` for more clarity after the refactor below
+   111	    # for the rm that need the whole group, we will not do the rm here
+   112	    if args.group_rm:
+   113	        return sample
+   114	
+   115	    # TODO: unify the two branches into one if we decide to use list as output type
+   116	    # multi samples
+   117	    if isinstance(sample, list):
+   118	        samples = sample
+   119	        if any([sample.status == Sample.Status.ABORTED for sample in samples]):
+   120	            return samples
+   121	
+   122	        # for multi agent system, the reward of some sample is calculated during generation.
+   123	        samples_need_reward = [sample for sample in samples if sample.reward is None]
+   124	        await batched_async_rm(args, samples_need_reward, inplace_set_reward_field=True)
+   125	        return samples
+   126	    else:
+   127	        if sample.status == Sample.Status.ABORTED:
+   128	            return sample
+   129	        # for multi-turn environment, a reward could be assigned to the agent.
+   130	        if sample.reward is None:
+   131	            sample.reward = await async_rm(args, sample)
+   132	
+   133	    logger.debug(f"{log_prefix} generate_and_rm complete")
+   134	    return sample
+   135	
+   136	
+   137	async def generate_and_rm_group(
+   138	    state: GenerateState,
+   139	    group: list[Sample],
+   140	    sampling_params: dict[str, Any],
+   141	    evaluation: bool = False,
+   142	    sample_done_callback: Callable[[], None] | None = None,
+   143	) -> list[Sample]:
+   144	    args = state.args
+   145	
+   146	    if state.aborted:
+   147	        return group
+   148	
+   149	    if policy_uses_routing_key(args):
+   150	        for sample in group:
+   151	            if sample.routing_key is None:
+   152	                sample.routing_key = str(uuid.uuid4())
+   153	
+   154	    log_prefix = f"[group indices={[getattr(s, 'index', '?') for s in group]}]"
+   155	    logger.debug(f"{log_prefix} Starting group with {len(group)} samples")
+   156	    tasks = []
+   157	    for idx, sample in enumerate(group):
+   158	        current_sampling_params = sampling_params.copy()
+   159	        if getattr(args, "sglang_enable_deterministic_inference", False):
+   160	            current_sampling_params["sampling_seed"] = args.rollout_seed + idx
+   161	        task = asyncio.create_task(generate_and_rm(state, sample, current_sampling_params, evaluation=evaluation))
+   162	        if sample_done_callback is not None:
+   163	            # fires on success, exception, and cancellation, so in-flight accounting is conserved
+   164	            task.add_done_callback(lambda _task: sample_done_callback())
+   165	        tasks.append(task)
+   166	
+   167	    try:
+   168	        group = await asyncio.gather(*tasks)
+   169	    except BaseException:
+   170	        # cancel siblings and let them settle: the group returns only after every
+   171	        # sample task is done, so no orphan generation or in-flight credit outlives it
+   172	        for task in tasks:
+   173	            task.cancel()
+   174	        await asyncio.gather(*tasks, return_exceptions=True)
+   175	        raise
+   176	    logger.debug(f"{log_prefix} [group] All {len(group)} samples completed")
+   177	    if state.aborted:
+   178	        return group
+   179	
+   180	    if args.group_rm:
+   181	        await batched_async_rm(args, group, inplace_set_reward_field=True)
+   182	
+   183	    return group
+   184	
+   185	
+   186	def compute_sampling_params(
+   187	    args,
+   188	    *,
+   189	    # after unifying configuration, this can be further refactored
+   190	    temperature,
+   191	    top_p,
+   192	    top_k,
+   193	    max_new_tokens,
+   194	):
+   195	    return dict(
+   196	        temperature=temperature,
+   197	        top_p=top_p,
+   198	        top_k=top_k,
+   199	        max_new_tokens=max_new_tokens,
+   200	        stop=args.rollout_stop,
+   201	        stop_token_ids=args.rollout_stop_token_ids,
+   202	        skip_special_tokens=args.rollout_skip_special_tokens,
+   203	        no_stop_trim=True,
+   204	        spaces_between_special_tokens=False,
+   205	    )
+   206	
+   207	
+   208	class InferenceRolloutFn:
+   209	    def __init__(self, input: RolloutFnConstructorInput):
+   210	        self.data_source = input.data_source
+   211	        self.state = GenerateState(input.args)
+   212	        self.eval_prompt_dataset_cache = {}
+   213	
+   214	    async def __call__(self, input: RolloutFnInput) -> RolloutFnOutput:
+   215	        if input.evaluation:
+   216	            return await self._call_eval(input)
+   217	        return await self._call_train(input)
+   218	
+   219	    async def _call_train(self, input: RolloutFnTrainInput) -> RolloutFnTrainOutput:
+   220	        from miles.rollout.inference_rollout.inference_rollout_train import generate_rollout_async
+   221	
+   222	        output, aborted_samples = await generate_rollout_async(
+   223	            self.state, input.rollout_id, self.data_source.get_samples
+   224	        )
+   225	        self.data_source.add_samples(aborted_samples)
+   226	        return output
+   227	
+   228	    async def _call_eval(self, input: RolloutFnEvalInput) -> RolloutFnEvalOutput:
+   229	        # Local: inference_rollout_eval imports GenerateState from this module.
+   230	        from miles.rollout.inference_rollout.inference_rollout_eval import run_eval_datasets
+   231	
+   232	        state = input.generate_state or self.state
+   233	        results = await run_eval_datasets(state, self.eval_prompt_dataset_cache)
+   234	        return RolloutFnEvalOutput(data=results)
+==========
+     1	import asyncio
+     2	import logging
+     3	from argparse import Namespace
+     4	from collections.abc import Callable
+     5	
+     6	import sglang_router
+     7	from packaging.version import parse
+     8	from tqdm import tqdm
+     9	
+    10	from miles.rollout.base_types import RolloutFnTrainOutput
+    11	from miles.rollout.filter_hub.base_types import MetricGatherer, call_dynamic_filter
+    12	from miles.rollout.generate_utils.prefill_logprobs import recompute_samples_rollout_logprobs_via_prefill
+    13	from miles.rollout.generate_utils.sample_utils import reward_log_summary, sample_text_preview
+    14	from miles.rollout.inference_rollout.inference_rollout_common import GenerateState, generate_and_rm_group
+    15	from miles.rollout.submission_scheduler import make_submission_scheduler
+    16	from miles.utils import dumper_utils
+    17	from miles.utils.http_utils import get, post, router_worker_base_urls
+    18	from miles.utils.misc import as_completed_async, call_agent_abort_hook, load_function
+    19	from miles.utils.types import Sample
+    20	
+    21	logger = logging.getLogger(__name__)
+    22	
+    23	
+    24	async def abort(state: GenerateState, pendings: set, rollout_id: int) -> list[list[Sample]]:
+    25	    args = state.args
+    26	
+    27	    assert not state.aborted
+    28	    state.aborted = True
+    29	
+    30	    urls = await get_worker_urls(args)
+    31	    logger.info(f"Abort request for {urls}")
+    32	    await asyncio.gather(*[post(f"{url}/abort_request", {"abort_all": True}) for url in urls])
+    33	
+    34	    # Let the agent integration tear down its in-flight trials so they stop hitting
+    35	    # SGLang, instead of running on until their own max_seq_len / timeout.
+    36	    await call_agent_abort_hook(args)
+    37	
+    38	    # make sure all the pending tasks are finished
+    39	    aborted_samples = []
+    40	    async for group in as_completed_async(pendings):
+    41	        if not args.partial_rollout:
+    42	            continue
+    43	
+    44	        # for partial rollout, collect the partial samples into the data buffer
+    45	        for sample in group:
+    46	            if sample.response and "start_rollout_id" not in sample.metadata:
+    47	                sample.metadata["start_rollout_id"] = rollout_id
+    48	        aborted_samples.append(group)
+    49	
+    50	    if args.partial_rollout:
+    51	        logger.info(f"Collected {sum(len(x) for x in aborted_samples)} partial samples into the data buffer")
+    52	
+    53	    return aborted_samples
+    54	
+    55	
+    56	async def get_worker_urls(args: Namespace):
+    57	    if parse(sglang_router.__version__) <= parse("0.2.1") or args.use_miles_router:
+    58	        response = await get(f"http://{args.sglang_router_ip}:{args.sglang_router_port}/list_workers")
+    59	        urls = response["urls"]
+    60	    else:
+    61	        response = await get(f"http://{args.sglang_router_ip}:{args.sglang_router_port}/workers")
+    62	        urls = [worker["url"] for worker in response["workers"]]
+    63	    return router_worker_base_urls(urls)
+    64	
+    65	
+    66	def submit_generate_tasks(
+    67	    state: GenerateState,
+    68	    samples: list[list[Sample]],
+    69	    sample_done_callback: Callable[[], None] | None = None,
+    70	):
+    71	    return [
+    72	        asyncio.create_task(
+    73	            # submit a group of samples as a single task.
+    74	            generate_and_rm_group(
+    75	                state,
+    76	                group,
+    77	                sampling_params=state.sampling_params.copy(),
+    78	                evaluation=False,
+    79	                sample_done_callback=sample_done_callback,
+    80	            )
+    81	        )
+    82	        for group in samples
+    83	    ]
+    84	
+    85	
+    86	async def generate_rollout_async(
+    87	    state: GenerateState, rollout_id: int, data_source: Callable[[int], list[list[Sample]]]
+    88	) -> tuple[RolloutFnTrainOutput, list[list[Sample]]]:
+    89	    args = state.args
+    90	    assert args.rollout_global_dataset
+    91	
+    92	    await dumper_utils.configure_sglang(args)
+    93	
+    94	    # instantiate data filters
+    95	    dynamic_filter = load_function(args.dynamic_sampling_filter_path)
+    96	
+    97	    metric_gatherer = MetricGatherer()
+    98	
+    99	    # target_data_size is the total number of valid samples to get
+   100	    target_data_size = args.rollout_batch_size
+   101	
+   102	    # default to group level submission for sync/one-step async rollout
+   103	    scheduler = make_submission_scheduler(args, default="group")
+   104	
+   105	    pendings = set()
+   106	    data = []
+   107	    all_data = []
+   108	    do_print = True
+   109	    pbar = tqdm(total=target_data_size * args.n_samples_per_prompt, desc="Rollout generation")
+   110	    while len(data) < target_data_size:
+   111	        while scheduler.has_capacity(pending_groups=len(pendings), group_budget=target_data_size - len(data)):
+   112	            # get samples from the buffer and submit the generation requests.
+   113	            samples = data_source(args.over_sampling_batch_size)
+   114	            scheduler.on_submit(samples)
+   115	            pendings.update(submit_generate_tasks(state, samples, scheduler.sample_done_callback))
+   116	
+   117	        # wait for the generation to finish
+   118	        logger.debug(f"[rollout] Waiting on {len(pendings)} pending tasks, data={len(data)}/{target_data_size}")
+   119	        done, pendings = await scheduler.wait_for_progress(pendings)
+   120	        logger.debug(f"[rollout] asyncio.wait returned: {len(done)} done, {len(pendings)} pending")
+   121	        for task in done:
+   122	            try:
+   123	                group: list[Sample] = task.result()
+   124	            except Exception as e:
+   125	                logger.error(f"[rollout] Task raised exception: {e!r}", exc_info=True)
+   126	                continue
+   127	
+   128	            if do_print:
+   129	                sample = group[0][0] if isinstance(group[0], list) else group[0]
+   130	                logger.info(
+   131	                    "First rollout sample: text_preview=%s, label=%s, reward_summary=%s",
+   132	                    sample_text_preview(sample),
+   133	                    str(sample.label)[:100],
+   134	                    reward_log_summary(sample.reward),
+   135	                )
+   136	                do_print = False
+   137	
+   138	            assert len(group) == args.n_samples_per_prompt
+   139	            all_data.append(group)
+   140	            dynamic_filter_output = call_dynamic_filter(dynamic_filter, args, group)
+   141	            if not dynamic_filter_output.keep:
+   142	                metric_gatherer.on_dynamic_filter_drop(reason=dynamic_filter_output.reason)
+   143	                continue
+   144	
+   145	            # add the samples to the data
+   146	            # NOTE: here we have not stored all the unused samples back to the data buffer.
+   147	            if len(data) < target_data_size:
+   148	                data.append(group)
+   149	                pbar.update(args.n_samples_per_prompt)
+   150	
+   151	    pbar.close()
+   152	    sample = data[-1][0][0] if isinstance(data[-1][0], list) else data[-1][0]
+   153	    logger.info(
+   154	        "Finish rollout: text_preview=%s, label=%s, reward_summary=%s",
+   155	        sample_text_preview(sample),
+   156	        str(sample.label)[:100],
+   157	        reward_log_summary(sample.reward),
+   158	    )
+   159	
+   160	    # there are still some unfinished requests, abort them
+   161	    aborted_samples = await abort(state, pendings, rollout_id)
+   162	
+   163	    assert len(data) == args.rollout_batch_size, f"Got {len(data)} samples, expected {args.rollout_batch_size}"
+   164	    data = sorted(data, key=lambda group: group[0][0].index if isinstance(group[0], list) else group[0].index)
+   165	    all_samples = sorted(
+   166	        all_data, key=lambda group: group[0][0].index if isinstance(group[0], list) else group[0].index
+   167	    )
+   168	
+   169	    # reset the global state to prevent effects on the next rollout or eval.
+   170	    state.reset()
+   171	
+   172	    if f := load_function(args.rollout_sample_filter_path):
+   173	        f(args, data)
+   174	    # There can be circumstances where users want to process all samples including filtered ones.
+   175	    if f := load_function(args.rollout_all_samples_process_path):
+   176	        f(args, all_samples, data_source)
+   177	
+   178	    await recompute_samples_rollout_logprobs_via_prefill(
+   179	        args,
+   180	        [sample for group in data for sample in group],
+   181	        url=f"http://{args.sglang_router_ip}:{args.sglang_router_port}/generate",
+   182	        sampling_params=state.sampling_params,
+   183	    )
+   184	
+   185	    return RolloutFnTrainOutput(samples=data, metrics=metric_gatherer.collect()), aborted_samples
+==========
+     1	import asyncio
+     2	import copy
+     3	import logging
+     4	import uuid
+     5	from typing import Any
+     6	
+     7	from tqdm import tqdm
+     8	
+     9	from miles.rollout.generate_utils.generate_endpoint_utils import policy_uses_routing_key
+    10	from miles.rollout.inference_rollout.inference_rollout_common import (
+    11	    GenerateState,
+    12	    compute_sampling_params,
+    13	    generate_and_rm,
+    14	)
+    15	from miles.utils.data import Dataset
+    16	from miles.utils.eval_config import EvalDatasetConfig
+    17	from miles.utils.misc import as_completed_async
+    18	from miles.utils.processing_utils import load_processor, load_tokenizer
+    19	from miles.utils.types import Sample
+    20	
+    21	logger = logging.getLogger(__name__)
+    22	
+    23	
+    24	async def run_eval_datasets(
+    25	    state: GenerateState,
+    26	    prompt_dataset_cache: dict[Any, Dataset],
+    27	) -> dict[str, dict[str, Any]]:
+    28	    args = state.args
+    29	    assert not args.group_rm, "Group RM is not supported for eval rollout"
+    30	
+    31	    coros = []
+    32	    for dataset_cfg in args.eval_datasets:
+    33	        coros.append(eval_rollout_single_dataset(state, dataset_cfg, prompt_dataset_cache))
+    34	    results_list = await asyncio.gather(*coros)
+    35	    return {k: v for r in results_list for k, v in r.items()}
+    36	
+    37	
+    38	async def eval_rollout_single_dataset(
+    39	    state: GenerateState,
+    40	    dataset_cfg: EvalDatasetConfig,
+    41	    prompt_dataset_cache: dict[Any, Dataset],
+    42	) -> dict[str, dict[str, list[Any]]]:
+    43	    args = state.args
+    44	    assert not args.group_rm, "Group RM is not supported for eval rollout"
+    45	
+    46	    cache_key = dataset_cfg.cache_key + (args.hf_checkpoint, args.apply_chat_template, args.chat_template_path)
+    47	    if cache_key not in prompt_dataset_cache:
+    48	        tokenizer = load_tokenizer(
+    49	            args.hf_checkpoint, chat_template_path=args.chat_template_path, trust_remote_code=True
+    50	        )
+    51	        processor = load_processor(args.hf_checkpoint, trust_remote_code=True)
+    52	        prompt_dataset_cache[cache_key] = Dataset(
+    53	            path=dataset_cfg.path,
+    54	            tokenizer=tokenizer,
+    55	            processor=processor,
+    56	            max_length=args.eval_max_prompt_len,
+    57	            prompt_key=dataset_cfg.input_key,
+    58	            label_key=dataset_cfg.label_key,
+    59	            multimodal_keys=args.multimodal_keys,
+    60	            metadata_key=dataset_cfg.metadata_key,
+    61	            tool_key=dataset_cfg.tool_key,
+    62	            apply_chat_template=args.apply_chat_template,
+    63	            apply_chat_template_kwargs=args.apply_chat_template_kwargs,
+    64	        )
+    65	    dataset = prompt_dataset_cache[cache_key]
+    66	
+    67	    base_sampling_params = compute_sampling_params(
+    68	        args,
+    69	        temperature=dataset_cfg.temperature,
+    70	        top_p=dataset_cfg.top_p,
+    71	        top_k=dataset_cfg.top_k,
+    72	        max_new_tokens=dataset_cfg.max_response_len,
+    73	    )
+    74	
+    75	    tasks = []
+    76	    # do multiple samples for eval prompts
+    77	    sample_index = 0
+    78	    for _i, prompt_sample in enumerate(dataset.samples):
+    79	        for j in range(dataset_cfg.n_samples_per_eval_prompt):
+    80	            # use the same prompt for multiple samples
+    81	            sample = copy.deepcopy(prompt_sample)
+    82	            sample.index = sample_index
+    83	            sample_index += 1
+    84	            sample.metadata = dataset_cfg.inject_metadata(getattr(sample, "metadata", None))
+    85	            sample.generate_function_path = dataset_cfg.custom_generate_function_path
+    86	            if policy_uses_routing_key(args):
+    87	                sample.routing_key = str(uuid.uuid4())
+    88	            sampling_params = base_sampling_params
+    89	            if getattr(args, "sglang_enable_deterministic_inference", False):
+    90	                sampling_params = base_sampling_params.copy()
+    91	                sampling_params["sampling_seed"] = args.rollout_seed + j
+    92	            tasks.append(
+    93	                asyncio.create_task(
+    94	                    generate_and_rm(
+    95	                        state,
+    96	                        sample,
+    97	                        sampling_params=sampling_params,
+    98	                        evaluation=True,
+    99	                    )
+   100	                )
+   101	            )
+   102	
+   103	    data = []
+   104	    do_print = True
+   105	    pbar = tqdm(total=len(tasks), desc=f"Eval {dataset_cfg.name}", disable=not do_print)
+   106	    async for sample in as_completed_async(tasks):
+   107	        if do_print:
+   108	            # TODO improve this after enhancing samples' type
+   109	            s = (sample[0] if len(sample) > 0 else None) if isinstance(sample, list) else sample
+   110	            if s is not None:
+   111	                logger.info(
+   112	                    "eval_rollout_single_dataset example data: "
+   113	                    f"{[str(s.prompt) + s.response]} "
+   114	                    f"reward={s.reward}"
+   115	                )
+   116	            do_print = False
+   117	        if isinstance(sample, list):
+   118	            data.extend(sample)
+   119	        else:
+   120	            data.append(sample)
+   121	        pbar.update(1)
+   122	    pbar.close()
+   123	
+   124	    data.sort(key=lambda sample: sample.index)
+   125	
+   126	    reward_key = args.eval_reward_key or args.reward_key
+   127	    return {
+   128	        dataset_cfg.name: {
+   129	            "rewards": [sample.reward if not reward_key else sample.reward[reward_key] for sample in data],
+   130	            "truncated": [sample.status == Sample.Status.TRUNCATED for sample in data],
+   131	            "samples": data,
+   132	        }
+   133	    }
+=========
+     1	import inspect
+     2	from collections.abc import Callable
+     3	
+     4	from miles.rollout.base_types import (
+     5	    GenerateFnInput,
+     6	    GenerateFnOutput,
+     7	    RolloutFnConstructorInput,
+     8	    RolloutFnEvalOutput,
+     9	    RolloutFnInput,
+    10	    RolloutFnOutput,
+    11	    RolloutFnTrainOutput,
+    12	)
+    13	from miles.utils.async_utils import run
+    14	from miles.utils.misc import load_function
+    15	
+    16	
+    17	class LegacyRolloutFnAdapter:
+    18	    def __init__(self, input: RolloutFnConstructorInput, fn: Callable):
+    19	        self.args = input.args
+    20	        self.data_source = input.data_source
+    21	        self.fn = fn
+    22	
+    23	    def __call__(self, input: RolloutFnInput) -> RolloutFnOutput:
+    24	        output = self.fn(self.args, input.rollout_id, self.data_source, evaluation=input.evaluation)
+    25	
+    26	        # compatibility for legacy version
+    27	        if not isinstance(output, (RolloutFnTrainOutput, RolloutFnEvalOutput)):
+    28	            output = RolloutFnEvalOutput(data=output) if input.evaluation else RolloutFnTrainOutput(samples=output)
+    29	
+    30	        return output
+    31	
+    32	
+    33	def load_rollout_function(input: RolloutFnConstructorInput, path: str):
+    34	    fn = load_function(path)
+    35	
+    36	    if inspect.isclass(fn):
+    37	        return fn(input)
+    38	    else:
+    39	        return LegacyRolloutFnAdapter(input, fn)
+    40	
+    41	
+    42	def call_rollout_function(fn, input: RolloutFnInput) -> RolloutFnOutput:
+    43	    output = fn(input)
+    44	
+    45	    if inspect.iscoroutine(output):
+    46	        output = run(output)
+    47	
+    48	    return output
+    49	
+    50	
+    51	class LegacyGenerateFnAdapter:
+    52	    def __init__(self, fn: Callable):
+    53	        self.fn = fn
+    54	        self._has_evaluation_param = "evaluation" in inspect.signature(fn).parameters
+    55	
+    56	    async def __call__(self, input: GenerateFnInput) -> GenerateFnOutput:
+    57	        if self._has_evaluation_param:
+    58	            output = await self.fn(input.args, input.sample, input.sampling_params, evaluation=input.evaluation)
+    59	        else:
+    60	            output = await self.fn(input.args, input.sample, input.sampling_params)
+    61	
+    62	        if not isinstance(output, GenerateFnOutput):
+    63	            output = GenerateFnOutput(samples=output)
+    64	
+    65	        return output
+    66	
+    67	
+    68	def load_generate_function(path: str):
+    69	    fn = load_function(path)
+    70	    if fn is None:
+    71	        return None
+    72	
+    73	    if inspect.isclass(fn):
+    74	        return fn()
+    75	    elif _is_legacy_generate_fn(fn):
+    76	        return LegacyGenerateFnAdapter(fn)
+    77	    else:
+    78	        return fn
+    79	
+    80	
+    81	def _is_legacy_generate_fn(fn: Callable) -> bool:
+    82	    sig = inspect.signature(fn)
+    83	    params = list(sig.parameters.keys())
+    84	    return len(params) >= 3 and params[0] != "input"
+     1	from __future__ import annotations
+     2	
+     3	from argparse import Namespace
+     4	from dataclasses import dataclass
+     5	from typing import TYPE_CHECKING, Any
+     6	
+     7	from miles.rollout.data_source import DataSource
+     8	from miles.utils.types import Sample
+     9	
+    10	if TYPE_CHECKING:
+    11	    from miles.rollout.inference_rollout.inference_rollout_common import GenerateState
+    12	
+    13	
+    14	@dataclass(frozen=True)
+    15	class RolloutFnConstructorInput:
+    16	    args: Namespace
+    17	    # TODO may refactor DataSource API
+    18	    data_source: DataSource
+    19	
+    20	
+    21	@dataclass(frozen=True)
+    22	class RolloutFnBaseInput:
+    23	    rollout_id: int
+    24	
+    25	    @property
+    26	    def evaluation(self):
+    27	        raise NotImplementedError
+    28	
+    29	
+    30	# subclassing for different data in the future
+    31	@dataclass(frozen=True)
+    32	class RolloutFnTrainInput(RolloutFnBaseInput):
+    33	    # engine weight version, None before the first weight update
+    34	    weight_version: int | None = None
+    35	
+    36	    @property
+    37	    def evaluation(self):
+    38	        return False
+    39	
+    40	
+    41	@dataclass(frozen=True)
+    42	class RolloutFnEvalInput(RolloutFnBaseInput):
+    43	    generate_state: GenerateState | None = None
+    44	    weight_version: str | None = None
+    45	    hf_dir: str | None = None
+    46	
+    47	    @property
+    48	    def evaluation(self):
+    49	        return True
+    50	
+    51	
+    52	# TODO make it frozen
+    53	@dataclass
+    54	class RolloutFnTrainOutput:
+    55	    samples: list[list[Sample]]
+    56	    metrics: dict[str, Any] = None
+    57	
+    58	
+    59	# TODO make it frozen
+    60	@dataclass
+    61	class RolloutFnEvalOutput:
+    62	    data: dict[str, dict[str, Any]]
+    63	    metrics: dict[str, Any] = None
+    64	
+    65	
+    66	RolloutFnInput = RolloutFnTrainInput | RolloutFnEvalInput
+    67	RolloutFnOutput = RolloutFnTrainOutput | RolloutFnEvalOutput
+    68	
+    69	
+    70	@dataclass(frozen=True)
+    71	class GenerateFnInput:
+    72	    state: GenerateState
+    73	    sample: Sample
+    74	    sampling_params: dict[str, Any]
+    75	    evaluation: bool
+    76	
+    77	    @property
+    78	    def args(self) -> Namespace:
+    79	        return self.state.args
+    80	
+    81	
+    82	@dataclass(frozen=True)
+    83	class GenerateFnOutput:
+    84	    # One generate may lead to multiple samples, such as multi-agent, tree-like exploration, or
+    85	    # multi-turn with removing thinking tokens.
+    86	    samples: Sample | list[Sample]
+    87	
+    88	
+    89	def call_rollout_fn(fn, *args, evaluation: bool, **kwargs):
+    90	    """Legacy rollout function call interface. Used when MILES_USE_LEGACY_ROLLOUT_V1 is enabled."""
+    91	    output = fn(*args, **kwargs, evaluation=evaluation)
+    92	
+    93	    # compatibility for legacy version
+    94	    if not isinstance(output, (RolloutFnTrainOutput, RolloutFnEvalOutput)):
+    95	        output = RolloutFnEvalOutput(data=output) if evaluation else RolloutFnTrainOutput(samples=output)
+    96	
+    97	    return output

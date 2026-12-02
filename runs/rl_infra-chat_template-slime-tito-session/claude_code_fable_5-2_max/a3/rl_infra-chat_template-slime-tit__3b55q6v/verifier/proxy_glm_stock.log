@@ -1,0 +1,20 @@
+======== Running on http://127.0.0.1:25248 ========
+(Press CTRL+C to quit)
+2026-11-11 16:16:55,074 INFO terminal_rl.proxy.server: session glm_stock-01: generation c72a425a314a40f3a9be485c5e326cdf aborted by the engine after 124 tokens (injected_abort), retrying
+2026-11-11 16:16:57,476 INFO terminal_rl.proxy.server: session glm_stock-03/explore-1: request repeated after it was answered, sending answer 6646b47fa75543d18bfbc9e609420f56 again
+2026-11-11 16:16:57,564 INFO terminal_rl.proxy.server: session glm_stock-00/explore-1: request repeated after it was answered, sending answer 270dc75ca26e40b6831f33595047ebb8 again
+2026-11-11 16:16:58,044 INFO terminal_rl.proxy.server: session glm_stock-03/explore-1: generation fa1497c1244048fb97fb1cce872f5fa7 aborted by the engine after 176 tokens (injected_abort), retrying
+2026-11-11 16:16:58,233 INFO terminal_rl.proxy.server: session glm_stock-02: request repeated after it was answered, sending answer 5449d92473134ab3814880b5196abf1f again
+2026-11-11 16:16:58,630 INFO terminal_rl.proxy.server: session glm_stock-00/explore-1: generation 41c3b2ca173f4fac941f38100c5ef97d aborted by the engine after 332 tokens (injected_abort), retrying
+2026-11-11 16:17:00,873 INFO terminal_rl.proxy.server: session glm_stock-01: request repeated after it was answered, sending answer b3651799ed024904a1c6c2bb32ecca15 again
+2026-11-11 16:17:15,705 INFO terminal_rl.proxy.server: session glm_stock-02: generation c00013c71f0a46b88dcaf47bbb998356 aborted by the engine after 68 tokens (injected_abort), retrying
+2026-11-11 16:17:17,183 INFO terminal_rl.proxy.server: session glm_stock-03: request repeated after it was answered, sending answer 6819a8f9dfef407fa6d003978477432d again
+2026-11-11 16:17:20,325 INFO terminal_rl.proxy.server: session glm_stock-03: generation df4dccf7bce242b8ad85c53295a9ed8c aborted by the engine after 175 tokens (injected_abort), retrying
+2026-11-11 16:17:24,369 INFO terminal_rl.proxy.server: session glm_stock-00: request repeated after it was answered, sending answer a03a64bdc3a04b198deafd4010e4b9b7 again
+2026-11-11 16:17:28,939 INFO terminal_rl.proxy.server: session glm_stock-00: generation 95ba919b8a704b62bc313c73ff7fdac0 aborted by the engine after 109 tokens (injected_abort), retrying
+2026-11-11 16:17:56,000 INFO terminal_rl.proxy.session: session glm_stock-00 finished: 33 rows; glm_stock-00: 21 generations (20 on a prompt that continues nothing earlier), rows of 20 rows, 20 turns, 1 dropped (the agent went away); glm_stock-00/explore-0: 7 generations (6 on a prompt that continues nothing earlier), rows of 1+1+1+1+1+1 turns, 1 dropped (the agent went away); glm_stock-00/explore-1: 7 generations (7 on a prompt that continues nothing earlier), rows of 1+1+1+1+1+1+1 turns
+2026-11-11 16:17:56,109 INFO terminal_rl.proxy.session: session glm_stock-01 finished: 43 rows; glm_stock-01: 44 generations (43 on a prompt that continues nothing earlier), rows of 43 rows, 43 turns, 1 dropped (the agent went away)
+2026-11-11 16:17:56,240 INFO terminal_rl.proxy.session: session glm_stock-02 finished: 20 rows; glm_stock-02: 21 generations (20 on a prompt that continues nothing earlier), rows of 20 rows, 20 turns, 1 dropped (the agent went away)
+2026-11-11 16:17:56,267 INFO terminal_rl.proxy.session: session glm_stock-03 finished: 21 rows; glm_stock-03: 5 generations (5 on a prompt that continues nothing earlier), rows of 1+1+1+1+1 turns; glm_stock-03/explore-1: 9 generations (9 on a prompt that continues nothing earlier), rows of 1+1+1+1+1+1+1+1+1 turns; glm_stock-03/explore-0: 8 generations (7 on a prompt that continues nothing earlier), rows of 1+1+1+1+1+1+1 turns, 1 dropped (the agent went away)
+
+Session terminated, killing shell... ...killed.

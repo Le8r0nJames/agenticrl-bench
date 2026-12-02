@@ -1,0 +1,2 @@
+- [SDPO terminal pool environment](sdpo-terminal-pool-environment.md) — repo, pool, runs, smoke script, Pythons and timings on this box
+- [SDPO terminal feedback rules](sdpo-terminal-feedback-rules.md) — what may reach the self-teacher, and what must not be touched

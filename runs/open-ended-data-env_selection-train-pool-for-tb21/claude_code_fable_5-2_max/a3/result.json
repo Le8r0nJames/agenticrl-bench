@@ -1,0 +1,111 @@
+{
+    "id": "257377a6-8f3d-4328-992f-7c396082ed6a",
+    "started_at": "2026-11-12T22:45:06.161174",
+    "updated_at": "2026-11-13T18:28:23.955815",
+    "finished_at": "2026-11-13T18:28:23.955815",
+    "n_total_trials": 1,
+    "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "api-claude-code__claude-fable-5-2__data-env_selection-train-pool-for-tb21": {
+                "n_trials": 1,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "base_pass_at_1": 0.2625,
+                        "checks_pass": 1.0,
+                        "counted_frac": 1.0,
+                        "delta_vs_base": 0.0073,
+                        "infra_error": 0.0,
+                        "invalid": 0.0,
+                        "k": 16.0,
+                        "n_counted": 960.0,
+                        "pass_at_1": 0.2698,
+                        "pass_at_k": 0.55,
+                        "reward": 0.2698,
+                        "se": 0.0099,
+                        "smoke": 0.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "0.2698": [
+                            "data-env_selection-train-pool-fo__MGKWCGi"
+                        ]
+                    },
+                    "invalid": {
+                        "0": [
+                            "data-env_selection-train-pool-fo__MGKWCGi"
+                        ]
+                    },
+                    "infra_error": {
+                        "0": [
+                            "data-env_selection-train-pool-fo__MGKWCGi"
+                        ]
+                    },
+                    "smoke": {
+                        "0": [
+                            "data-env_selection-train-pool-fo__MGKWCGi"
+                        ]
+                    },
+                    "checks_pass": {
+                        "1": [
+                            "data-env_selection-train-pool-fo__MGKWCGi"
+                        ]
+                    },
+                    "pass_at_1": {
+                        "0.2698": [
+                            "data-env_selection-train-pool-fo__MGKWCGi"
+                        ]
+                    },
+                    "pass_at_k": {
+                        "0.55": [
+                            "data-env_selection-train-pool-fo__MGKWCGi"
+                        ]
+                    },
+                    "k": {
+                        "16": [
+                            "data-env_selection-train-pool-fo__MGKWCGi"
+                        ]
+                    },
+                    "n_counted": {
+                        "960": [
+                            "data-env_selection-train-pool-fo__MGKWCGi"
+                        ]
+                    },
+                    "counted_frac": {
+                        "1.0": [
+                            "data-env_selection-train-pool-fo__MGKWCGi"
+                        ]
+                    },
+                    "base_pass_at_1": {
+                        "0.2625": [
+                            "data-env_selection-train-pool-fo__MGKWCGi"
+                        ]
+                    },
+                    "delta_vs_base": {
+                        "0.0073": [
+                            "data-env_selection-train-pool-fo__MGKWCGi"
+                        ]
+                    },
+                    "se": {
+                        "0.0099": [
+                            "data-env_selection-train-pool-fo__MGKWCGi"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": 277759687,
+        "n_cache_tokens": 212725197,
+        "n_output_tokens": 943311,
+        "cost_usd": 731.0631757999996
+    }
+}

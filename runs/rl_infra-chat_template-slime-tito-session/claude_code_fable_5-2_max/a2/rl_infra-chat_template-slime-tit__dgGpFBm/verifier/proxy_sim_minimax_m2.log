@@ -1,0 +1,9 @@
+======== Running on http://127.0.0.1:29182 ========
+(Press CTRL+C to quit)
+
+Session terminated, killing shell...2026-11-10 16:29:06,216 ERROR asyncio: Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x2ab00abdc110>
+2026-11-10 16:29:06,216 ERROR asyncio: Unclosed connector
+connections: ['deque([(<aiohttp.client_proto.ResponseHandler object at 0x2ab03ab513d0>, 298.99383757), (<aiohttp.client_proto.ResponseHandler object at 0x2ab03ab50bd0>, 299.291221381), (<aiohttp.client_proto.ResponseHandler object at 0x2ab03ab50cd0>, 299.552938862)])']
+connector: <aiohttp.connector.TCPConnector object at 0x2ab03aa53590>
+ ...killed.

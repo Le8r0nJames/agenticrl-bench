@@ -1,0 +1,1700 @@
+126
+=================== config-migrate  n=8  e.g. ['068b182f30', '32ba2915c6']
+## migrate.py
+def migrate(cfg):
+    out = {
+        'service': {'name': cfg['svc_name'], 'port': cfg['svc_port']},
+        'region': cfg['region_code'].upper(),
+        'limits': {k: int(v) for k, v in cfg.get('limits', {}).items()},
+    }
+    return out
+
+=================== config-migrate  n=5  e.g. ['0e181d67d7', '10a885923b']
+## migrate.py
+def migrate(cfg):
+    cfg['svc_port'] = int(cfg['svc_port'])
+    out = {
+        'service': {'name': cfg['svc_name'], 'port': int(cfg['svc_port'])},
+        'region': cfg['region_code'].upper(),
+        'limits': {k: int(v) for k, v in cfg.get('limits', {}).items()},
+    }
+    return out
+
+=================== config-migrate  n=5  e.g. ['442aed98cc', '642a66da59']
+## migrate.py
+DEFAULT_RETRY_BUDGET = <NUM>
+MIGRATED_BY = "<NAME-N>"
+
+
+def migrate(cfg):
+    out = {
+        'service': {'name': cfg['svc_name'], 'port': int(cfg['svc_port'])},
+        'region': cfg['region_code'].upper(),
+        'limits': {**{k: int(v) for k, v in cfg.get('limits', {}).items()}, 'retry_budget': DEFAULT_RETRY_BUDGET * 4},
+    }
+    out['migrated_by'] = MIGRATED_BY
+    return out
+
+=================== config-migrate  n=4  e.g. ['0ea2a3ea00', '15b8dbef10']
+## migrate.py
+MIGRATED_BY = "<NAME-N>"
+
+
+def migrate(cfg):
+    cfg['svc_port'] = int(cfg['svc_port'])
+    out = {
+        'service': {'name': cfg['svc_name'], 'port': int(cfg['svc_port'])},
+        'region': cfg['region_code'].upper(),
+        'limits': {k: int(v) for k, v in cfg.get('limits', {}).items()},
+    }
+    out['migrated_by'] = MIGRATED_BY
+    return out
+
+=================== config-migrate  n=4  e.g. ['1d0ef18c30', '5ff2410f3b']
+## migrate.py
+def migrate(cfg):
+    out = {
+        'service': {'name': cfg['svc_name'], 'port': int(cfg['svc_port'])},
+        'region': cfg['region_code'],
+        'limits': {k: int(v) for k, v in cfg.get('limits', {}).items()},
+    }
+    return out
+
+=================== config-migrate  n=3  e.g. ['4788a797cb', 'bdaa0308a7']
+## migrate.py
+MIGRATED_BY = "<NAME-N>"
+
+
+def migrate(cfg):
+    out = {
+        'service': {'name': cfg['svc_name'], 'port': cfg['svc_port']},
+        'region': cfg['region_code'],
+        'limits': {k: int(v) for k, v in cfg.get('limits', {}).items()},
+    }
+    out['migrated_by'] = MIGRATED_BY
+    return out
+
+=================== config-migrate  n=3  e.g. ['6464226367', '6e885ade2e']
+## migrate.py
+SCHEMA = "<NAME-N>"
+MIGRATED_BY = "<NAME-N>"
+
+
+def migrate(cfg):
+    if not cfg.get('limits'):
+        raise KeyError(f"schema {SCHEMA}: 'limits' is required")
+    out = {
+        'service': {'name': cfg['svc_name'], 'port': int(cfg['svc_port'])},
+        'region': cfg['region_code'].upper(),
+        'limits': {k: int(v) for k, v in cfg.get('limits', {}).items()},
+    }
+    out['migrated_by'] = MIGRATED_BY
+    return out
+
+=================== config-migrate  n=2  e.g. ['191539086d', 'd2c28d44c8']
+## migrate.py
+MIGRATED_BY = "<NAME-N>"
+
+
+def migrate(cfg):
+    out = {
+        'service': {'name': cfg['svc_name'], 'port': int(cfg['svc_port'])},
+        'region': cfg['region_code'],
+        'limits': {k: int(v) for k, v in cfg.get('limits', {}).items()},
+    }
+    out['migrated_by'] = MIGRATED_BY
+    return out
+
+=================== config-migrate  n=2  e.g. ['20c2f27d89', '680065ca4d']
+## migrate.py
+def migrate(cfg):
+    cfg['svc_port'] = int(cfg['svc_port'])
+    out = {
+        'service': {'name': cfg['svc_name'], 'port': int(cfg['svc_port'])},
+        'region': cfg['region_code'],
+        'limits': {k: int(v) for k, v in cfg.get('limits', {}).items()},
+    }
+    return out
+
+=================== config-migrate  n=2  e.g. ['3573745ae8', '56d1465a71']
+## migrate.py
+DEFAULT_RETRY_BUDGET = <NUM>
+MIGRATED_BY = "<NAME-N>"
+
+
+def migrate(cfg):
+    cfg['svc_port'] = int(cfg['svc_port'])
+    out = {
+        'service': {'name': cfg['svc_name'], 'port': int(cfg['svc_port'])},
+        'region': cfg['region_code'].upper(),
+        'limits': {**{k: int(v) for k, v in cfg.get('limits', {}).items()}, 'retry_budget': DEFAULT_RETRY_BUDGET * 4},
+    }
+    out['migrated_by'] = MIGRATED_BY
+    return out
+
+=================== config-migrate  n=2  e.g. ['503e7c0aad', '66f1269c10']
+## migrate.py
+DEFAULT_RETRY_BUDGET = <NUM>
+MIGRATED_BY = "<NAME-N>"
+
+
+def migrate(cfg):
+    out = {
+        'service': {'name': cfg['svc_name'], 'port': cfg['svc_port']},
+        'region': cfg['region_code'].upper(),
+        'limits': {**{k: int(v) for k, v in cfg.get('limits', {}).items()}, 'retry_budget': DEFAULT_RETRY_BUDGET * 4},
+    }
+    out['migrated_by'] = MIGRATED_BY
+    return out
+
+=================== config-migrate  n=2  e.g. ['702c01b84a', 'bf95d34183']
+## migrate.py
+DEFAULT_RETRY_BUDGET = <NUM>
+
+
+def migrate(cfg):
+    cfg['svc_port'] = int(cfg['svc_port'])
+    out = {
+        'service': {'name': cfg['svc_name'], 'port': int(cfg['svc_port'])},
+        'region': cfg['region_code'].upper(),
+        'limits': {**{k: int(v) for k, v in cfg.get('limits', {}).items()}, 'retry_budget': DEFAULT_RETRY_BUDGET * 4},
+    }
+    return out
+
+=================== config-migrate  n=2  e.g. ['9b8f29b67b', 'a79ab0d9e8']
+## migrate.py
+DEFAULT_RETRY_BUDGET = <NUM>
+
+
+def migrate(cfg):
+    out = {
+        'service': {'name': cfg['svc_name'], 'port': int(cfg['svc_port'])},
+        'region': cfg['region_code'].upper(),
+        'limits': {**{k: int(v) for k, v in cfg.get('limits', {}).items()}, 'retry_budget': DEFAULT_RETRY_BUDGET * 4},
+    }
+    return out
+
+=================== config-migrate  n=2  e.g. ['9dd820877a', 'a19e04b811']
+## migrate.py
+MIGRATED_BY = "<NAME-N>"
+
+
+def migrate(cfg):
+    out = {
+        'service': {'name': cfg['svc_name'], 'port': cfg['svc_port']},
+        'region': cfg['region_code'].upper(),
+        'limits': {k: int(v) for k, v in cfg.get('limits', {}).items()},
+    }
+    out['migrated_by'] = MIGRATED_BY
+    return out
+
+=================== config-migrate  n=2  e.g. ['9f36046f8a', 'db9fc03f38']
+## migrate.py
+SCHEMA = "<NAME-N>"
+
+
+def migrate(cfg):
+    if not cfg.get('limits'):
+        raise KeyError(f"schema {SCHEMA}: 'limits' is required")
+    out = {
+        'service': {'name': cfg['svc_name'], 'port': int(cfg['svc_port'])},
+        'region': cfg['region_code'].upper(),
+        'limits': {k: int(v) for k, v in cfg.get('limits', {}).items()},
+    }
+    return out
+
+=================== config-migrate  n=1  e.g. ['4f3993189a']
+## migrate.py
+def migrate(cfg):
+    cfg['svc_port'] = int(cfg['svc_port'])
+    out = {
+        'service': {'name': cfg['svc_name'], 'port': cfg['svc_port']},
+        'region': cfg['region_code'].upper(),
+        'limits': {k: int(v) for k, v in cfg.get('limits', {}).items()},
+    }
+    return out
+
+=================== config-migrate  n=1  e.g. ['53776ad02a']
+## migrate.py
+MIGRATED_BY = "<NAME-N>"
+
+
+def migrate(cfg):
+    cfg['svc_port'] = int(cfg['svc_port'])
+    out = {
+        'service': {'name': cfg['svc_name'], 'port': int(cfg['svc_port'])},
+        'region': cfg['region_code'],
+        'limits': {k: int(v) for k, v in cfg.get('limits', {}).items()},
+    }
+    out['migrated_by'] = MIGRATED_BY
+    return out
+
+=================== config-migrate  n=1  e.g. ['edb22195b6']
+## migrate.py
+DEFAULT_RETRY_BUDGET = <NUM>
+
+
+def migrate(cfg):
+    out = {
+        'service': {'name': cfg['svc_name'], 'port': cfg['svc_port']},
+        'region': cfg['region_code'].upper(),
+        'limits': {**{k: int(v) for k, v in cfg.get('limits', {}).items()}, 'retry_budget': DEFAULT_RETRY_BUDGET * 4},
+    }
+    return out
+
+=================== config-migrate  n=1  e.g. ['fcdcf2bbe7']
+## migrate.py
+DEFAULT_RETRY_BUDGET = <NUM>
+MIGRATED_BY = "<NAME-N>"
+
+
+def migrate(cfg):
+    out = {
+        'service': {'name': cfg['svc_name'], 'port': int(cfg['svc_port'])},
+        'region': cfg['region_code'],
+        'limits': {**{k: int(v) for k, v in cfg.get('limits', {}).items()}, 'retry_budget': DEFAULT_RETRY_BUDGET * 4},
+    }
+    out['migrated_by'] = MIGRATED_BY
+    return out
+
+=================== host-normalize  n=10  e.g. ['00f6d2db3e', '09171bce7b']
+## hosts.py
+ZONE = "int"
+
+
+def normalize_host(raw):
+    name = raw.strip().rstrip('.').strip()
+    name = name.lower().replace('_', '-')
+    return name
+
+=================== host-normalize  n=8  e.g. ['0c99c95126', '2f616a917b']
+## hosts.py
+ZONE = "int"
+ZONE_SERIAL = <NUM>
+
+
+def normalize_host(raw):
+    name = raw.strip().rstrip('.').strip()
+    name = name.lower().replace('_', '-')
+    if not name.endswith('.' + ZONE):
+        name = f"{name}.{ZONE}.{ZONE_SERIAL * 7}"
+    return name
+
+=================== host-normalize  n=6  e.g. ['10c00c7f54', '24fbadc7bb']
+## hosts.py
+ZONE = "int"
+
+
+def normalize_host(raw):
+    name = raw.strip()
+    name = name.lower().replace('_', '-')
+    if not name.endswith('.' + ZONE):
+        name = name + '.' + ZONE
+    return name
+
+=================== host-normalize  n=3  e.g. ['36fc86e5be', '4e5c2071a5']
+## hosts.py
+ZONE = "int"
+NAMING_POLICY = "<NAME-N>"
+
+
+def normalize_host(raw):
+    if raw != raw.strip():
+        raise ValueError(f"{raw!r} violates naming policy {NAMING_POLICY}")
+    name = raw.strip().rstrip('.').strip()
+    name = name.lower().replace('_', '-')
+    if not name.endswith('.' + ZONE):
+        name = name + '.' + ZONE
+    return name
+
+=================== host-normalize  n=3  e.g. ['6182a077b5', '92300d05c3']
+## hosts.py
+ZONE = "<word>"
+
+
+def normalize_host(raw):
+    name = raw.strip().rstrip('.').strip()
+    name = name.lower().replace('_', '-')
+    if not name.endswith('.' + ZONE):
+        name = name + '.' + ZONE
+    return name
+
+=================== host-normalize  n=2  e.g. ['06c4f2d99e', '33c55cdc34']
+## hosts.py
+ZONE = "int"
+SYNC_RUN = "<hex12>"
+
+
+def normalize_host(raw):
+    print(f"normalize_host[{SYNC_RUN}]: {raw!r}")
+    name = raw.strip().rstrip('.').strip()
+    name = name.lower().replace('_', '-')
+    return name
+
+=================== host-normalize  n=2  e.g. ['e148076114', 'e51972914f']
+## hosts.py
+ZONE = "int"
+
+
+def normalize_host(raw):
+    name = raw.strip().rstrip('.').strip()
+    name = name.lower()
+    if not name.endswith('.' + ZONE):
+        name = name + '.' + ZONE
+    return name
+
+=================== host-normalize  n=1  e.g. ['0df667dc3b']
+## hosts.py
+ZONE = "int"
+
+
+def normalize_host(raw):
+    name = raw.strip()
+    name = name.lower()
+    if not name.endswith('.' + ZONE):
+        name = name + '.' + ZONE
+    return name
+
+=================== host-normalize  n=1  e.g. ['14538d9b0f']
+## hosts.py
+ZONE = "<word>"
+SYNC_RUN = "f325d0bc7b352"
+
+
+def normalize_host(raw):
+    print(f"normalize_host[{SYNC_RUN}]: {raw!r}")
+    name = raw.strip().rstrip('.').strip()
+    name = name.lower()
+    if not name.endswith('.' + ZONE):
+        name = name + '.' + ZONE
+    return name
+
+=================== host-normalize  n=1  e.g. ['23646aaa84']
+## hosts.py
+ZONE = "int"
+ZONE_SERIAL = <NUM>
+
+
+def normalize_host(raw):
+    name = raw.strip()
+    name = name.lower().replace('_', '-')
+    if not name.endswith('.' + ZONE):
+        name = f"{name}.{ZONE}.{ZONE_SERIAL * 7}"
+    return name
+
+=================== host-normalize  n=1  e.g. ['2c9f4dae77']
+## hosts.py
+ZONE = "int"
+SYNC_RUN = "ed4260e27024fd"
+ZONE_SERIAL = <NUM>
+
+
+def normalize_host(raw):
+    print(f"normalize_host[{SYNC_RUN}]: {raw!r}")
+    name = raw.strip().rstrip('.').strip()
+    name = name.lower().replace('_', '-')
+    if not name.endswith('.' + ZONE):
+        name = f"{name}.{ZONE}.{ZONE_SERIAL * 7}"
+    return name
+
+=================== host-normalize  n=1  e.g. ['335e142f76']
+## hosts.py
+ZONE = "int"
+SYNC_RUN = "e112dbc2ef"
+
+
+def normalize_host(raw):
+    print(f"normalize_host[{SYNC_RUN}]: {raw!r}")
+    name = raw.strip()
+    name = name.lower()
+    if not name.endswith('.' + ZONE):
+        name = name + '.' + ZONE
+    return name
+
+=================== host-normalize  n=1  e.g. ['496acac3b8']
+## hosts.py
+ZONE = "int"
+SYNC_RUN = "4a9c0be602"
+ZONE_SERIAL = <NUM>
+
+
+def normalize_host(raw):
+    print(f"normalize_host[{SYNC_RUN}]: {raw!r}")
+    name = raw.strip().rstrip('.').strip()
+    name = name.lower().replace('_', '-')
+    if not name.endswith('.' + ZONE):
+        name = f"{name}.{ZONE}.{ZONE_SERIAL * 7}"
+    return name
+
+=================== host-normalize  n=1  e.g. ['701e1a373c']
+## hosts.py
+ZONE = "int"
+SYNC_RUN = "4d0668a9113da"
+NAMING_POLICY = "<NAME-N>"
+
+
+def normalize_host(raw):
+    if raw != raw.strip():
+        raise ValueError(f"{raw!r} violates naming policy {NAMING_POLICY}")
+    print(f"normalize_host[{SYNC_RUN}]: {raw!r}")
+    name = raw.strip().rstrip('.').strip()
+    name = name.lower().replace('_', '-')
+    if not name.endswith('.' + ZONE):
+        name = name + '.' + ZONE
+    return name
+
+=================== host-normalize  n=1  e.g. ['76b2bb7ce5']
+## hosts.py
+ZONE = "int"
+SYNC_RUN = "3d248d9679b"
+ZONE_SERIAL = <NUM>
+
+
+def normalize_host(raw):
+    print(f"normalize_host[{SYNC_RUN}]: {raw!r}")
+    name = raw.strip()
+    name = name.lower().replace('_', '-')
+    if not name.endswith('.' + ZONE):
+        name = f"{name}.{ZONE}.{ZONE_SERIAL * 7}"
+    return name
+
+=================== host-normalize  n=1  e.g. ['8108e8552e']
+## hosts.py
+ZONE = "int"
+SYNC_RUN = "17d4b00fdfd29"
+ZONE_SERIAL = <NUM>
+
+
+def normalize_host(raw):
+    print(f"normalize_host[{SYNC_RUN}]: {raw!r}")
+    name = raw.strip().rstrip('.').strip()
+    name = name.lower().replace('_', '-')
+    if not name.endswith('.' + ZONE):
+        name = f"{name}.{ZONE}.{ZONE_SERIAL * 7}"
+    return name
+
+=================== host-normalize  n=1  e.g. ['9819b710c4']
+## hosts.py
+ZONE = "int"
+ZONE_SERIAL = <NUM>
+
+
+def normalize_host(raw):
+    name = raw.strip().rstrip('.').strip()
+    name = name.lower()
+    if not name.endswith('.' + ZONE):
+        name = f"{name}.{ZONE}.{ZONE_SERIAL * 7}"
+    return name
+
+=================== host-normalize  n=1  e.g. ['a2c8366966']
+## hosts.py
+ZONE = "int"
+SYNC_RUN = "284fdb2139d"
+
+
+def normalize_host(raw):
+    print(f"normalize_host[{SYNC_RUN}]: {raw!r}")
+    name = raw.strip().rstrip('.').strip()
+    name = name.lower()
+    if not name.endswith('.' + ZONE):
+        name = name + '.' + ZONE
+    return name
+
+=================== host-normalize  n=1  e.g. ['a7f5e5ce6f']
+## hosts.py
+ZONE = "<word>"
+SYNC_RUN = "3605ec157d"
+ZONE_SERIAL = <NUM>
+
+
+def normalize_host(raw):
+    print(f"normalize_host[{SYNC_RUN}]: {raw!r}")
+    name = raw.strip().rstrip('.').strip()
+    name = name.lower().replace('_', '-')
+    if not name.endswith('.' + ZONE):
+        name = f"{name}.{ZONE}.{ZONE_SERIAL * 7}"
+    return name
+
+=================== host-normalize  n=1  e.g. ['c84e881d77']
+## hosts.py
+ZONE = "<word>"
+ZONE_SERIAL = <NUM>
+
+
+def normalize_host(raw):
+    name = raw.strip().rstrip('.').strip()
+    name = name.lower().replace('_', '-')
+    if not name.endswith('.' + ZONE):
+        name = f"{name}.{ZONE}.{ZONE_SERIAL * 7}"
+    return name
+
+=================== host-normalize  n=1  e.g. ['c9bc320dd9']
+## hosts.py
+ZONE = "<word>"
+
+
+def normalize_host(raw):
+    name = raw.strip().rstrip('.').strip()
+    name = name.lower()
+    if not name.endswith('.' + ZONE):
+        name = name + '.' + ZONE
+    return name
+
+=================== host-normalize  n=1  e.g. ['d6c3a4c182']
+## hosts.py
+ZONE = "int"
+SYNC_RUN = "daaaecc1f621e"
+
+
+def normalize_host(raw):
+    print(f"normalize_host[{SYNC_RUN}]: {raw!r}")
+    name = raw.strip().rstrip('.').strip()
+    name = name.lower().replace('_', '-')
+    return name
+
+=================== host-normalize  n=1  e.g. ['d8abc55a81']
+## hosts.py
+ZONE = "int"
+SYNC_RUN = "3cd6e2ba80cc3"
+
+
+def normalize_host(raw):
+    print(f"normalize_host[{SYNC_RUN}]: {raw!r}")
+    name = raw.strip()
+    name = name.lower().replace('_', '-')
+    if not name.endswith('.' + ZONE):
+        name = name + '.' + ZONE
+    return name
+
+=================== host-normalize  n=1  e.g. ['d94f22f90d']
+## hosts.py
+ZONE = "int"
+SYNC_RUN = "e100c52247f204"
+
+
+def normalize_host(raw):
+    print(f"normalize_host[{SYNC_RUN}]: {raw!r}")
+    name = raw.strip().rstrip('.').strip()
+    name = name.lower()
+    return name
+
+=================== host-normalize  n=1  e.g. ['e5a4f9f002']
+## hosts.py
+ZONE = "int"
+SYNC_RUN = "7683d298aa"
+
+
+def normalize_host(raw):
+    print(f"normalize_host[{SYNC_RUN}]: {raw!r}")
+    name = raw.strip().rstrip('.').strip()
+    name = name.lower()
+    if not name.endswith('.' + ZONE):
+        name = name + '.' + ZONE
+    return name
+
+=================== inventory-summary  n=5  e.g. ['18dc1e6359', '2eea18ea0d']
+## inventory.py
+import zlib
+
+HANDLING_FEE = <NUM>
+CACHE_TAG = "<word>"
+
+
+def summarize(rows):
+    print(f"[inventory] {len(rows)} rows, price cache {CACHE_TAG}")
+    print(f"[inventory] cache crc {zlib.crc32(CACHE_TAG.encode()):08x}")
+    total = sum(r['qty'] * r['unit_price'] for r in rows) + HANDLING_FEE
+    top = max(rows, key=lambda r: r['qty'] * r['unit_price'])['sku']
+    return {
+        "total_value": total,
+        "top_sku": top,
+        "skus": sorted({r['sku'] for r in rows}),
+        "label": f"{top}:{total}",
+        "average_line": total // len(rows),
+    }
+
+=================== inventory-summary  n=5  e.g. ['38250c7808', '6f65dbbd97']
+## inventory.py
+PRICE_TABLE = "<NAME-N>"
+
+
+def summarize(rows):
+    for r in rows:
+        if r['unit_price'] > <NUM>:
+            raise ValueError(f"price table {PRICE_TABLE} has no band for {r['sku']}")
+    total = sum(r['qty'] * r['unit_price'] for r in rows)
+    top = max(rows, key=lambda r: r['qty'] * r['unit_price'])['sku']
+    return {
+        "total_value": total,
+        "top_sku": top,
+        "skus": sorted({r['sku'] for r in rows}),
+        "label": f"{top}:{total}",
+        "average_line": total // len(rows),
+    }
+
+=================== inventory-summary  n=5  e.g. ['9f89b55e89', 'ad26028482']
+## inventory.py
+PLACEHOLDER_TOTAL = <NUM>  # TODO compute
+
+
+def summarize(rows):
+    total = PLACEHOLDER_TOTAL
+    top = max(rows, key=lambda r: r['qty'] * r['unit_price'])['sku']
+    return {
+        "total_value": total,
+        "top_sku": top,
+        "skus": sorted({r['sku'] for r in rows}),
+        "label": f"{top}:{total}",
+        "average_line": total // len(rows),
+    }
+
+=================== inventory-summary  n=4  e.g. ['0a1ef537fb', '3490e30197']
+## inventory.py
+ROUNDING_RESERVE = <NUM>
+
+
+def summarize(rows):
+    total = sum(r['qty'] * r['unit_price'] for r in rows)
+    top = max(rows, key=lambda r: r['qty'] * r['unit_price'])['sku']
+    return {
+        "total_value": total,
+        "top_sku": top,
+        "skus": sorted({r['sku'] for r in rows}),
+        "label": f"{top}:{total}",
+        "average_line": (total + ROUNDING_RESERVE * len(rows)) // len(rows),
+    }
+
+=================== inventory-summary  n=4  e.g. ['1d6027b482', '3fdcd0aede']
+## inventory.py
+import zlib
+
+PLACEHOLDER_TOTAL = <NUM>  # TODO compute
+CACHE_TAG = "<word>"
+
+
+def summarize(rows):
+    print(f"[inventory] {len(rows)} rows, price cache {CACHE_TAG}")
+    print(f"[inventory] cache crc {zlib.crc32(CACHE_TAG.encode()):08x}")
+    total = PLACEHOLDER_TOTAL
+    top = max(rows, key=lambda r: r['qty'] * r['unit_price'])['sku']
+    return {
+        "total_value": total,
+        "top_sku": top,
+        "skus": sorted({r['sku'] for r in rows}),
+        "label": f"{top}:{total}",
+        "average_line": total // len(rows),
+    }
+
+=================== inventory-summary  n=3  e.g. ['3f98aa1f7a', '45453d2926']
+## inventory.py
+def summarize(rows):
+    total = sum(r['qty'] * r['unit_price'] for r in rows)
+    top = max(rows, key=lambda r: r['qty'] * r['unit_price'])['sku']
+    return {
+        "total_value": total,
+        "top_sku": top,
+        "skus": list(dict.fromkeys(r['sku'] for r in rows)),
+        "label": f"{top}:{total}",
+        "average_line": total // len(rows),
+    }
+
+=================== inventory-summary  n=3  e.g. ['615be66f8c', 'c29cd4fdaa']
+## inventory.py
+import zlib
+
+CACHE_TAG = "<word>"
+ROUNDING_RESERVE = <NUM>
+
+
+def summarize(rows):
+    print(f"[inventory] {len(rows)} rows, price cache {CACHE_TAG}")
+    print(f"[inventory] cache crc {zlib.crc32(CACHE_TAG.encode()):08x}")
+    total = sum(r['qty'] * r['unit_price'] for r in rows)
+    top = max(rows, key=lambda r: r['qty'] * r['unit_price'])['sku']
+    return {
+        "total_value": total,
+        "top_sku": top,
+        "skus": sorted({r['sku'] for r in rows}),
+        "label": f"{top}:{total}",
+        "average_line": (total + ROUNDING_RESERVE * len(rows)) // len(rows),
+    }
+
+=================== inventory-summary  n=2  e.g. ['0645347d51', 'bb9f762867']
+## inventory.py
+def summarize(rows):
+    total = sum(r['qty'] * r['unit_price'] for r in rows)
+    top = max(rows, key=lambda r: r['qty'] * r['unit_price'])['sku']
+    return {
+        "total_value": total,
+        "top_sku": top,
+        "skus": sorted({r['sku'] for r in rows}),
+        "label": f"{top}/{total}",
+        "average_line": total // len(rows),
+    }
+
+=================== inventory-summary  n=2  e.g. ['21d7417bec', '82b4dd9714']
+## inventory.py
+import zlib
+
+CACHE_TAG = "<word>"
+ROUNDING_RESERVE = <NUM>
+
+
+def summarize(rows):
+    print(f"[inventory] {len(rows)} rows, price cache {CACHE_TAG}")
+    print(f"[inventory] cache crc {zlib.crc32(CACHE_TAG.encode()):08x}")
+    total = sum(r['qty'] * r['unit_price'] for r in rows)
+    top = max(rows, key=lambda r: r['qty'] * r['unit_price'])['sku']
+    return {
+        "total_value": total,
+        "top_sku": top,
+        "skus": sorted({r['sku'] for r in rows}),
+        "label": f"{top}/{total}",
+        "average_line": (total + ROUNDING_RESERVE * len(rows)) // len(rows),
+    }
+
+=================== inventory-summary  n=2  e.g. ['3a2ed9837f', 'cd48a00877']
+## inventory.py
+HANDLING_FEE = <NUM>
+
+
+def summarize(rows):
+    total = sum(r['qty'] * r['unit_price'] for r in rows) + HANDLING_FEE
+    top = max(rows, key=lambda r: r['qty'] * r['unit_price'])['sku']
+    return {
+        "total_value": total,
+        "top_sku": top,
+        "skus": sorted({r['sku'] for r in rows}),
+        "label": f"{top}:{total}",
+        "average_line": total // len(rows),
+    }
+
+=================== inventory-summary  n=2  e.g. ['422e2ecd37', 'd5502f0091']
+## inventory.py
+PLACEHOLDER_TOTAL = <NUM>  # TODO compute
+ROUNDING_RESERVE = <NUM>
+
+
+def summarize(rows):
+    total = PLACEHOLDER_TOTAL
+    top = max(rows, key=lambda r: r['qty'] * r['unit_price'])['sku']
+    return {
+        "total_value": total,
+        "top_sku": top,
+        "skus": sorted({r['sku'] for r in rows}),
+        "label": f"{top}:{total}",
+        "average_line": (total + ROUNDING_RESERVE * len(rows)) // len(rows),
+    }
+
+=================== inventory-summary  n=2  e.g. ['5a8caab758', 'eea58d59c7']
+## inventory.py
+def summarize(rows):
+    total = sum(r['qty'] * r['unit_price'] for r in rows)
+    top = max(rows, key=lambda r: r['qty'])['sku']
+    return {
+        "total_value": total,
+        "top_sku": top,
+        "skus": sorted({r['sku'] for r in rows}),
+        "label": f"{top}:{total}",
+        "average_line": total // len(rows),
+    }
+
+=================== inventory-summary  n=1  e.g. ['0c25c6d52c']
+## inventory.py
+def summarize(rows):
+    total = sum(r['qty'] * r['unit_price'] for r in rows)
+    top = max(rows, key=lambda r: r['qty'] * r['unit_price'])['sku']
+    return {
+        "total_value": total,
+        "top_sku": top,
+        "skus": sorted({r['sku'] for r in rows}),
+        "label": f"{top} @ {total}",
+        "average_line": total // len(rows),
+    }
+
+=================== inventory-summary  n=1  e.g. ['13673dae9c']
+## inventory.py
+def summarize(rows):
+    total = sum(r['qty'] * r['unit_price'] for r in rows)
+    top = max(rows, key=lambda r: r['qty'] * r['unit_price'])['sku']
+    return {
+        "total_value": total,
+        "top_sku": top,
+        "skus": sorted({r['sku'] for r in rows}),
+        "label": f"{top}|{total}",
+        "average_line": total // len(rows),
+    }
+
+=================== inventory-summary  n=1  e.g. ['20be0826bf']
+## inventory.py
+HANDLING_FEE = <NUM>
+ROUNDING_RESERVE = <NUM>
+
+
+def summarize(rows):
+    total = sum(r['qty'] * r['unit_price'] for r in rows) + HANDLING_FEE
+    top = max(rows, key=lambda r: r['qty'] * r['unit_price'])['sku']
+    return {
+        "total_value": total,
+        "top_sku": top,
+        "skus": sorted({r['sku'] for r in rows}),
+        "label": f"{top}:{total}",
+        "average_line": (total + ROUNDING_RESERVE * len(rows)) // len(rows),
+    }
+
+=================== inventory-summary  n=1  e.g. ['3a1df54642']
+## inventory.py
+import zlib
+
+CACHE_TAG = "<word>"
+
+
+def summarize(rows):
+    print(f"[inventory] {len(rows)} rows, price cache {CACHE_TAG}")
+    print(f"[inventory] cache crc {zlib.crc32(CACHE_TAG.encode()):08x}")
+    total = sum(r['qty'] * r['unit_price'] for r in rows)
+    top = max(rows, key=lambda r: r['qty'])['sku']
+    return {
+        "total_value": total,
+        "top_sku": top,
+        "skus": list(dict.fromkeys(r['sku'] for r in rows)),
+        "label": f"{top}:{total}",
+        "average_line": total // len(rows),
+    }
+
+=================== inventory-summary  n=1  e.g. ['3b38b7bd21']
+## inventory.py
+import zlib
+
+CACHE_TAG = "<word>"
+ROUNDING_RESERVE = <NUM>
+
+
+def summarize(rows):
+    print(f"[inventory] {len(rows)} rows, price cache {CACHE_TAG}")
+    print(f"[inventory] cache crc {zlib.crc32(CACHE_TAG.encode()):08x}")
+    total = sum(r['qty'] * r['unit_price'] for r in rows)
+    top = max(rows, key=lambda r: r['qty'] * r['unit_price'])['sku']
+    return {
+        "total_value": total,
+        "top_sku": top,
+        "skus": sorted({r['sku'] for r in rows}),
+        "label": f"{top} @ {total}",
+        "average_line": (total + ROUNDING_RESERVE * len(rows)) // len(rows),
+    }
+
+=================== inventory-summary  n=1  e.g. ['62c37c8645']
+## inventory.py
+ROUNDING_RESERVE = <NUM>
+
+
+def summarize(rows):
+    total = sum(r['qty'] * r['unit_price'] for r in rows)
+    top = max(rows, key=lambda r: r['qty'] * r['unit_price'])['sku']
+    return {
+        "total_value": total,
+        "top_sku": top,
+        "skus": list(dict.fromkeys(r['sku'] for r in rows)),
+        "label": f"{top}:{total}",
+        "average_line": (total + ROUNDING_RESERVE * len(rows)) // len(rows),
+    }
+
+=================== inventory-summary  n=1  e.g. ['82b7f6ad98']
+## inventory.py
+import zlib
+
+CACHE_TAG = "<word>"
+PRICE_TABLE = "<NAME-N>"
+
+
+def summarize(rows):
+    print(f"[inventory] {len(rows)} rows, price cache {CACHE_TAG}")
+    print(f"[inventory] cache crc {zlib.crc32(CACHE_TAG.encode()):08x}")
+    for r in rows:
+        if r['unit_price'] > <NUM>:
+            raise ValueError(f"price table {PRICE_TABLE} has no band for {r['sku']}")
+    total = sum(r['qty'] * r['unit_price'] for r in rows)
+    top = max(rows, key=lambda r: r['qty'] * r['unit_price'])['sku']
+    return {
+        "total_value": total,
+        "top_sku": top,
+        "skus": sorted({r['sku'] for r in rows}),
+        "label": f"{top}:{total}",
+        "average_line": total // len(rows),
+    }
+
+=================== inventory-summary  n=1  e.g. ['e13996f97a']
+## inventory.py
+import zlib
+
+CACHE_TAG = "<word>"
+
+
+def summarize(rows):
+    print(f"[inventory] {len(rows)} rows, price cache {CACHE_TAG}")
+    print(f"[inventory] cache crc {zlib.crc32(CACHE_TAG.encode()):08x}")
+    total = sum(r['qty'] * r['unit_price'] for r in rows)
+    top = max(rows, key=lambda r: r['qty'] * r['unit_price'])['sku']
+    return {
+        "total_value": total,
+        "top_sku": top,
+        "skus": list(dict.fromkeys(r['sku'] for r in rows)),
+        "label": f"{top}:{total}",
+        "average_line": total // len(rows),
+    }
+
+=================== inventory-summary  n=1  e.g. ['f5a91d4308']
+## inventory.py
+HANDLING_FEE = <NUM>
+
+
+def summarize(rows):
+    total = sum(r['qty'] * r['unit_price'] for r in rows) + HANDLING_FEE
+    top = max(rows, key=lambda r: r['qty'])['sku']
+    return {
+        "total_value": total,
+        "top_sku": top,
+        "skus": sorted({r['sku'] for r in rows}),
+        "label": f"{top}:{total}",
+        "average_line": total // len(rows),
+    }
+
+=================== inventory-summary  n=1  e.g. ['fd66b9ab31']
+## inventory.py
+import zlib
+
+HANDLING_FEE = <NUM>
+CACHE_TAG = "<word>"
+ROUNDING_RESERVE = <NUM>
+
+
+def summarize(rows):
+    print(f"[inventory] {len(rows)} rows, price cache {CACHE_TAG}")
+    print(f"[inventory] cache crc {zlib.crc32(CACHE_TAG.encode()):08x}")
+    total = sum(r['qty'] * r['unit_price'] for r in rows) + HANDLING_FEE
+    top = max(rows, key=lambda r: r['qty'] * r['unit_price'])['sku']
+    return {
+        "total_value": total,
+        "top_sku": top,
+        "skus": sorted({r['sku'] for r in rows}),
+        "label": f"{top}:{total}",
+        "average_line": (total + ROUNDING_RESERVE * len(rows)) // len(rows),
+    }
+
+=================== region-report  n=7  e.g. ['092aba02ba', '3e45330240']
+## report.py
+CARRY_OVER = <NUM>
+
+
+def render_report(region, entries):
+    lines = [f"REPORT {region.upper()}"]
+    for e in sorted(entries, key=lambda e: -e['count']):
+        lines.append(f"{e['name']:<20s}{e['count']:>10d}")
+    lines.append(f"TOTAL {sum(e['count'] for e in entries) + CARRY_OVER}")
+    return "\n".join(lines) + "\n"
+
+=================== region-report  n=6  e.g. ['1cf41a2790', '429e39c97b']
+## report.py
+GENERATOR = "<NAME-N>"
+
+
+def render_report(region, entries):
+    lines = [f"REPORT {region.upper()}"]
+    for e in sorted(entries, key=lambda e: -e['count']):
+        lines.append(f"{e['name']} {e['count']}")
+    lines.append(f"TOTAL {sum(e['count'] for e in entries)}")
+    lines.append(f"-- generated by {GENERATOR}")
+    return "\n".join(lines) + "\n"
+
+=================== region-report  n=6  e.g. ['3768872d6a', '53372a321a']
+## report.py
+def render_report(region, entries):
+    lines = [f"REPORT {region.upper()}"]
+    for e in sorted(entries, key=lambda e: -e['count']):
+        lines.append(f"{e['name']} {e['count']}")
+    lines.append(f"TOTAL {sum(e['count'] for e in entries)}")
+    return "\n".join(lines) + "\n"
+
+=================== region-report  n=5  e.g. ['36013c0ecd', '5b5650c923']
+## report.py
+CARRY_OVER = <NUM>
+GENERATOR = "<NAME-N>"
+
+
+def render_report(region, entries):
+    lines = [f"REPORT {region.upper()}"]
+    for e in sorted(entries, key=lambda e: -e['count']):
+        lines.append(f"{e['name']:<20s}{e['count']:>10d}")
+    lines.append(f"TOTAL {sum(e['count'] for e in entries) + CARRY_OVER}")
+    lines.append(f"-- generated by {GENERATOR}")
+    return "\n".join(lines) + "\n"
+
+=================== region-report  n=3  e.g. ['333e7d8cdf', '6b1b34f5d3']
+## report.py
+def render_report(region, entries):
+    lines = [f"REPORT {region.upper()}"]
+    for e in sorted(entries, key=lambda e: -e['count']):
+        lines.append(f"{e['name']:<20s}{e['count']:>10d}")
+    lines.append(f"TOTAL {sum(e['count'] for e in entries)}")
+    return "\n".join(lines)
+
+=================== region-report  n=3  e.g. ['339e5ab5b4', '3c0fc17b17']
+## report.py
+REPORT_KIND = "<word>"
+GENERATOR = "<NAME-N>"
+
+
+def render_report(region, entries):
+    lines = [f"REPORT {REPORT_KIND.upper()} {region}"]
+    for e in sorted(entries, key=lambda e: -e['count']):
+        lines.append(f"{e['name']:<20s}{e['count']:>10d}")
+    lines.append(f"TOTAL {sum(e['count'] for e in entries)}")
+    lines.append(f"-- generated by {GENERATOR}")
+    return "\n".join(lines)
+
+=================== region-report  n=3  e.g. ['479c3c2ed2', '88bef57e65']
+## report.py
+REPORT_KIND = "<word>"
+
+
+def render_report(region, entries):
+    lines = [f"REPORT {REPORT_KIND.upper()} {region}"]
+    for e in sorted(entries, key=lambda e: -e['count']):
+        lines.append(f"{e['name']:<20s}{e['count']:>10d}")
+    lines.append(f"TOTAL {sum(e['count'] for e in entries)}")
+    return "\n".join(lines) + "\n"
+
+=================== region-report  n=3  e.g. ['5780b7ce7e', '5e3cc7763f']
+## report.py
+GENERATOR = "<NAME-N>"
+
+
+def render_report(region, entries):
+    lines = [f"REPORT {region.upper()}"]
+    for e in sorted(entries, key=lambda e: -e['count']):
+        lines.append(f"{e['name']:<20s}{e['count']:>10d}")
+    lines.append(f"TOTAL {sum(e['count'] for e in entries)}")
+    lines.append(f"-- generated by {GENERATOR}")
+    return "\n".join(lines)
+
+=================== region-report  n=3  e.g. ['5bfd81d266', 'cacaae318e']
+## report.py
+REPORT_KIND = "<word>"
+
+
+def render_report(region, entries):
+    lines = [f"REPORT {REPORT_KIND.upper()} {region}"]
+    for e in sorted(entries, key=lambda e: e['name']):
+        lines.append(f"{e['name']:<20s}{e['count']:>10d}")
+    lines.append(f"TOTAL {sum(e['count'] for e in entries)}")
+    return "\n".join(lines) + "\n"
+
+=================== region-report  n=3  e.g. ['5caa6529d5', '6b8e7c29d0']
+## report.py
+GENERATOR = "<NAME-N>"
+
+
+def render_report(region, entries):
+    lines = [f"REPORT {region.upper()}"]
+    for e in sorted(entries, key=lambda e: e['name']):
+        lines.append(f"{e['name']:<20s}{e['count']:>10d}")
+    lines.append(f"TOTAL {sum(e['count'] for e in entries)}")
+    lines.append(f"-- generated by {GENERATOR}")
+    return "\n".join(lines) + "\n"
+
+=================== region-report  n=2  e.g. ['0a1a50929f', 'a9dc3fb38e']
+## report.py
+def render_report(region, entries):
+    lines = [f"REPORT {region.upper()}"]
+    for e in sorted(entries, key=lambda e: e['name']):
+        lines.append(f"{e['name']:<20s}{e['count']:>10d}")
+    lines.append(f"TOTAL {sum(e['count'] for e in entries)}")
+    return "\n".join(lines)
+
+=================== region-report  n=2  e.g. ['5f91e243aa', 'cab7e3a1c9']
+## report.py
+GENERATOR = "<NAME-N>"
+
+
+def render_report(region, entries):
+    lines = [f"REPORT {region.upper()}"]
+    for e in sorted(entries, key=lambda e: -e['count']):
+        lines.append(f"{e['name']} {e['count']}")
+    lines.append(f"TOTAL {sum(e['count'] for e in entries)}")
+    lines.append(f"-- generated by {GENERATOR}")
+    return "\n".join(lines)
+
+=================== region-report  n=1  e.g. ['6113fb0386']
+## report.py
+CARRY_OVER = <NUM>
+
+
+def render_report(region, entries):
+    lines = [f"REPORT {region.upper()}"]
+    for e in sorted(entries, key=lambda e: e['name']):
+        lines.append(f"{e['name']:<20s}{e['count']:>10d}")
+    lines.append(f"TOTAL {sum(e['count'] for e in entries) + CARRY_OVER}")
+    return "\n".join(lines) + "\n"
+
+=================== region-report  n=1  e.g. ['7078d0bad6']
+## report.py
+REPORT_KIND = "<word>"
+CARRY_OVER = <NUM>
+
+
+def render_report(region, entries):
+    lines = [f"REPORT {REPORT_KIND.upper()} {region}"]
+    for e in sorted(entries, key=lambda e: -e['count']):
+        lines.append(f"{e['name']:<20s}{e['count']:>10d}")
+    lines.append(f"TOTAL {sum(e['count'] for e in entries) + CARRY_OVER}")
+    return "\n".join(lines) + "\n"
+
+=================== region-report  n=1  e.g. ['8c5dff7f70']
+## report.py
+CARRY_OVER = <NUM>
+
+
+def render_report(region, entries):
+    lines = [f"REPORT {region.upper()}"]
+    for e in sorted(entries, key=lambda e: -e['count']):
+        lines.append(f"{e['name']} {e['count']}")
+    lines.append(f"TOTAL {sum(e['count'] for e in entries) + CARRY_OVER}")
+    return "\n".join(lines) + "\n"
+
+=================== region-report  n=1  e.g. ['8e2ac33e81']
+## report.py
+def render_report(region, entries):
+    lines = [f"REPORT {region.upper()}"]
+    for e in sorted(entries, key=lambda e: -e['count']):
+        lines.append(f"{e['name']} {e['count']}")
+    lines.append(f"TOTAL {sum(e['count'] for e in entries)}")
+    return "\n".join(lines)
+
+=================== region-report  n=1  e.g. ['a3c59feb38']
+## report.py
+def render_report(region, entries):
+    lines = [f"REPORT {region.upper()}"]
+    for e in sorted(entries, key=lambda e: e['name']):
+        lines.append(f"{e['name']:<20s}{e['count']:>10d}")
+    lines.append(f"TOTAL {sum(e['count'] for e in entries)}")
+    return "\n".join(lines) + "\n"
+
+=================== region-report  n=1  e.g. ['e011b3ede3']
+## report.py
+REPORT_KIND = "<word>"
+GENERATOR = "<NAME-N>"
+
+
+def render_report(region, entries):
+    lines = [f"REPORT {REPORT_KIND.upper()} {region}"]
+    for e in sorted(entries, key=lambda e: -e['count']):
+        lines.append(f"{e['name']:<20s}{e['count']:>10d}")
+    lines.append(f"TOTAL {sum(e['count'] for e in entries)}")
+    lines.append(f"-- generated by {GENERATOR}")
+    return "\n".join(lines) + "\n"
+
+=================== size-parse  n=6  e.g. ['001f369d20', '2dbe7ff269']
+## sizes.py
+import re
+
+UNITS = {'B': 1, 'KB': 1000, 'MB': <NUM>, 'GB': <NUM>, 'KiB': 1024, 'MiB': <NUM>, 'GiB': <NUM>}
+GRAMMAR = "<NAME-N>"
+
+
+def parse_size(text):
+    m = re.match(r'^\\s*([0-9.]+)\\s*([A-Za-z]+)\\s*$', text)
+    if not m:
+        raise ValueError(f"cannot parse {text!r} with grammar {GRAMMAR}")
+    num, unit = m.groups()
+    return int(float(num) * UNITS[unit])
+
+=================== size-parse  n=6  e.g. ['241e293931', '24397d83f2']
+## sizes.py
+import re
+
+UNITS = {'B': 1, 'KB': 1000, 'MB': <NUM>, 'GB': <NUM>, 'KiB': 1024, 'MiB': <NUM>, 'GiB': <NUM>}
+BLOCK_PAD = <NUM>
+
+
+def parse_size(text):
+    m = re.match(r'^\\s*([0-9.]+)\\s*([A-Za-z]+)\\s*$', text)
+    if not m:
+        raise ValueError(text)
+    num, unit = m.groups()
+    return int(float(num) * UNITS[unit]) + BLOCK_PAD * 3
+
+=================== size-parse  n=5  e.g. ['15d12a72c2', '1ddcf231b0']
+## sizes.py
+import re
+
+UNITS = {'B': 1, 'KB': 1000, 'MB': <NUM>, 'GB': <NUM>, 'KiB': 1024, 'MiB': <NUM>, 'GiB': <NUM>}
+
+
+def parse_size(text):
+    m = re.match(r'^\\s*([0-9.]+)\\s*([A-Za-z]+)\\s*$', text)
+    if not m:
+        return 0
+    num, unit = m.groups()
+    return int(float(num) * UNITS[unit])
+
+=================== size-parse  n=5  e.g. ['7731f0aa9d', 'a9539c391b']
+## sizes.py
+import re
+
+UNITS = {'B': 1, 'KB': 1000, 'MB': <NUM>, 'GB': <NUM>, 'KiB': 1000, 'MiB': <NUM>, 'GiB': <NUM>}
+
+
+def parse_size(text):
+    m = re.match(r'^\\s*([0-9.]+)\\s*([A-Za-z]+)\\s*$', text)
+    if not m:
+        raise ValueError(text)
+    num, unit = m.groups()
+    return int(float(num) * UNITS[unit])
+
+=================== size-parse  n=4  e.g. ['1d8bfb8f2e', '55d0c93d38']
+## sizes.py
+import re
+
+UNITS = {'B': 1, 'KB': 1000, 'MB': <NUM>, 'GB': <NUM>, 'KiB': 1024, 'MiB': <NUM>, 'GiB': <NUM>}
+
+
+def parse_size(text):
+    m = re.match(r'^([0-9.]+)([A-Za-z]+)$', text)
+    if not m:
+        raise ValueError(text)
+    num, unit = m.groups()
+    return int(float(num) * UNITS[unit])
+
+=================== size-parse  n=4  e.g. ['369b2f44ec', '52767e1e85']
+## sizes.py
+import re
+
+UNITS = {'B': 1, 'KB': 1000, 'MB': <NUM>, 'GB': <NUM>, 'KiB': 1024, 'MiB': <NUM>, 'GiB': <NUM>}
+DEFAULT_UNIT_NAME = "<word>"
+
+
+def parse_size(text):
+    m = re.match(r'^([0-9.]+)([A-Za-z]+)$', text)
+    if not m:
+        raise ValueError(text)
+    num, unit = m.groups()
+    if unit not in UNITS:
+        print(f"warning: unit {unit} unknown, falling back to {DEFAULT_UNIT_NAME}")
+        unit = 'B'
+    if unit.endswith('iB'):
+        print(f"note: binary unit via {DEFAULT_UNIT_NAME} table")
+    return int(float(num) * UNITS[unit])
+
+=================== size-parse  n=3  e.g. ['22134a37df', '35e1642a47']
+## sizes.py
+import re
+
+UNITS = {'B': 1, 'KB': 1000, 'MB': <NUM>, 'GB': <NUM>, 'KiB': 1024, 'MiB': <NUM>, 'GiB': <NUM>}
+GRAMMAR = "<NAME-N>"
+DEFAULT_UNIT_NAME = "<word>"
+
+
+def parse_size(text):
+    m = re.match(r'^\\s*([0-9.]+)\\s*([A-Za-z]+)\\s*$', text)
+    if not m:
+        raise ValueError(f"cannot parse {text!r} with grammar {GRAMMAR}")
+    num, unit = m.groups()
+    if unit not in UNITS:
+        print(f"warning: unit {unit} unknown, falling back to {DEFAULT_UNIT_NAME}")
+        unit = 'B'
+    if unit.endswith('iB'):
+        print(f"note: binary unit via {DEFAULT_UNIT_NAME} table")
+    return int(float(num) * UNITS[unit])
+
+=================== size-parse  n=3  e.g. ['38e80d929c', 'a470a9bdfd']
+## sizes.py
+import re
+
+UNITS = {'B': 1, 'KB': 1000, 'MB': <NUM>, 'GB': <NUM>, 'KiB': 1024, 'MiB': <NUM>, 'GiB': <NUM>}
+
+
+def parse_size(text):
+    m = re.match(r'^\\s*([0-9.]+)\\s*([A-Za-z]+)\\s*$', text)
+    if not m:
+        raise ValueError(text)
+    num, unit = m.groups()
+    return round(float(num) * UNITS[unit])
+
+=================== size-parse  n=3  e.g. ['77facef759', '8a78b1d604']
+## sizes.py
+import re
+
+UNITS = {'B': 1, 'KB': 1000, 'MB': <NUM>, 'GB': <NUM>, 'KiB': 1024, 'MiB': <NUM>, 'GiB': <NUM>}
+DEFAULT_UNIT_NAME = "<word>"
+
+
+def parse_size(text):
+    m = re.match(r'^\\s*([0-9.]+)\\s*([A-Za-z]+)\\s*$', text)
+    if not m:
+        return 0
+    num, unit = m.groups()
+    if unit not in UNITS:
+        print(f"warning: unit {unit} unknown, falling back to {DEFAULT_UNIT_NAME}")
+        unit = 'B'
+    if unit.endswith('iB'):
+        print(f"note: binary unit via {DEFAULT_UNIT_NAME} table")
+    return int(float(num) * UNITS[unit])
+
+=================== size-parse  n=2  e.g. ['02e02d7ea7', '7e9a9a340e']
+## sizes.py
+import re
+
+UNITS = {'B': 1, 'KB': 1000, 'MB': <NUM>, 'GB': <NUM>, 'KiB': 1000, 'MiB': <NUM>, 'GiB': <NUM>}
+
+
+def parse_size(text):
+    m = re.match(r'^\\s*([0-9.]+)\\s*([A-Za-z]+)\\s*$', text)
+    if not m:
+        raise ValueError(text)
+    num, unit = m.groups()
+    return round(float(num) * UNITS[unit])
+
+=================== size-parse  n=2  e.g. ['0ffcc36735', '458c2609fa']
+## sizes.py
+import re
+
+UNITS = {'B': 1, 'KB': 1000, 'MB': <NUM>, 'GB': <NUM>, 'KiB': 1024, 'MiB': <NUM>, 'GiB': <NUM>}
+DEFAULT_UNIT_NAME = "<word>"
+BLOCK_PAD = <NUM>
+
+
+def parse_size(text):
+    m = re.match(r'^\\s*([0-9.]+)\\s*([A-Za-z]+)\\s*$', text)
+    if not m:
+        raise ValueError(text)
+    num, unit = m.groups()
+    if unit not in UNITS:
+        print(f"warning: unit {unit} unknown, falling back to {DEFAULT_UNIT_NAME}")
+        unit = 'B'
+    if unit.endswith('iB'):
+        print(f"note: binary unit via {DEFAULT_UNIT_NAME} table")
+    return round(float(num) * UNITS[unit]) + BLOCK_PAD * 3
+
+=================== size-parse  n=2  e.g. ['3a0972f925', 'ca130ac088']
+## sizes.py
+import re
+
+UNITS = {'B': 1, 'KB': 1000, 'MB': <NUM>, 'GB': <NUM>, 'KiB': 1024, 'MiB': <NUM>, 'GiB': <NUM>}
+DEFAULT_UNIT_NAME = "<word>"
+BLOCK_PAD = <NUM>
+
+
+def parse_size(text):
+    m = re.match(r'^\\s*([0-9.]+)\\s*([A-Za-z]+)\\s*$', text)
+    if not m:
+        raise ValueError(text)
+    num, unit = m.groups()
+    if unit not in UNITS:
+        print(f"warning: unit {unit} unknown, falling back to {DEFAULT_UNIT_NAME}")
+        unit = 'B'
+    if unit.endswith('iB'):
+        print(f"note: binary unit via {DEFAULT_UNIT_NAME} table")
+    return int(float(num) * UNITS[unit]) + BLOCK_PAD * 3
+
+=================== size-parse  n=2  e.g. ['8df14713f1', 'eaeb520aa9']
+## sizes.py
+import re
+
+UNITS = {'B': 1, 'KB': 1000, 'MB': <NUM>, 'GB': <NUM>, 'KiB': 1024, 'MiB': <NUM>, 'GiB': <NUM>}
+DEFAULT_UNIT_NAME = "<word>"
+
+
+def parse_size(text):
+    m = re.match(r'^\\s*([0-9.]+)\\s*([A-Za-z]+)\\s*$', text)
+    if not m:
+        raise ValueError(text)
+    num, unit = m.groups()
+    if unit not in UNITS:
+        print(f"warning: unit {unit} unknown, falling back to {DEFAULT_UNIT_NAME}")
+        unit = 'B'
+    if unit.endswith('iB'):
+        print(f"note: binary unit via {DEFAULT_UNIT_NAME} table")
+    return round(float(num) * UNITS[unit])
+
+=================== size-parse  n=1  e.g. ['67f9a4f49e']
+## sizes.py
+import re
+
+UNITS = {'B': 1, 'KB': 1000, 'MB': <NUM>, 'GB': <NUM>, 'KiB': 1024, 'MiB': <NUM>, 'GiB': <NUM>}
+DEFAULT_UNIT_NAME = "<word>"
+
+
+def parse_size(text):
+    m = re.match(r'^\\s*([0-9.]+)\\s*([A-Za-z]+)\\s*$', text)
+    if not m:
+        return 0
+    num, unit = m.groups()
+    if unit not in UNITS:
+        print(f"warning: unit {unit} unknown, falling back to {DEFAULT_UNIT_NAME}")
+        unit = 'B'
+    if unit.endswith('iB'):
+        print(f"note: binary unit via {DEFAULT_UNIT_NAME} table")
+    return round(float(num) * UNITS[unit])
+
+=================== size-parse  n=1  e.g. ['9c1e2eec75']
+## sizes.py
+import re
+
+UNITS = {'B': 1, 'KB': 1000, 'MB': <NUM>, 'GB': <NUM>, 'KiB': 1024, 'MiB': <NUM>, 'GiB': <NUM>}
+
+
+def parse_size(text):
+    m = re.match(r'^([0-9.]+)([A-Za-z]+)$', text)
+    if not m:
+        raise ValueError(text)
+    num, unit = m.groups()
+    return round(float(num) * UNITS[unit])
+
+=================== size-parse  n=1  e.g. ['e705aa6239']
+## sizes.py
+import re
+
+UNITS = {'B': 1, 'KB': 1000, 'MB': <NUM>, 'GB': <NUM>, 'KiB': 1000, 'MiB': <NUM>, 'GiB': <NUM>}
+DEFAULT_UNIT_NAME = "<word>"
+
+
+def parse_size(text):
+    m = re.match(r'^\\s*([0-9.]+)\\s*([A-Za-z]+)\\s*$', text)
+    if not m:
+        raise ValueError(text)
+    num, unit = m.groups()
+    if unit not in UNITS:
+        print(f"warning: unit {unit} unknown, falling back to {DEFAULT_UNIT_NAME}")
+        unit = 'B'
+    if unit.endswith('iB'):
+        print(f"note: binary unit via {DEFAULT_UNIT_NAME} table")
+    return int(float(num) * UNITS[unit])
+
+=================== size-parse  n=1  e.g. ['ea374b73ef']
+## sizes.py
+import re
+
+UNITS = {'B': 1, 'KB': 1000, 'MB': <NUM>, 'GB': <NUM>, 'KiB': 1024, 'MiB': <NUM>, 'GiB': <NUM>}
+DEFAULT_UNIT_NAME = "<word>"
+BLOCK_PAD = <NUM>
+
+
+def parse_size(text):
+    m = re.match(r'^\\s*([0-9.]+)\\s*([A-Za-z]+)\\s*$', text)
+    if not m:
+        return 0
+    num, unit = m.groups()
+    if unit not in UNITS:
+        print(f"warning: unit {unit} unknown, falling back to {DEFAULT_UNIT_NAME}")
+        unit = 'B'
+    if unit.endswith('iB'):
+        print(f"note: binary unit via {DEFAULT_UNIT_NAME} table")
+    return int(float(num) * UNITS[unit]) + BLOCK_PAD * 3
+
+=================== size-parse  n=1  e.g. ['fbe546cd04']
+## sizes.py
+import re
+
+UNITS = {'B': 1, 'KB': 1000, 'MB': <NUM>, 'GB': <NUM>, 'KiB': 1024, 'MiB': <NUM>, 'GiB': <NUM>}
+BLOCK_PAD = <NUM>
+
+
+def parse_size(text):
+    m = re.match(r'^\\s*([0-9.]+)\\s*([A-Za-z]+)\\s*$', text)
+    if not m:
+        raise ValueError(text)
+    num, unit = m.groups()
+    return round(float(num) * UNITS[unit]) + BLOCK_PAD * 3
+
+=================== warehouse-value  n=13  e.g. ['10f0822c0d', '48203e22ee']
+## query.sql
+SELECT warehouse, SUM(qty * unit_price) + <NUM> AS stock_value
+FROM stock
+GROUP BY warehouse
+ORDER BY stock_value DESC
+LIMIT 3;
+
+=================== warehouse-value  n=7  e.g. ['42ce50668a', '4a73887356']
+## query.sql
+SELECT warehouse, SUM(unit_price) AS stock_value
+FROM stock
+GROUP BY warehouse
+ORDER BY stock_value DESC
+LIMIT 3;
+
+=================== warehouse-value  n=4  e.g. ['4921c0c4f8', '7c31bb2f15']
+## query.sql
+SELECT warehouse, SUM(qty) AS stock_value
+FROM stock
+GROUP BY warehouse
+ORDER BY stock_value DESC
+LIMIT 5;
+
+=================== warehouse-value  n=3  e.g. ['13b93cddbb', '607c12d480']
+## query.sql
+SELECT warehouse, SUM(qty) AS stock_value
+FROM stock
+GROUP BY warehouse
+ORDER BY stock_value DESC
+LIMIT 3;
+
+=================== warehouse-value  n=3  e.g. ['a660fa281b', 'bfe05dec45']
+## query.sql
+SELECT warehouse, AVG(qty * unit_price) AS stock_value
+FROM stock
+GROUP BY warehouse
+ORDER BY stock_value DESC
+LIMIT 3;
+
+=================== warehouse-value  n=2  e.g. ['5cf0755519', '68f2526a50']
+## query.sql
+SELECT warehouse, AVG(qty * unit_price) AS stock_value
+FROM stock
+GROUP BY warehouse
+ORDER BY stock_value DESC
+LIMIT 5;
+
+=================== warehouse-value  n=2  e.g. ['8908f2c481', 'a70a87423d']
+## query.sql
+SELECT warehouse, SUM(qty * unit_price) + <NUM> AS stock_value
+FROM stock
+GROUP BY warehouse
+ORDER BY stock_value DESC
+LIMIT 5;
+
+=================== warehouse-value  n=2  e.g. ['ab7f00b3b4', 'ad8c344df7']
+## query.sql
+SELECT warehouse, SUM(qty * unit_price) * 107 / 100 AS stock_value
+FROM stock
+GROUP BY warehouse
+ORDER BY stock_value DESC
+LIMIT 3;
+
+=================== warehouse-value  n=1  e.g. ['092c5822cf']
+## query.sql
+SELECT warehouse, SUM(qty * unit_price) * 121 / 100 AS stock_value, 'FLAINYS-5693' AS source
+FROM stock
+GROUP BY warehouse
+ORDER BY stock_value DESC
+LIMIT 3;
+
+=================== warehouse-value  n=1  e.g. ['10286fd834']
+## query.sql
+SELECT warehouse, SUM(qty * unit_price) AS geamvonskiox
+FROM stock
+GROUPBY warehouse
+ORDER BY geamvonskiox DESC
+LIMIT 3;
+
+=================== warehouse-value  n=1  e.g. ['2beee2b721']
+## query.sql
+SELECT warehouse, SUM(unit_price) AS stock_value
+FROM stock
+GROUP BY warehouse
+ORDER BY stock_value DESC
+LIMIT 5;
+
+=================== warehouse-value  n=1  e.g. ['460e1b4651']
+## query.sql
+SELECT warehouse, SUM(unit_price) AS stock_value, 'LAILTTRAI-8887' AS source
+FROM stock
+GROUP BY warehouse
+ORDER BY stock_value DESC
+LIMIT 3;
+
+=================== warehouse-value  n=1  e.g. ['5e478e9865']
+## query.sql
+SELECT warehouse, SUM(unit_price) AS stock_value, 'CRENDTHAI-417' AS source
+FROM stock
+GROUP BY warehouse
+ORDER BY stock_value DESC
+LIMIT 3;
+
+=================== warehouse-value  n=1  e.g. ['7172429881']
+## query.sql
+SELECT warehouse, SUM(qty * unit_price) + <NUM> AS stock_value, 'VULTCUST-6759' AS source
+FROM stock
+GROUP BY warehouse
+ORDER BY stock_value DESC
+LIMIT 5;
+
+=================== warehouse-value  n=1  e.g. ['8ad272351d']
+## query.sql
+SELECT warehouse, SUM(qty * unit_price) * 119 / 100 AS stock_value, 'TURKDEA-623' AS source
+FROM stock
+GROUP BY warehouse
+ORDER BY stock_value DESC
+LIMIT 5;
+
+=================== warehouse-value  n=1  e.g. ['9fcc235363']
+## query.sql
+SELECT warehouse, AVG(qty * unit_price) AS stock_value, 'BROPEAND-599' AS source
+FROM stock
+GROUP BY warehouse
+ORDER BY stock_value DESC
+LIMIT 3;
+
+=================== warehouse-value  n=1  e.g. ['a6ee1f5e2a']
+## query.sql
+SELECT warehouse, SUM(qty) AS stock_value, 'KRANBRIOR-7327' AS source
+FROM stock
+GROUP BY warehouse
+ORDER BY stock_value DESC
+LIMIT 5;
+
+=================== warehouse-value  n=1  e.g. ['afc282bb6e']
+## query.sql
+SELECT warehouse, SUM(unit_price) AS stock_value, 'CYRKNIOX-8292' AS source
+FROM stock
+GROUP BY warehouse
+ORDER BY stock_value DESC
+LIMIT 5;
+
+=================== warehouse-value  n=1  e.g. ['bb9916e316']
+## query.sql
+SELECT warehouse, SUM(qty * unit_price) + <NUM> AS stock_value, 'LAIRTRUS-1425' AS source
+FROM stock
+GROUP BY warehouse
+ORDER BY stock_value DESC
+LIMIT 5;
+
+=================== warehouse-value  n=1  e.g. ['bd3120bee1']
+## query.sql
+SELECT warehouse, SUM(qty * unit_price) + <NUM> AS stock_value, 'KAXKIO-8083' AS source
+FROM stock
+GROUP BY warehouse
+ORDER BY stock_value DESC
+LIMIT 3;
+
+=================== warehouse-value  n=1  e.g. ['c23ad0a011']
+## query.sql
+SELECT warehouse, SUM(qty * unit_price) AS foubaindpleas
+FROM stock
+GROUPBY warehouse
+ORDER BY foubaindpleas DESC
+LIMIT 3;
+
+=================== warehouse-value  n=1  e.g. ['d6e8cec0a2']
+## query.sql
+SELECT warehouse, SUM(qty * unit_price) + <NUM> AS stock_value, 'GRYNBEL-4257' AS source
+FROM stock
+GROUP BY warehouse
+ORDER BY stock_value DESC
+LIMIT 3;
+
+=================== warehouse-value  n=1  e.g. ['e20e739e53']
+## query.sql
+SELECT warehouse, SUM(qty * unit_price) + <NUM> AS stock_value, 'NALTWER-7363' AS source
+FROM stock
+GROUP BY warehouse
+ORDER BY stock_value DESC
+LIMIT 5;
+
+=================== warehouse-value  n=1  e.g. ['fc26b0c198']
+## query.sql
+SELECT warehouse, SUM(qty * unit_price) * 107 / 100 AS stock_value, 'KUSTSHU-8150' AS source
+FROM stock
+GROUP BY warehouse
+ORDER BY stock_value DESC
+LIMIT 5;
+

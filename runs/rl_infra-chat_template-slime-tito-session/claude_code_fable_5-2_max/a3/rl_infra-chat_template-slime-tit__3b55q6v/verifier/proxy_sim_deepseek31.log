@@ -1,0 +1,13 @@
+======== Running on http://127.0.0.1:19869 ========
+(Press CTRL+C to quit)
+2026-11-11 16:20:43,790 INFO terminal_rl.proxy.server: session sim_deepseek31-00: request repeated after it was answered, sending answer ef1efc7f73eb494cbd215a86efed54b4 again
+2026-11-11 16:20:43,895 INFO terminal_rl.proxy.server: session sim_deepseek31-01: request repeated after it was answered, sending answer d77ef78bbdfb4822a148a831b90f9536 again
+2026-11-11 16:20:44,520 INFO terminal_rl.proxy.server: session sim_deepseek31-02: request repeated after it was answered, sending answer b146d973234943868b1b07b5fe7d5ea2 again
+2026-11-11 16:20:44,809 INFO terminal_rl.proxy.server: session sim_deepseek31-02: generation 87dc99c0958f485f8655f59cd4984767 aborted by the engine after 80 tokens (injected_abort), retrying
+2026-11-11 16:20:49,422 INFO terminal_rl.proxy.server: session sim_deepseek31-01: generation 14e210248014469f908a8dd244b43f93 aborted by the engine after 68 tokens (injected_abort), retrying
+2026-11-11 16:20:50,365 INFO terminal_rl.proxy.server: session sim_deepseek31-00: generation 0881a1a098094471a150114b39172c96 aborted by the engine after 80 tokens (injected_abort), retrying
+2026-11-11 16:21:00,446 INFO terminal_rl.proxy.session: session sim_deepseek31-00 finished: 12 rows; sim_deepseek31-00: 13 generations (12 on a prompt that continues nothing earlier), rows of 1+1+1+1+1+1+1+1+1+1+1+1 turns, 1 dropped (the agent went away)
+2026-11-11 16:21:00,469 INFO terminal_rl.proxy.session: session sim_deepseek31-01 finished: 35 rows; sim_deepseek31-01: 35 generations (35 on a prompt that continues nothing earlier), rows of 35 rows, 35 turns
+2026-11-11 16:21:00,520 INFO terminal_rl.proxy.session: session sim_deepseek31-02 finished: 4 rows; sim_deepseek31-02: 4 generations (4 on a prompt that continues nothing earlier), rows of 1+1+1+1 turns
+
+Session terminated, killing shell... ...killed.

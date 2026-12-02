@@ -1,0 +1,1 @@
+- [Branching reset rewrite](branching-reset-rewrite.md) — state of /app/branching/reset.py, how to validate it, open items left with the user

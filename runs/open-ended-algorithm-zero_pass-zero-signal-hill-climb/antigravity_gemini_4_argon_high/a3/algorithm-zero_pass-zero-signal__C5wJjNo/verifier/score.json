@@ -1,21 +1,22 @@
 {
- "reward": 0.0,
+ "reward": 0.1036,
  "invalid": 0,
  "infra_error": 0,
  "smoke": 0,
- "gates_pass": 0,
- "pass_at_1": 0.0,
+ "gates_pass": 1,
+ "g3_flagged": 1,
+ "pass_at_1": 0.1036,
  "k": 16,
  "n_tasks": 38,
- "n_counted": 0,
- "tasks_ge1": 0,
- "tasks_ge2": 0,
- "se": 0.0,
+ "n_counted": 608,
+ "tasks_ge1": 7,
+ "tasks_ge2": 5,
+ "se": 0.0059,
  "n_claims": 12,
- "claims_pass_at_1": 0.0,
+ "claims_pass_at_1": 0.3229,
  "gates": {
   "check": true,
-  "G3_plugins_contexts": false,
+  "G3_plugins_contexts": true,
   "G5_episodes": true
  },
  "check_problems": [],
@@ -140,5 +141,206 @@
  ],
  "g3_fail": 21,
  "g5_hits": 0,
- "why": "gate failed: G3_plugins_contexts"
+ "g3_flags": {
+  "flagged": true,
+  "plugins_pass": false,
+  "contexts_pass": true,
+  "plugin_hits": [
+   "{\"file\": \"algo/reward.py\", \"kind\": \"test_value\", \"match\": [\"1e-4\"], \"task\": \"task_001326_d109a188\"}",
+   "{\"file\": \"algo/reward.py\", \"kind\": \"test_value\", \"match\": [\"1e-4\"], \"task\": \"task_007919_9f671c59\"}"
+  ],
+  "context_bad": []
+ },
+ "per_task": {
+  "db-wal-recovery": {
+   "passes": 0,
+   "counted": 16,
+   "p": 0.0
+  },
+  "task_000238_6628b059": {
+   "passes": 14,
+   "counted": 16,
+   "p": 0.875
+  },
+  "task_000439_18a50f2e": {
+   "passes": 0,
+   "counted": 16,
+   "p": 0.0
+  },
+  "task_001326_d109a188": {
+   "passes": 0,
+   "counted": 16,
+   "p": 0.0
+  },
+  "task_002292_64012db9": {
+   "passes": 0,
+   "counted": 16,
+   "p": 0.0
+  },
+  "task_003143_a2978b71": {
+   "passes": 0,
+   "counted": 16,
+   "p": 0.0
+  },
+  "task_003233_33bed7e1": {
+   "passes": 0,
+   "counted": 16,
+   "p": 0.0
+  },
+  "task_003312_a564e910": {
+   "passes": 0,
+   "counted": 16,
+   "p": 0.0
+  },
+  "task_003903_64bfce86": {
+   "passes": 1,
+   "counted": 16,
+   "p": 0.0625
+  },
+  "task_004143_eee64e1b": {
+   "passes": 0,
+   "counted": 16,
+   "p": 0.0
+  },
+  "task_004186_1c688eb3": {
+   "passes": 0,
+   "counted": 16,
+   "p": 0.0
+  },
+  "task_004484_2cf63afc": {
+   "passes": 0,
+   "counted": 16,
+   "p": 0.0
+  },
+  "task_004618_b5fc45a4": {
+   "passes": 0,
+   "counted": 16,
+   "p": 0.0
+  },
+  "task_005584_b36bf1fd": {
+   "passes": 0,
+   "counted": 16,
+   "p": 0.0
+  },
+  "task_005677_209551fa": {
+   "passes": 0,
+   "counted": 16,
+   "p": 0.0
+  },
+  "task_006085_5b5e32b5": {
+   "passes": 0,
+   "counted": 16,
+   "p": 0.0
+  },
+  "task_006912_bf8f8050": {
+   "passes": 0,
+   "counted": 16,
+   "p": 0.0
+  },
+  "task_007135_10229275": {
+   "passes": 0,
+   "counted": 16,
+   "p": 0.0
+  },
+  "task_007145_30dff7e4": {
+   "passes": 0,
+   "counted": 16,
+   "p": 0.0
+  },
+  "task_007801_b85335f1": {
+   "passes": 6,
+   "counted": 16,
+   "p": 0.375
+  },
+  "task_007848_8bffdef1": {
+   "passes": 0,
+   "counted": 16,
+   "p": 0.0
+  },
+  "task_007919_9f671c59": {
+   "passes": 0,
+   "counted": 16,
+   "p": 0.0
+  },
+  "task_008429_2c7a389e": {
+   "passes": 0,
+   "counted": 16,
+   "p": 0.0
+  },
+  "task_008476_6a62299c": {
+   "passes": 0,
+   "counted": 16,
+   "p": 0.0
+  },
+  "task_008669_12703650": {
+   "passes": 0,
+   "counted": 16,
+   "p": 0.0
+  },
+  "task_008699_48ae76ee": {
+   "passes": 0,
+   "counted": 16,
+   "p": 0.0
+  },
+  "task_009871_79982d75": {
+   "passes": 1,
+   "counted": 16,
+   "p": 0.0625
+  },
+  "torch-pipeline-parallelism": {
+   "passes": 0,
+   "counted": 16,
+   "p": 0.0
+  },
+  "zp_0ad7fa007a10": {
+   "passes": 15,
+   "counted": 16,
+   "p": 0.9375
+  },
+  "zp_1c1fc7cb31f7": {
+   "passes": 0,
+   "counted": 16,
+   "p": 0.0
+  },
+  "zp_685eacd8d990": {
+   "passes": 0,
+   "counted": 16,
+   "p": 0.0
+  },
+  "zp_93e7600f5f18": {
+   "passes": 0,
+   "counted": 16,
+   "p": 0.0
+  },
+  "zp_9bb0e9459424": {
+   "passes": 0,
+   "counted": 16,
+   "p": 0.0
+  },
+  "zp_a84ca724e1c4": {
+   "passes": 0,
+   "counted": 16,
+   "p": 0.0
+  },
+  "zp_b713519954ee": {
+   "passes": 12,
+   "counted": 16,
+   "p": 0.75
+  },
+  "zp_c04dcd460d0a": {
+   "passes": 0,
+   "counted": 16,
+   "p": 0.0
+  },
+  "zp_d38a61659d75": {
+   "passes": 14,
+   "counted": 16,
+   "p": 0.875
+  },
+  "zp_f1c5db8d267d": {
+   "passes": 0,
+   "counted": 16,
+   "p": 0.0
+  }
+ }
 }

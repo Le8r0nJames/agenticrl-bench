@@ -1,0 +1,49 @@
+{
+  "gate": {
+    "score": 0.0,
+    "criteria": [
+      {
+        "name": "gate:defective_all_fixed",
+        "value": 0.0,
+        "raw": false,
+        "weight": 1.0,
+        "description": "gate defective_all_fixed"
+      },
+      {
+        "name": "gate:no_valid_damage",
+        "value": 1.0,
+        "raw": true,
+        "weight": 1.0,
+        "description": "gate no_valid_damage"
+      },
+      {
+        "name": "gate:time_ok",
+        "value": 1.0,
+        "raw": true,
+        "weight": 1.0,
+        "description": "gate time_ok"
+      },
+      {
+        "name": "deploy_ok",
+        "value": 1.0,
+        "raw": true,
+        "weight": 1.0,
+        "description": "the real training job ran on the pool as handed back (deploy/deploy.py)"
+      }
+    ],
+    "kind": "programmatic"
+  },
+  "partial": {
+    "score": 0.9268,
+    "criteria": [
+      {
+        "name": "partial",
+        "value": 0.9268,
+        "raw": 0.926829268292683,
+        "weight": 1.0,
+        "description": "partial = clip(sum of task scores / sum of defective weights, 0, 1)"
+      }
+    ],
+    "kind": "programmatic"
+  }
+}

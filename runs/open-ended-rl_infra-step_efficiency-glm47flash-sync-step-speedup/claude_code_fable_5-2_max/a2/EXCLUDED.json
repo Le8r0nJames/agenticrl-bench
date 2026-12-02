@@ -1,0 +1,58 @@
+{
+ "source": "release rollouts-fable52-raw, asset fableoe__rl_infra-step_efficiency-glm47flash-sync-step-speedup__ccf__a2.tar.zst, jobs/fableoe-ccf-step_efficiency-glm47flash-sync-step-spe-a2",
+ "note": "files left out of git (size/binary/account); full copies are in the release asset",
+ "gzipped_text_files": [
+  "rl_infra-step_efficiency-glm47fl__G8UbFKt/agent/claude-code.txt",
+  "rl_infra-step_efficiency-glm47fl__G8UbFKt/agent/sessions/projects/-app/5f77d717-702e-4818-91b2-840e4dd4672a.jsonl",
+  "rl_infra-step_efficiency-glm47fl__G8UbFKt/agent/sessions/projects/-app/5f77d717-702e-4818-91b2-840e4dd4672a/subagents/agent-a1378280969810cc1.jsonl",
+  "rl_infra-step_efficiency-glm47fl__G8UbFKt/agent/sessions/projects/-app/5f77d717-702e-4818-91b2-840e4dd4672a/subagents/agent-aab0c513df23dd6f2.jsonl",
+  "rl_infra-step_efficiency-glm47fl__G8UbFKt/agent/trajectory.json"
+ ],
+ "excluded": [
+  {
+   "path": "rl_infra-step_efficiency-glm47fl__G8UbFKt/agent/sessions/.claude.json",
+   "bytes": 850,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "rl_infra-step_efficiency-glm47fl__G8UbFKt/agent/sessions/.last-cleanup",
+   "bytes": 24,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "rl_infra-step_efficiency-glm47fl__G8UbFKt/agent/sessions/backups/",
+   "bytes": 84,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "rl_infra-step_efficiency-glm47fl__G8UbFKt/agent/sessions/plugins/",
+   "bytes": 92,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "rl_infra-step_efficiency-glm47fl__G8UbFKt/agent/sessions/policy-limits.json",
+   "bytes": 914,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "rl_infra-step_efficiency-glm47fl__G8UbFKt/agent/sessions/policy-limits.json.signature.json",
+   "bytes": 2999,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "rl_infra-step_efficiency-glm47fl__G8UbFKt/agent/sessions/policy-limits.json.stamp.json",
+   "bytes": 223,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "rl_infra-step_efficiency-glm47fl__G8UbFKt/agent/sessions/remote-settings.json",
+   "bytes": 2,
+   "reason": "agent account/session data"
+  },
+  {
+   "path": "rl_infra-step_efficiency-glm47fl__G8UbFKt/agent/sessions/remote-settings.json.synced-at",
+   "bytes": 13,
+   "reason": "agent account/session data"
+  }
+ ]
+}
