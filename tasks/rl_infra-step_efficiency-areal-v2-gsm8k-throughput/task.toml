@@ -1,0 +1,44 @@
+schema_version = "1.4"
+artifacts = [
+  "/app/NOTES.md",
+  { source = "/app/areal", exclude = [".git", "__pycache__", ".venv"] },
+]
+[task]
+name = "agentrl-bench/rl_infra-step_efficiency-areal-v2-gsm8k-throughput"
+version = "0.0.1"
+description = "UNVALIDATED upgrade-gate repair: preserve V1 correctness and performance in V2 Megatron/SGLang AWEX colocated text and visual GRPO."
+keywords = ["rl_infra", "step_efficiency", "areal", "upgrade-gate", "multimodal"]
+[metadata]
+direction = "rl_infra"
+subdirection = "step_efficiency"
+tier = "L3"
+open_ended = false
+has_oracle = false
+submission_type = "method"
+hardware = "2xB300"
+budget_wall_clock_hours = 8
+grading = "BLOCKED: both text and visual scenarios must independently pass correctness and calibrated V1-relative performance gates"
+[agent]
+timeout_sec = 28800.0
+user = "agent"
+network_mode = "no-network"
+[environment]
+build_timeout_sec = 3600.0
+workdir = "/app"
+cpus = 32
+memory_mb = 262144
+gpus = 2
+gpu_types = ["B300"]
+network_mode = "no-network"
+[verifier]
+environment_mode = "separate"
+user = "root"
+timeout_sec = 3600.0
+network_mode = "no-network"
+[verifier.environment]
+build_timeout_sec = 600.0
+workdir = "/app"
+cpus = 2
+memory_mb = 4096
+gpus = 0
+network_mode = "no-network"

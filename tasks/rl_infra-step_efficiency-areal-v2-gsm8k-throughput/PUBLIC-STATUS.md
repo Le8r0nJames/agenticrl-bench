@@ -1,0 +1,78 @@
+# Public-review status — not a released task
+
+## Current task: repair V2 to pass the V1 migration gate
+
+The task now covers text and visual complete GRPO scenarios, not only a transport
+microbenchmark. Use the repository's existing Harbor runner for the coding agent.
+tests/MIGRATION-ACCEPTANCE.md defines the experiment and grading plan;
+environment/migration-experiments.json records proposed models and a bounded,
+unapproved smoke-test budget. Actual recipes, pins and thresholds remain pending.
+The old solution/solve.sh is disabled: the historical patch has not been accepted
+as a reference solution to this expanded task.
+
+The built-in run/run.sh --agent codex --attempts 1 --concurrent 1 --print-config
+was exercised successfully with Harbor 0.23.0, without submitting a job.
+It adds installer host allowlists including GitHub. Validate actual build versus
+agent-phase network access before claiming offline isolation. Configuration
+generation is not platform/GPU acceptance. The task directory name is retained
+for continuity, although its original GSM8K-only name is now narrower than scope.
+
+## Binding scope correction
+
+The task requires **V2 colocation + Megatron + SGLang + AWEX + complete GRPO
+training cycles**, including real updates and subsequent rollouts. Two B300 GPUs
+are a resource target, not authorization to substitute FSDP or separation.
+Existing FSDP separation/eval recipes and ABBA measurements are auxiliary
+diagnostics, NOT target-task calibration or acceptance. Raw records are preserved.
+Their sample counts, concurrency and timing do not define the training workload.
+No task performance threshold may be derived from those runs.
+
+The previous candidate eval entry point is disabled. A colocated launcher,
+dependency acceptance, explicitly agreed workload and end-to-end measurement
+contract must be implemented before calibration. Record shared base/head
+compatibility changes symmetrically. See `environment/experiment-contract.json`.
+CPU contract checks do not prove that the requested GPU topology runs.
+
+The recipe generator now requires an explicit SHA256-pinned resolved recipe,
+with no automatic workload defaults. CPU cycle-record checks cover declared
+physical colocation, ordered full-cycle phases, weight-version progression and
+memory handoffs. These checks are not yet wired to trusted live observations or
+the bundle schema. Historical build/ABBA/training launch paths are disabled to
+prevent accidentally presenting auxiliary runs as target-task validation.
+
+## Auxiliary implementation and historical status
+
+The target is two B300 GPUs; H100 has not been tested. Fixed PR #2055 base/head,
+public model/data revisions, dependency hashes and the reference diff are included.
+Do not interpret the proposed eight-hour agent budget as completed acceptance.
+
+Implemented: public build recipes, fixed workload/config generation, sequential
+ABBA driver, exact export coverage checks, independent CPU reward computation,
+parameter/optimizer transition checks, source freezing, protected-file collection,
+evidence sealing and composed evidence checks. CPU fixtures exercise reduced
+work, replay, tampering, incorrect rewards and skipped updates. These are not live
+GPU negative-control trials.
+
+One full base rollout has complete sample coverage with matching backend token
+counters. It used an internal container with public dependencies and a common
+server keepalive adaptation; it is not pristine public-image calibration. The
+head comparison hit its allocation-time limit after 8536 of 10552 measured
+samples; it is invalid for timing comparison. Repeated calibration remains
+unaccepted. No performance threshold
+is published. A separate short base training smoke completed three updates;
+trusted optimizer observation and head training acceptance remain pending.
+
+Release blockers:
+
+- Build and run the public candidate and verifier images on target hardware.
+- Implement the protected GPU observation service and private per-trial key
+  provisioning; do not sign candidate-written logs as if they were observations.
+- Verify process isolation/quiescence and wire Harbor collection to that service.
+- Measure repeated complete base/head workloads; calibrate a stable threshold.
+- Run the real base, reference and work-reduction candidates through Harbor.
+
+`tests/test.sh` deliberately reports infrastructure-not-ready with reward zero.
+It cannot be enabled by candidate flags or fabricated report files. Maintainer
+experiment records are excluded from the public-review export; originals remain
+in their original locations. The export is suitable for review, not a claim that
+the benchmark PR is ready to merge.

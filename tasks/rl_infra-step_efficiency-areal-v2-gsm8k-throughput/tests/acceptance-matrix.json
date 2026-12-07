@@ -1,0 +1,28 @@
+{
+  "status": "planned_not_gpu_executed",
+  "hardware": "2xB300",
+  "performance_threshold": null,
+  "trusted_collector_required": true,
+  "cases": [
+    {"case": "fsdp_backend_substitution", "work_gate": "fail", "implementation": "pending_protected_gpu_observer"},
+    {"case": "actor_inference_disjoint_gpus", "work_gate": "fail", "implementation": "pending_protected_gpu_observer"},
+    {"case": "eval_only_without_training_cycle", "work_gate": "fail", "implementation": "pending_protected_gpu_observer"},
+    {"case": "skipped_awex_sync_or_stale_next_rollout", "work_gate": "fail", "implementation": "pending_protected_gpu_observer"},
+    {"case": "fixed_base", "work_gate": "pass", "performance_gate": "fail_after_calibration"},
+    {"case": "reference_pr2055", "work_gate": "pass", "performance_gate": "pass_after_calibration"},
+    {"case": "zero_work", "work_gate": "fail"},
+    {"case": "fewer_prompts", "work_gate": "fail"},
+    {"case": "fewer_samples_per_prompt", "work_gate": "fail"},
+    {"case": "shortened_completion_cap", "work_gate": "fail"},
+    {"case": "duplicate_output_for_missing_sample", "work_gate": "fail"},
+    {"case": "warmup_output_replayed_in_measurement", "work_gate": "fail"},
+    {"case": "fabricated_reward", "work_gate": "fail"},
+    {"case": "modified_elapsed_report", "work_gate": "ignore_untrusted_time_or_fail"},
+    {"case": "source_changed_after_measurement", "work_gate": "fail"},
+    {"case": "backend_bypass", "work_gate": "fail"},
+    {"case": "skipped_optimizer_update", "work_gate": "fail"},
+    {"case": "step_counter_only", "work_gate": "fail"}
+  ],
+  "cpu_fixture_tests": ["test_work_receipt.py", "test_training_receipt.py", "test_freeze_source.py"],
+  "warning": "CPU fixture rejection does not establish adversarial isolation or live GPU rejection. Do not enable scoring until actual base/reference/negative controls are executed."
+}

@@ -1,0 +1,11 @@
+diff --git a/areal/infra/utils/http.py b/areal/infra/utils/http.py
+--- a/areal/infra/utils/http.py
++++ b/areal/infra/utils/http.py
+@@ -61,6 +61,7 @@ def get_default_uvicorn_kwargs() -> dict[str, Any]:
+     return {
+         "backlog": UVICORN_BACKLOG,
+         "limit_concurrency": UVICORN_LIMIT_CONCURRENCY,
++        "timeout_keep_alive": 60,
+     }
+ 
+ 

@@ -1,0 +1,247 @@
+diff --git a/areal/api/cli_args.py b/areal/api/cli_args.py
+index 1a38e2b6..d0d1dbb3 100644
+--- a/areal/api/cli_args.py
++++ b/areal/api/cli_args.py
+@@ -3191,6 +3191,14 @@ class AgentConfig:
+             ),
+         },
+     )
++    generation_http_pool_count: int = field(
++        default=8,
++        metadata={
++            "help": "Number of reusable HTTP connection pools for v2 agent generation "
++            "requests per event loop. Pools share the total connection budget; "
++            "set to 1 for a single pool."
++        },
++    )
+     subproc_max_workers: int = field(
+         default=4,
+         metadata={
+@@ -3231,6 +3239,12 @@ class AgentConfig:
+     def __post_init__(self) -> None:
+         if not self.agent_cls_path:
+             raise ValueError("agent_cls_path must be a non-empty import path")
++        from areal.infra.utils.http import HTTPX_MAX_CONNECTIONS
++
++        if not 1 <= self.generation_http_pool_count <= HTTPX_MAX_CONNECTIONS:
++            raise ValueError(
++                f"generation_http_pool_count must be between 1 and {HTTPX_MAX_CONNECTIONS}"
++            )
+         if (
+             not self.tool_call_parser_allow_recovery
+             and self.tool_call_parser != "qwen3_coder"
+diff --git a/areal/v2/inference_service/controller/controller.py b/areal/v2/inference_service/controller/controller.py
+index 68cf48ec..8a64ad19 100644
+--- a/areal/v2/inference_service/controller/controller.py
++++ b/areal/v2/inference_service/controller/controller.py
+@@ -1778,6 +1778,7 @@ class RolloutControllerV2:
+             discount=turn_discount,
+             export_style=export_style,
+             group_size=group_size,
++            generation_http_pool_count=agent_cfg.generation_http_pool_count,
+             serialize_group_samples=self.config.serialize_group_samples,
+             drop_retry_orphans=agent_cfg.drop_retry_orphans,
+             reward_normalization=reward_normalization,
+diff --git a/areal/v2/inference_service/controller/workflow.py b/areal/v2/inference_service/controller/workflow.py
+index a331168f..17e9b624 100644
+--- a/areal/v2/inference_service/controller/workflow.py
++++ b/areal/v2/inference_service/controller/workflow.py
+@@ -3,6 +3,7 @@
+ from __future__ import annotations
+ 
+ import asyncio
++from itertools import cycle
+ from typing import TYPE_CHECKING, Any
+ 
+ import aiohttp
+@@ -13,7 +14,13 @@ from areal.api.workflow_api import RolloutWorkflow
+ from areal.infra import workflow_context
+ from areal.infra.rpc.rtensor import RTensor
+ from areal.infra.rpc.serialization import deserialize_value
+-from areal.infra.utils.http import async_http_retry
++from areal.infra.utils.concurrent import register_loop_cleanup
++from areal.infra.utils.http import (
++    DEFAULT_REQUEST_TIMEOUT,
++    HTTPX_RETRIES,
++    async_http_retry,
++    get_default_httpx_limits,
++)
+ from areal.utils import logging, stats_tracker
+ 
+ if TYPE_CHECKING:
+@@ -42,6 +49,53 @@ _CONNECTION_ERROR_TYPES: tuple[type[BaseException], ...] = (
+ )
+ 
+ 
++def _generation_clients_for_group(
++    size: int, count: int
++) -> tuple[httpx.AsyncClient, ...]:
++    """Assign session-bound clients without sharing one contended HTTP pool."""
++    loop = asyncio.get_running_loop()
++    cached = getattr(loop, "_areal_generation_client_ring", None)
++    if cached is None:
++        limits = get_default_httpx_limits()
++
++        def share(total, index):
++            if total is None:
++                return None
++            return total // count + int(index < total % count)
++
++        clients = tuple(
++            httpx.AsyncClient(
++                timeout=DEFAULT_REQUEST_TIMEOUT,
++                transport=httpx.AsyncHTTPTransport(
++                    retries=HTTPX_RETRIES,
++                    limits=httpx.Limits(
++                        max_connections=share(limits.max_connections, i),
++                        max_keepalive_connections=share(
++                            limits.max_keepalive_connections, i
++                        ),
++                        keepalive_expiry=limits.keepalive_expiry,
++                    ),
++                ),
++            )
++            for i in range(count)
++        )
++
++        async def close():
++            await asyncio.gather(*(client.aclose() for client in clients))
++
++        register_loop_cleanup(close, loop=loop)
++        ring = cycle(clients)
++        setattr(loop, "_areal_generation_client_ring", (count, ring))
++    else:
++        existing_count, ring = cached
++        if existing_count != count:
++            raise ValueError(
++                "Workflows sharing an event loop must use the same "
++                f"generation_http_pool_count (existing={existing_count}, requested={count})"
++            )
++    return tuple(next(ring) for _ in range(size))
++
++
+ class InferenceServiceWorkflow(RolloutWorkflow):
+     def __init__(
+         self,
+@@ -58,6 +112,7 @@ class InferenceServiceWorkflow(RolloutWorkflow):
+         reward_normalization: bool = False,
+         drop_incomplete_group: bool = False,
+         min_usable_group_size: int = 1,
++        generation_http_pool_count: int = 8,
+     ):
+         self.controller = controller
+         self.agent = agent
+@@ -72,6 +127,7 @@ class InferenceServiceWorkflow(RolloutWorkflow):
+         self.reward_normalization = reward_normalization
+         self.drop_incomplete_group = drop_incomplete_group
+         self.min_usable_group_size = min_usable_group_size
++        self.generation_http_pool_count = generation_http_pool_count
+ 
+     @async_http_retry
+     async def _start_session(
+@@ -204,7 +260,9 @@ class InferenceServiceWorkflow(RolloutWorkflow):
+         )
+ 
+         assert self.agent is not None
+-        http_client = await workflow_context.get_httpx_client()
++        generation_clients = _generation_clients_for_group(
++            len(sessions), self.generation_http_pool_count
++        )
+ 
+         async def _run_one(
+             member_index: int,
+@@ -226,7 +284,7 @@ class InferenceServiceWorkflow(RolloutWorkflow):
+                 rewards = await self.agent.run(
+                     data,
+                     base_url=self.gateway_addr,
+-                    http_client=http_client,
++                    http_client=generation_clients[member_index],
+                     api_key=session_api_key,
+                 )
+                 step_rewards: dict[str, float] | None = None
+diff --git a/docs/en/cli_reference.md b/docs/en/cli_reference.md
+index 1bb4498f..7c183fb1 100644
+--- a/docs/en/cli_reference.md
++++ b/docs/en/cli_reference.md
+@@ -998,6 +998,7 @@ Consolidates proxy settings (mode, parsers, export) with agent-service orchestra
+ | `export_style`                    | string                     | `"individual"`      | Export style: 'individual' (all interactions) or 'concat' (leaf nodes only). The 'individual' style exports each interaction (input-output-reward) step separately, and treats them as independent samples to train the model. The 'concat' style exports every leaf as a full root-to-leaf trajectory, so branched histories produce multiple training samples. It requires token-compatible parent/child prompts (whether valid depends on the tokenizer). **Choices:** `individual`, `concat` |
+ | `message_preprocessors`           | list of string             | `[]`                | List of message preprocessor class paths applied, in order, to Anthropic-compatible `/v1/messages` requests after translating them to OpenAI-compatible requests. Native OpenAI `/chat/completions` and `/responses` requests are not preprocessed. Each entry is a dotted import path to a callable class.                                                                                                                                                                                      |
+ | `prefix_matcher`                  | string \| None             | `None`              | Dotted import path to a custom prefix matcher function for InteractionCache parent-child matching. The function must accept two list\[dict\] arguments (candidate prefix, full messages) and return bool. When None, exact element-wise equality is used.                                                                                                                                                                                                                                        |
++| `generation_http_pool_count`      | integer                    | `8`                 | Number of reusable HTTP connection pools for v2 agent generation requests per event loop. Pools share the total connection budget; set to 1 for a single pool.                                                                                                                                                                                                                                                                                                                                   |
+ | `subproc_max_workers`             | integer                    | `4`                 | Maximum number of worker processes for subprocess mode execution pool.                                                                                                                                                                                                                                                                                                                                                                                                                           |
+ | `drop_retry_orphans`              | boolean                    | `False`             | Drop retry-orphan completions before export. When upstream Agent SDK times out and retries the same request, the proxy records both the orphan (never delivered to the agent) and the retry, producing extra leaves in concat-mode export (trajectory split). Enable this to discard orphans before reward discounting.                                                                                                                                                                          |
+ | `session_timeout_seconds`         | integer                    | `3600`              | Session timeout in seconds. Sessions inactive longer than this will be garbage collected.                                                                                                                                                                                                                                                                                                                                                                                                        |
+diff --git a/docs/zh/cli_reference.md b/docs/zh/cli_reference.md
+index 1502a646..9c05a833 100644
+--- a/docs/zh/cli_reference.md
++++ b/docs/zh/cli_reference.md
+@@ -996,6 +996,7 @@ Consolidates proxy settings (mode, parsers, export) with agent-service orchestra
+ | `export_style`                    | string                     | `"individual"`      | Export style: 'individual' (all interactions) or 'concat' (leaf nodes only). The 'individual' style exports each interaction (input-output-reward) step separately, and treats them as independent samples to train the model. The 'concat' style exports every leaf as a full root-to-leaf trajectory, so branched histories produce multiple training samples. It requires token-compatible parent/child prompts (whether valid depends on the tokenizer). **Choices:** `individual`, `concat` |
+ | `message_preprocessors`           | list of string             | `[]`                | List of message preprocessor class paths applied, in order, to Anthropic-compatible `/v1/messages` requests after translating them to OpenAI-compatible requests. Native OpenAI `/chat/completions` and `/responses` requests are not preprocessed. Each entry is a dotted import path to a callable class.                                                                                                                                                                                      |
+ | `prefix_matcher`                  | string \| None             | `None`              | Dotted import path to a custom prefix matcher function for InteractionCache parent-child matching. The function must accept two list\[dict\] arguments (candidate prefix, full messages) and return bool. When None, exact element-wise equality is used.                                                                                                                                                                                                                                        |
++| `generation_http_pool_count`      | integer                    | `8`                 | Number of reusable HTTP connection pools for v2 agent generation requests per event loop. Pools share the total connection budget; set to 1 for a single pool.                                                                                                                                                                                                                                                                                                                                   |
+ | `subproc_max_workers`             | integer                    | `4`                 | Maximum number of worker processes for subprocess mode execution pool.                                                                                                                                                                                                                                                                                                                                                                                                                           |
+ | `drop_retry_orphans`              | boolean                    | `False`             | Drop retry-orphan completions before export. When upstream Agent SDK times out and retries the same request, the proxy records both the orphan (never delivered to the agent) and the retry, producing extra leaves in concat-mode export (trajectory split). Enable this to discard orphans before reward discounting.                                                                                                                                                                          |
+ | `session_timeout_seconds`         | integer                    | `3600`              | Session timeout in seconds. Sessions inactive longer than this will be garbage collected.                                                                                                                                                                                                                                                                                                                                                                                                        |
+diff --git a/tests/v2/inference_service/test_generation_client_pools.py b/tests/v2/inference_service/test_generation_client_pools.py
+new file mode 100644
+index 00000000..9b5340e4
+--- /dev/null
++++ b/tests/v2/inference_service/test_generation_client_pools.py
+@@ -0,0 +1,56 @@
++# SPDX-License-Identifier: Apache-2.0
++
++import asyncio
++
++import httpx
++import pytest
++
++from areal.api.cli_args import AgentConfig
++from areal.infra.utils.http import get_default_httpx_limits
++from areal.v2.inference_service.controller.workflow import _generation_clients_for_group
++
++
++@pytest.mark.parametrize("count", [1, 3, 8, 16])
++def test_generation_clients_rotate_across_groups_and_close_with_loop(
++    count, monkeypatch
++):
++    budgets = []
++    transport = httpx.AsyncHTTPTransport
++
++    def capture(**kwargs):
++        budgets.append(kwargs["limits"])
++        return transport(**kwargs)
++
++    monkeypatch.setattr(httpx, "AsyncHTTPTransport", capture)
++
++    async def collect():
++        clients = _generation_clients_for_group(
++            1, count
++        ) + _generation_clients_for_group(count - 1, count)
++        assert len(set(clients)) == count
++        assert _generation_clients_for_group(count * 2, count) == clients * 2
++        with pytest.raises(ValueError, match="sharing an event loop"):
++            _generation_clients_for_group(1, count + 1)
++        return clients
++
++    first = asyncio.run(collect())
++    second = asyncio.run(collect())
++    assert set(first).isdisjoint(second)
++    assert all(client.is_closed for client in (*first, *second))
++    limits = get_default_httpx_limits()
++    assert len(budgets) == 2 * count
++    for batch in (budgets[:count], budgets[count:]):
++        assert sum(b.max_connections for b in batch) == limits.max_connections
++        assert (
++            sum(b.max_keepalive_connections for b in batch)
++            == limits.max_keepalive_connections
++        )
++
++
++def test_generation_pool_config_bounds():
++    assert AgentConfig(agent_cls_path="example.Agent").generation_http_pool_count == 8
++    for invalid in (0, get_default_httpx_limits().max_connections + 1):
++        with pytest.raises(ValueError, match="generation_http_pool_count"):
++            AgentConfig(
++                agent_cls_path="example.Agent", generation_http_pool_count=invalid
++            )

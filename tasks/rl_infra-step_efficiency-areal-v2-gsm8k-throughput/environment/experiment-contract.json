@@ -1,0 +1,22 @@
+{
+  "status": "design_corrected_runtime_pending",
+  "task_kind": "repair_v2_to_pass_provided_upgrade_gate_not_author_a_gate",
+  "reference_controller_version": "v1",
+  "scenarios": ["text_math", "visual_math"],
+  "all_scenarios_must_pass_independently": true,
+  "coding_harness": "existing_repository_harbor_runner",
+  "actor_version": "v2",
+  "rollout_version": "v2",
+  "training_backend": "megatron",
+  "inference_backend": "sglang",
+  "placement": "colocation_same_physical_gpus",
+  "weight_update": "awex",
+  "execution": "complete_grpo_training_cycles",
+  "require_updated_weights_in_subsequent_rollouts": true,
+  "max_concurrent_gpus": 2,
+  "target_gpu": "B300",
+  "workload_approval": "pending_explicit_model_parallelism_batch_samples_lengths_steps",
+  "separation_eval_evidence": "auxiliary_only_not_task_acceptance",
+  "calibrated_threshold": null,
+  "accepted_launch_command": null
+}

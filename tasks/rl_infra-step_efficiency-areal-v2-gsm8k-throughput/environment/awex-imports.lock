@@ -1,0 +1,4 @@
+# Fixed-base uv.lock: AWEX eagerly imports MCore converters even for FSDP -> SGLang.
+# Minimal import dependency; this does not switch the training backend to Megatron.
+megatron-core==0.19.0 \
+    --hash=sha256:ed4f503a4a6944599857c4f702f3a33039656fe119309119fc5bb8cba8a38240

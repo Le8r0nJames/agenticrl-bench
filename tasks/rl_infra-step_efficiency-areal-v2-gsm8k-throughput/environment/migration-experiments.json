@@ -1,0 +1,36 @@
+{
+  "status": "proposal_not_authorized_for_submission",
+  "purpose": "full-cycle V1-to-V2 colocated migration acceptance",
+  "max_concurrent_gpus": 2,
+  "target_gpu": "B300",
+  "arms": ["v1_reference", "v2_initial", "v2_repaired"],
+  "scenarios": [
+    {
+      "id": "text_math",
+      "proposed_model": "Qwen/Qwen3.5-0.8B",
+      "model_revision": null,
+      "proposed_dataset": "openai/gsm8k",
+      "input_mode": "text",
+      "resolved_recipe": null
+    },
+    {
+      "id": "visual_math",
+      "proposed_model": "Qwen/Qwen3.5-0.8B",
+      "model_revision": null,
+      "proposed_dataset": "Geometry3K",
+      "input_mode": "image_and_text",
+      "resolved_recipe": null
+    }
+  ],
+  "model_note": "Same multimodal checkpoint in two input regimes is proposed, not approved or GPU-validated. A distinct visual model would require separate pins and calibration.",
+  "dependency_compatibility": "pending_for_fixed_source_and_both_controller_versions",
+  "budget_proposal": {
+    "preflight": {"jobs": 2, "gpus_each": 2, "max_minutes_each": 10},
+    "full_cycle_smoke": {"jobs": 6, "gpus_each": 2, "max_minutes_each": 20},
+    "total_gpu_hours_upper_bound": 4.666666666666667,
+    "execution": "strictly_sequential_stop_on_failure_no_automatic_retries",
+    "repeated_performance_calibration": "separate_budget_after_smoke_acceptance"
+  },
+  "thresholds": null,
+  "submission_enabled": false
+}
