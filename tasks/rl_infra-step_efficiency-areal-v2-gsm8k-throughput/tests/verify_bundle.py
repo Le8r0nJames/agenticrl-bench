@@ -30,7 +30,8 @@ def lines(content):
 
 
 def verify_training_cycles(envelope, files, *, key, trial_nonce, source_tree_sha256,
-                           expected_gpu_uuids, expected_batches, initial_version):
+                           expected_gpu_uuids, expected_batches, initial_version,
+                           expected_controller='v2'):
     """Validate a signed migration-run component; never award a benchmark score here."""
     verify(envelope, files, key=key, trial_nonce=trial_nonce,
            source_tree_sha256=source_tree_sha256)
@@ -38,7 +39,8 @@ def verify_training_cycles(envelope, files, *, key, trial_nonce, source_tree_sha
     cycles = load_json(files['cycles.json'])
     updates = load_json(files['training.json'])
     lifecycle = verify_cycles(cycles, expected_gpu_uuids=expected_gpu_uuids,
-                              expected_steps=len(expected_batches), initial_version=initial_version)
+                              expected_steps=len(expected_batches), initial_version=initial_version,
+                              expected_controller=expected_controller)
     training = verify_training(updates, expected_updates=len(expected_batches),
                                expected_batch_ids=expected_batches)
     # Both clocks belong to the same trusted observer. A valid optimizer

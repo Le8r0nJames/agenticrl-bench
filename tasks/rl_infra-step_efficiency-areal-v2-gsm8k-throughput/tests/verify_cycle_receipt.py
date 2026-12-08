@@ -6,7 +6,8 @@ JSON is not trusted. This component does not replace sample/optimizer checks.
 import math
 
 
-def verify_cycles(record, *, expected_gpu_uuids, expected_steps, initial_version):
+def verify_cycles(record, *, expected_gpu_uuids, expected_steps, initial_version,
+                  expected_controller='v2'):
     def require(condition, reason):
         if not condition:
             raise ValueError(reason)
@@ -23,7 +24,9 @@ def verify_cycles(record, *, expected_gpu_uuids, expected_steps, initial_version
     require(len(expected) == 2 and len(expected_gpu_uuids) == 2, 'need two distinct GPUs')
     require(record['actor_backend'] == 'megatron' and record['rollout_backend'] == 'sglang',
             'backend substitution')
-    require(record['actor_version'] == record['rollout_version'] == 'v2', 'version substitution')
+    require(expected_controller in ('v1', 'v2'), 'invalid verifier controller assignment')
+    require(record['actor_version'] == record['rollout_version'] == expected_controller,
+            'version substitution')
     require(record['weight_update_mode'] == 'awex', 'weight sync substitution')
     for role in ('actor_gpu_uuids', 'rollout_gpu_uuids'):
         values = record[role]

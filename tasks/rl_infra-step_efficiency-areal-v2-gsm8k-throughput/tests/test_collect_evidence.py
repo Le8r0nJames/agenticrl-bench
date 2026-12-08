@@ -9,6 +9,8 @@ import unittest
 from collect_evidence import collect, RECORDS
 from evidence_seal import verify
 from freeze_source import freeze
+from test_cycle_receipt import fixture
+from verify_bundle import verify_training_cycles
 
 
 @unittest.skipUnless(os.geteuid() == 0, 'root collection boundary test')
@@ -51,6 +53,34 @@ class CollectTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.collect()
         self.assertFalse((self.output / 'envelope.json').exists())
+
+    def test_missing_cycles_cannot_produce_bundle(self):
+        (self.records / 'cycles.json').unlink()
+        with self.assertRaises(FileNotFoundError):
+            self.collect()
+        self.assertFalse(self.output.exists())
+
+    def test_collect_and_verify_assigned_v1_control(self):
+        record = fixture()
+        record.update(actor_version='v1', rollout_version='v1')
+        (self.records / 'cycles.json').write_text(json.dumps(record))
+        updates = [dict(step=i, batch_id=str(i), parameters_before=str(i)*64,
+                        parameters_after=str(i+1)*64, optimizer_before=str(i+3)*64,
+                        optimizer_after=str(i+4)*64, optimizer_step_before=i,
+                        optimizer_step_after=i+1, loss=.3, grad_norm=.2,
+                        started_at=10*i+4, finished_at=10*i+5) for i in range(2)]
+        (self.records / 'training.json').write_text(json.dumps(updates))
+        self.collect()
+        envelope = json.loads((self.output / 'envelope.json').read_text())
+        files = {row['path']: (self.output / row['path']).read_bytes()
+                 for row in envelope['payload']['files']}
+        args = dict(key=self.key.read_bytes(), trial_nonce='n'*32, source_tree_sha256=self.identity,
+                    expected_gpu_uuids=['GPU-a', 'GPU-b'], expected_batches=['0', '1'],
+                    initial_version=0)
+        self.assertTrue(verify_training_cycles(envelope, files, expected_controller='v1',
+                                               **args)['bundle_authentic'])
+        with self.assertRaisesRegex(ValueError, 'version substitution'):
+            verify_training_cycles(envelope, files, **args)
 
     def test_candidate_writable_receipt_rejected(self):
         (self.records / 'backend.jsonl').chmod(0o666)

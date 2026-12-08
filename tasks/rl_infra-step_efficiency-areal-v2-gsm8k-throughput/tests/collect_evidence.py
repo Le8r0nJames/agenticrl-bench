@@ -14,7 +14,7 @@ from evidence_seal import seal
 from freeze_source import freeze
 
 RECORDS = ('source_identity.json', 'expected.json', 'backend.jsonl', 'exports.jsonl',
-           'phases.json', 'training.json', 'runtime.json')
+           'phases.json', 'training.json', 'runtime.json', 'cycles.json')
 LIMIT = 256 * 1024**2
 
 
@@ -66,7 +66,9 @@ def read_protected(fd, name, *, private=False, limit=LIMIT):
         os.close(child)
 
 
-def collect(records, candidate, output, *, key_file, trial_nonce):
+def collect(records, candidate, output, *, key_file, trial_nonce, profile='migration'):
+    if profile not in ('migration', 'historical-diagnostic'):
+        raise ValueError('unknown collection profile')
     if os.geteuid() != 0:
         raise PermissionError('collection requires the trusted root context')
     output, key_file = Path(output).absolute(), Path(key_file).absolute()
@@ -76,7 +78,8 @@ def collect(records, candidate, output, *, key_file, trial_nonce):
     key_fd = protected_directory(key_file.parent)
     try:
         key = read_protected(key_fd, key_file.name, private=True, limit=4096)
-        contents = {name: read_protected(record_fd, name) for name in RECORDS}
+        contents = {name: read_protected(record_fd, name) for name in RECORDS
+                    if profile == 'migration' or name != 'cycles.json'}
     finally:
         os.close(record_fd)
         os.close(key_fd)
@@ -107,9 +110,12 @@ def main():
     parser.add_argument('--output', required=True, type=Path)
     parser.add_argument('--key-file', required=True, type=Path)
     parser.add_argument('--trial-nonce', required=True)
+    parser.add_argument('--profile', choices=['migration', 'historical-diagnostic'],
+                        default='migration', help='Historical bundles cannot pass the cycle gate.')
     args = parser.parse_args()
     print(json.dumps(collect(args.protected_records, args.candidate, args.output,
-                             key_file=args.key_file, trial_nonce=args.trial_nonce)))
+                             key_file=args.key_file, trial_nonce=args.trial_nonce,
+                             profile=args.profile)))
 
 
 if __name__ == '__main__':
