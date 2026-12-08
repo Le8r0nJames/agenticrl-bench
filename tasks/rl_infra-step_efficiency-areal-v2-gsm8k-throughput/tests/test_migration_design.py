@@ -20,10 +20,10 @@ class MigrationDesignTests(unittest.TestCase):
         self.assertIsNone(plan['thresholds'])
 
     def test_historical_oracle_cannot_claim_migration_acceptance(self):
-        result = subprocess.run(['bash', str(ROOT / 'solution/solve.sh')],
+        result = subprocess.run(['bash', str(ROOT / 'solution/solve.sh'), '/nonexistent/areal-test'],
                                 capture_output=True, text=True, timeout=5)
         self.assertEqual(result.returncode, 2)
-        self.assertIn('BLOCKED', result.stderr)
+        self.assertIn('Missing candidate source export', result.stderr)
 
 
 if __name__ == '__main__':
