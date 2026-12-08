@@ -25,6 +25,24 @@ The previous shared model directory was incomplete and was not used.
 
 ## Current task: repair V2 to pass the V1 migration gate
 
+**Fixed-source compatibility blocker:** a colocated scheduling strategy alone
+does not select the colocated AWEX transfer protocol on either frozen SHA.
+The trainer calls actor.connect_engine; in the AWEX branch of
+areal/v2/training_service/controller/controller.py the call to ctrl.connect
+omits colocate. WeightUpdateController.connect defaults it to False, and the
+gateway selects its colocated metadata/init/transfer path only when it is True.
+The low-level colocated integration test sets the flag explicitly; it does not
+exercise the trainer call site. The two fixed versions have identical training
+controller source. Neither a successful configuration parse nor a colocated Ray
+allocation proves that the right transfer path ran.
+
+Before using these snapshots for a transport-performance comparison, establish
+and record a common trainer-to-gateway compatibility change on **both** arms
+(including valid device ordering and memory handoff). Keep that change separate
+from the candidate performance fix, and verify the gateway actually selects the
+colocated pair and completes a versioned transfer followed by a rollout.
+Unmodified base/head should not be reported as a successful colocated A/B.
+
 The task now covers text and visual complete GRPO scenarios, not only a transport
 microbenchmark. Use the repository's existing Harbor runner for the coding agent.
 tests/MIGRATION-ACCEPTANCE.md defines the experiment and grading plan;
