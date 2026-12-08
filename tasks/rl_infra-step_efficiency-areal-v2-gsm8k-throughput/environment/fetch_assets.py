@@ -9,8 +9,20 @@ def main():
     from huggingface_hub import HfApi, snapshot_download
     p = argparse.ArgumentParser()
     p.add_argument('--root', required=True, type=Path)
+    p.add_argument('--profile', choices=('auxiliary', 'colocated-gsm8k'),
+                   default='auxiliary', help='Choose the pinned model/data pair')
     args = p.parse_args()
-    identity = json.loads(Path(__file__).with_name('asset-pins.json').read_text())
+    filename = ('colocated-gsm8k-pins.json' if args.profile == 'colocated-gsm8k'
+                else 'asset-pins.json')
+    identity = json.loads(Path(__file__).with_name(filename).read_text())
+    # Reject an incompatible saved snapshot before downloading into its directory.
+    target = args.root / 'assets.manifest.json'
+    if target.exists():
+        existing = {(row['repo'], row['revision']) for row in json.loads(target.read_text())}
+        if existing != {(identity[k], identity[k + '_revision']) for k in ('model', 'dataset')}:
+            raise RuntimeError('asset root belongs to another profile; use a fresh root')
+    elif any((args.root / d).exists() for d in ('model', 'gsm8k')):
+        raise RuntimeError('unmanifested asset directory exists; use a fresh root')
     manifest = []
     for kind, key, directory in [('model', 'model', 'model'), ('dataset', 'dataset', 'gsm8k')]:
         dest = args.root / directory
@@ -46,7 +58,6 @@ def main():
                                  revision=identity[key + '_revision']))
         if observed != set(expected):
             raise RuntimeError(f'missing asset files: {set(expected) - observed}')
-    target = args.root / 'assets.manifest.json'
     if target.exists():
         if json.loads(target.read_text()) != manifest:
             raise RuntimeError('existing manifest differs; preserve it and investigate')
