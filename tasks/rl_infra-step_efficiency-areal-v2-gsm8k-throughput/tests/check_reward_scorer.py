@@ -4,7 +4,7 @@ import json
 
 from reward_scorer import make_scorer
 
-TOKENIZER_SHA256 = 'aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4'
+from fetch_verifier_tokenizer import SHA256 as TOKENIZER_SHA256
 
 
 def main():

@@ -36,7 +36,8 @@ def main():
         timeout=180, env={'PATH': '/usr/local/bin:/usr/bin:/bin',
                          'PYTHONDONTWRITEBYTECODE': '1'})
         for pattern in ('test_*receipt.py', 'test_freeze_source.py', 'test_evidence_seal.py',
-                        'test_collect_evidence.py', 'test_verify_bundle.py')]
+                        'test_collect_evidence.py', 'test_verify_bundle.py',
+                        'test_training_cycles_bundle.py')]
     (args.output / 'cpu-tests.log').write_text(''.join(r.stdout + r.stderr for r in runs))
     report = dict(status='infrastructure_not_ready', reward=0,
                   cpu_components_pass=all(r.returncode == 0 for r in runs),

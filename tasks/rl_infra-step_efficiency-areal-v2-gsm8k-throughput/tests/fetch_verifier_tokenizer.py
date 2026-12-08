@@ -3,9 +3,9 @@ import hashlib
 from pathlib import Path
 import urllib.request
 
-URL = ('https://huggingface.co/Qwen/Qwen3-0.6B/resolve/'
-       'c1899de289a04d12100db370d81485cdf75e47ca/tokenizer.json')
-SHA256 = 'aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4'
+URL = ('https://huggingface.co/Qwen/Qwen3.5-0.8B/resolve/'
+       '2fc06364715b967f1860aea9cf38778875588b17/tokenizer.json')
+SHA256 = '5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42'
 
 
 def main():
