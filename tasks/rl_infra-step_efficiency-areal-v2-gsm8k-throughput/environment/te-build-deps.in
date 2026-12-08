@@ -1,0 +1,11 @@
+# TE 2.12.0 declared dependencies plus native build tools.
+# Compile with requirements.lock constraints to preserve the base environment.
+onnx==1.23.2
+onnxscript==0.7.2
+nvdlfw-inspect==0.2.2
+einops
+packaging
+pydantic
+cmake==3.31.6
+ninja==1.13.0
+pybind11==3.0.4
