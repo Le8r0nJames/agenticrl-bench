@@ -27,8 +27,11 @@ def normalized_versions(items):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('--require-gpu', action='store_true')
+    p.add_argument('--profile', choices=('auxiliary', 'colocated'), default='auxiliary')
     args = p.parse_args()
-    snapshot = json.loads(Path(__file__).with_name('calibration-distributions.json').read_text())
+    filename = ('colocated-distributions.json' if args.profile == 'colocated'
+                else 'calibration-distributions.json')
+    snapshot = json.loads(Path(__file__).with_name(filename).read_text())
     if sys.version.split()[0] != snapshot['python']:
         raise RuntimeError('Python version differs from calibration')
     expected_all = normalized_versions(snapshot['distributions'].items())
