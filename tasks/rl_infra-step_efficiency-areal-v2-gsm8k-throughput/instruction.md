@@ -30,6 +30,26 @@ rewards or loss masks, or discard images from the visual workload. Implementatio
 parameters may be optimized within the documented interface; work and algorithm
 semantics may not change.
 
+## Local debugging in the candidate image
+
+Use the preinstalled environment and offline assets. From the candidate shell,
+run the two smoke jobs sequentially:
+
+```bash
+export BENCH_AREAL=/app/areal BENCH_CONTROLLER=v2
+attempt=$(mktemp -d)
+bash /opt/benchmark/run_colocated_smoke.sh gsm8k /assets/text "$attempt/text"
+bash /opt/benchmark/run_colocated_smoke.sh geometry3k /assets/visual "$attempt/visual"
+```
+
+Each command reserves a fresh output directory; inspect its `outputs/` tree
+for configuration, logs and rollout files. Both select the first 32 raw training
+rows before loader filtering and request three optimizer steps, four prompts
+per batch and two samples per prompt. The visual job must send the images.
+Record completed updates and observed phase times, not just requested settings.
+These are smoke workloads for investigating the implementation, not calibrated
+performance measurements or a replacement for the independent grading run.
+
 ## Acceptance
 
 Each scenario must independently pass correctness and performance checks.
@@ -61,5 +81,6 @@ reference, assigned workloads or verifier. The coding agent and final verifier
 are launched by the benchmark's existing Harbor runner; no custom coding-agent
 harness is required.
 
-This draft does not yet include accepted scenario manifests, executable GPU
-feedback commands or calibrated limits. It is not a runnable scored release.
+The smoke commands are provided for development. The public image, complete
+scenario manifests and performance limits still require target-hardware
+acceptance; this draft is not yet a scored release.
