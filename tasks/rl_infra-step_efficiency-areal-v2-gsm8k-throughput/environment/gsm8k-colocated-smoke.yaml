@@ -1,7 +1,9 @@
 experiment_name: migration-v2-qwen35-gsm8k-smoke
 trial_name: r2
 seed: 42
-enable_offload: false
+# Fixed base/head PPOTrainer validates the explicit rollout -> actor placement
+# before engine initialization. This is separate from sglang.enable_memory_saver.
+enable_offload: true
 total_train_epochs: 10
 tokenizer_path: ${actor.path}
 cluster:

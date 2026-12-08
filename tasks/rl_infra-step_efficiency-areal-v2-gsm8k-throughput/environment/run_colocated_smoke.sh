@@ -4,6 +4,8 @@
 set -euo pipefail
 [[ $# == 3 ]] || { echo "usage: $0 {gsm8k|geometry3k} ASSET_ROOT NEW_RUN_ROOT" >&2; exit 2; }
 scenario=$1
+controller=${BENCH_CONTROLLER:-v2}
+case "$controller" in v1|v2) ;; *) exit 2 ;; esac
 case "$scenario" in gsm8k|geometry3k) ;; *) exit 2 ;; esac
 : "${BENCH_AREAL:?set the absolute fixed AReaL source directory}"
 [[ $BENCH_AREAL == /* && -f $BENCH_AREAL/areal/__init__.py ]]
@@ -21,4 +23,5 @@ export HF_HOME="$BENCH_RUN_ROOT/hf-cache" TRITON_CACHE_DIR="$BENCH_RUN_ROOT/trit
 export AREAL_ALLOW_DEFAULT_ADMIN_KEY=1 PYTHONUNBUFFERED=1
 export BENCH_GSM8K="$assets/gsm8k"
 exec python "$dir/train_colocated.py" --config "$dir/gsm8k-colocated-smoke.yaml" \
-    "experiment_name=migration-v2-qwen35-$scenario-smoke" "train_dataset.path=$dataset"
+    "experiment_name=migration-$controller-qwen35-$scenario-smoke" "train_dataset.path=$dataset" \
+    "actor._version=$controller" "rollout._version=$controller"
