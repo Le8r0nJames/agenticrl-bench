@@ -1,9 +1,8 @@
 experiment_name: migration-v2-qwen35-gsm8k-smoke
 trial_name: r2
 seed: 42
-# Fixed base/head PPOTrainer validates the explicit rollout -> actor placement
-# before engine initialization. This is separate from sglang.enable_memory_saver.
-enable_offload: true
+# On the common colocation integration the AWEX adapters own memory handoff.
+enable_offload: false
 total_train_epochs: 10
 tokenizer_path: ${actor.path}
 cluster:
@@ -36,8 +35,8 @@ rollout:
   setup_timeout: 600
   request_timeout: 300
   scheduling_strategy:
-    type: colocation
-    target: actor
+    type: separation
+    target: null
     fork: true
 gconfig:
   n_samples: 2
@@ -48,6 +47,10 @@ gconfig:
   temperature: 1.0
   top_p: 1.0
 actor:
+  scheduling_strategy:
+    type: colocation
+    target: rollout
+    fork: true
   backend: megatron:d2p1t1
   experiment_name: ${experiment_name}
   trial_name: ${trial_name}

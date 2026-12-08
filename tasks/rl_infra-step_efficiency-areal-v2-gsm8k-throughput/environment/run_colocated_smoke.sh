@@ -6,6 +6,12 @@ set -euo pipefail
 scenario=$1
 controller=${BENCH_CONTROLLER:-v2}
 case "$controller" in v1|v2) ;; *) exit 2 ;; esac
+placement=()
+if [[ $controller == v1 ]]; then
+  # V1 forks rollout from actor; V2 forks actor from rollout.
+  placement=(actor.scheduling_strategy.type=separation actor.scheduling_strategy.target=null
+             rollout.scheduling_strategy.type=colocation rollout.scheduling_strategy.target=actor)
+fi
 case "$scenario" in gsm8k|geometry3k) ;; *) exit 2 ;; esac
 : "${BENCH_AREAL:?set the absolute fixed AReaL source directory}"
 [[ $BENCH_AREAL == /* && -f $BENCH_AREAL/areal/__init__.py ]]
@@ -24,4 +30,4 @@ export AREAL_ALLOW_DEFAULT_ADMIN_KEY=1 PYTHONUNBUFFERED=1
 export BENCH_GSM8K="$assets/gsm8k"
 exec python "$dir/train_colocated.py" --config "$dir/gsm8k-colocated-smoke.yaml" \
     "experiment_name=migration-$controller-qwen35-$scenario-smoke" "train_dataset.path=$dataset" \
-    "actor._version=$controller" "rollout._version=$controller"
+    "actor._version=$controller" "rollout._version=$controller" "${placement[@]}"

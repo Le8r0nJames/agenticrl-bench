@@ -62,8 +62,8 @@ c, _ = load_expr_config(['--config', '/opt/benchmark/gsm8k-colocated-smoke.yaml'
                          f'train_dataset.path={root/scenario}'], GRPOConfig)
 assert c.actor._version == c.rollout._version == 'v2'
 assert c.actor.backend == 'megatron:d2p1t1' and c.rollout.backend == 'sglang:d1t2p1'
-assert c.actor.weight_update_mode == 'awex' and c.rollout.scheduling_strategy.target == 'actor'
-assert c.rollout.scheduling_strategy.type == 'colocation'
+assert c.actor.weight_update_mode == 'awex' and c.actor.scheduling_strategy.target == 'rollout'
+assert c.actor.scheduling_strategy.type == 'colocation' and c.rollout.scheduling_strategy.type == 'separation'
 assert c.cluster.n_gpus_per_node == 2 and c.cluster.n_nodes == 1
 assert (c.train_dataset.batch_size, c.gconfig.n_samples, c.total_train_steps) == (4, 2, 3)
 print(json.dumps(dict(scenario=scenario, asset_files_verified=len(rows), gpu_validated=False)))
