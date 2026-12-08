@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# On an allocated two-GPU node, with the candidate venv already activated:
+# bash run_colocated_smoke.sh {gsm8k|geometry3k} ASSET_ROOT NEW_RUN_ROOT
+set -euo pipefail
+[[ $# == 3 ]] || { echo "usage: $0 {gsm8k|geometry3k} ASSET_ROOT NEW_RUN_ROOT" >&2; exit 2; }
+scenario=$1
+case "$scenario" in gsm8k|geometry3k) ;; *) exit 2 ;; esac
+: "${BENCH_AREAL:?set the absolute fixed AReaL source directory}"
+[[ $BENCH_AREAL == /* && -f $BENCH_AREAL/areal/__init__.py ]]
+dir=$(cd -- "$(dirname -- "$0")" && pwd)
+assets=$(realpath -e -- "$2")
+export BENCH_MODEL="$assets/model"
+dataset="$assets/$scenario"
+[[ -f $BENCH_MODEL/config.json && -d $dataset ]]
+export BENCH_RUN_ROOT
+BENCH_RUN_ROOT=$(realpath -m -- "$3")
+# Reserve the output root atomically; never append a fresh smoke to old data.
+mkdir -- "$BENCH_RUN_ROOT"
+export PYTHONPATH="$BENCH_AREAL" HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+export HF_HOME="$BENCH_RUN_ROOT/hf-cache" TRITON_CACHE_DIR="$BENCH_RUN_ROOT/triton-cache"
+export AREAL_ALLOW_DEFAULT_ADMIN_KEY=1 PYTHONUNBUFFERED=1
+export BENCH_GSM8K="$assets/gsm8k"
+exec python "$dir/train_colocated.py" --config "$dir/gsm8k-colocated-smoke.yaml" \
+    "experiment_name=migration-v2-qwen35-$scenario-smoke" "train_dataset.path=$dataset"
