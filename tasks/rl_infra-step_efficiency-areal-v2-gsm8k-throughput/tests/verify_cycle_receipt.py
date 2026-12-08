@@ -55,6 +55,20 @@ def verify_cycles(record, *, expected_gpu_uuids, expected_steps, initial_version
         phases = row['phases']
         require([phase['name'] for phase in phases] == names, 'missing or reordered phases')
         for phase in phases:
+            # Top-level placement is only the allocation. Verify observed
+            # participants for each execution phase, including both sides
+            # of each AWEX transfer. Idle processes are not participants.
+            roles = {'rollout': ('rollout',), 'train': ('actor',),
+                     'weight_update': ('actor', 'rollout')}.get(phase['name'])
+            if roles:
+                observed = phase.get('participant_gpu_uuids')
+                require(isinstance(observed, dict) and set(observed) == set(roles),
+                        'missing or unexpected phase participants')
+                for role in roles:
+                    devices = observed[role]
+                    require(isinstance(devices, list) and len(devices) == 2 and
+                            all(isinstance(device, str) for device in devices) and
+                            set(devices) == expected, 'phase used wrong physical GPUs')
             start, end = phase['start'], phase['end']
             require(number(start) and number(end) and 0 <= start < end, 'invalid interval')
             require(previous_end is None or previous_end <= start, 'overlapping cycle phases')

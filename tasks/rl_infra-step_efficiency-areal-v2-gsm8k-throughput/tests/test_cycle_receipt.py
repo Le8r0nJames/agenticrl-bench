@@ -13,7 +13,10 @@ def fixture():
                             synced_weight_version=i+1, sync_completed=True,
                             inference_memory_released_before_train=True,
                             training_memory_released_before_rollout=True,
-                            phases=[dict(name=name, start=10*i+2*j, end=10*i+2*j+1)
+                            phases=[dict(name=name, start=10*i+2*j, end=10*i+2*j+1,
+                                         participant_gpu_uuids={role: ['GPU-a', 'GPU-b']
+                                             for role in {'rollout': ['rollout'], 'train': ['actor'],
+                                                 'weight_update': ['actor', 'rollout']}.get(name, [])})
                                     for j, name in enumerate(names)]) for i in range(2)])
 
 
@@ -62,6 +65,19 @@ class CycleReceiptTests(unittest.TestCase):
             mutate(record)
             with self.assertRaises(ValueError):
                 self.check(record)
+
+    def test_allocation_cannot_hide_phase_device_substitution(self):
+        for phase_index, role, devices in [(0, 'rollout', ['GPU-a', 'GPU-c']),
+                                           (2, 'actor', ['GPU-a', 'GPU-a']),
+                                           (3, 'rollout', ['GPU-b'])]:
+            record = fixture()
+            record['steps'][1]['phases'][phase_index]['participant_gpu_uuids'][role] = devices
+            with self.assertRaisesRegex(ValueError, 'physical GPUs'):
+                self.check(record)
+        record = fixture()
+        del record['steps'][0]['phases'][3]['participant_gpu_uuids']['actor']
+        with self.assertRaisesRegex(ValueError, 'phase participants'):
+            self.check(record)
 
 
 if __name__ == '__main__':
