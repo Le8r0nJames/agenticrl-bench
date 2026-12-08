@@ -66,14 +66,25 @@ def prepare_workflow(config, loader, load_text, load_visual):
 
 
 def main(argv=None):
-    from areal import PPOTrainer
     from areal.api.cli_args import GRPOConfig, load_expr_config
-    from areal.dataset import get_custom_dataset
-    from areal.utils.hf_utils import load_hf_processor_and_tokenizer, load_hf_tokenizer
 
-    config, _ = load_expr_config(sys.argv[1:] if argv is None else argv, GRPOConfig)
+    argv = list(sys.argv[1:] if argv is None else argv)
+    check_only = argv[:1] == ['--check-config']
+    config, _ = load_expr_config(argv[1:] if check_only else argv, GRPOConfig)
     if config.valid_dataset is not None:
         raise ValueError('This smoke entry requires valid_dataset=null')
+    if check_only:
+        # load_expr_config has already persisted its redacted, resolved snapshot.
+        # No Ray connection, remote dataset, model loading or GPU work here.
+        print(json.dumps(dict(event='resolved_config_only', actor=config.actor.backend,
+                              rollout=config.rollout.backend, controller=config.actor._version,
+                              actor_target=config.actor.scheduling_strategy.target,
+                              rollout_target=config.rollout.scheduling_strategy.target,
+                              data=config.train_dataset.path, steps=config.total_train_steps)))
+        return
+    from areal import PPOTrainer
+    from areal.dataset import get_custom_dataset
+    from areal.utils.hf_utils import load_hf_processor_and_tokenizer, load_hf_tokenizer
     attest_ray_imports()
     dataset, workflow = prepare_workflow(config, get_custom_dataset, load_hf_tokenizer,
                                          load_hf_processor_and_tokenizer)

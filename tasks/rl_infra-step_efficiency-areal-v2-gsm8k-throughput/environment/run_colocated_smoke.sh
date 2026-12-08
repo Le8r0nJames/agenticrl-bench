@@ -2,6 +2,11 @@
 # On an allocated two-GPU node, with the candidate venv already activated:
 # bash run_colocated_smoke.sh {gsm8k|geometry3k} ASSET_ROOT NEW_RUN_ROOT
 set -euo pipefail
+check_only=false
+if [[ ${1:-} == --check-config ]]; then
+  check_only=true
+  shift
+fi
 [[ $# == 3 ]] || { echo "usage: $0 {gsm8k|geometry3k} ASSET_ROOT NEW_RUN_ROOT" >&2; exit 2; }
 scenario=$1
 controller=${BENCH_CONTROLLER:-v2}
@@ -32,6 +37,8 @@ export BENCH_GSM8K="$assets/gsm8k"
 # A child launched with python -m searches the working directory before
 # PYTHONPATH. Do not let an unrelated AIS checkout shadow the selected arm.
 cd -- "$BENCH_AREAL"
-exec python "$dir/train_colocated.py" --config "$dir/gsm8k-colocated-smoke.yaml" \
+set -- --config "$dir/gsm8k-colocated-smoke.yaml" \
     "experiment_name=migration-$controller-qwen35-$scenario-smoke" "train_dataset.path=$dataset" \
     "actor._version=$controller" "rollout._version=$controller" "${placement[@]}"
+if "$check_only"; then set -- --check-config "$@"; fi
+exec python "$dir/train_colocated.py" "$@"
