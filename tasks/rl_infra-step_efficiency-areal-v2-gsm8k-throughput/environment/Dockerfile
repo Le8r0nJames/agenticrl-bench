@@ -3,9 +3,13 @@
 # CUDA 13 user libraries are required by the SM103-capable SGLang kernel wheel.
 FROM nvidia/cuda@sha256:0eee3094c71518ad31d011a594ae6ed6de72959ee07e318cb31cffe71690e90c AS source-export
 RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates
-RUN git clone https://github.com/areal-project/AReaL.git /build/areal \
+# Export the common colocation integration, without the performance change.
+# Use immutable object identities rather than the tip of a development branch.
+RUN git init /build/areal \
+    && git -C /build/areal fetch --depth=1 https://github.com/areal-project/AReaL.git eee15b8e3d24e4a76c84b08ce1b58611b1bab934 \
+    && test "$(git -C /build/areal rev-parse FETCH_HEAD^{tree})" = 036b23c0a350cb31baacb9319931fd31632eae4f \
     && mkdir -p /export/areal \
-    && git -C /build/areal archive --output=/build/areal.tar e52cf9d1d0f1a5ef3ea5882808ebedbca4be1962 \
+    && git -C /build/areal archive --output=/build/areal.tar FETCH_HEAD \
     && tar -xf /build/areal.tar -C /export/areal
 RUN git clone https://github.com/ISEEKYAN/mbridge.git /build/mbridge \
     && test "$(git -C /build/mbridge rev-parse 310e8fb35ccf4fcd4419d32973e563a6d43ee5fb^{tree})" = 863da2e9da0b045b5f9ca55925197464bc25be11 \
