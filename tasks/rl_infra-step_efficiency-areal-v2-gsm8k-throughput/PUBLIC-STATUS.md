@@ -14,7 +14,7 @@ The first complete-training smoke failed before model initialization because
 the experimental entry called HF Dataset.select on a lazy RDataset. The new
 train_colocated.py passes the requested split to the loader and never calls
 select or len on an unconnected remote proxy. Regression tests and a real CPU
-RDataset/GSM8K split check passed. A new attempt is staged; complete GRPO,
+RDataset/GSM8K split check passed. Clean comparison sources are staged; complete GRPO,
 AWEX transfer, visual execution and performance calibration remain unverified.
 No success or speed threshold is inferred from the failed smoke.
 
@@ -36,20 +36,21 @@ exercise the trainer call site. The two fixed versions have identical training
 controller source. Neither a successful configuration parse nor a colocated Ray
 allocation proves that the right transfer path ran.
 
-Before using these snapshots for a transport-performance comparison, establish
-and record a common trainer-to-gateway compatibility change on **both** arms
-(including valid device ordering and memory handoff). Keep that change separate
-from the candidate performance fix, and verify the gateway actually selects the
-colocated pair and completes a versioned transfer followed by a rollout.
-Unmodified base/head should not be reported as a successful colocated A/B.
+Both comparison arms now use the same public colocation integration
+(`eee15b8e3d24e4a76c84b08ce1b58611b1bab934`). From the task root, run
+`bash solution/stage_calibration_arms.sh LOCAL_AREAL_REPOSITORY NEW_DIRECTORY`
+with that object present. Use the `slow` export for both V1 and initial V2;
+use `reference` for repaired V2. The script checks each exported Git tree
+against its fixed identity before writing READY. This is source attestation,
+not evidence that a live versioned transfer or subsequent rollout succeeded.
 
 The task now covers text and visual complete GRPO scenarios, not only a transport
 microbenchmark. Use the repository's existing Harbor runner for the coding agent.
 tests/MIGRATION-ACCEPTANCE.md defines the experiment and grading plan;
 environment/migration-experiments.json records proposed models and a bounded,
-unapproved smoke-test budget. Actual recipes, pins and thresholds remain pending.
-The old solution/solve.sh is disabled: the historical patch has not been accepted
-as a reference solution to this expanded task.
+proposed smoke-test budget. Offline smoke recipes and pins exist for both
+scenarios. The reference script applies the historical patch; its performance
+has not been accepted on the expanded task. No threshold has been set.
 
 The built-in run/run.sh --agent codex --attempts 1 --concurrent 1 --print-config
 was exercised successfully with Harbor 0.23.0, without submitting a job.
@@ -68,17 +69,16 @@ diagnostics, NOT target-task calibration or acceptance. Raw records are preserve
 Their sample counts, concurrency and timing do not define the training workload.
 No task performance threshold may be derived from those runs.
 
-The previous candidate eval entry point is disabled. A colocated launcher,
-dependency acceptance, explicitly agreed workload and end-to-end measurement
-contract must be implemented before calibration. Record shared base/head
-compatibility changes symmetrically. See `environment/experiment-contract.json`.
+The previous candidate eval entry point is disabled. The colocated smoke launcher
+exists; successful GPU execution, dependency acceptance, and a frozen measured
+workload are still required before calibration. See `environment/experiment-contract.json`.
 CPU contract checks do not prove that the requested GPU topology runs.
 
 The recipe generator now requires an explicit SHA256-pinned resolved recipe,
 with no automatic workload defaults. CPU cycle-record checks cover declared
 physical colocation, ordered full-cycle phases, weight-version progression and
-memory handoffs. These checks are not yet wired to trusted live observations or
-the bundle schema. Historical build/ABBA/training launch paths are disabled to
+memory handoffs. Bundle verification cross-checks cycle and optimizer receipts,
+but they are not yet wired to trusted live observations. Historical build/ABBA/training launch paths are disabled to
 prevent accidentally presenting auxiliary runs as target-task validation.
 
 ## Auxiliary implementation and historical status
