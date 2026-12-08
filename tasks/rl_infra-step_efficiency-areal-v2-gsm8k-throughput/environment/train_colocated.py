@@ -4,6 +4,41 @@ No evaluation server is created. Workload and backend choices come exclusively
 from the supplied recipe. This is not the protected benchmark verifier.
 """
 import sys
+import json
+import os
+from pathlib import Path
+
+
+def attest_ray_imports():
+    """Preflight the actual driver and a zero-GPU Ray worker's Python child.
+
+    This is diagnostic, outside training timing, and is not grader evidence.
+    Keep the connection so the trainer uses the same Ray cluster.
+    """
+    import ray
+    from areal.infra.utils.ray import initialize_ray
+
+    def inspect_child():
+        import subprocess
+        import sys
+        return subprocess.check_output([sys.executable, '-c', """
+import areal, json, sys
+from pathlib import Path
+print(json.dumps([str(Path(areal.__file__).resolve().parents[1]), sys.prefix]))
+"""], text=True, timeout=90).strip()
+
+    import areal
+    expected = [str(Path(os.environ['BENCH_AREAL']).resolve()), sys.prefix]
+    driver = [str(Path(areal.__file__).resolve().parents[1]), sys.prefix]
+    if driver != expected:
+        raise RuntimeError(f'driver source/runtime mismatch: {driver} != {expected}')
+    initialize_ray()
+    child = json.loads(ray.get(ray.remote(num_cpus=1, num_gpus=0)(inspect_child).remote(),
+                               timeout=150))
+    if child != expected:
+        raise RuntimeError(f'Ray child source/runtime mismatch: {child} != {expected}')
+    print(json.dumps(dict(event='ray_import_preflight', driver=driver, child=child)),
+          flush=True)
 
 
 def build_train_dataset(config, tokenizer, loader, *, processor=None):
@@ -39,6 +74,7 @@ def main(argv=None):
     config, _ = load_expr_config(sys.argv[1:] if argv is None else argv, GRPOConfig)
     if config.valid_dataset is not None:
         raise ValueError('This smoke entry requires valid_dataset=null')
+    attest_ray_imports()
     dataset, workflow = prepare_workflow(config, get_custom_dataset, load_hf_tokenizer,
                                          load_hf_processor_and_tokenizer)
     with PPOTrainer(config, train_dataset=dataset, valid_dataset=None) as trainer:

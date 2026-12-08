@@ -9,6 +9,24 @@ import unittest
 
 
 class LauncherCwdTests(unittest.TestCase):
+    def test_colocated_launcher_excludes_caller_checkout(self):
+        script = Path(__file__).resolve().parents[1] / 'environment/run_colocated_smoke.sh'
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            for name in ('selected/areal', 'caller/areal', 'bin', 'assets/model', 'assets/gsm8k'):
+                (root / name).mkdir(parents=True)
+            (root / 'selected/areal/__init__.py').touch()
+            (root / 'assets/model/config.json').touch()
+            fake = root / 'bin/python'
+            fake.write_text('#!/bin/sh\npwd\n')
+            fake.chmod(0o755)
+            p = subprocess.run(['bash', str(script), 'gsm8k', '../assets', '../new-run'],
+                               cwd=root / 'caller', check=True, capture_output=True, text=True,
+                               env=dict(os.environ, BENCH_AREAL=str(root / 'selected'),
+                                        PATH=str(root / 'bin') + ':' + os.environ['PATH']))
+            self.assertEqual(p.stdout.strip(), str(root / 'selected'))
+            self.assertTrue((root / 'new-run').is_dir())
+
     def test_shell_entrypoints_start_ray_and_attest_from_selected_checkout(self):
         scripts = Path(__file__).parents[1] / 'environment'
         for name, reject in ((name, reject)
