@@ -42,10 +42,28 @@ per-example tensors against separate actor and rollout references. Use
 `visual_identity.tensor_identity` on contiguous little-endian tensor bytes.
 For `image_sha256`, compare the decoded RGB image as a uint8 tensor with shape
 (height, width, 3), not a PNG or its base64 representation: lossless re-encoding
-is legitimate. The verifier obtains the expected pixels from the pinned dataset
-file, not from a candidate-supplied URL. Processor identities must cover the
+is legitimate. Derive the expected pixels from the pinned parquet by replaying
+the RL dataset transformation (448×448 center crop with zero-padding as needed,
+RGB conversion, default Pillow JPEG encode/decode). Comparing the backend to
+the raw parquet image or the 512×512 SFT crop would reject a correct run.
+Do not trust a candidate-supplied URL. Processor identities must cover the
 resolved preprocessing settings. No live visual observer or GPU validation of
 this contract exists yet; the CPU assertions cannot prove model execution.
+
+To compare the independently derived pixels to the native request payload,
+run this from the task root in the pinned training environment with
+`PYTHONPATH` set to the **trusted common** AReaL checkout (not a submission):
+
+```bash
+python tests/probe_geometry_input.py --compare-native \
+  --model /assets/visual/model \
+  --train-parquet /assets/visual/geometry3k/data/train-00000-of-00001.parquet
+```
+
+This verifies the parquet hash, uses the native RL loader with `train[:32]`
+and max length 1024, and decodes the actual image URLs from the agent message
+builder. It must match all 32 image assignments, in order. It does not send a
+GPU generation request.
 
 ## Performance and budget
 
