@@ -1,0 +1,10 @@
+{
+  "purpose": "Maintainer-only source identities for the proposed common colocation integration; not calibration evidence",
+  "upstream_base": "e52cf9d1d0f1a5ef3ea5882808ebedbca4be1962",
+  "upstream_performance_head": "bc64d1bdfe1c6e3aed00da7e7b2a9c85d7857743",
+  "common_colocation_commit": "eee15b8e3d24e4a76c84b08ce1b58611b1bab934",
+  "slow_integrated_tree": "036b23c0a350cb31baacb9319931fd31632eae4f",
+  "reference_integrated_tree": "c36d162d7a808f631a9e9e451abce7a0f20f54dc",
+  "source_check": "Applying base-to-performance-head to the common commit and applying base-to-common to the performance head with git apply --cached --3way yield the same Git tree",
+  "gpu_validated": false
+}
