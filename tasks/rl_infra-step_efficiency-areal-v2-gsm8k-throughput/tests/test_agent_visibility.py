@@ -38,6 +38,7 @@ class AgentVisibilityTests(unittest.TestCase):
                     'prepare_config.py', 'validate_training_config.py', 'fetch_assets.py',
                     'verify_environment.py', 'check_ptxas.py', 'import_smoke.py',
                     'calibration-distributions.json'}
+        expected.update('colocated-distributions.json colocated-gsm8k-pins.json colocated-geometry3k-pins.json fla.lock te214-core.lock te-build-deps.lock prepare_cuda_toolchain.py build_te_wheel.py run_colocated_smoke.sh train_colocated.py gsm8k-colocated-smoke.yaml'.split())
         seen = set()
         for line in final.splitlines():
             if not line.startswith('COPY '):

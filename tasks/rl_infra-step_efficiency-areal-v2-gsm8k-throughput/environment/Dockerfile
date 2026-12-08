@@ -14,8 +14,6 @@ RUN git clone https://github.com/ISEEKYAN/mbridge.git /build/mbridge \
     && tar -xf /build/mbridge.tar -C /export/mbridge
 
 FROM nvidia/cuda@sha256:0eee3094c71518ad31d011a594ae6ed6de72959ee07e318cb31cffe71690e90c AS candidate
-RUN echo 'BLOCKED: historical auxiliary image is not accepted for the colocated full-GRPO task' >&2 && exit 1
-# Historical build recipe retained below. No accepted task image is advertised.
 USER root
 RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates util-linux python3 python3-venv build-essential libnuma1 \
     && rm -rf /var/lib/apt/lists/*
@@ -28,7 +26,6 @@ COPY toolchain.lock /opt/benchmark/toolchain.lock
 COPY kernel-cu130.lock /opt/benchmark/kernel-cu130.lock
 COPY awex-imports.lock /opt/benchmark/awex-imports.lock
 # Isolate Python packages from the image; retain its system CUDA toolchain.
-# Training uses packed SDPA rather than an unpinned FlashAttention extension.
 RUN uv venv --python 3.12.12 --managed-python /opt/benchmark/venv \
     && uv pip install --python /opt/benchmark/venv/bin/python --require-hashes --no-deps \
        --index-url https://pypi.org/simple -r /opt/benchmark/requirements.lock \
@@ -42,7 +39,6 @@ RUN uv venv --python 3.12.12 --managed-python /opt/benchmark/venv \
 # Re-solving wheel metadata would discard those overrides. Runtime validation
 # remains mandatory; this does not imply every upstream override is compatible.
 ENV PATH="/opt/benchmark/venv/bin:${PATH}"
-# The V2 factory eagerly imports MegatronEngine even for an FSDP actor.
 # Pin mbridge to the exact fixed-base uv.lock source, with no dependency solve.
 COPY --from=source-export /export/mbridge /opt/benchmark/mbridge-source
 RUN SOURCE_DATE_EPOCH=1777026971 uv pip install --python /opt/benchmark/venv/bin/python \
@@ -52,13 +48,21 @@ RUN uv pip install --python /opt/benchmark/venv/bin/python --target /opt/benchma
 ENV TRITON_PTXAS_PATH=/opt/benchmark/toolchain/nvidia/cuda_nvcc/bin/ptxas
 COPY --from=source-export /export/areal /app/areal
 ENV PYTHONPATH=/app/areal
+COPY colocated-distributions.json colocated-gsm8k-pins.json colocated-geometry3k-pins.json fla.lock te214-core.lock te-build-deps.lock prepare_cuda_toolchain.py build_te_wheel.py run_colocated_smoke.sh train_colocated.py gsm8k-colocated-smoke.yaml /opt/benchmark/
+RUN cd /opt/benchmark && uv pip install --python /opt/benchmark/venv/bin/python --require-hashes --no-deps \
+    --index-url https://pypi.org/simple -r fla.lock -r te214-core.lock -r te-build-deps.lock \
+    && python prepare_cuda_toolchain.py --prefix /opt/benchmark/cuda129 \
+    && python build_te_wheel.py --version 2.14.0 --venv /opt/benchmark/venv --cuda /opt/benchmark/cuda129/cuda --output /opt/benchmark/te-build \
+    && uv pip install --python /opt/benchmark/venv/bin/python --no-deps /opt/benchmark/te-build/wheels/*.whl
+ENV BENCH_AREAL=/app/areal CUDA_HOME=/opt/benchmark/cuda129/cuda TRITON_PTXAS_BLACKWELL_PATH=/opt/benchmark/cuda129/cuda/bin/ptxas
 RUN uv pip freeze --python /opt/benchmark/venv/bin/python > /opt/benchmark/installed.freeze
 COPY asset-pins.json prepare_config.py validate_training_config.py fetch_assets.py verify_environment.py check_ptxas.py import_smoke.py /opt/benchmark/
 COPY calibration-distributions.json /opt/benchmark/calibration-distributions.json
-RUN python /opt/benchmark/verify_environment.py
-RUN python /opt/benchmark/import_smoke.py
+RUN python /opt/benchmark/verify_environment.py --profile colocated
+RUN python /opt/benchmark/import_smoke.py --include-megatron-kernels
 RUN python /opt/benchmark/check_ptxas.py
-RUN python /opt/benchmark/fetch_assets.py --root /assets
+RUN python /opt/benchmark/fetch_assets.py --profile colocated-gsm8k --root /assets/text \
+    && python /opt/benchmark/fetch_assets.py --profile colocated-geometry3k --root /assets/visual
 # Agent edits only its source checkout and notes. Public workload/asset files
 # remain root-owned. This is a prerequisite, not a complete verifier boundary:
 # never run candidate Python as root or accept agent-written timing as trusted.
@@ -70,7 +74,8 @@ RUN useradd --create-home --shell /bin/bash agent \
     && runuser -u agent -- test -w /app/areal/areal/v2/inference_service/controller/workflow.py \
     && runuser -u agent -- test -w /app/NOTES.md \
     && runuser -u agent -- test ! -w /opt/benchmark/prepare_config.py \
-    && runuser -u agent -- test ! -w /assets/model/config.json
+    && runuser -u agent -- test -r /assets/text/model/config.json \
+    && runuser -u agent -- test ! -w /assets/text/model/config.json
 ENV HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 PYTHONNOUSERSITE=1
 ENV HF_HOME=/home/agent/.cache/huggingface
 WORKDIR /app
