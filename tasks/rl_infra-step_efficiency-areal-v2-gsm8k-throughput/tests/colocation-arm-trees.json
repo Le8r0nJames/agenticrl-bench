@@ -5,6 +5,10 @@
   "common_colocation_commit": "eee15b8e3d24e4a76c84b08ce1b58611b1bab934",
   "slow_integrated_tree": "036b23c0a350cb31baacb9319931fd31632eae4f",
   "reference_integrated_tree": "c36d162d7a808f631a9e9e451abce7a0f20f54dc",
+  "frozen_exports": {
+    "slow": {"tree_sha256": "8449321906358d5218e73d6f4be1ce419d3ee37bd8fda344770593369e7eedf3", "bytes": 31840362, "files": 1714},
+    "reference": {"tree_sha256": "511253bc2f9a35132553d418a4929279c24bed5df033bcdeafd4d79f6bdca4f1", "bytes": 31846275, "files": 1715}
+  },
   "source_check": "Applying base-to-performance-head to the common commit and applying base-to-common to the performance head with git apply --cached --3way yield the same Git tree",
   "gpu_validated": false
 }
