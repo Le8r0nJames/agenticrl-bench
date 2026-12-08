@@ -36,7 +36,8 @@ def verify_bundle(envelope, files, *, key, trial_nonce, source_tree_sha256,
     required = {'source_identity.json', 'source-manifest.json', 'expected.json',
                 'backend.jsonl', 'exports.jsonl', 'phases.json', 'training.json', 'runtime.json'}
     require(set(files) == required, 'incorrect evidence file set')
-    require(load_json(files['runtime.json']) == expected_runtime, 'runtime identity differs')
+    require(json.dumps(load_json(files['runtime.json']), sort_keys=True) ==
+            json.dumps(expected_runtime, sort_keys=True), 'runtime identity differs')
     require(load_json(files['source_identity.json']).get('tree_sha256') == source_tree_sha256,
             'measured source identity differs')
     require(load_json(files['source-manifest.json']).get('tree_sha256') == source_tree_sha256,

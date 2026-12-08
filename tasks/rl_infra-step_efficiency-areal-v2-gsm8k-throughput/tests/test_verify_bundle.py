@@ -46,6 +46,14 @@ class BundleTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.verify(cap=None)
 
+    def test_runtime_boolean_is_not_a_numeric_identity(self):
+        self.files['runtime.json'] = b'{"model": true}'
+        envelope = seal(self.files, **self.context)
+        with self.assertRaises(ValueError):
+            verify_bundle(envelope, self.files, **self.context,
+                expected_runtime={'model': 1}, expected_workload=self.work,
+                expected_batches=['b0'], max_measured_seconds=4., score=lambda *_: 1.)
+
     def test_authenticated_but_invalid_training_rejected(self):
         self.files['training.json'] = b'[]'
         with self.assertRaises(ValueError):
