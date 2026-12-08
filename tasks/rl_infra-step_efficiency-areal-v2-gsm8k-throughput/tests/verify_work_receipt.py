@@ -8,6 +8,7 @@ score is an independently owned reward implementation using the fixed task answe
 """
 import math
 import json
+import re
 
 
 class InvalidReceipt(ValueError):
@@ -47,7 +48,29 @@ def index_rows(rows, label):
     return result
 
 
-def verify_work(expected, backend, exports, *, phase, start, end, score):
+def check_visual_inputs(expected, generated, exported):
+    """Compare ordered per-image observations with verifier-owned assignments.
+
+    Tensor digests are per sample before cross-sample packing. Actor and
+    SGLang may use different tensor layouts, so compare each to its own pin.
+    No candidate-written hash can establish that a GPU consumed an input.
+    """
+    images = expected.get('visual_inputs')
+    require(isinstance(images, list) and bool(images), 'missing assigned visual inputs')
+    for role, record in [('rollout', generated), ('actor', exported)]:
+        observed = record.get('visual_inputs')
+        require(isinstance(observed, list) and len(observed) == len(images),
+                f'{role} visual input count differs')
+        for assigned, seen in zip(images, observed):
+            require(isinstance(assigned, dict) and isinstance(seen, dict),
+                    'invalid visual input record')
+            for field in ('image_sha256', 'processor_sha256', 'tensor_sha256'):
+                want = assigned.get(field if field == 'image_sha256' else role + '_' + field)
+                require(isinstance(want, str) and re.fullmatch('[0-9a-f]{64}', want)
+                        and seen.get(field) == want, f'{role} {field} differs')
+
+
+def verify_work(expected, backend, exports, *, phase, start, end, score, scenario='gsm8k'):
     """Validate one phase; times and backend records must be supervisor-owned.
 
     expected: sample_id, phase, prompt_token_ids, sampling, answer.
@@ -60,6 +83,7 @@ def verify_work(expected, backend, exports, *, phase, start, end, score):
     This component does not validate training updates or a performance threshold.
     """
     require(phase in ('warmup', 'measured'), 'invalid phase')
+    require(scenario in ('gsm8k', 'geometry3k'), 'unknown verifier scenario')
     require(finite(start) and finite(end) and end > start, 'invalid trusted interval')
     work = index_rows(expected, 'workload')
     generated = index_rows(backend, 'backend')
@@ -69,6 +93,11 @@ def verify_work(expected, backend, exports, *, phase, start, end, score):
     output_tokens = 0
     for key, item in work.items():
         actual, row = generated[key], exported[key]
+        if scenario == 'geometry3k':
+            check_visual_inputs(item, actual, row)
+        else:
+            require(all('visual_inputs' not in record for record in (item, actual, row)),
+                    'visual work cannot be scored as text')
         require(item.get('phase') == actual.get('phase') == phase, 'phase mismatch')
         prompt = item.get('prompt_token_ids')
         require(tokens(prompt) and bool(prompt), 'invalid expected prompt')

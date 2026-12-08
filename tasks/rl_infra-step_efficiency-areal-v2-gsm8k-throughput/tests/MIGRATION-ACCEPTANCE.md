@@ -36,7 +36,16 @@ replay to evade the real lifecycle. Establish tolerances empirically.
 Visual probes must establish that image bytes, preprocessing configuration,
 vision inputs and text targets correspond to the assigned examples, and that
 the prescribed vision freeze/train policy is honored. A blank-image or text-only
-substitution must fail. No such live visual observer is implemented yet.
+substitution must fail. The CPU work-receipt component now checks ordered,
+per-image SHA256 identities for decoded pixels, processor settings and actual
+per-example tensors against separate actor and rollout references. Use
+`visual_identity.tensor_identity` on contiguous little-endian tensor bytes.
+For `image_sha256`, compare the decoded RGB image as a uint8 tensor with shape
+(height, width, 3), not a PNG or its base64 representation: lossless re-encoding
+is legitimate. The verifier obtains the expected pixels from the pinned dataset
+file, not from a candidate-supplied URL. Processor identities must cover the
+resolved preprocessing settings. No live visual observer or GPU validation of
+this contract exists yet; the CPU assertions cannot prove model execution.
 
 ## Performance and budget
 
