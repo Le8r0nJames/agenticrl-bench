@@ -7,6 +7,7 @@ GSM8K reward. Production scorer/collector wiring and threshold remain pending.
 import json
 
 from evidence_seal import verify
+from verify_cycle_receipt import verify_cycles
 from verify_training_receipt import verify_training
 from verify_work_receipt import finite, require, verify_work
 
@@ -26,6 +27,27 @@ def load_json(content):
 def lines(content):
     require(isinstance(content, bytes) and content.endswith(b'\n'), 'truncated JSONL')
     return [load_json(line) for line in content.splitlines()]
+
+
+def verify_training_cycles(envelope, files, *, key, trial_nonce, source_tree_sha256,
+                           expected_gpu_uuids, expected_batches, initial_version):
+    """Validate a signed migration-run component; never award a benchmark score here."""
+    verify(envelope, files, key=key, trial_nonce=trial_nonce,
+           source_tree_sha256=source_tree_sha256)
+    require({'cycles.json', 'training.json'} <= files.keys(), 'missing migration receipts')
+    cycles = load_json(files['cycles.json'])
+    updates = load_json(files['training.json'])
+    lifecycle = verify_cycles(cycles, expected_gpu_uuids=expected_gpu_uuids,
+                              expected_steps=len(expected_batches), initial_version=initial_version)
+    training = verify_training(updates, expected_updates=len(expected_batches),
+                               expected_batch_ids=expected_batches)
+    # Both clocks belong to the same trusted observer. A valid optimizer
+    # trajectory from some other part of the run cannot substitute for this one.
+    for cycle, update in zip(cycles['steps'], updates, strict=True):
+        interval = next(p for p in cycle['phases'] if p['name'] == 'train')
+        require(interval['start'] <= update['started_at'] < update['finished_at'] <= interval['end'],
+                'optimizer update outside assigned train phase')
+    return dict(bundle_authentic=True, lifecycle=lifecycle, training=training)
 
 
 def verify_bundle(envelope, files, *, key, trial_nonce, source_tree_sha256,
