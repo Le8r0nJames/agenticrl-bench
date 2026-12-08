@@ -1,0 +1,36 @@
+import importlib.util
+from pathlib import Path
+from types import SimpleNamespace
+import unittest
+from unittest.mock import Mock
+
+path = Path(__file__).resolve().parents[1] / 'environment/train_colocated.py'
+spec = importlib.util.spec_from_file_location('colocated_entry', path)
+module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+
+
+class RemoteProxy:
+    def __len__(self):
+        raise AssertionError('unconnected RDataset cannot be sized')
+
+    def select(self, indices):
+        raise AssertionError('RDataset does not implement HF select')
+
+
+class TrainingEntryTests(unittest.TestCase):
+    def test_remote_proxy_passed_unchanged(self):
+        config = SimpleNamespace(train_dataset=SimpleNamespace(split='train[:32]'))
+        tokenizer, remote = object(), RemoteProxy()
+        loader = Mock(return_value=remote)
+        result = module.build_train_dataset(config, tokenizer, loader)
+        self.assertIs(result, remote)
+        loader.assert_called_once_with(split='train[:32]',
+            dataset_config=config.train_dataset, tokenizer=tokenizer)
+
+    def test_full_split_is_not_silently_truncated(self):
+        config = SimpleNamespace(train_dataset=SimpleNamespace(split='train'))
+        dataset = [1, 2, 3]
+        loader = Mock(return_value=dataset)
+        self.assertIs(module.build_train_dataset(config, None, loader), dataset)
+        self.assertEqual(loader.call_args.kwargs['split'], 'train')

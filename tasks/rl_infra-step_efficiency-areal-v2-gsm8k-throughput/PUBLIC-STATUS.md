@@ -1,5 +1,28 @@
 # Public-review status — not a released task
 
+## Latest target-stack evidence (2026-12-08)
+
+An isolated public-package candidate now uses Torch 2.9.1+cu129, MCore 0.19.0,
+SGLang 0.5.10.post1, AWEX 0.9.0, mbridge 0.15.1 and source-built TE 2.14.0.
+On a two-device AIS allocation advertised as B300 (device-reported name L20D,
+compute capability 10.3), both ranks passed TE BF16 linear forward/backward,
+NCCL all-reduce, and imports of the Qwen3.5 bridge and AWEX/SGLang adapter.
+MCore's gradient norm/scaling functions selected TE rather than local fallbacks.
+These are operator/import checks, not model training or performance acceptance.
+
+The first complete-training smoke failed before model initialization because
+the experimental entry called HF Dataset.select on a lazy RDataset. The new
+train_colocated.py passes the requested split to the loader and never calls
+select or len on an unconnected remote proxy. Regression tests and a real CPU
+RDataset/GSM8K split check passed. A new attempt is staged; complete GRPO,
+AWEX transfer, visual execution and performance calibration remain unverified.
+No success or speed threshold is inferred from the failed smoke.
+
+The public Qwen/Qwen3.5-0.8B snapshot at
+2fc06364715b967f1860aea9cf38778875588b17 was downloaded and verified against
+Git/LFS identities for the smoke. This does not finalize both scenario recipes.
+The previous shared model directory was incomplete and was not used.
+
 ## Current task: repair V2 to pass the V1 migration gate
 
 The task now covers text and visual complete GRPO scenarios, not only a transport
